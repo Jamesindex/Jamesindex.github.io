@@ -1,1 +1,26 @@
-
+[
+  {
+    "tvSymbol": "TSM",
+    "ticker": "TSM",
+    "finnhubSym": "TSM",
+    "label": "台积电 TSM"
+  },
+  {
+    "tvSymbol": "SOXX",
+    "ticker": "SOXX",
+    "finnhubSym": "SOXX",
+    "label": "半导体 SOXX"
+  },
+  {
+    "tvSymbol": "TVC:US10Y",
+    "ticker": "US10Y",
+    "finnhubSym": null,
+    "label": "10Y 美债"
+  },
+  {
+    "tvSymbol": "BINANCE:BTCUSDT",
+    "ticker": "BTCUSDT",
+    "finnhubSym": null,
+    "label": "BTC"
+  }
+]
