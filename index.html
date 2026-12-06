@@ -82,35 +82,54 @@
       <button onclick="handleQuickLookup(true)" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs">查询</button>
     </div>
 
-    <!-- ==================== 1. 全球市场情绪 ==================== -->
+    <!-- ==================== 1. 全球市场情绪 + 流动性/波动率 ==================== -->
     <section id="sec-global" class="space-y-4">
       <div onclick="toggleSection('sec-global')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
-          <h2 class="text-lg sm:text-xl font-bold text-white">全球市场情绪</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-white">全球市场情绪与流动性风向</h2>
           <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
-        <span class="text-xs text-slate-500 font-mono-num">0–100 情绪标尺</span>
+        <span class="text-xs text-slate-500 font-mono-num">12 项 · 0–100 标尺</span>
       </div>
-      <div class="section-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5" id="grid-global"></div>
+      <div class="section-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-global"></div>
     </section>
 
-    <!-- ==================== 2. 美债收益率曲线 ==================== -->
+    <!-- ==================== 2. 美债收益率曲线 + 宏观利率/通胀锚 ==================== -->
     <section id="sec-treasury" class="space-y-4">
       <div onclick="toggleSection('sec-treasury')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
-          <h2 class="text-lg sm:text-xl font-bold text-white">美债收益率曲线</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-white">美债收益率曲线与宏观锚</h2>
           <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
         <span class="text-xs text-slate-500 font-mono-num">10Y · 20Y · 30Y · 利差</span>
       </div>
-      <div class="section-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-treasury"></div>
+
+      <div class="section-body space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-treasury"></div>
+
+        <!-- 新增模块 1：宏观利率与通胀参考条（紧贴美债曲线下方） -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-[#0d1322] border border-white/[0.06] text-xs">
+          <div class="flex items-center justify-between px-2">
+            <span class="text-slate-400">政策利率 / 点阵锚</span>
+            <span class="font-mono-num font-semibold text-sky-300">联邦基金目标区间 · 关注FOMC路径</span>
+          </div>
+          <div class="flex items-center justify-between px-2 border-t sm:border-t-0 sm:border-l border-white/[0.06] pt-2 sm:pt-0">
+            <span class="text-slate-400">通胀定价参考</span>
+            <span class="font-mono-num font-semibold text-amber-300">PCE / 核心PCE · 盯紧粘性</span>
+          </div>
+          <div class="flex items-center justify-between px-2 border-t sm:border-t-0 sm:border-l border-white/[0.06] pt-2 sm:pt-0">
+            <span class="text-slate-400">长端估值压力</span>
+            <span class="font-mono-num font-semibold text-rose-300">10Y ~5% 附近 · 高久期承压</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== 3. AAII 散户资产配置 ==================== -->
+    <!-- ==================== 3. AAII 散户资产配置 + 关键事件窗口 ==================== -->
     <section id="sec-aaii" class="space-y-4">
       <div onclick="toggleSection('sec-aaii')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
@@ -137,8 +156,19 @@
             <div class="text-lg sm:text-xl font-bold font-mono-num text-amber-400 mt-0.5">15.76% <span class="text-[11px] text-emerald-400">+2.45%</span></div>
           </div>
         </div>
-        <div class="h-[250px] w-full">
+
+        <div class="h-[240px] w-full">
           <canvas id="aaiiTrendChart"></canvas>
+        </div>
+
+        <!-- 新增模块 2：近期核心事件窗口清单（AAII下方） -->
+        <div class="pt-3 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span class="text-slate-400 font-medium">重点事件窗口：</span>
+          <div class="flex flex-wrap gap-2 font-mono-num">
+            <span class="px-2 py-0.5 rounded bg-white/[0.04] text-slate-300 border border-white/[0.06]">FOMC 议息与点阵图</span>
+            <span class="px-2 py-0.5 rounded bg-white/[0.04] text-slate-300 border border-white/[0.06]">CPI / PCE 通胀数据</span>
+            <span class="px-2 py-0.5 rounded bg-white/[0.04] text-slate-300 border border-white/[0.06]">美股非农与财报季</span>
+          </div>
         </div>
       </div>
     </section>
@@ -163,6 +193,40 @@
             <button onclick="clearCustomPool()" class="text-[11px] text-slate-500 hover:text-rose-400">清空</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-custom"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 新增模块 3：仓位纪律自检（默认折叠） ==================== -->
+    <section id="sec-discipline" class="section-collapsed space-y-3">
+      <div onclick="toggleSection('sec-discipline')" class="flex items-center justify-between cursor-pointer select-none px-4 py-2.5 rounded-xl bg-[#0d1322] border border-white/[0.08]">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-emerald-400">仓位与风控纪律</span>
+          <span class="text-xs text-slate-500">底仓 / 交易仓分账（本地保存 · 点击展开）</span>
+          <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+        <span class="text-[11px] text-slate-500 font-mono-num">本地草稿</span>
+      </div>
+
+      <div class="section-body rounded-xl bg-[#0d1322] border border-white/[0.08] p-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="block text-slate-400 mb-1">核心底仓比例 (%)</label>
+            <input id="coreRatioInput" type="text" placeholder="如 70%" oninput="saveDisciplineNote()"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/[0.1] text-white font-mono-num focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">短线/弹性仓比例 (%)</label>
+            <input id="tradeRatioInput" type="text" placeholder="如 30%" oninput="saveDisciplineNote()"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/[0.1] text-white font-mono-num focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">杠杆 / 波动红线</label>
+            <input id="riskRuleInput" type="text" placeholder="如 利率跳升/高波动不盲目加杠杆" oninput="saveDisciplineNote()"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/[0.1] text-white focus:outline-none focus:border-emerald-500" />
+          </div>
         </div>
       </div>
     </section>
@@ -193,12 +257,9 @@
             </button>
           </div>
 
+          <!-- 直达顺序：Yahoo / 雪球 / 东方财富 -->
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <span class="text-slate-500 mr-1">直达看盘：</span>
-            <a id="linkWebull" href="https://www.webull.com/quote/nasdaq-nvda" target="_blank" rel="noopener"
-              class="px-2.5 py-1 rounded-md bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 font-medium transition">
-              微牛 Webull ↗
-            </a>
             <a id="linkYahoo" href="https://finance.yahoo.com/quote/NVDA" target="_blank" rel="noopener"
               class="px-2.5 py-1 rounded-md bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 font-medium transition">
               Yahoo ↗
@@ -206,6 +267,10 @@
             <a id="linkXueqiu" href="https://xueqiu.com/S/NVDA" target="_blank" rel="noopener"
               class="px-2.5 py-1 rounded-md bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-slate-300 font-medium transition">
               雪球 ↗
+            </a>
+            <a id="linkEastmoney" href="https://so.eastmoney.com/web/s?keyword=NVDA" target="_blank" rel="noopener"
+              class="px-2.5 py-1 rounded-md bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 font-medium transition">
+              东方财富 ↗
             </a>
           </div>
         </div>
@@ -241,7 +306,6 @@
 
   <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
   <script>
-    // ==================== 可选：在此填入 Finnhub Key ====================
     const DEFAULT_FINNHUB_KEY = "dcab80hr01qjh5orfjtgdcab80hr01qjh5orfju0";
 
     function getGaugeStyle(score, mode = 'range') {
@@ -336,7 +400,7 @@
       return `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
-    // ==================== 数据配置 ====================
+    // 12 项全球市场情绪 + 流动性/波动率（VIX / DXY）
     const globalMarkets = [
       { finnhub: 'SPY', badge: '标普', title: '美股大盘', subTitle: '标普500', score: 34, mode: 'sentiment', price: '7,405.98', change: '+0.06%', rangeText: 'SPY 波动率映射', source: 'S&P', tvSymbol: 'FOREXCOM:SPXUSD', tag: '原生' },
       { finnhub: 'QQQ', badge: '纳指', title: '纳斯达克', subTitle: '纳指100', score: 38, mode: 'sentiment', price: '27,367.56', change: '-0.57%', rangeText: 'QQQ 波动率映射', source: 'NASDAQ', tvSymbol: 'NASDAQ:NDX', tag: '科技' },
@@ -347,7 +411,9 @@
       { finnhub: 'EWH', badge: '港股', title: '香港股市', subTitle: '恒生指数', score: 44, mode: 'sentiment', price: '19,740.00', change: '+0.28%', rangeText: '反向波动率', source: 'HKEX', tvSymbol: 'TVC:HSI', tag: '波动率' },
       { finnhub: 'GLD', badge: '黄金', title: '现货黄金', subTitle: 'XAU/USD', score: 78, mode: 'sentiment', price: '$3,741.00', change: '+0.42%', rangeText: '避险锚', source: 'COMEX', tvSymbol: 'OANDA:XAUUSD', tag: '避险' },
       { finnhub: 'BNO', badge: '布油', title: '布伦特原油', subTitle: 'Brent', score: 45, mode: 'sentiment', price: '$98.28', change: '-0.50%', rangeText: '全球油价基准', source: 'ICE', tvSymbol: 'TVC:UKOIL', tag: '商品' },
-      { finnhub: 'USO', badge: '美油', title: 'WTI 原油', subTitle: 'WTI', score: 36, mode: 'sentiment', price: '$84.25', change: '-3.14%', rangeText: '北美油价基准', source: 'NYMEX', tvSymbol: 'TVC:USOIL', tag: '商品' }
+      { finnhub: 'USO', badge: '美油', title: 'WTI 原油', subTitle: 'WTI', score: 36, mode: 'sentiment', price: '$84.25', change: '-3.14%', rangeText: '北美油价基准', source: 'NYMEX', tvSymbol: 'TVC:USOIL', tag: '商品' },
+      { finnhub: 'VIXY', badge: 'VIX', title: '恐慌波动率', subTitle: '波动率反向情绪', score: 42, mode: 'sentiment', price: '18.40', change: '+2.10%', rangeText: 'VIXY 联动映射', source: 'CBOE', tvSymbol: 'TVC:VIX', tag: '波动率' },
+      { finnhub: 'UUP', badge: '美元', title: '美元指数风向', subTitle: 'DXY / UUP 流动性锚', score: 58, mode: 'sentiment', price: '105.80', change: '+0.24%', rangeText: 'UUP 联动映射', source: 'ICE', tvSymbol: 'TVC:DXY', tag: '流动性' }
     ];
 
     const treasuryCurve = [
@@ -370,24 +436,15 @@
     let customSymbols = JSON.parse(localStorage.getItem('james_custom_symbols') || '[]');
     let currentChartSymbol = 'NASDAQ:NVDA';
 
-    // ==================== 外部看盘链接动态更新（微牛/雅虎/雪球） ====================
     function updateExternalBrokerLinks(tvSymbol) {
-      let ex = 'nasdaq';
       let code = tvSymbol;
-      if (tvSymbol.includes(':')) {
-        const parts = tvSymbol.split(':');
-        ex = parts[0].toLowerCase();
-        code = parts[1];
-      }
-      const cleanCode = code.replace(/[^A-Z0-9.]/gi, '');
-      const webullEx = (ex === 'nyse' || ex === 'nasdaq' || ex === 'amex') ? ex : 'nasdaq';
-
-      document.getElementById('linkWebull').href = `https://www.webull.com/quote/${webullEx}-${cleanCode.toLowerCase()}`;
-      document.getElementById('linkYahoo').href = `https://finance.yahoo.com/quote/${encodeURIComponent(cleanCode.toUpperCase())}`;
-      document.getElementById('linkXueqiu').href = `https://xueqiu.com/S/${encodeURIComponent(cleanCode.toUpperCase())}`;
+      if (tvSymbol.includes(':')) code = tvSymbol.split(':')[1];
+      const cleanCode = code.replace(/[^A-Z0-9.]/gi, '').toUpperCase();
+      document.getElementById('linkYahoo').href = `https://finance.yahoo.com/quote/${encodeURIComponent(cleanCode)}`;
+      document.getElementById('linkXueqiu').href = `https://xueqiu.com/S/${encodeURIComponent(cleanCode)}`;
+      document.getElementById('linkEastmoney').href = `https://so.eastmoney.com/web/s?keyword=${encodeURIComponent(cleanCode)}`;
     }
 
-    // ==================== Finnhub 控频刷新 ====================
     function getActiveFinnhubKey() {
       return (localStorage.getItem('james_api_key') || DEFAULT_FINNHUB_KEY || '').trim();
     }
@@ -469,7 +526,6 @@
       } catch (e) {}
     }
 
-    // ==================== AAII 图表 ====================
     function renderAAIIChart() {
       const ctx = document.getElementById('aaiiTrendChart');
       if (!ctx || typeof Chart === 'undefined') return;
@@ -497,7 +553,23 @@
       });
     }
 
-    // ==================== 渲染与交互 ====================
+    function saveDisciplineNote() {
+      localStorage.setItem('james_discipline', JSON.stringify({
+        core: document.getElementById('coreRatioInput')?.value || '',
+        trade: document.getElementById('tradeRatioInput')?.value || '',
+        rule: document.getElementById('riskRuleInput')?.value || ''
+      }));
+    }
+
+    function loadDisciplineNote() {
+      try {
+        const d = JSON.parse(localStorage.getItem('james_discipline') || '{}');
+        if (d.core) document.getElementById('coreRatioInput').value = d.core;
+        if (d.trade) document.getElementById('tradeRatioInput').value = d.trade;
+        if (d.rule) document.getElementById('riskRuleInput').value = d.rule;
+      } catch (e) {}
+    }
+
     function renderAllGrids() {
       document.getElementById('grid-global').innerHTML = globalMarkets.map((item, i) => buildCardHTML(item, i, 'glb')).join('');
       document.getElementById('grid-treasury').innerHTML = treasuryCurve.map((item, i) => buildCardHTML(item, i, 'tsy')).join('');
@@ -653,6 +725,7 @@
     }, 1000);
 
     window.addEventListener('DOMContentLoaded', () => {
+      loadDisciplineNote();
       renderAAIIChart();
       refreshAllData(false);
       loadTradingViewWidget('NASDAQ:NVDA');
