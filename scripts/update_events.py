@@ -1,4 +1,5 @@
 import hashlib
+import html
 import json
 import os
 import re
@@ -11,23 +12,21 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 EVENTS_FILE = ROOT_DIR / "events.json"
 
-# 雅虎财经多频道官方 RSS 源（覆盖头条、美股、科技、宏观经济、财报）
-YAHOO_RSS_FEEDS = [
-    ("头条", "https://finance.yahoo.com/rss/topstories"),
-    ("股市", "https://finance.yahoo.com/topic/stock-market-news/rss"),
-    ("经济", "https://finance.yahoo.com/topic/economic-news/rss"),
-    ("科技", "https://finance.yahoo.com/topic/tech/rss"),
-    ("财报", "https://finance.yahoo.com/topic/earnings/rss"),
+FINANCIAL_JUICE_HOME = "https://www.financialjuice.com/home"
+
+# 备选 RSS 源（当 FinancialJuice 动态页未返回可解析条目时自动补充）
+BACKUP_RSS_FEEDS = [
+    ("焦点标的", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=^GSPC,^NDX,NVDA,AVGO,TSM,MSFT,GOOGL,TLT&region=US&lang=en-US"),
+    ("雅虎头条", "https://finance.yahoo.com/rss/topstories"),
 ]
 
-# 高信号宏观与科技焦点权重关键词
 PRIORITY_KEYWORDS = [
     "fed", "fomc", "powell", "cpi", "pce", "inflation", "treasury", "yield", "rate",
     "nvidia", "nvda", "broadcom", "avgo", "tsmc", "tsm", "ai", "semiconductor", "chip",
-    "apple", "microsoft", "google", "meta", "amazon", "tesla", "earnings", "jobs", "payroll"
+    "apple", "microsoft", "google", "meta", "amazon", "tesla", "earnings", "jobs", "payroll",
+    "oil", "gold", "ecb", "boj", "tariff", "gdp"
 ]
 
-# 固定宏观锚点保底池（确保 FOMC / CPI / PCE 等硬核日程不被挤掉）
 CORE_MACRO_ANCHORS = [
     {
         "id": "fomc-2026-12",
@@ -77,54 +76,125 @@ CORE_MACRO_ANCHORS = [
 ]
 
 
-def fetch_yahoo_news(max_per_feed: int = 8) -> list[dict]:
-    collected = []
-    seen_titles = set()
-
-    for category, url in YAHOO_RSS_FEEDS:
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
-            },
-        )
+def http_get_text(url: str, timeout: int = 12) -> str:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+    for enc in ("utf-8", "gb18030", "latin-1"):
         try:
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                xml_bytes = resp.read()
-            root = ET.fromstring(xml_bytes)
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="ignore")
 
-            for item in root.findall(".//item")[:max_per_feed]:
-                raw_title = (item.findtext("title") or "").strip()
-                if not raw_title:
-                    continue
-                norm_key = raw_title.lower()
-                if norm_key in seen_titles:
-                    continue
-                seen_titles.add(norm_key)
 
-                raw_desc = re.sub(r"<[^>]+>", "", (item.findtext("description") or "")).strip()
+def clean_text(s: str) -> str:
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def fetch_financial_juice(limit: int = 15) -> list[dict]:
+    items = []
+    seen = set()
+
+    try:
+        page_html = http_get_text(FINANCIAL_JUICE_HOME, timeout=15)
+        print(f"[FJ] fetched home html length={len(page_html)}")
+
+        # 1. 尝试从内嵌 JSON / script 文本中提取 headline / title 字段
+        for m in re.finditer(r'"(?:headline|title|newsTitle)"\s*:\s*"([^"]{12,180})"', page_html):
+            title = clean_text(m.group(1))
+            key = title.lower()
+            if key and key not in seen and not key.startswith("financialjuice"):
+                seen.add(key)
+                items.append({
+                    "category": "FinancialJuice",
+                    "title": title,
+                    "summary": "",
+                    "pubMmdd": "",
+                })
+                if len(items) >= limit:
+                    break
+
+        # 2. 补充提取页面中长度适中的快讯标题/段落片段
+        if len(items) < limit:
+            for tag_match in re.finditer(r"<(?:a|h[1-6]|li|p|div|span)[^>]*>(.*?)</(?:a|h[1-6]|li|p|div|span)>", page_html, flags=re.S | re.I):
+                txt = clean_text(tag_match.group(1))
+                if 20 <= len(txt) <= 160:
+                    lower_txt = txt.lower()
+                    if any(kw in lower_txt for kw in PRIORITY_KEYWORDS):
+                        if lower_txt not in seen and "cookie" not in lower_txt and "sign in" not in lower_txt:
+                            seen.add(lower_txt)
+                            items.append({
+                                "category": "FinancialJuice",
+                                "title": txt,
+                                "summary": "",
+                                "pubMmdd": "",
+                            })
+                            if len(items) >= limit:
+                                break
+
+        print(f"[FJ] extracted {len(items)} candidate headlines")
+    except Exception as exc:
+        print(f"[FJ WARN] fetch failed: {exc}")
+
+    scored = []
+    for it in items:
+        blob = f"{it['title']} {it['summary']}".lower()
+        score = sum(2 for kw in PRIORITY_KEYWORDS if kw in blob) + 2
+        scored.append({**it, "score": score})
+
+    scored.sort(key=lambda x: x["score"], reverse=True)
+    return scored
+
+
+def fetch_backup_rss(max_per_feed: int = 6) -> list[dict]:
+    collected = []
+    seen = set()
+
+    for category, url in BACKUP_RSS_FEEDS:
+        try:
+            xml_text = http_get_text(url, timeout=12)
+            root = ET.fromstring(xml_text.encode("utf-8"))
+            rss_items = root.findall(".//item")
+            print(f"[RSS-BACKUP] {category}: parsed {len(rss_items)} items")
+
+            count = 0
+            for item in rss_items:
+                if count >= max_per_feed:
+                    break
+                title = clean_text(item.findtext("title") or "")
+                if not title or title.lower() in seen:
+                    continue
+                seen.add(title.lower())
+                desc = clean_text(item.findtext("description") or "")[:200]
                 pub_raw = (item.findtext("pubDate") or "").strip()
                 pub_mmdd = ""
                 if pub_raw:
                     try:
-                        dt = parsedate_to_datetime(pub_raw)
-                        pub_mmdd = dt.strftime("%m/%d")
+                        pub_mmdd = parsedate_to_datetime(pub_raw).strftime("%m/%d")
                     except Exception:
                         pub_mmdd = ""
 
-                text_blob = f"{raw_title} {raw_desc}".lower()
-                score = sum(2 for kw in PRIORITY_KEYWORDS if kw in text_blob)
-                if category in {"经济", "财报"}:
-                    score += 1
-
+                blob = f"{title} {desc}".lower()
+                score = sum(2 for kw in PRIORITY_KEYWORDS if kw in blob)
                 collected.append({
                     "category": category,
-                    "title": raw_title,
-                    "summary": raw_desc[:220],
+                    "title": title,
+                    "summary": desc,
                     "pubMmdd": pub_mmdd,
                     "score": score,
                 })
-        except Exception:
+                count += 1
+        except Exception as exc:
+            print(f"[RSS-BACKUP WARN] {category} failed: {exc}")
             continue
 
     collected.sort(key=lambda x: x["score"], reverse=True)
@@ -140,20 +210,20 @@ def summarize_with_llm(news_list: list[dict], today_str: str, tomorrow_str: str)
     model = (os.environ.get("LLM_MODEL") or "gpt-4o-mini").strip()
 
     prompt = (
-        f"今天是 {today_str}。请从以下雅虎财经最新资讯中，筛选提炼 2 到 3 条最影响美股大盘、美债利率或 AI/半导体板块的今日核心热点。\n"
+        f"今天是 {today_str}。请从以下 FinancialJuice / 财经快讯中，提炼最多 3 条最影响美股大盘、美债利率或 AI/半导体板块的核心快讯。\n"
         "严格输出合法 JSON 数组，不要包含 markdown 代码块，每项结构如下：\n"
-        '{"id":"yh-短英文标识","title":"中文热点标题(<=18字)","startDate":"' + today_str + '",'
-        '"endDate":"' + tomorrow_str + '","displayTime":"Yahoo · 今日热点",'
+        '{"id":"fj-短英文标识","title":"中文快讯标题(<=18字)","startDate":"' + today_str + '",'
+        '"endDate":"' + tomorrow_str + '","displayTime":"FJ 快讯",'
         '"tagClass":"text-sky-300 或 text-amber-300 或 text-emerald-300",'
         '"summary":"一句话核心逻辑与对美债/科技股的影响(<=55字)"}\n\n'
-        f"雅虎财经资讯：\n{json.dumps(news_list[:18], ensure_ascii=False)}"
+        f"快讯列表：\n{json.dumps(news_list[:18], ensure_ascii=False)}"
     )
 
     payload = {
         "model": model,
         "temperature": 0.2,
         "messages": [
-            {"role": "system", "content": "你是严谨的跨资产财经资讯提炼助手，仅输出合法 JSON 数组。"},
+            {"role": "system", "content": "你是严谨的跨资产快讯提炼助手，仅输出合法 JSON 数组。"},
             {"role": "user", "content": prompt},
         ],
     }
@@ -177,46 +247,47 @@ def summarize_with_llm(news_list: list[dict], today_str: str, tomorrow_str: str)
         if not isinstance(arr, list):
             return []
 
-        results = []
+        out = []
         for idx, item in enumerate(arr[:3]):
             if not isinstance(item, dict) or not item.get("title"):
                 continue
             tag = item.get("tagClass") if item.get("tagClass") in {"text-sky-300", "text-amber-300", "text-emerald-300"} else "text-amber-300"
-            results.append({
-                "id": f"yh-llm-{today_str}-{idx+1}",
+            out.append({
+                "id": f"fj-llm-{today_str}-{idx+1}",
                 "title": str(item["title"]).strip()[:24],
                 "startDate": today_str,
                 "endDate": tomorrow_str,
-                "displayTime": str(item.get("displayTime") or "Yahoo · 热点").strip()[:20],
+                "displayTime": str(item.get("displayTime") or "FJ 快讯").strip()[:20],
                 "tagClass": tag,
                 "summary": str(item.get("summary") or "").strip()[:85],
             })
-        return results
-    except Exception:
+        print(f"[LLM] extracted {len(out)} items")
+        return out
+    except Exception as exc:
+        print(f"[LLM WARN] failed: {exc}")
         return []
 
 
-def build_rule_based_yahoo_events(news_list: list[dict], today_str: str, tomorrow_str: str) -> list[dict]:
-    """未配置大模型 Key 时，直接从高权重雅虎财经头条生成结构化滚动卡片"""
+def build_rule_based_events(news_list: list[dict], today_str: str, tomorrow_str: str) -> list[dict]:
     tag_map = {
-        "经济": "text-sky-300",
-        "头条": "text-amber-300",
-        "股市": "text-amber-300",
-        "科技": "text-emerald-300",
-        "财报": "text-emerald-300",
+        "FinancialJuice": "text-amber-300",
+        "焦点标的": "text-emerald-300",
+        "雅虎头条": "text-sky-300",
     }
     events = []
     for item in news_list[:3]:
         digest = hashlib.md5(item["title"].encode("utf-8")).hexdigest()[:6]
         cat = item["category"]
-        time_tag = f"Yahoo {cat}" + (f" · {item['pubMmdd']}" if item["pubMmdd"] else "")
-        desc = item["summary"] if item["summary"] else "关注雅虎财经日内市场主线与板块波动反馈。"
+        badge = "FJ 快讯" if cat == "FinancialJuice" else cat
+        if item.get("pubMmdd"):
+            badge = f"{badge} · {item['pubMmdd']}"
+        desc = item["summary"] if item["summary"] else "跟踪盘中突发快讯、利率与科技股定价反馈。"
         events.append({
-            "id": f"yh-{today_str}-{digest}",
+            "id": f"fj-{today_str}-{digest}",
             "title": f"[{cat}] {item['title'][:46]}",
             "startDate": today_str,
             "endDate": tomorrow_str,
-            "displayTime": time_tag,
+            "displayTime": badge,
             "tagClass": tag_map.get(cat, "text-amber-300"),
             "summary": desc[:95] + ("..." if len(desc) > 95 else ""),
         })
@@ -228,25 +299,21 @@ def main() -> None:
     today_str = now_utc.strftime("%Y-%m-%d")
     tomorrow_str = (now_utc + timedelta(days=1)).strftime("%Y-%m-%d")
 
-    # 1. 拉取最新雅虎财经资讯
-    yahoo_news = fetch_yahoo_news(max_per_feed=8)
+    fj_items = fetch_financial_juice(limit=15)
+    news_list = fj_items if fj_items else fetch_backup_rss(max_per_feed=6)
 
-    # 2. 生成当日滚动雅虎热点（最多 3 条）
-    rolling_events = summarize_with_llm(yahoo_news, today_str, tomorrow_str)
+    rolling_events = summarize_with_llm(news_list, today_str, tomorrow_str)
     if not rolling_events:
-        rolling_events = build_rule_based_yahoo_events(yahoo_news, today_str, tomorrow_str)
+        rolling_events = build_rule_based_events(news_list, today_str, tomorrow_str)
     rolling_events = rolling_events[:3]
 
-    # 3. 筛选未过期的官方宏观日程锚点（FOMC、CPI、PCE 等，按时间升序取最近 3 条）
     upcoming_macros = sorted(
         [ev for ev in CORE_MACRO_ANCHORS if ev["endDate"] >= today_str],
         key=lambda x: x["startDate"]
     )[:3]
 
-    # 4. 官方宏观锚点在前，雅虎财经滚动热点在后（合计最多 6 条，3 列两行刚好排满）
     final_events = upcoming_macros + rolling_events
 
-    # 5. 极端断网兜底：保留原有未过期事件
     if not final_events and EVENTS_FILE.exists():
         try:
             old = json.loads(EVENTS_FILE.read_text(encoding="utf-8"))
@@ -258,7 +325,7 @@ def main() -> None:
         json.dumps(final_events, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Done: {len(upcoming_macros)} macro anchors + {len(rolling_events)} Yahoo news for {today_str}.")
+    print(f"Done: {len(upcoming_macros)} macro anchors + {len(rolling_events)} rolling events (fj={len(fj_items)}) for {today_str}.")
 
 
 if __name__ == "__main__":
