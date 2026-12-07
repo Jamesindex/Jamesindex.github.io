@@ -50,7 +50,7 @@
 
       <!-- 快捷查代码 -->
       <div class="hidden md:flex items-center gap-1.5 bg-white/[0.04] border border-white/[0.08] rounded-lg px-2.5 py-1 focus-within:border-emerald-500/50">
-        <input id="quickSymbolInput" type="text" placeholder="输入代码 (如 TSM, SOX, 000660)..." 
+        <input id="quickSymbolInput" type="text" placeholder="输入代码 (如 TSM, SOX, 000660)..."
           onkeydown="if(event.key==='Enter') handleQuickLookup()"
           class="bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none w-48 font-mono-num uppercase" />
         <button onclick="handleQuickLookup()" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-medium">
@@ -76,7 +76,7 @@
 
     <!-- 移动端查代码 -->
     <div class="flex md:hidden items-center gap-2 bg-white/[0.04] border border-white/[0.08] rounded-xl p-2">
-      <input id="quickSymbolInputMobile" type="text" placeholder="输入代码查询..." 
+      <input id="quickSymbolInputMobile" type="text" placeholder="输入代码查询..."
         onkeydown="if(event.key==='Enter') handleQuickLookup(true)"
         class="bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none flex-1 px-2 font-mono-num uppercase" />
       <button onclick="handleQuickLookup(true)" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs">查询</button>
@@ -208,10 +208,10 @@
           <canvas id="aaiiTrendChart"></canvas>
         </div>
 
-        <!-- 动态重点事件窗口（读取 events.json 并自动过滤过期事件） -->
+        <!-- 动态重点事件窗口（读取 events.json，展示最多 6 条：宏观锚点 + 雅虎财经滚动热点） -->
         <div class="pt-4 border-t border-white/[0.06] space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-200">近期重点事件窗口（自动过滤已过期节点）</span>
+            <span class="text-xs font-semibold text-slate-200">近期重点事件与雅虎财经滚动热点（自动过滤已过期节点）</span>
             <span id="eventsSourceBadge" class="text-[10px] font-mono-num text-slate-500">events.json</span>
           </div>
           <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
@@ -297,7 +297,7 @@
       <div class="section-body space-y-3">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3 rounded-xl bg-[#0d1322] border border-white/[0.08]">
           <div class="flex flex-wrap items-center gap-2">
-            <input id="terminalSymbolInput" type="text" placeholder="输入代码 (如 TSM, SOX, 000660)" 
+            <input id="terminalSymbolInput" type="text" placeholder="输入代码 (如 TSM, SOX, 000660)"
               onkeydown="if(event.key==='Enter') handleTerminalSearch()"
               class="px-3 py-1.5 rounded-lg bg-black/40 border border-white/[0.1] text-xs text-white font-mono-num uppercase focus:outline-none focus:border-emerald-500 w-52" />
             <button onclick="handleTerminalSearch()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-xs text-emerald-300">
@@ -346,7 +346,7 @@
         <h3 class="text-base font-bold text-white">Finnhub API Key</h3>
         <button onclick="closeApiModal()" class="text-slate-400 hover:text-white">✕</button>
       </div>
-      <input id="apiKeyInput" type="password" placeholder="粘贴 Finnhub API Key" 
+      <input id="apiKeyInput" type="password" placeholder="粘贴 Finnhub API Key"
         class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/[0.1] text-xs text-white font-mono-num focus:outline-none focus:border-emerald-500" />
       <div class="flex justify-end gap-2">
         <button onclick="closeApiModal()" class="px-3.5 py-1.5 rounded-lg bg-white/[0.05] text-xs text-slate-300">取消</button>
@@ -357,7 +357,7 @@
 
   <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
   <script>
-    const DEFAULT_FINNHUB_KEY = "dcab80hr01qjh5orfjtgdcab80hr01qjh5orfju0";
+    const DEFAULT_FINNHUB_KEY = "";
 
     const FALLBACK_EVENTS = [
       { id: "fomc-2026-12", title: "FOMC 议息与点阵图", startDate: "2026-12-08", endDate: "2026-12-09", displayTime: "12/08–12/09", tagClass: "text-sky-300", summary: "看利率决议声明、SEP 点阵图路径与发布会措辞；影响美债长短端、美元及纳指估值。" },
@@ -456,7 +456,7 @@
           </div>
 
           <div class="text-center space-y-1">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold border" 
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold border"
               style="color: ${st.color}; border-color: ${st.color}40; background-color: ${st.color}15;">
               ${st.label}
             </span>
@@ -540,11 +540,10 @@
       } catch (e) {}
 
       const today = getLocalDateISO();
-      // 仅保留 endDate >= 今天的事件，并按 startDate 升序排列，取前 3 个展示
+      // 保留 endDate >= 今天的事件，最多展示 6 条（宏观锚点 + 雅虎财经热点）
       const activeEvents = rawEvents
         .filter(ev => !ev.endDate || ev.endDate >= today)
-        .sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''))
-        .slice(0, 3);
+        .slice(0, 6);
 
       const grid = document.getElementById('eventsGrid');
       const badge = document.getElementById('eventsSourceBadge');
@@ -552,7 +551,7 @@
       if (!grid) return;
 
       if (activeEvents.length === 0) {
-        grid.innerHTML = `<div class="col-span-3 p-3 rounded-xl bg-black/30 border border-white/[0.06] text-slate-400">当前无未过期事件，请更新 events.json。</div>`;
+        grid.innerHTML = `<div class="col-span-3 p-3 rounded-xl bg-black/30 border border-white/[0.06] text-slate-400">当前无未过期事件，请等待定时任务或手动更新 events.json。</div>`;
         return;
       }
 
