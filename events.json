@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 00:55 北京时间",
+  "updatedAt": "2026-12-09 01:47 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -59,6 +59,42 @@
   ],
   "news": [
     {
+      "id": "news-6f0584",
+      "channel": "CNBC 科技",
+      "title": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
+      "summary": "The criminal case in the Southern District of New York is the first known prosecution related to the diversion o...",
+      "link": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
+      "displayTime": "12/09 01:20",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-a4bc54",
+      "channel": "CNBC 科技",
+      "title": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+      "summary": "Governments will inevitably step in and protect people from unsafe artificial intelligence, Smith argued.",
+      "link": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html",
+      "displayTime": "12/09 01:13",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-70d9cf",
+      "channel": "Yahoo 聚合",
+      "title": "Is Sandisk (SNDK) Set To Gain From An AI Memory Supercycle?",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRlhYajRORU5vdHdDc3hlSVpkMmh2bjdHSndGRmpobmJNVkFsR3JnRGh4TC03ckg2Y0VOVm5BNVpmeWl5cGk1YW84eEFXaHlpSnVnMGZZQ0dWRnhOZHZiZGpfMUVMTWRYaWtGeEFzTlVxVHFwY2dLOFJodTJIcFdEdXhCZnJ2YXNXM3FILTJsTzhpQQ?oc=5",
+      "displayTime": "12/09 01:16",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-766ab1",
+      "channel": "CNBC 财经",
+      "title": "Kalshi wants the Supreme Court to punt on sports prediction markets case",
+      "summary": "The event contract platform said in a brief on Monday that lower courts need to reconsider previous decisions ba...",
+      "link": "https://www.cnbc.com/2026/12/07/kalshi-wants-scotus-to-punt-on-sports-prediction-markets-case.html",
+      "displayTime": "12/09 01:01",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-25084a",
       "channel": "Yahoo 聚合",
       "title": "Nvidia stock wavers after 4-day losing streak as Trump defends company, chip sector attempts rebound",
@@ -68,93 +104,57 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-a4bc54",
-      "channel": "CNBC 科技",
-      "title": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
-      "summary": "Governments will inevitably step in and protect people from unsafe artificial intelligence, Smith argued.",
-      "link": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html",
-      "displayTime": "12/08 23:07",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-db0b07",
-      "channel": "CNBC 市场",
-      "title": "Peterson: Why this could be the last boring Fed meeting",
-      "summary": "The new chairman wants to reshape how the Fed debates and communicates. He faces a wall of resistance.",
-      "link": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
-      "displayTime": "12/09 00:05",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-d8151b",
+      "id": "news-e5b6e8",
       "channel": "Yahoo 聚合",
-      "title": "Super Micro Stock Slides After Nvidia Reveals It Blocked Deals",
+      "title": "10-year Treasury tops 5%: Why Fed over-tightening is a real risk",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPNzlIM05hbFl0dXZiWkNCbWlFQ2pkM0w4bThwVUNzS0lYSHhzclJsV2dGLS1QWlJDdjYxTk93LWhWeDFfS3lBLXhrMUVNS2hsLW15SHBzcEE1eE96SWh5N2hwU3ROREJjVnZGN2MxVkJQYmVJcHNmOEFGUEc2RVZuSDYyUVRDcXhnUmFqOGt2bmd0WWE1WWhFeWt6Sy0?oc=5",
-      "displayTime": "12/08 23:47",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-e2dc05",
-      "channel": "Yahoo 聚合",
-      "title": "AEO API launches an AI visibility API for developers building AI search tracking into their products and workflows",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTURfU2hZYVpZelF2ZEJaRVdWWTVzc1ZBVEphMDBIWkJYNnAteVFwazRzODlScTZmSlEzb3N1REo0aUItSk1TX3VaVTFoeEJuMmRSZWJDYXMzNTNRY2R0anQ1Rk9DS25LTk9hS0ZTN0xMZmN2NUVXUUdtNEs2U3M5cWF3R1F1eUhyUlQ5Z0k4ZGQxNWtoMGJUV3l3?oc=5",
-      "displayTime": "12/09 00:08",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-952b2a",
-      "channel": "Yahoo 聚合",
-      "title": "Should Customer AI Rollout Require Action From NICE (TASE:NICE) Investors?",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRTVuQWtZRF9OZXRTazNtZGJha0FDX1ZOMHE0U25UdG1MVDhjbHFuT0FRQ1RvZjBiMy1VNElfWVRpOXFRTVdteEVYQ2RCQnREM1FEdHJZVGRwTHlJUEljRUUwTEJ3OGU3NTdvUFJPT3V5VEdYSW5jRHFxeTlCNVV5eTNCQmFUdUVhOVFjYXNYNi0zelNTWXVWdGdkNzM0SlU?oc=5",
-      "displayTime": "12/08 23:15",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQYnJzUXJ0QVBrWlRFYlB2YWxlZXppY3pEbW9oWllIUzZDRTZpeW1ibzZoRjJtdEVwRmhFT2huWjJsVGp4ZGNoRHVVMUxlRkE1Nmd4b05NSUF0SlZmdUVybjNTejRVR2MxLTY2WUp6UEg1WVN4ZGxJbzBONmxUZ2lHUUhJTWs0T2NuVWV4d0twc3lYc0thTzVQWUFSR1VRb0RSNmNtaFpJWEx6VDM3cHc?oc=5",
+      "displayTime": "12/08 23:44",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-c80050",
-      "source": "Reuters",
-      "title": "US charges person working on behalf of Megaspeed with diverting Nvidia technology to China",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5",
-      "displayTime": "12/09 00:47"
-    },
-    {
-      "id": "wire-bcc5e4",
-      "source": "ESG Dive",
-      "title": "SEC: Investment advisers don’t need to vote every proxy",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQUpwN1F5WlVELXdVcTFtWXB4Zy1odXZGV0lmdXV5TTdrSTl6cmJaSk9OS3NmWDZJZ0R5OXlZT05ZNmgzeFp1a0UyQ05vUklIT2VYWlhXclEzWWlCclRsVE8wdnMyU2Z0b2dXOEduV1RfMFFpZ3JrOUZJS1BGLUNTeS1JQWpzS0FIeUprNGQzX01fWnl4T0UwNmgxcGVENF9B?oc=5",
-      "displayTime": "12/09 00:41"
-    },
-    {
-      "id": "wire-cca2c3",
-      "source": "CNBC",
-      "title": "Big Technology's Alex Kantrowitz: Congress' questions to Sec. Lutnick will be 'pretty harsh'",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNckpqZDBOQVlycmlncVZ0M0VXV1EyRUV6WUprUEpvTTdTRkhkakh0S2dZbDNMWGZfSDVWQTJYRS1jdTcybGgxLWN3VVdQQ0ZVQk80Q05xb2dEOTFyT2FsQjgyUHhreW84ZXNMVWo4UUJYWWFzQWd1bmhqRVZ1YnZtM29GUGF1UlpoU1Y2bVpJeGhjWkJXeXJ4WUhUMU90MXNoOWVRczA1OTR0ajNlX3MzN2tzRloxMW9NcGFVd0R2dlZ6OFJLQVhBcg?oc=5",
-      "displayTime": "12/09 00:35"
-    },
-    {
-      "id": "wire-32cb88",
-      "source": "CNBC",
-      "title": "Nvidia general counsel Teter: Nvidia added Megaspeed to its no-sell list in October 2025",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNcGUzMjg3S0hHLWdfLTBfN1N4RDctdVRyYlZtZ2o1R2dFSDFBaDFZa0FYeU42akR5aWhFMG42T3RVR1lzcU1pU0hBeHpOOGFpbVh5Zm9oazg4VjdhaUFGc3VoRjc5SkJIa2hUVENfeUxobWlLOHJKLUJkRDRZb3BSZnFWQnVNZ1dLNjJOcWVLT19EcjFYN3Ztc2pQVzQ4aWtILVVmTGVYVklZU0dHT3dqYURPbWNwTDI2YkpJQ3otdmIxbF83VnVaQ2hB?oc=5",
-      "displayTime": "12/09 00:26"
-    },
-    {
-      "id": "wire-d9c5dc",
+      "id": "wire-606bc7",
       "source": "Bloomberg",
-      "title": "US Stock Futures Rise as Nvidia Gains After Four-Day Rout",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVTkzNGdHTEhpeXlZQVhRZlp5TGtNRjZpZWFDcW1kaHcwZlROTVBSUjBqb0xYRGZwaUN2ZHpzVXF0NUtRYkRsaUt2RGxDTVZoSFFJVXFIUnVwZU5rM09jUkJSWUV4WUNJZzhBMU1PZ1hhdXdWV1FpbXhLOXltR2MzT2NRd09QT1BfWjNjVDVuWVRDSmFfQ21oeWhSbnkwVnR1bGlaSHFhZGVPcFJs?oc=5",
-      "displayTime": "12/09 00:24"
+      "title": "Watch Nvidia’s Top Lawyer Contradicts Jensen Huang Testimony on Capitol Hill",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNY1prRVVuR0hKQmNvTHRhR1RfMnptZ2dEbTNnNTRVSUdSZ2k4T2s4TF9WbnhtVFhQdHJCMkdQNGxPVVZ1aS1rcW5fT2M0dS15Z1o2MUdDYmVVQmROZzhXZ2xGdTNJUFJyOXpzNTE2SVpXYTVBU05scThpS0xuSGZYVFhZTjU1aDFYYjZEc1BlaldSMzdEOFlFa2FVSWN6WUN2TWlISVB3cw?oc=5",
+      "displayTime": "12/09 01:42"
     },
     {
-      "id": "wire-c40c41",
-      "source": "Los Angeles Times",
-      "title": "Treasury sanctions Ukrainian-turned-Russian national and companies that helped transport Iranian oil",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPY0RlS21NN0thTnREQnRqdF9mUkt5Q1ZuaC13UktRMlRkakVRN1NDVHpsM2N2ZS1CVTB4cmJsUVUzUFRTc2VUMTloeEVlcGs5TllNYms5RVFvd1FxU3NtSFFyYkExUlF3Um1aWlFlQkFmZXROS3FOQVowN1JQbVZPTkN5dDRFSUp6bjA5X3JrQnZRbkVfVkpOWDliMmphblgwRTZMR2V6bkk0RnB1Zi1sZFI0UDVKRFRlTUNEa0ZNeFlHUHdmYUVFQ0p1N0FtRjVaY0Y5NE9SY3ViT0tyUU1VMDlBR1Q?oc=5",
-      "displayTime": "12/09 00:06"
+      "id": "wire-2fd1d3",
+      "source": "Barron's",
+      "title": "Megaspeed Ally Worked to Divert Chips to China, DOJ Alleges. Nvidia Stock Falls.",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNa2wyWTkta25pMF8wSS1KSWl0dk9QN0xfOTV0Nk1sYTJLbjJDZWRFVmIzeEUyTmVMbTNCZUJiY1ZHeU8zWlJSSkJ2NlNYTVFnX1hWbU1neU9IdWVqNGxwQ1lOdWg2YzNKdFRvRXNYNTlxeFd6Nzh6QnJ2ZWtyNlJwSkFhZnNKVWp2TVh0NnVGandMMVE2Zk4wWFZCaXk1X2VvX1lfOXFFb3VYMEo3aWtLQlo2ZElEdjlURERB?oc=5",
+      "displayTime": "12/09 01:42"
+    },
+    {
+      "id": "wire-566c74",
+      "source": "CNBC",
+      "title": "Nvidia and the AI trade: The Investment Committee's Nvidia strategy",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUUU3QjV4YzUzQ1J5Q013M2JKRklsZ251d0c5amxjbV91N01aeFVZcF9iTDJVWHdKQVB0VC0xWjkwdERtODdUMHJLT1BNRDgxcmVjWHZDNnAwNXJlelBrYXg4UWRoUGhGZlJiLWZZeldRV0JiRGswQzdwMlAxbzFOZGZtdXJhZmRUSTkwZFB1LXpqV1p3QjBaanZKWmxtM2RnU1J0SW1LTjZhZ2Zl?oc=5",
+      "displayTime": "12/09 01:39"
+    },
+    {
+      "id": "wire-757f07",
+      "source": "Southeastern Conference",
+      "title": "37 from the SEC Named to the 2027 AVCA All-Region Teams",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNWkdvbVZ6VTF3WmVfQUc1UkpoQXJjbVJKUDZnY0FYWm43VnktWlRWbkpJaFBfRVkzNU5YTkRrWmd3cE5XbzFuQjdBenhlSHZ3dExkcFFpM1p1akR5cGF2dFFQZDNPSElZYmNlajR2NXRCT0dyUmFqZDBFaXp1Q1V6a2FHTW50MkNOTm9zcW5aYnk1MnBCRm9PSV9B?oc=5",
+      "displayTime": "12/09 01:36"
+    },
+    {
+      "id": "wire-36399d",
+      "source": "WSJ",
+      "title": "U.S. Accuses Chinese Executive of Helping Megaspeed Divert Nvidia Chips",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbHd6QTdVZXhDVWV5eXJRX2JPeElJdjh0VzB0bU51WkRhSnN6emZnWXIwTVdxR0F1a0lGQ2JpdzhiYXZrMkRIRm1BQWVrd3dPYkZCbTZTZUI1WDA3LU9tOTcyX0E2ZjhnOTVZWlpJUk5LSDkyRnVpWDAzcnpXRWQtaWdYTHQxTFV2N2M5dXBkRlRob3VnaHlKajRURVBwUFl6ak1PeWprVXRidFRFMnJV?oc=5",
+      "displayTime": "12/09 01:22"
+    },
+    {
+      "id": "wire-f24aad",
+      "source": "WIRE",
+      "title": "In the media: Prof. Josh Sanborn analyzes Nvidia scandal in Philadelphia Inquirer op-ed - News · Lafayette College",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTHhnTHBaY1YtR0NQUFE2WWN5bXdrbDFsM212YmJzWi00M3FseWxzRlVHQ3RNbUd5Q0pqeEdDQ1oxci1PZURQVC03djJGRU1WTFlfc2lYeVI0eW9lZk9VUVBoOEg3WDBaVFprVGdqbXp3Ry10RDlsenp2NlpGSHFrb0hlVWFYWHRnb25xSzdiMFc3cFJ2R2Rnc2gxaVVBVm96czZjN05oZi1aMzVLRVcxdTFQRHExc2ZqU1V4blluMWVMQQ?oc=5",
+      "displayTime": "12/09 01:19"
     }
   ]
 }
