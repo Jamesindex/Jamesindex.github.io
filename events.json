@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 11:59 北京时间",
+  "updatedAt": "2026-12-08 13:01 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -68,6 +68,15 @@
       "tagClass": "text-sky-300"
     },
     {
+      "id": "news-74f55a",
+      "channel": "Yahoo 聚合",
+      "title": "Prediction: A $5,000 Investment in Nvidia Stock Today Will Be Worth This Much by 2030, According to a Wall Street Analyst",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTVpkbURSLTh1dTlLMVVRc3RtN0VDUnBsZXpFUW40Um1WMWkxQUNRUFNxTTVBWXVwM3pIZG94NEQ5M3NnRkV5ZHVKaUUwblNuR2NabHJvZnNfczhRc2JNeGMxWTJYNUEtU2FJclNmZ1JHdzZsWU4tLWV0amR4OEdiLXJldlNZemlIckNTRTB6dWlIRVJOUC1RQXFWcFRTMUZV?oc=5",
+      "displayTime": "12/08 09:20",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-44ced0",
       "channel": "CNBC 科技",
       "title": "Binance moves $15 billion in bitcoin, early miner shifts $714 million as quantum fears grow",
@@ -102,59 +111,50 @@
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQekwzZGgzNEJSQkZNS21CNkdiZG5hS1BXWHVuWG1UWUIwWlgxeXpzdUVrb2dFTXVYTEZWRkhLaUszTlV4eUQtQjRYV0hHN1V5a1BXbnVIX2Nub2pJRTFiTC02NG00aGY1eXNLQ1ZUMVM3WGxTbk1FaFFaTXhac0kxYTc2Q1lFejEtV1BrSVNpM0JMNUcxaVNoVGQtekdHdw?oc=5",
       "displayTime": "12/08 08:33",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-c5e632",
-      "channel": "Yahoo 聚合",
-      "title": "Bad News for Nvidia: Neoclouds Are Now Expected to Spend $515 Billion Less Through 2030",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQWmI4bTdzZWdxZ24wUXVaVUg4WXNySmU0NHhzR3dvZURieE01YTN0Z1JGNDE1MU1mUkdpbExpanBzMy05VEM3YlFheWdnY25scWJpVjlFZGFXUEZkcjY5SDVaMmhsN0ZCVHZvRGV5WUxSYXo0WkhMZG55WG5YMVgyR1YzNjhZX2JSREc3MXJ2R0VJMVdTMUdWTDlR?oc=5",
-      "displayTime": "12/08 07:35",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-404d8d",
-      "source": "New Castle News",
-      "title": "Nvidia CEO Jensen Huang faces bipartisan scrutiny at Senate hearing, in photos",
-      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQZ0RnWHl0TW1hbW41ZmRGZUtuZlA3a3FxLU5aVVdoYlBYOEM0RFNZUkxhYUxTRmc1Yk1hRHFJd2hfOU1DeElVUWZqSENCa2FsQU5BNS13NjJSNHFrYkpQLUJ0TW8tRlAxS01nX3ZxN1QzbHRFM1RuY0ZNVDJGeHZUODNzLUdVaXJYMEFNM09WaEw4YjUta2NpdGlFWTREa1AzNXBlZUd6dHRieGNWbkw0YnhHREZwbkNTcmt6eG12dW5pcEtTblFTLVJJV3ZnY3RPUUpUS0hNOTVwdHBmSGhwOEZhNDE4RnhDU0w5UG14WkEzYXI1cGlTdVF4YlhGbGc?oc=5",
-      "displayTime": "12/08 11:55"
-    },
-    {
-      "id": "wire-d4e7cb",
-      "source": "Seeking Alpha",
-      "title": "Nvidia board weighs further delay to quarterly filing, Semafor reports (NVDA:NASDAQ)",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOV1ZnbTBFOHkwZ2pBMElubERhZU9qWWVoZFNRcmNWUXZzSk1rZl83Y0l6TktHeDN3QVpnUXE5MlVQQjB0X0JSM2FrLUh5M0NZUlZ2U0FRMHFJa3Zkc0FydFFsZHRBbjBYVno4UmFla0NXTHVyS25MNDBnTXdHVDFUWU80b1hDLTdsUGdnOUREVzBJZjB1SUFCRHBmcnRCLXVCNXBSWnNNbHhUaEU?oc=5",
-      "displayTime": "12/08 11:47"
-    },
-    {
-      "id": "wire-a79671",
-      "source": "The Washington Post",
-      "title": "Vance urges greater focus on export controls after Nvidia grilling",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY2gwV0RMWmdCb29lbUxnOUctYjFMYmhPeFU2V0FVUmYxZlJZV3VuazZ4UDdBSVlTc1pYOUxRdkVjZWs0V1RnbTBHNktwY0pjM1BodndOSFl1Z2h5eFoxby1PbS1aTWQwSmJEbEFfeGxjZGFlQ3VYNFk2dTZVQVB0NXF4R0lhcWNwTXdSMzNYQkZ1U1BqVGFGMjRCNnNZTDM0bm1scTFPMGZwVUIyTk5ialNTVQ?oc=5",
-      "displayTime": "12/08 11:32"
-    },
-    {
-      "id": "wire-296175",
+      "id": "wire-f7a44c",
       "source": "Benzinga",
-      "title": "Nvidia Lawyer Saw ‘No Red Flags’ On Megaspeed, Where Alleged Chinese Intelligence-Linked Alice Huang Work",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNR21wSzFPNDFpNGFveDRObmtsalNQNHhfMkxWM3RtX0RjUUJqNHFTbkx2NUJsRzE3d1RoZzlweDZnZGI5SU5yUlcwMWJXY0JIVVJkbEcxaFVGN2V4VElJWnBwenlQY29jSGFKVTljRG9GSGVCQ2dOWk1VTmlvaVNyY3Nhd25MempIdmJFNw?oc=5",
-      "displayTime": "12/08 11:29"
+      "title": "Nvidia Board Sued Over Jensen Huang’s Return as Investor Says CEO’s ‘Word Is Now in Question’",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTW9LMFM1dnBJMy1ZVW5IQXhBc1Y1cC1oQ3BFeUtKNjBxZUNWR2xLNlVoU05nT21UUUcxVS1mbHhldFEwc0RPWnh6S0tsbWRzSktBaWJUa2JZVF9PLTVBeU5NaEFQdGlqUUpGbHFZNEZyeldIWlpuWk1XVU9LLTlNRmtESk81QV9XMk00bEo2ZlB2RmRWV1VsREdzMS1EUEpLa3hRdDljd1hrRzlFX3NPbnVQYkRwcmlwX3ltN1dMb0I2S0hEY29RUVVhak5aRFZKS3lRanpVa0Jtdw?oc=5",
+      "displayTime": "12/08 12:51"
     },
     {
-      "id": "wire-b9ab06",
-      "source": "The Washington Post",
-      "title": "AI & Tech Brief: Nvidia has more pain ahead",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQd0lwVDdyc3pRWHNiNWw3c0RSZGhNY0pzYlhEamRyWmVmOTVBbHRBalRQMU5jVzZsZEtfU3V0RC1NX09oQTlBLWlZUGZEZjZGdmVNS0FYTkxlOGFZTkdqeE9JY1dWVGU5cmgtM2tUQ0pXN1V0UFZ4aTFfVFdTQ25MN2JraEx4ZHNWVFFEMFR1dU5seEVoNzhWWHJlS3F4VlM5MGlZeDlPbUpmN0FIVGNlWVZJTQ?oc=5",
-      "displayTime": "12/08 11:23"
+      "id": "wire-11a6fb",
+      "source": "Bloomberg.com",
+      "title": "Asian Stocks to Drop as Nvidia Woes Roil AI Trade: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeW5uWnRZUzBwRzc4Ni1sYkZkdUVZS0lUX0hrTlp2eXJCWU5GMUJKQ3hVOHpUUlYzM3ZyZV81UTZMOUYxdWE4X2xiQkhyWnl1NmRSQW9zQzhDVzdFNjdCLWh1Q2VtSHQwTEhRa2pBREV0ajRzdmx2c1ZaNDFfVllTa3drdndvN0dpVnZ3ajRfZWxDOUF0U1o4NTNGQmhIRGlzVHEyU0xCaU5jbk56azFuclN5SQ?oc=5",
+      "displayTime": "12/08 12:47"
     },
     {
-      "id": "wire-4534c8",
-      "source": "Reuters",
-      "title": "Nvidia lawyer says Megaspeed raised no 'red flags' during customer review",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOWdaZS1hdlZUWUNLdG1lTnpJbXUxV1FXWXJ6YTNLQUNYWHoyY2lEa1JpalFzSGQyLUVTY0s0WnA1ZHhMTXQ0U3hKQUtJZ2N3WGYzUTZKVF9jT2FKV21jREpzRHZvN0x4STFxc2k4OHR2bXF5czZ5RE1QbUtoaXA0NTk3LU5FTV9IR09YeG9vM1JldTVfbTZqSlAzRm9qV1FJMERJZDVhT3laeC1uaXdqdDNiM2d2bUVPbDVZ?oc=5",
-      "displayTime": "12/08 11:17"
+      "id": "wire-b7fc00",
+      "source": "Briefs Finance",
+      "title": "Nvidia Scrutiny; AMD Distances Itself",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOc0FadW9yX2wtUUhfanZ5UGtURzAxRzJORk5wMW9SOEhEOW13bjN6S200UUhjY2d6NXBIM2d5X3hTeWt2ZUIzMXYwaGZPZGtUYmtweGxzd3Nwb3c2Q1VQMHp1ZGNkUUgzSER3SERybWVCU3hISFBVNDhKQk1UMktEMHNFVFItVC1McXc?oc=5",
+      "displayTime": "12/08 12:47"
+    },
+    {
+      "id": "wire-d964c1",
+      "source": "WAFF",
+      "title": "Madison approves youth softball tournament during SEC championship week",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWlVjSmxkZG1qWEpnUDRYTDNfc092T012Ti1aeWJkZENiT1JsU2JmNjhPS0YwNXVxSkxIcUljRm13WDhBZUozNFNpZnYxaklrNGhBWDlWQWV6WXdkWXFpQnlhdjdqajZFUGFyLUl0X1NaalRXNGVOSThXWU1ISGgzNDAxUWs4c3lheXdZeDYxdFlyRk10amhCTGl0MkJwVnVZT0NYSnpWWdIBuwFBVV95cUxNa3RDeENWQkZaTWl6bVVBTlcyRDJ5bl8tV1RxT0ZDSTNPSUV3cTQ4Ym9vUEFGbUFhV1pGRUNDcEJ3RjAycWF4Umx4b1d2M1VUX3dhM29RMXZYRTNVeGY5aFc5VVlIbDRUSmpFZDI1TkdPcFBIajFzdVRFN0tfTFFNWFA0OGxRQi1mdGpqSDJHb1p6X05TbDEtTTBRR2tKdXMzb1g1UVZmVEJKSXRMSHNadXdqUm1wbTNpbGh3?oc=5",
+      "displayTime": "12/08 12:45"
+    },
+    {
+      "id": "wire-282631",
+      "source": "Yahoo Finance",
+      "title": "LLY 8-K & SEC Filings",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5mS0pRZ251bWVOX0dfVGdvV0JsNWlKZW5fai1LZ3NqdmhyV3lCTGFudUg1cWhSUUEtOVFaOG5zMGVLRUNtM01tQkdfZjV5Zl9TMk9IUkp3akxFNGRZTUs4VXA4a0JlUWl2ajVHNmkwUThydl85V3c?oc=5",
+      "displayTime": "12/08 12:35"
+    },
+    {
+      "id": "wire-9a90be",
+      "source": "Gizmodo",
+      "title": "Nvidia Reportedly Considers Delaying Its Already Delayed 10-Q",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRVFzVXQ4R0FwZGJhaENVZWlSaUVZcEdsek1xcDQ2MW9VNW9ITV9xTHV5c2t2bFdORzZXcFd2YXFQdzJYXzNsX0xScDdxWVM0Q2IxY2UwZlNzTHI0LVdoME1JXzRLOHMzMlJYVjhZeEFFZFJ1RnBPTk1NQjJTRHh0MThKSUMwbGZJeC1nZDJGQ1NTbmh5dXRSSHkzWGZwWDg?oc=5",
+      "displayTime": "12/08 12:27"
     }
   ]
 }
