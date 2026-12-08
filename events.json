@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 14:00 北京时间",
+  "updatedAt": "2026-12-08 15:12 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -59,6 +59,33 @@
   ],
   "news": [
     {
+      "id": "news-558a22",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia 10-Q Delay: Some Board Members Reportedly Seek More Time Ahead Of Wednesday Deadline Amid Investor Lawsuit",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRlNYQnh4QmcyU1pwcldmMDdLQVB4Yk84VVZocnBGeUVPMGZkTGJZZnZyU0V3dGFZcndhek5NVmJhRlpYMDRMdFR3YklMY0ZjRVBOVG5TMHAyRXRzOGNQZkVBZks1U1JEYmY1NTlOWXdFVjdjMzlTNlk0Rk9PU2tOMEl5QUVyOTdPalBuTk54anU3dw?oc=5",
+      "displayTime": "12/08 13:26",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-1eb5af",
+      "channel": "Yahoo 聚合",
+      "title": "OpenAI CFO Sarah Friar Reportedly Counters Revenue Slowdown Narrative",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOU0lBNmxNQjdEekMwZmVZQTVnQVBaZWd6YzFISXBJRmt2QkhLVC10cy01eUdIeE9FamdVRmczaEZoTmpfUlZNUnJRcm10SUpFd1kzLURvRUFhWnZRSXVsUjVTUGRyeW1UWVZDR3dydTFOZlVNaEpjNlpfTDNfVkQzX0lvbWc5cUdmNlZ2amFWRmhZazdwOTdtRDY2M3h1Zw?oc=5",
+      "displayTime": "12/08 12:09",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-eaa5b4",
+      "channel": "Yahoo 聚合",
+      "title": "NVDA Dips 14% In December: Nvidia Lawyer Reveals Chipmaker Did Not Inform OEMs After Blacklisting Megaspeed, Blocked Some Super Micro Deals",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOV01yQXZmaGlhVDhXU2d2RlpnTnJJQUJXMW1ta28yM1kyLTBXTnQxcUlqWk1WRWxzci1TUlhLZlZYM296dWx4UzJVYkJJU241cWZLVWtFNHEwZ1pRRGVNenpTMk94cFIyVHhMYkwzamNyNXU1Zk52Zm9ITVJvX0JOQTc0UXBhcTlWZWdMd3dHOER6MVNWdkJqVw?oc=5",
+      "displayTime": "12/08 10:43",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-5cf1db",
       "channel": "CNBC 科技",
       "title": "Nvidia lawyer says earliest China chip diversion concern he recalls likely involved Supermicro",
@@ -84,77 +111,50 @@
       "link": "https://www.cnbc.com/2026/12/08/binance-bitcoin-quantum-fears.html",
       "displayTime": "12/08 10:14",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-d26679",
-      "channel": "CNBC 科技",
-      "title": "Vance says Jensen Huang hearing shows Congress should strengthen export controls",
-      "summary": "The Trump administration's handling of export controls is a growing concern for Congress as it widens its invest...",
-      "link": "https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html",
-      "displayTime": "12/08 07:29",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-a0d0d3",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia Stock Has Lost About 45% Since Its October Record. Here's Why I'm Staying on the Sidelines.",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPR2EtVWdjdkdJUllHN05fTXMwR3RUcVJkNE03YTYtTEZFRkpqbWo2b3oxVGEwazBtRThJcUlVbUU0NDdCWVVtaW1CMnktU0JGOEpwc1A1bHJMX3FUdGFoLXNOLUxLaFF3SGRaRm9UajVzaUJkRVRhQmRETHV5djdrSHBYNG1fbm5sbnd3MDk5U1JhNTdHWGc?oc=5",
-      "displayTime": "12/08 08:38",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-4e3144",
-      "channel": "Yahoo 聚合",
-      "title": "'Big Short' Investor Michael Burry Was Right to Doubt Nvidia's Filing Weeks Ago. Should You Sell?",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQekwzZGgzNEJSQkZNS21CNkdiZG5hS1BXWHVuWG1UWUIwWlgxeXpzdUVrb2dFTXVYTEZWRkhLaUszTlV4eUQtQjRYV0hHN1V5a1BXbnVIX2Nub2pJRTFiTC02NG00aGY1eXNLQ1ZUMVM3WGxTbk1FaFFaTXhac0kxYTc2Q1lFejEtV1BrSVNpM0JMNUcxaVNoVGQtekdHdw?oc=5",
-      "displayTime": "12/08 08:33",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-6ebdb2",
-      "source": "Benzinga",
-      "title": "JD Vance Defends His Role In Jensen Huang’s Nvidia Return, Says CEO Wasn’t Under Investigation: ‘Doesn’t",
-      "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNVlkzOW1nYnZkaXVURTBBblQxODY1THR5WjBHSHJFeENzYjUtYzJQZko3ZlNFcGpKLUt4RmJ0a1RBWmtlZU5JRjFDZGE2LTZkTWVZWGVNZTJMQnFKLW9zbHdxaFBOSXk3N20zd0tfZkZGNzBqeU1lSUFLRV9wTGppeWZNczJBejg5QjNKSFdQRDE2VHI5WVNIZGo5a2ZOeE95T0l5bVdoQ0dGOFNMZkpsYTYyX0JHdDhuUHB4b0tUcWxWWVVqQUNBd1UwY2F1Q2hoSkZDeTJjMXJwVFFDX3pmODhTWVZrNVNZZVJMLUJHZU9DLXBDR3U4dHhBem9BOVNXV3JJYktkNENQbDV2?oc=5",
-      "displayTime": "12/08 13:53"
+      "id": "wire-f3d72e",
+      "source": "WSJ",
+      "title": "U.S. Treasury Yields Little Changed as Market Ponders Fed’s Rate Path Beyond Expected Hike",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNX3lZOE1YMW9MeFZPOVp3QTU2YnE4R1JoUHBGRzU2ZnpQSEMzY084Qkw0NWNCak4tVV9ZVUg0RFYyZGQxV1NhV1dMbThFeDc4RkRIcGhpaE1fY1Y1amlTWVVjQ1NYMXQzZld5Mk5QQW9UUzhSUXJnUEFYdDRjOFFUNjZSTUg3UjhKNkhtRzVEZ3ZtVFJhZEt3dGQwOG5HdlNFN280LVhJd2hHNHJHU1VDMHJKOWJnaEpMMlF0MWhOT19ZMHRTY0lXTUdDR3RJQ0FvMWNGdGdxSlU?oc=5",
+      "displayTime": "12/08 15:10"
     },
     {
-      "id": "wire-f99673",
-      "source": "Editor and Publisher",
-      "title": "Reuters launches Reuters Sports to meet growing global demand for multi-format sports content and storytelling",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQS2RPWXZJZGJteHAtVVdXQzNHRXVOQTZ0b3kxeWxaVFVZM3JBR0pqUUFxM3VRUXRnQXpXQVpVRWZxZnpHR21WYml5YUdBR2ZBQXR5QlR4ZVMyYmp5dHQ1MEFFbmFTZ1gtd0M1aTM4LTdEV25BVFhzMC13V0cxRV95aTJIX2kyeHBnRC12d1dOSWVmWHhCQjd4eFQ5UUZjT3Q3Y2dYSDZ4ZU5oU2FrWUNwT3dxbGlPaFk1NkZZVUk1WWxlREpYZDQtTmpGQzFZQW1qeVVkSlVyMF9rNk9RdkNwbA?oc=5",
-      "displayTime": "12/08 13:53"
+      "id": "wire-8457f1",
+      "source": "Moomoo",
+      "title": "As the Federal Reserve's decision coincides with NVIDIA's rush to file its 10-Q, is the market bracing for a \"Super Wednesday\"?",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVUU4cVRBOXBHNG9ETm9OQWtNV3RydjhLRXN3ckMtS0NNUkVhbFlhYVp3ck5zblBCajJlWkhpYVhyc3VzQmtiVHFsN3l0b2o1cVRHQjl1QXFzR3h0Ny1SMGtfbGZOYlpfTFM2QlF0VHY1Nmk4Z1JvU1ZTVnRSRHE3T1Z6UHRoY3lwSlFmYmtWU19LaWY1SVRYYllOSmhLcUxlMXpv?oc=5",
+      "displayTime": "12/08 15:01"
     },
     {
-      "id": "wire-994564",
-      "source": "Benzinga",
-      "title": "Nvidia Board Reportedly Wants More Time on Delayed Report - NVIDIA (NASDAQ:NVDA)",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTV9GV3dZYlhXVWJUN0Y2aV9VRmh0eF9XazN5eXZ2QXFwZEFqNWtYeHNPWURhVXlwRHc5dTVnRm1TamJSaC1JaU4zUG9hSnptMFNrU2VVWGYxZ3ZjTGxPam5PR005QksyVEpiNG5ITkYzQjcxNVhyQ1c4NU8yWVBJTDFja3JWRDVNTS1CUlNHZXFIeDVnU1k4MzNBMGpPRzdsNXU1by04cHhwZnNDcV9HR2g0aEdHX2p1TGdrdXNmeVlmRmNBLVRGdA?oc=5",
-      "displayTime": "12/08 13:51"
+      "id": "wire-4534c8",
+      "source": "Reuters",
+      "title": "Nvidia lawyer says Megaspeed raised no 'red flags' during customer review",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOWdaZS1hdlZUWUNLdG1lTnpJbXUxV1FXWXJ6YTNLQUNYWHoyY2lEa1JpalFzSGQyLUVTY0s0WnA1ZHhMTXQ0U3hKQUtJZ2N3WGYzUTZKVF9jT2FKV21jREpzRHZvN0x4STFxc2k4OHR2bXF5czZ5RE1QbUtoaXA0NTk3LU5FTV9IR09YeG9vM1JldTVfbTZqSlAzRm9qV1FJMERJZDVhT3laeC1uaXdqdDNiM2d2bUVPbDVZ?oc=5",
+      "displayTime": "12/08 14:51"
     },
     {
-      "id": "wire-c36629",
-      "source": "LSUsports.net",
-      "title": "Gallery: Volleyball vs Texas A&M at SEC Tournament Round 2",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPTjk3TERKT1kzeDluV0RWWHZCU1hadFFfcHZFTHhCZ2lYMUs4cUh2SEk1UU9QeU5GZU1CbzRYZUlhVEZlRmswSFJxNENZSDNYcUdzTzdZWnB0T0hhaC1GWG50RGpWYkdlenVaZkhCSzJFVkpXX2VLZ0xPNE9DckRkT1NTOHFRVHNoZUJtR1pJbUgwYVBXS002d2dPRWw3dw?oc=5",
-      "displayTime": "12/08 13:50"
+      "id": "wire-84b43b",
+      "source": "Bloomberg.com",
+      "title": "Watch Nvidia Lawyer's Testimony Raises More Questions",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQdHd4SHFzWkJrWEhtX2hLY1BqS3JsRnFMRndTRldZZmVYQ2k1eWEwWVJtaDBTVFBnVmFTTkQxdmFNQzJEc2pvWEZMV002M3lTUjZQNmxRVDFhQ3ZHU1UxZmE4LXQ3WUxTVG5VODluSlp1REtJTEhMUVU3bTlZYUN4cmJQdHFLdw?oc=5",
+      "displayTime": "12/08 14:34"
     },
     {
-      "id": "wire-1d6627",
-      "source": "WNY Labor Today",
-      "title": "Strike ‘Averted’ At Reuters As Unionized Journalists Reach Tentative Contract Deal - Agreement ‘Lifts Wages 12%’ Over Three Years, ‘Sets New Standards For Discretionary Pay Fairness’ & ‘Includes New Guardrails On AI & Protections For Workers On Visas",
-      "link": "https://news.google.com/rss/articles/CBMitgNBVV95cUxPcnZhR0YxSktSY3p4TTZKMEtKcU5HQmxXazloNlFNZUR3Y0I3QTJXYUdQNElkbklXT3ZUM3d0d3NtQ1JmaklzUEpDS0RxeFRuR2F3VFd0djhmclg5TV9oTnJIM05aczBnUmNhWGhkdHhTek54Z3FSSFl1bWVON3daVUNweWNOajZVWlFJYV9VTkw4bldLamU1VDlLVXo3bmZHZWxDdnFpeEVPVTUycjBwX29qMXhibUU4ZTB1WFd4OGdfcUFBM1JEcnRaYTFtd1otN2ZvLVdVSzNyY25YLXNxenE2RmVmNC03WnBVdXJoYUdnamh5a0JEZXI1T1ZheDNqY1ZYeGsyVU8yWW43amg2ZU1LWFNUZUR6b2RBSTNvUHNseXdQUDJQSVZ1azg0SDZhOHRsOEFJV2RZMEtHby1uYWd2RDh2WnV6RDY0UTJPLVVvS0pKTTM1NkNWNS1sTE8yTUdmWUVWMzRaWkVyWFVYakNxYjU4RUNjZHBGdDlWWFJoX1JzTlFzT241bGJGcjg4eFJSNGZ4NE9CX2N1amlaanJ3UWR6ejJRbzVKbnlHUi1NTWREbUE?oc=5",
-      "displayTime": "12/08 13:43"
+      "id": "wire-f56312",
+      "source": "Forbes",
+      "title": "Nvidia Pledged Extra $20 Million To White House Ballroom Weeks Before China Chip Sales Approval",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOWU9TZ1pmUmtqSEh5bmtQQ2g0UE5rY293MW5VcFhKODhOQTVrSkFFNDZMWmJTcWxSZ0pudlRaQWVJSm9UbzJzOHotYlI4VFVNci1IckRnbXhVSm1maU9JUFZsakl1Qllja1YwWGU4cHBSemR4WGIzMmttbHphZzc0LXN0T2lXZjFXdGtLWVRoa3RzaFp1MFBHQ05xWG5wbjdKUjNremNZa2MtZXFuODRndV9XVm9JNVo5ZmVOLVlDUzI2Z192Y0d6d2k2Xy1GZC1TWlE4djlPSzhPbWZMZE5sU0RnVVVZWWJMb2xOUzdR?oc=5",
+      "displayTime": "12/08 14:30"
     },
     {
-      "id": "wire-ac7b76",
-      "source": "LSUsports.net",
-      "title": "Gallery: Volleyball vs South Carolina at SEC Tournament Round 1",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUWJ1cVRnNUJuNG5SLUE1LUNhaG80dUY1OWFTRlNyc1V3ZXFXbmI0alBpeENyU2V4NWpvc2dBejNVN3JzcFNhMFZlNTVUR0RPNjRMcWNWNXBreVlBSVc2NGh5NHNHQldITzZWT01ScVJqaW5IRGJpdGo2SzVKYzZrbjBLRkRhbzJlaTN2TzhjUlpMVVRGbmFvNzhGTkEzZ2JMOXc?oc=5",
-      "displayTime": "12/08 13:40"
+      "id": "wire-57c450",
+      "source": "Bloomberg.com",
+      "title": "Australian Bond Yields Signal Growing Bets on 2027 RBA Rate Cuts",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVWFGU2hGNTNWOXpnNmgwRFF2TnpBeXE1TDFIRHFBT3d5Ti1seE0taDFUVmRWQURONjlycU45Z0lVVUlFRnFXYklaZlNyR0RWWHVWcFFhbGhNY1FmN0ZzMS1XSlZmRXR1ZER0T0NTRGRaUGk1dGExamh6OTBtTnlCNTFzRDNKQUQtRkdLcmdKX3FBWnZweEo1SGFucjEwUnVuR090X3EwZkhrV241NHJFUg?oc=5",
+      "displayTime": "12/08 14:05"
     }
   ]
 }
