@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 20:45 北京时间",
+  "updatedAt": "2026-12-08 21:58 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -59,6 +59,15 @@
   ],
   "news": [
     {
+      "id": "news-db0b07",
+      "channel": "CNBC 市场",
+      "title": "Peterson: Why this could be the last boring Fed meeting",
+      "summary": "The new chairman wants to reshape how the Fed debates and communicates. He faces a wall of resistance.",
+      "link": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
+      "displayTime": "12/08 21:44",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-8b8704",
       "channel": "CNBC 科技",
       "title": "Nvidia chip sellers favor U.S. data center deals as China curbs hit, sources tell CNBC",
@@ -102,59 +111,50 @@
       "link": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
       "displayTime": "12/08 20:35",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-656959",
-      "channel": "CNBC 市场",
-      "title": "Peterson: Kevin Warsh wants a more open debate behind the Fed's closed doors",
-      "summary": "The new chairman wants to reshape how the Fed debates and communicates. He faces a wall of resistance.",
-      "link": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
-      "displayTime": "12/08 20:37",
-      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-241a7b",
-      "source": "NBC News",
-      "title": "State Department payment tool hacked and Nvidia lawyer’s testimony revealed: Morning Rundown",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYU1vOHVobFh3VFU1MmhITDFBak1BR3VRZUVsdFI4RlRmYVlNRkJRNjBmdkIwU2UtZjFuWnpLd1lJNlZDeUhvQ2ZrcmZxQVpqT09xVmIxeHVfQUNsUnlJQzZzdGZlZU1JUXBHSnVTQXRUZy1NclBia25PY0NhVzNVeWVKRktFc3F2Y0lya25KRmtGeDduTXFYQkp2eXQwVzRIdE1pb044WWFrbl8wbTl3RFFB?oc=5",
-      "displayTime": "12/08 20:39"
+      "id": "wire-c8ffde",
+      "source": "Alabama Daily News",
+      "title": "Nvidia agreed to ‘non public’ conditions with China to get key technology, testimony shows",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPRGpqdVB2MUJOT1pKbzFHRHRfSXFBandRaWJvbHlWSHZTT3BhVXF0eFRxS3lmSDBsbmU3Z0FDZGxYNUZzZy0tRW95NEFLc1doQ2xFNXRJZVBSM1JpTlBReWdfWHVzQ3pVV014aUEwWlNJdUlDelJlaTFhelJ1WkkydXdtUzdaNjAzY3dRR3FyMFZ5S3BlMWQxc1ZYMlFoTU9XSW53YzRGSHQxSk80TUpMSDdB?oc=5",
+      "displayTime": "12/08 21:44"
     },
     {
-      "id": "wire-86b7df",
+      "id": "wire-68de8f",
+      "source": "Reuters",
+      "title": "SEC charges 26 people and 8 entities in cross-border anti-fraud effort",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOFk5SGFScWE2WGVNZWJnVVJYQXJvV0F3WnNTaW5UbWVtdWJuSFFJUHpaU0QxR05GZkJFcldsRmQzZlFFX1R4d2VFWUZIRVV0THVoMC1GUmVBc3Q3RW0xcFZyZkJlenlCQzM4N2FRYU9DQnpsYXozbjNxSGtnTGpMY0xsNS03VXpVcWVHcmhFaVFfazBUWkxubThDMktyMjV0Z09NVm9IQ2xYZTJVUlcxRnp5MS1MaE0?oc=5",
+      "displayTime": "12/08 21:42"
+    },
+    {
+      "id": "wire-274dfc",
       "source": "Yahoo Finance",
-      "title": "Will Nvidia Stock Plunge Below $100 in 2027? History Says There's a Clear Answer.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOcEFXTW5UZTJSUEI0TWFQclIzdkRmdFRWUmRHZFI1VlJIWHRWZV9Kb0ExTFRGZC03UGdGRjlLOUZxeDJPOXhrY01VM2g4LTJkR1RreFBlM3Z3YVBNRmpuc19ZZF9aQ1JiQ3NabWhWcTE1MmFucm1TT2FBLVo4dHlnZDh5M2N4d1BmMmJnbmRLcnAxanRqdEc3RlNR?oc=5",
-      "displayTime": "12/08 20:26"
+      "title": "Nvidia stock poised to snap 4-day losing streak as Trump defends company, chip sector rises",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZW1BZWFpbjl3SXFSMU9LcDRRbU5GbUdtc1I4X2MxZU5XNlBuZ25vOE1PUFJ6b0tZQW0tX2RNaGpONW9TLUh1bFQxV3JmX2JXaGQ1NWlHd2N6QzdoR0x2c1JxOTlpSGpyWEstbzY5M05GdXp3UzB1TG9wUU5UX2w1OFpuUkFkTDhJWWZ6NVR6dTgxbHJJQTQxelFiVUZqZU1MVlRWOTgydGZkWlRHOG1wTTBsaVQ5a0JyY0hJbzFQY19NaERaWFlwaWYycjJVLUFObktJbmcyRFlXaXJkUFFGMw?oc=5",
+      "displayTime": "12/08 21:38"
     },
     {
-      "id": "wire-8140bb",
-      "source": "Bloomberg.com",
-      "title": "Watch Nvidia's Lawyer Praises Huang, AI Trade Sentiment Lifts",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOLTFOUURzdU9JNUEtLVpodFlDNk55VkVKRkF6NnRGNU1lbDRrYmpkTk9IckUzd19ibWJEUUZuVXZnWnA3OTcwbzFsWUZqSHRMaDc0VDlyYzZPbWcwZ2p5eTlfSWYzeG1JS2phUjhHM21nRGhhdURtNnBBQlM4WUloSDRwd3hoSTRDbFlF?oc=5",
-      "displayTime": "12/08 20:20"
+      "id": "wire-da9eef",
+      "source": "Forbes",
+      "title": "Nvidia Board Asked Top Lawyer If He Would Resign Over Jensen Huang’s Reinstatement",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSnRIVWFDMjQzU2JTS2lxd2N2d05oV1EwVkx4RURYemZfWTJxbU5XcUVHbWsxWkNTZ2RHamliQ3N0c3p2MWFPRUk5Nnplc1JhMndjOVZaSUtvU0tmYlJUUEQtZndzanVpWWNQbks1VHpTdXRTX19lRHhTbGdoNGpRX2wzRENNVEU1MmVnT0Jqdk5OOVZjOExfbXhxN1p4R243SjNDRzRYakMtLXZBZUItdzRKSG9SWVYzaWNueE1DaDAtX3FVWUFiQ1dsMDY2WlRJ?oc=5",
+      "displayTime": "12/08 21:29"
     },
     {
-      "id": "wire-41e657",
+      "id": "wire-913cfd",
+      "source": "MarketWatch",
+      "title": "Nvidia’s stock is ‘a political target,’ claims analyst — and it’s given back nearly all the gains since Huang’s return",
+      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNOGRqYnYxVHpQU25URlRvYWE3czNVdWhyeHFlSkt6VE0tRFBVMjdORFdvUVNOLXhocmxzSlhXeVgyb3gyR0hHN2pfcnNXOG52NDBnQjJLZkw2d1MxME53bXRTSEIybHZ0cEhaazdKR0pfemJZa0Fuajg2V3N1akhodGdtQW1fZXZ6R1JIbnpJYWJJNmhZVTgxX1JEYlA1Y1lhX0U2M1JiSzNlcnNSeHVmSHBveUpudDVyS2Z4VElfTU44eEZUUVhTS19UTXVlUl9KSzdWRTNfVDhpRExCR1l4U1p5cHFvM05D?oc=5",
+      "displayTime": "12/08 21:19"
+    },
+    {
+      "id": "wire-68a821",
       "source": "Semafor",
-      "title": "Scrutiny of Nvidia intensifies from all sides",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNaTdJbDcxaWU4aW82UndoZ0dOZEVpWGtvX2ZNM1lsY283S3RvbVV4ZzBNVF93M21Jblo3MDMwR2ZHOXZaeDVIMXlfUU5YbjFJSXQ3TC00THBzaDlDVl9VdjFpUWgxR0xBZHl3cGt4TW9jZ2RLRFhDaGF6UVpfLU9xSkRRZW94VEhjMjhYLWtrdC1MUQ?oc=5",
-      "displayTime": "12/08 20:15"
-    },
-    {
-      "id": "wire-120526",
-      "source": "WSJ",
-      "title": "The Morning Risk Report: Nvidia’s Top Lawyer Faces Congress",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNHpKUTVnb0JXTzFWNmIwcS10cm1fZFkzYjNhcDRxX045Vmh5R1Z4NnUtazh2X2ZhdDhqZmhiX3BPQWQzLS0wTmV6MV9jRlhHdGNfX0xkNTNvSU9jNkN4akNjanBXbWcxZnJUSTJaNkxrWkhaaFdDVm9udXFDcUtqMjVYMnhkaXZJazlIN1pxVm1GdWd1TUhhRUF2VklzZ0xMOXRmX3hyc2VQMWJXcEow?oc=5",
-      "displayTime": "12/08 20:15"
-    },
-    {
-      "id": "wire-7f6297",
-      "source": "Investor's Business Daily",
-      "title": "A Historically Bad Month For Nvidia. It Was The Most Bought Stock.",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOSEtETi1IZzFCY3JnYWliT3NEVkNobktOd2lQUVZMZlBzdWRHS1pOampEc1R5YkhJcmttdTdlQ0RIcU02dkNTNzhUT01jaGlnSUIxcFU3NnoxVWxlSFRPd2lyRlFLRlBZa2xJUDZONTRnMkRpekFKRkJVcHhtOVFCSUI1TEp0NHhqRVZ5bU5EelFxdw?oc=5",
-      "displayTime": "12/08 20:10"
+      "title": "View / The boardroom legacy of Nvidia’s scandal is founders who can’t be fired",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdHh6M0U1em5kZWppaWdyNnNfM3cyWDFlVFRzVXJrR3lBWElCX1hsNlNpLWU4U1VheWktMnI3RUMwSVlPUnhNV3dXX21fSjFMclRPNy1EUFBaRXFzNjREcFVNT05ZSjVpb1FUeV9FOFZWdGhrM0hVbEhiM2xDQVRlczJ0ZEd2a2c4RDBWM3I5YzlxcHhoaHNjWlpWWm9YbU8yeXV2Vi1MU2hkWXAwekNLRFR3?oc=5",
+      "displayTime": "12/08 21:05"
     }
   ]
 }
