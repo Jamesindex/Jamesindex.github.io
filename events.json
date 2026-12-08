@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 09:21 北京时间",
+  "updatedAt": "2026-12-08 10:22 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -68,6 +68,15 @@
       "tagClass": "text-sky-300"
     },
     {
+      "id": "news-4e3144",
+      "channel": "Yahoo 聚合",
+      "title": "'Big Short' Investor Michael Burry Was Right to Doubt Nvidia's Filing Weeks Ago. Should You Sell?",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQekwzZGgzNEJSQkZNS21CNkdiZG5hS1BXWHVuWG1UWUIwWlgxeXpzdUVrb2dFTXVYTEZWRkhLaUszTlV4eUQtQjRYV0hHN1V5a1BXbnVIX2Nub2pJRTFiTC02NG00aGY1eXNLQ1ZUMVM3WGxTbk1FaFFaTXhac0kxYTc2Q1lFejEtV1BrSVNpM0JMNUcxaVNoVGQtekdHdw?oc=5",
+      "displayTime": "12/08 08:33",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-f9ea0a",
       "channel": "CNBC 科技",
       "title": "Tesla under pressure to find new growth driver as SpaceX merger talks hit wall",
@@ -101,15 +110,6 @@
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOVUp2TmFXcUN0VGlGMUh4QktJRWNFeXNzWnFLQW1tdEt1ZXF0OUU3dHlvZ2tiRWItUWxsOFFIQ01kVUZBbVNVeXNnQlA3U2Fpamk1R3Q4Yml5VXdaZzY0NUlmTzdQVHdQMl9wZ1Exc2FZckZaUl9SOVpaODdBN2NGNDRPS2ptY25Wazd6Qw?oc=5",
       "displayTime": "12/08 05:35",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-c1a489",
-      "channel": "Yahoo 聚合",
-      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
-      "displayTime": "12/08 06:06",
       "tagClass": "text-emerald-300"
     }
   ]
