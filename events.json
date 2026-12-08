@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 04:33 北京时间",
+  "updatedAt": "2026-12-09 05:26 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -64,7 +64,7 @@
       "title": "Nvidia stock wavers after 4-day losing streak as Trump defends company, chip sector attempts rebound",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
       "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZW1BZWFpbjl3SXFSMU9LcDRRbU5GbUdtc1I4X2MxZU5XNlBuZ25vOE1PUFJ6b0tZQW0tX2RNaGpONW9TLUh1bFQxV3JmX2JXaGQ1NWlHd2N6QzdoR0x2c1JxOTlpSGpyWEstbzY5M05GdXp3UzB1TG9wUU5UX2w1OFpuUkFkTDhJWWZ6NVR6dTgxbHJJQTQxelFiVUZqZU1MVlRWOTgydGZkWlRHOG1wTTBsaVQ5a0JyY0hJbzFQY19NaERaWFlwaWYycjJVLUFObktJbmcyRFlXaXJkUFFGMw?oc=5",
-      "displayTime": "12/09 03:29",
+      "displayTime": "12/09 03:45",
       "tagClass": "text-emerald-300"
     },
     {
@@ -86,75 +86,75 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-de4a2e",
-      "channel": "CNBC 科技",
-      "title": "Amazon testing four-legged delivery robots in Austin",
-      "summary": "Amazon says the robots are meant to operate alongside delivery drivers but could take on some work, like droppin...",
-      "link": "https://www.cnbc.com/2026/12/08/amazon-delivery-robot-test-austin.html",
-      "displayTime": "12/09 03:33",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-5ea4d2",
+      "id": "news-ae27a7",
       "channel": "Yahoo 聚合",
-      "title": "President Trump's stocks are up in 2026, but crypto and Truth Social cost him $3 billion",
+      "title": "Nvidia's legal headache may only be beginning: Expert",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdXpMVzZGcHRsMzhfZC1JbDU0aWNZSUthSGVzT0ZQUXZ2WWxxSHlMN0YzT213cXYwOFVCZnFlYVdyOUFXOFl6QlNHSnp1NHpwNDFEVTFmbDM4OGJkaHBqUHBQVy0zdkFSQkZ5Q0dHd2g3ZW9MQ21fb0x3RkN6bEwyNDhITDhVRVhNVFNJdHpmUlBtQk5WZ3phYjRWbTJGVFg3aExQdFNKbjV5TGRTemo2OVZoVUVEeGQwR0pCc2FDRk9uVDNKRXJfb1p5dlBiNUMyVHVFLWRNWGdkQQ?oc=5",
-      "displayTime": "12/09 04:00",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOV0NzV3NrS0g1V3o0bm1rQXp3WExQbktucG9qSHlaSDRhT3FkU3hDbGdMRVFiTGdzRWlyR1VqZy1QZEQyMmZtX1JqaHVubG52YjJzSmswUVZpLWJ4dVozUDZkdjk3WGg1WFZqa1VneEtLaFl3NUk1dEwxN2x4TWxObTNYMDA1NWlUWGJvWU16MnVaUkRIY3RmblBjU3NUV0NoaF81aElTbTZnTURu?oc=5",
+      "displayTime": "12/09 03:37",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-a9e09d",
+      "id": "news-bf6914",
       "channel": "Yahoo 聚合",
-      "title": "Nvidia (NVDA) CEO Testimony And Delayed SEC Filings Put Governance In Focus",
+      "title": "Wall Street indexes gain as tech rebounds, investors await Fed decision",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSHVTMlNVaWNGdUhtNXAwYUo5TUIzampjYU5kMWlrZUo3X25KMTB0Yk5zTEZSOFgxWDJieFdMSG5LdWE2eDBlUUhSODVUUUwtN0dFZlVLQ1ppRkFscml4U3Q5QTAycDhtX2dKRWZhQ0tLUzZEc1R4djdUYnFSLXRuSG1xZ3I1Wm1zOHozRF95Y3FtMjZTcGtmMUtCaE5MS00?oc=5",
-      "displayTime": "12/09 01:12",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVEVkYzdKdE5oVm8xTldsTG04aGFQUGJLY3ZNY2dfaGpsdTloQi1TUzFxeUM0V21WaVNlQ1NQX2RuaEVMZG1DVEh3RHR6V0dUaUtteFJSZ0dNUEpsdHBvd3l6N2h2eWJ4aldSRUFNUllvSG5MLWdMOXdLMFNVSlh4cDI1by1ReTVCVlk2aGpOa1dzZw?oc=5",
+      "displayTime": "12/09 04:05",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-e52d4b",
+      "channel": "Yahoo 聚合",
+      "title": "The next big trade may have nothing to do with AI - Yahoo! Finance Canada",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdjlrWFpYSTBiZDd2eVhhUThVTGFVZ2h1LVAyMUk2cGRmVzZHVWQ2Y2JsSjB0b3VxN0c1OFd2U0lFY3U1UGFEb1Nfc1FDTFpzeDF3QzRtOU9Edks4eEN3d3BmamJPNTJ3Ry00UFhQdlJ0WkU3eVNIMUtjR2Z0YXB2b2VoSk5rSlVpM2M1MElQeXFXaVdiaE51N05BMGd0a28?oc=5",
+      "displayTime": "12/09 04:00",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-b7d81b",
-      "source": "The Washington Post",
-      "title": "Chinese CEO helped smuggle Nvidia technology to China, DOJ alleges",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeHRPTFRxMVFQQ0E3bWRZWTJlZktBV2lyUDVIUzc3bUJ4NV9MbDRXS0tYS2NfZjFXcnB1STRIdjI0cngyYWpiM1E4aVJVT3VUX3U1dTRDQ1lVLVZVZEN6bDJsVDNnOXZnX3U0U2tIektYbEQwYlNGMGt5QThmSHBRUkNnMUVDdTVYbFppaFIzSlhFMzg0eThqM3RBQ3Rvam1Ga3Nsb3F4Nk1QaVItRmxNMFQzWGViaElaNGlkZ2ZnUEI?oc=5",
-      "displayTime": "12/09 04:27"
+      "id": "wire-721751",
+      "source": "USA Today",
+      "title": "DOJ alleges scheme to divert Nvidia technology to China for Megaspeed",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcGQ0dVFnS1d4ZUV2THBmYi1PZHlWQzVQSFNIUVhYekhCSjNfWERTS05QNWJIMVlpWWl1NlBfYjByVWRjOURrLVVXaFlfa01CLWd5TlJCM0xQX1VuQW8wZ25iN1lsNDdiVEMwdHVwWkJKaDJvYnpFOWZYQWZNSjUtOUlBLXA0MzBVMDB4dGtmOEx2Sjg4SlZvY0V3WEFLRzVvR2Uxd3licDh0UQ?oc=5",
+      "displayTime": "12/09 05:19"
     },
     {
-      "id": "wire-b4019d",
-      "source": "AP News",
-      "title": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOanN1LWF4TzltU0tsRW1LaG5OcHNrOXN2dVlMcG8ta2JRS3NjalVSTk1Bc0xFS09sTVRPSVAyYUc5X2xxZkxaTGlfZzY5VndRZzlSYWVsOU1XeVVBRnhfUDFkekRtclVmSlJLTzN0YVZKaS1XeDFnWHBKZnUzS3JGTHNSRmxCM0V2Yzh3UDZVSkdfR2VyeE5UR3Vya1NhN1JJNFRRSmk2MExXWDg?oc=5",
-      "displayTime": "12/09 04:23"
+      "id": "wire-401bf2",
+      "source": "CNBC",
+      "title": "Nvidia's credit rating could be next casualty of Jensen Huang scandal",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5SOXJkUHB1Tlh3TmM5MTByZnA5QjVCbURQeGJPSXZ2amVWSmRKdmZaXzNaTWNHbjBRQTRxVFVCdmQyVGJyMGpKZ180b3kybDJKbm12YzBtN1BMSWVUOTR6QlBpdFBtcG9WQUFDX05sNjhXWjllRjB0bTln0gF_QVVfeXFMT3E1R3dhQ1JnSnA5cnJRWVlLbmwyMXVoU1Q0RW42bEhLVUZSRDhsUTRJcGx3VTg3dW9UUTZTUkhoTkhMY1RMMTJzUk5ibDNsbF9sbVlTVEx1Q1Vac3hNd1NjRkpXQnZtTGNrMlcxeGpHSm1ybVZLVWpLUFMzLWp1RQ?oc=5",
+      "displayTime": "12/09 05:17"
     },
     {
-      "id": "wire-34dd37",
-      "source": "Vanderbilt Commodores",
-      "title": "Jones Earns First SEC Freshman of the Week Honor",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSHNYa0xfWVRCVFFtWVZjSXk2SE1UZFRnZmx4cTB4S3FUb2VSTlN5a2dSQVIyUjh0VmU4dTVIV2N6bVA2YWNXRGo4TkgyZTY3ZVNYYjNOREE1SGRrLVRaalZDbUZqekpienRYVmdLUnhQT29fMzRmYXAzVGJCZkNDdWg3N1F0RU1NRTQ0UU1SUWlEUjg?oc=5",
-      "displayTime": "12/09 04:04"
+      "id": "wire-19af64",
+      "source": "JD Supra",
+      "title": "The SEC’s Investigation Into ISS Continues",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZ0tXNDFhd1hoQ1pEUDJLalZJZ2lobVVZQ2tXbFVSc2FVTW55ZlA5eF9HRGI3cXdWUGpSYVZUaWRUTlNkbUx0azhGTlNpUTB2OGVoNDdJVjYxN0xvU0l0OWlhR3Fzai12T1pkNjBHNF80UHNnLU9rdXBEREUtb1F5Qg?oc=5",
+      "displayTime": "12/09 05:14"
     },
     {
-      "id": "wire-9ac7ca",
-      "source": "The New York Times",
-      "title": "Megaspeed, an Nvidia Customer, Had Multiple Contacts With China’s Spy Agency",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORml6UEo0S1BTUlRpQ19KYkFzN2JiLThVX2tfWkdrajlrSmlxTi11cFMxQzhwV2JiVXU3Vm9WaFVOWEdiMXozS1FsN1BMVGVnc0lyRXFlUXZXa0N1VWRhSmh0SWVxeHBtYTdvb0lNMnpYN2FfMmNrSHNQT29oT2V5bDhxcTYyQ3FRd3pHQg?oc=5",
-      "displayTime": "12/09 04:01"
+      "id": "wire-b0de42",
+      "source": "PBS",
+      "title": "Nvidia and China agreed to ‘non-public’ conditions for key technology, testimony shows",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1JVUnJGNENvRG5JazlHMVV5dEh4U19oVGRpNGhKTll0Q0ZYVWJ0R0cyR1FJdXRLNGptQ2dDV0daZVhRUnZMdW93OVQ5SndxNHhzUUpWUEF4SXJiSTFSNUtkMkZxeE5oZzhfSUUzYUNodHluaTZWMDRBdXU2QWd0ZXFFckpJUVl2c3FGSTFEOVJxeGc3Q2FkOFhRWDdaLXBmY3hpcUtQWE9kcUltMDg5VWhDNklZM19aVWM1aS1R?oc=5",
+      "displayTime": "12/09 05:12"
     },
     {
-      "id": "wire-17a84c",
-      "source": "Texas A&M Athletics",
-      "title": "DeSouze Named SEC Freshman of the Week - Texas A&M Aggies - Official Athletics Website",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB0R2ViSG9yd1Q1TXRzZXBxVGFVcGJtXzBUZGRBVE03R0NVcWZZT2FCXzFZS09DVlZhMnpLcXhDUFhwWkxHQ3BfUi0xOVdlTl9MM2pNckN5OGp2d1dqaWNaWWRiem42SHJEMk9PNXhyQl9QcDhLU1VOeFFpemQ3NHM?oc=5",
-      "displayTime": "12/09 03:58"
+      "id": "wire-a049bf",
+      "source": "CNBC",
+      "title": "Options Action: Massive Nvidia options action",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPR0xUd2QxeDg0MTZOdDJxMFJtcWFxYWd5OHk0cDQ0TTB0YlNLYWx4QUVOYXpBX2ZkUXE2RFZlS1VSdzRULVhPRGtZWEJSZDlmLUM0MW1JVF9GcVZYaUptQ05ET3FycXBMVkpIX3VhWXprTmNDYUJlaWpsOHhUQTRjZWRWenQ2TG5ORUhSVThYOXE?oc=5",
+      "displayTime": "12/09 05:00"
     },
     {
-      "id": "wire-0cd8bb",
-      "source": "NVIDIA Developer",
-      "title": "Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZG90b2lGb25JZnhNcE1pTTVScXBQeW1zU05ERkdxVUkzT1RYUXFSNVpxeWdYNWFvN0ZJd3h5ZmlGd05VVEY2NDZmSzBvOXJEMnV3TGp2NmlTVGVTOFlUUGlpcFFSMV9JMkdqYjB1T2FpdjdYbzc2NjhwakVyMDJ1YUpHTmZHdmh5R1RQZGRBc1FrM1pBZU5GWml5ZWpldUV3bF8xdk9RbjN3TVlSMTlCZ2pwWQ?oc=5",
-      "displayTime": "12/09 03:56"
+      "id": "wire-ea69b2",
+      "source": "Axios",
+      "title": "DOJ alleges new Megaspeed ties to Nvidia chip smuggling scheme",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBOTjBTeGxROV95NVRjdGZiUjBpalJ6dXRHWTVsTWhhek4zMDduN1dsOWhONWFsMWRiRGJISkJ6aEF5VTNFQUplVmUwRG1fYUVoUXRRQWRnUVg3UFJTUF9uVGhQX1lSQWxaenkyX3IyMjZsY3k0ajR5eEdYUlpjcGM?oc=5",
+      "displayTime": "12/09 04:29"
     }
   ]
 }
