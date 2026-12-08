@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 01:47 北京时间",
+  "updatedAt": "2026-12-09 02:39 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -59,12 +59,21 @@
   ],
   "news": [
     {
+      "id": "news-a48cc7",
+      "channel": "Yahoo 聚合",
+      "title": "Justice Department indicts Chinese executive in Nvidia chip smuggling case",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPRFpxc0RNbFNMcDZEdUpiMUUzX1FTbVlRZ0dzcFBzTGVWTFpZQ2lPZ044VUVmMy1iVGJuRURhbDRaRF9PVkhJUmJOaGxIcWxUQU55SEZYZ1RYejhiVHUxbEJrZ0xwbnY2VlVpN09XWEtQbzhGTnpkWWZIS2drZWpZUHlTWWlNNG9FNTQzaFpMTUQwMUN5ZTkxbncwbjlNS2lSbmotbTdTdEtlRXRjejZpY3A5TTExU0NSeWNDQzlmcGJiTUluUW02S081bEw4ajg?oc=5",
+      "displayTime": "12/09 01:45",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-6f0584",
       "channel": "CNBC 科技",
       "title": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
       "summary": "The criminal case in the Southern District of New York is the first known prosecution related to the diversion o...",
       "link": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
-      "displayTime": "12/09 01:20",
+      "displayTime": "12/09 02:25",
       "tagClass": "text-sky-300"
     },
     {
@@ -102,59 +111,50 @@
       "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZW1BZWFpbjl3SXFSMU9LcDRRbU5GbUdtc1I4X2MxZU5XNlBuZ25vOE1PUFJ6b0tZQW0tX2RNaGpONW9TLUh1bFQxV3JmX2JXaGQ1NWlHd2N6QzdoR0x2c1JxOTlpSGpyWEstbzY5M05GdXp3UzB1TG9wUU5UX2w1OFpuUkFkTDhJWWZ6NVR6dTgxbHJJQTQxelFiVUZqZU1MVlRWOTgydGZkWlRHOG1wTTBsaVQ5a0JyY0hJbzFQY19NaERaWFlwaWYycjJVLUFObktJbmcyRFlXaXJkUFFGMw?oc=5",
       "displayTime": "12/08 23:42",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-e5b6e8",
-      "channel": "Yahoo 聚合",
-      "title": "10-year Treasury tops 5%: Why Fed over-tightening is a real risk",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQYnJzUXJ0QVBrWlRFYlB2YWxlZXppY3pEbW9oWllIUzZDRTZpeW1ibzZoRjJtdEVwRmhFT2huWjJsVGp4ZGNoRHVVMUxlRkE1Nmd4b05NSUF0SlZmdUVybjNTejRVR2MxLTY2WUp6UEg1WVN4ZGxJbzBONmxUZ2lHUUhJTWs0T2NuVWV4d0twc3lYc0thTzVQWUFSR1VRb0RSNmNtaFpJWEx6VDM3cHc?oc=5",
-      "displayTime": "12/08 23:44",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-606bc7",
-      "source": "Bloomberg",
-      "title": "Watch Nvidia’s Top Lawyer Contradicts Jensen Huang Testimony on Capitol Hill",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNY1prRVVuR0hKQmNvTHRhR1RfMnptZ2dEbTNnNTRVSUdSZ2k4T2s4TF9WbnhtVFhQdHJCMkdQNGxPVVZ1aS1rcW5fT2M0dS15Z1o2MUdDYmVVQmROZzhXZ2xGdTNJUFJyOXpzNTE2SVpXYTVBU05scThpS0xuSGZYVFhZTjU1aDFYYjZEc1BlaldSMzdEOFlFa2FVSWN6WUN2TWlISVB3cw?oc=5",
-      "displayTime": "12/09 01:42"
+      "id": "wire-89017f",
+      "source": "Al Jazeera",
+      "title": "US government accuses executive of diverting Nvidia AI chips to China",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcWlDaGlXSUI3cGkwWnJPUTFXUVNVLWhwYVBaNnlFM0JlTkdoT2Q3U1owY0N5dnR3NmNoTXd0RnJiV1BEX3FJbElBQWNGa3BYV3V1THV6bzVJY0g1aEpmWWg2X3NfQ1cxeWxGY0dGZnJzbjdNZXRaaTBCRjhmaUVCOEZHd0NnbFhkQ0pfMUNUY3I2cGkzUUpISmRuZWV4Y1pPbXloaDhjanhxcmMxdXdN0gG0AUFVX3lxTE1ocTBBWGhmR0ZLbnNCWTlLd3dyYTVRN3Q5eTZIVDBfdDdHYmV1Q0pjc20tQ29lTjlZdHdaTnZkN2Znci1lWFM3bzJlaGU3N2RQVDBWOE9yd0xZN0ZKSW5ma3o3V1NwYjVhNmZzZ1lDQ1BxQUF5NDQ0STZYazBVRmR4QllQOTdIYzk3emt0THpPdG5CU0MwdEhzVExCeVU2Y1lPOXI1cjVjQ05WZnd0eWg3UnduOQ?oc=5",
+      "displayTime": "12/09 02:23"
     },
     {
-      "id": "wire-2fd1d3",
-      "source": "Barron's",
-      "title": "Megaspeed Ally Worked to Divert Chips to China, DOJ Alleges. Nvidia Stock Falls.",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNa2wyWTkta25pMF8wSS1KSWl0dk9QN0xfOTV0Nk1sYTJLbjJDZWRFVmIzeEUyTmVMbTNCZUJiY1ZHeU8zWlJSSkJ2NlNYTVFnX1hWbU1neU9IdWVqNGxwQ1lOdWg2YzNKdFRvRXNYNTlxeFd6Nzh6QnJ2ZWtyNlJwSkFhZnNKVWp2TVh0NnVGandMMVE2Zk4wWFZCaXk1X2VvX1lfOXFFb3VYMEo3aWtLQlo2ZElEdjlURERB?oc=5",
-      "displayTime": "12/09 01:42"
+      "id": "wire-b4019d",
+      "source": "AP News",
+      "title": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOanN1LWF4TzltU0tsRW1LaG5OcHNrOXN2dVlMcG8ta2JRS3NjalVSTk1Bc0xFS09sTVRPSVAyYUc5X2xxZkxaTGlfZzY5VndRZzlSYWVsOU1XeVVBRnhfUDFkekRtclVmSlJLTzN0YVZKaS1XeDFnWHBKZnUzS3JGTHNSRmxCM0V2Yzh3UDZVSkdfR2VyeE5UR3Vya1NhN1JJNFRRSmk2MExXWDg?oc=5",
+      "displayTime": "12/09 02:22"
     },
     {
-      "id": "wire-566c74",
-      "source": "CNBC",
-      "title": "Nvidia and the AI trade: The Investment Committee's Nvidia strategy",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUUU3QjV4YzUzQ1J5Q013M2JKRklsZ251d0c5amxjbV91N01aeFVZcF9iTDJVWHdKQVB0VC0xWjkwdERtODdUMHJLT1BNRDgxcmVjWHZDNnAwNXJlelBrYXg4UWRoUGhGZlJiLWZZeldRV0JiRGswQzdwMlAxbzFOZGZtdXJhZmRUSTkwZFB1LXpqV1p3QjBaanZKWmxtM2RnU1J0SW1LTjZhZ2Zl?oc=5",
-      "displayTime": "12/09 01:39"
+      "id": "wire-b7de97",
+      "source": "Bloomberg.com",
+      "title": "Nvidia’s Exit From Climate Group Fuels Worries About AI Emissions",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQOFY0akZnZElleGY4V3pUOWYxUHctV2g3eVFGRUJJOGNTcnV2dTU0SmtrMEE5NkdFNGZheUdzeGcxbHZLVVJjWkpYbExsdi11YmVUVXI1RjM3LXpnWVB2QUJHUHZuWnEySC0ycWlYYlhuaGc4U3Y1eVNRZnRYOUtLN2dTUmVLSU9hQ01mZHowNXhqX090d0lndGhBcGdkMTJKczFlTXhQMnAybll0SEN6ZnpLOVJfZzdxQ3B4MFlhWEM?oc=5",
+      "displayTime": "12/09 02:16"
     },
     {
-      "id": "wire-757f07",
-      "source": "Southeastern Conference",
-      "title": "37 from the SEC Named to the 2027 AVCA All-Region Teams",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNWkdvbVZ6VTF3WmVfQUc1UkpoQXJjbVJKUDZnY0FYWm43VnktWlRWbkpJaFBfRVkzNU5YTkRrWmd3cE5XbzFuQjdBenhlSHZ3dExkcFFpM1p1akR5cGF2dFFQZDNPSElZYmNlajR2NXRCT0dyUmFqZDBFaXp1Q1V6a2FHTW50MkNOTm9zcW5aYnk1MnBCRm9PSV9B?oc=5",
-      "displayTime": "12/09 01:36"
+      "id": "wire-7ab4d3",
+      "source": "The Motley Fool",
+      "title": "Not Nvidia. Not AMD. This Is the Artificial Intelligence (AI) Semiconductor Stock I'd Buy and Hold for a Decade",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxONEEteUc4VFV0bjkzOWF4M1ZwVkIwY0VhVDJYVnpvczFncXJib0pzN19HZF82WUJWVnl3SWtRQjNEdVUtcG9yRTRpYlNwYVYtNDloSFBtdG5PMEh0Z0pfbE8wemFkM1NncXVtLVlraEJORmloWjFleTVhdlVTS2NEVGx1SnJzWmNpUGZ4dUlIVGI4OXJJdHJPcTRlRWVRekxZZ3dXNi1aaXFiYktpeVFuWW9mQV9NSXJMdDFocjRyaWxfeHQ5bnBfODN1aW5HVkkxUXRrcV9rZTZfYTR5ekRDcElNRQ?oc=5",
+      "displayTime": "12/09 02:15"
     },
     {
-      "id": "wire-36399d",
-      "source": "WSJ",
-      "title": "U.S. Accuses Chinese Executive of Helping Megaspeed Divert Nvidia Chips",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbHd6QTdVZXhDVWV5eXJRX2JPeElJdjh0VzB0bU51WkRhSnN6emZnWXIwTVdxR0F1a0lGQ2JpdzhiYXZrMkRIRm1BQWVrd3dPYkZCbTZTZUI1WDA3LU9tOTcyX0E2ZjhnOTVZWlpJUk5LSDkyRnVpWDAzcnpXRWQtaWdYTHQxTFV2N2M5dXBkRlRob3VnaHlKajRURVBwUFl6ak1PeWprVXRidFRFMnJV?oc=5",
-      "displayTime": "12/09 01:22"
+      "id": "wire-7763dd",
+      "source": "Reuters",
+      "title": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5",
+      "displayTime": "12/09 02:01"
     },
     {
-      "id": "wire-f24aad",
-      "source": "WIRE",
-      "title": "In the media: Prof. Josh Sanborn analyzes Nvidia scandal in Philadelphia Inquirer op-ed - News · Lafayette College",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTHhnTHBaY1YtR0NQUFE2WWN5bXdrbDFsM212YmJzWi00M3FseWxzRlVHQ3RNbUd5Q0pqeEdDQ1oxci1PZURQVC03djJGRU1WTFlfc2lYeVI0eW9lZk9VUVBoOEg3WDBaVFprVGdqbXp3Ry10RDlsenp2NlpGSHFrb0hlVWFYWHRnb25xSzdiMFc3cFJ2R2Rnc2gxaVVBVm96czZjN05oZi1aMzVLRVcxdTFQRHExc2ZqU1V4blluMWVMQQ?oc=5",
-      "displayTime": "12/09 01:19"
+      "id": "wire-a03da0",
+      "source": "The Motley Fool",
+      "title": "Nvidia Stock: What's the Worst Case Scenario for the AI Leader?",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNN1ctZlpGWXhXMlEyVE5kVnEtZ0VLYVEyN01ReUhDUkVvcE5xX056UWJDZTZBQ2ctR2h3OUNFQ0wtRXlLNVUyV3QzSWQ3MVdZdTRPT1ZneGlkLURaNGxZbnVidHprQmkwYWlrQXI4QUwtMUlJN2tpdDVOUHFVOUw3MkNfU2ZKcXAxRWc1WTRNZEs?oc=5",
+      "displayTime": "12/09 02:00"
     }
   ]
 }
