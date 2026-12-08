@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 05:26 北京时间",
+  "updatedAt": "2026-12-09 06:25 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -59,6 +59,33 @@
   ],
   "news": [
     {
+      "id": "news-6f0584",
+      "channel": "CNBC 科技",
+      "title": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
+      "summary": "The criminal case in the Southern District of New York is the first known prosecution related to the diversion o...",
+      "link": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
+      "displayTime": "12/09 05:54",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-f28670",
+      "channel": "Yahoo 聚合",
+      "title": "Wall Street indexes advance as tech rebounds, investors await Fed decision",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVEVkYzdKdE5oVm8xTldsTG04aGFQUGJLY3ZNY2dfaGpsdTloQi1TUzFxeUM0V21WaVNlQ1NQX2RuaEVMZG1DVEh3RHR6V0dUaUtteFJSZ0dNUEpsdHBvd3l6N2h2eWJ4aldSRUFNUllvSG5MLWdMOXdLMFNVSlh4cDI1by1ReTVCVlk2aGpOa1dzZw?oc=5",
+      "displayTime": "12/09 05:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-3de21b",
+      "channel": "Yahoo 聚合",
+      "title": "Yahoo Finance - Stock Market Live, Quotes, Business & Finance News",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiP0FVX3lxTFBBTy1pM1poaEROWTVTNDVTYVdvTDZEWmM1VDhGdlUzWW1OUXNvQ3RmZTVZQ3BGVlhvbTlWNFNhUQ?oc=5",
+      "displayTime": "12/09 05:07",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-25084a",
       "channel": "Yahoo 聚合",
       "title": "Nvidia stock wavers after 4-day losing streak as Trump defends company, chip sector attempts rebound",
@@ -77,15 +104,6 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-6f0584",
-      "channel": "CNBC 科技",
-      "title": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
-      "summary": "The criminal case in the Southern District of New York is the first known prosecution related to the diversion o...",
-      "link": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
-      "displayTime": "12/09 03:42",
-      "tagClass": "text-sky-300"
-    },
-    {
       "id": "news-ae27a7",
       "channel": "Yahoo 聚合",
       "title": "Nvidia's legal headache may only be beginning: Expert",
@@ -93,68 +111,50 @@
       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOV0NzV3NrS0g1V3o0bm1rQXp3WExQbktucG9qSHlaSDRhT3FkU3hDbGdMRVFiTGdzRWlyR1VqZy1QZEQyMmZtX1JqaHVubG52YjJzSmswUVZpLWJ4dVozUDZkdjk3WGg1WFZqa1VneEtLaFl3NUk1dEwxN2x4TWxObTNYMDA1NWlUWGJvWU16MnVaUkRIY3RmblBjU3NUV0NoaF81aElTbTZnTURu?oc=5",
       "displayTime": "12/09 03:37",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-bf6914",
-      "channel": "Yahoo 聚合",
-      "title": "Wall Street indexes gain as tech rebounds, investors await Fed decision",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVEVkYzdKdE5oVm8xTldsTG04aGFQUGJLY3ZNY2dfaGpsdTloQi1TUzFxeUM0V21WaVNlQ1NQX2RuaEVMZG1DVEh3RHR6V0dUaUtteFJSZ0dNUEpsdHBvd3l6N2h2eWJ4aldSRUFNUllvSG5MLWdMOXdLMFNVSlh4cDI1by1ReTVCVlk2aGpOa1dzZw?oc=5",
-      "displayTime": "12/09 04:05",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-e52d4b",
-      "channel": "Yahoo 聚合",
-      "title": "The next big trade may have nothing to do with AI - Yahoo! Finance Canada",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdjlrWFpYSTBiZDd2eVhhUThVTGFVZ2h1LVAyMUk2cGRmVzZHVWQ2Y2JsSjB0b3VxN0c1OFd2U0lFY3U1UGFEb1Nfc1FDTFpzeDF3QzRtOU9Edks4eEN3d3BmamJPNTJ3Ry00UFhQdlJ0WkU3eVNIMUtjR2Z0YXB2b2VoSk5rSlVpM2M1MElQeXFXaVdiaE51N05BMGd0a28?oc=5",
-      "displayTime": "12/09 04:00",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-721751",
-      "source": "USA Today",
-      "title": "DOJ alleges scheme to divert Nvidia technology to China for Megaspeed",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcGQ0dVFnS1d4ZUV2THBmYi1PZHlWQzVQSFNIUVhYekhCSjNfWERTS05QNWJIMVlpWWl1NlBfYjByVWRjOURrLVVXaFlfa01CLWd5TlJCM0xQX1VuQW8wZ25iN1lsNDdiVEMwdHVwWkJKaDJvYnpFOWZYQWZNSjUtOUlBLXA0MzBVMDB4dGtmOEx2Sjg4SlZvY0V3WEFLRzVvR2Uxd3licDh0UQ?oc=5",
-      "displayTime": "12/09 05:19"
+      "id": "wire-6d898e",
+      "source": "Semafor",
+      "title": "US charges Chinese executive with conspiring to divert Nvidia chips",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNM0UxbUlDRDEtcEMwcmpnUW1hVS1NQUVTanpnb2hidC03Skk0cHBKa1J6VDdFdGdRczlsUkhYa05tMG81dGY0Y1lDXy1QZUhiSDJtdU9mcFNBVjYzY012aFY5aWlhNV9sN2NPb09ZbTlyZy13UElsNFZxXzRPbS1zNE1LcG1TVnByYTR4SXhXa2pyX2cxTTZ0VTVyUFFpY1FFcjhQQ2JjeGIzWDlXNUdj?oc=5",
+      "displayTime": "12/09 06:14"
     },
     {
-      "id": "wire-401bf2",
-      "source": "CNBC",
-      "title": "Nvidia's credit rating could be next casualty of Jensen Huang scandal",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5SOXJkUHB1Tlh3TmM5MTByZnA5QjVCbURQeGJPSXZ2amVWSmRKdmZaXzNaTWNHbjBRQTRxVFVCdmQyVGJyMGpKZ180b3kybDJKbm12YzBtN1BMSWVUOTR6QlBpdFBtcG9WQUFDX05sNjhXWjllRjB0bTln0gF_QVVfeXFMT3E1R3dhQ1JnSnA5cnJRWVlLbmwyMXVoU1Q0RW42bEhLVUZSRDhsUTRJcGx3VTg3dW9UUTZTUkhoTkhMY1RMMTJzUk5ibDNsbF9sbVlTVEx1Q1Vac3hNd1NjRkpXQnZtTGNrMlcxeGpHSm1ybVZLVWpLUFMzLWp1RQ?oc=5",
-      "displayTime": "12/09 05:17"
+      "id": "wire-e0a9d3",
+      "source": "Bloomberg.com",
+      "title": "Watch US Stock Bounce Fades as Nvidia Comes Under Pressure",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOSnRJZk0tbWpyWWt0SktZOUZzYjE4V1loY2d1bG11Tl9ydHNUMDYwQ2tIT3JESERvdXZCX2lyejRKazFMZEpHRlhZeHVmTDloV3BQWldnWUlxako0LTBkNUNjOHB6NXJ6NmctVHdUbXdiVWUtUDZuVk95NC1JTmVhTjN2dXNOQ1NTS1lIYkZJN2hfVVJhWTNabzRrM3ZvNWYzcW1Zb1Y3TUtmdHM?oc=5",
+      "displayTime": "12/09 06:13"
     },
     {
-      "id": "wire-19af64",
-      "source": "JD Supra",
-      "title": "The SEC’s Investigation Into ISS Continues",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZ0tXNDFhd1hoQ1pEUDJLalZJZ2lobVVZQ2tXbFVSc2FVTW55ZlA5eF9HRGI3cXdWUGpSYVZUaWRUTlNkbUx0azhGTlNpUTB2OGVoNDdJVjYxN0xvU0l0OWlhR3Fzai12T1pkNjBHNF80UHNnLU9rdXBEREUtb1F5Qg?oc=5",
-      "displayTime": "12/09 05:14"
+      "id": "wire-8ec949",
+      "source": "Reuters",
+      "title": "COMMENTARY: TRADING DAY Tech rebound doesn't include Nvidia",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQQXRPcGZkVHAxY192OXFILURJTG1TVmwwbmxtZlRQVmV3ZmNjU2dkbUQ0aDYxekdBVDd1b3hIX1J2R09mZ0UwZGlHem5tXzdCZzVHOXo2ODUyb2JYYzV1aS1GcGdWUTB5U1prZmtxNEk1dmM5cVoxcV9EZ3EtandnY25qc3NhdVIwTjJHVl9nVFBFWkN0RjhiU3NRaGFXUGtFaWhlUEdB?oc=5",
+      "displayTime": "12/09 06:12"
     },
     {
-      "id": "wire-b0de42",
-      "source": "PBS",
-      "title": "Nvidia and China agreed to ‘non-public’ conditions for key technology, testimony shows",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1JVUnJGNENvRG5JazlHMVV5dEh4U19oVGRpNGhKTll0Q0ZYVWJ0R0cyR1FJdXRLNGptQ2dDV0daZVhRUnZMdW93OVQ5SndxNHhzUUpWUEF4SXJiSTFSNUtkMkZxeE5oZzhfSUUzYUNodHluaTZWMDRBdXU2QWd0ZXFFckpJUVl2c3FGSTFEOVJxeGc3Q2FkOFhRWDdaLXBmY3hpcUtQWE9kcUltMDg5VWhDNklZM19aVWM1aS1R?oc=5",
-      "displayTime": "12/09 05:12"
+      "id": "wire-34e181",
+      "source": "CFO Dive",
+      "title": "4 takeaways from Nvidia’s SEC filing",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcnBqNVF1ZnlQYVR2c0Y1ZkpSREh4bVJCNkVZYnNPY203WjhqbHo0TWZFdnVrYmlsMUkxY0NvSTVKMEZKTG0wa0NYX1FVQ0twbE9rUDI3c0VLNUdJTVhRQTlZVW5UcTdoNE9yQ2RtNWl6c203Yi1GbXYzb2IyakNTMHZEWktRcUt1RDlra1lwbVE?oc=5",
+      "displayTime": "12/09 06:06"
     },
     {
-      "id": "wire-a049bf",
-      "source": "CNBC",
-      "title": "Options Action: Massive Nvidia options action",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPR0xUd2QxeDg0MTZOdDJxMFJtcWFxYWd5OHk0cDQ0TTB0YlNLYWx4QUVOYXpBX2ZkUXE2RFZlS1VSdzRULVhPRGtZWEJSZDlmLUM0MW1JVF9GcVZYaUptQ05ET3FycXBMVkpIX3VhWXprTmNDYUJlaWpsOHhUQTRjZWRWenQ2TG5ORUhSVThYOXE?oc=5",
-      "displayTime": "12/09 05:00"
+      "id": "wire-b7d81b",
+      "source": "The Washington Post",
+      "title": "Chinese CEO helped smuggle Nvidia technology to China, DOJ alleges",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeHRPTFRxMVFQQ0E3bWRZWTJlZktBV2lyUDVIUzc3bUJ4NV9MbDRXS0tYS2NfZjFXcnB1STRIdjI0cngyYWpiM1E4aVJVT3VUX3U1dTRDQ1lVLVZVZEN6bDJsVDNnOXZnX3U0U2tIektYbEQwYlNGMGt5QThmSHBRUkNnMUVDdTVYbFppaFIzSlhFMzg0eThqM3RBQ3Rvam1Ga3Nsb3F4Nk1QaVItRmxNMFQzWGViaElaNGlkZ2ZnUEI?oc=5",
+      "displayTime": "12/09 06:05"
     },
     {
-      "id": "wire-ea69b2",
-      "source": "Axios",
-      "title": "DOJ alleges new Megaspeed ties to Nvidia chip smuggling scheme",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBOTjBTeGxROV95NVRjdGZiUjBpalJ6dXRHWTVsTWhhek4zMDduN1dsOWhONWFsMWRiRGJISkJ6aEF5VTNFQUplVmUwRG1fYUVoUXRRQWRnUVg3UFJTUF9uVGhQX1lSQWxaenkyX3IyMjZsY3k0ajR5eEdYUlpjcGM?oc=5",
-      "displayTime": "12/09 04:29"
+      "id": "wire-b4019d",
+      "source": "AP News",
+      "title": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOanN1LWF4TzltU0tsRW1LaG5OcHNrOXN2dVlMcG8ta2JRS3NjalVSTk1Bc0xFS09sTVRPSVAyYUc5X2xxZkxaTGlfZzY5VndRZzlSYWVsOU1XeVVBRnhfUDFkekRtclVmSlJLTzN0YVZKaS1XeDFnWHBKZnUzS3JGTHNSRmxCM0V2Yzh3UDZVSkdfR2VyeE5UR3Vya1NhN1JJNFRRSmk2MExXWDg?oc=5",
+      "displayTime": "12/09 05:56"
     }
   ]
 }
