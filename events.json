@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 10:53 北京时间",
+  "updatedAt": "2026-12-08 11:00 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -95,15 +95,6 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-4e3144",
-      "channel": "Yahoo 聚合",
-      "title": "'Big Short' Investor Michael Burry Was Right to Doubt Nvidia's Filing Weeks Ago. Should You Sell?",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQekwzZGgzNEJSQkZNS21CNkdiZG5hS1BXWHVuWG1UWUIwWlgxeXpzdUVrb2dFTXVYTEZWRkhLaUszTlV4eUQtQjRYV0hHN1V5a1BXbnVIX2Nub2pJRTFiTC02NG00aGY1eXNLQ1ZUMVM3WGxTbk1FaFFaTXhac0kxYTc2Q1lFejEtV1BrSVNpM0JMNUcxaVNoVGQtekdHdw?oc=5",
-      "displayTime": "12/08 08:33",
-      "tagClass": "text-emerald-300"
-    },
-    {
       "id": "news-a0d0d3",
       "channel": "Yahoo 聚合",
       "title": "Nvidia Stock Has Lost About 45% Since Its October Record. Here's Why I'm Staying on the Sidelines.",
@@ -111,9 +102,39 @@
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPR2EtVWdjdkdJUllHN05fTXMwR3RUcVJkNE03YTYtTEZFRkpqbWo2b3oxVGEwazBtRThJcUlVbUU0NDdCWVVtaW1CMnktU0JGOEpwc1A1bHJMX3FUdGFoLXNOLUxLaFF3SGRaRm9UajVzaUJkRVRhQmRETHV5djdrSHBYNG1fbm5sbnd3MDk5U1JhNTdHWGc?oc=5",
       "displayTime": "12/08 08:38",
       "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-4e3144",
+      "channel": "Yahoo 聚合",
+      "title": "'Big Short' Investor Michael Burry Was Right to Doubt Nvidia's Filing Weeks Ago. Should You Sell?",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQekwzZGgzNEJSQkZNS21CNkdiZG5hS1BXWHVuWG1UWUIwWlgxeXpzdUVrb2dFTXVYTEZWRkhLaUszTlV4eUQtQjRYV0hHN1V5a1BXbnVIX2Nub2pJRTFiTC02NG00aGY1eXNLQ1ZUMVM3WGxTbk1FaFFaTXhac0kxYTc2Q1lFejEtV1BrSVNpM0JMNUcxaVNoVGQtekdHdw?oc=5",
+      "displayTime": "12/08 08:33",
+      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
+    {
+      "id": "wire-6ae5ae",
+      "source": "CASRAI",
+      "title": "Nvidia's secret China clause on Mellanox tech",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPOG03MmVYYjBLaVp3NmxqUDNxTlpSTlFma3JxX0ZCOXN3dmUtQ1ctZEtEX0lYdDd3eTVwY3oyYmJzemgzNGVENURkWGVqX0w2QUExZnBxN0htenA3MnlVVUkydkJDYk0xb2oydlYzcE83UV9vZFRENHNDNUhPMTJhYmhCNXNQRGI4QWJOTGVHd3U5aGxxbGRmTw?oc=5",
+      "displayTime": "12/08 10:58"
+    },
+    {
+      "id": "wire-66eb2b",
+      "source": "WIRE",
+      "title": "The Ring Child Star David Dorfman Played Surprising Role in Nvidia CEO Investigation - E! News",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRnMzSVhwbjJHMmRMUGtKVzRfZmdBa2lSRTY3aVZWYjZlcUw1RmQyYV96MDdFaDJRQ1N2UEhrZHk1V0NlRGFUQXhGc3B5WXlHLUJYckp2Q1Z1V3AwbDNxaWFVODI4U0xWbkRjOTZwaV9mUk5qQ2dyd0hEWmFqN3ZLdWhPY1ExTTIyNWtkSk83andzcE9nNFhEQzZPbW9wOHc4ZTVleFRUa2x2Y0dtU0h3?oc=5",
+      "displayTime": "12/08 10:55"
+    },
+    {
+      "id": "wire-c1fbb8",
+      "source": "The Washington Post",
+      "title": "Nvidia’s top lawyer appeared to contradict Jensen Huang in congressional interview",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObEZYb2ZobzUwRDUtb2pwSGhuOGNocXNJUWVkZVBSZF9tNFhWajZaUzNfUXJsbUJ2amgzWlFBaXRQd1ZXcEpORVpvQkpYZ2FWbEJZWnE1d1hMeDBBRi1wbEwzNHJkcEpZNXZRaVF2Z0FBYWZsb3JGeHBEYnZvcUZsZm55M21pTDY5cjBGM3RkR3VBNnNVRzl6VDVEdUNUYTlIbWNhbE5wcUQ0LTUzcWs0QnBlMG9fWEQtMFFZUG5UWi0xX1E0ZlFaOQ?oc=5",
+      "displayTime": "12/08 10:55"
+    },
     {
       "id": "wire-d9e4a0",
       "source": "The National",
@@ -134,27 +155,6 @@
       "title": "Asian Stocks to Drop as Nvidia Woes Roil AI Trade: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeW5uWnRZUzBwRzc4Ni1sYkZkdUVZS0lUX0hrTlp2eXJCWU5GMUJKQ3hVOHpUUlYzM3ZyZV81UTZMOUYxdWE4X2xiQkhyWnl1NmRSQW9zQzhDVzdFNjdCLWh1Q2VtSHQwTEhRa2pBREV0ajRzdmx2c1ZaNDFfVllTa3drdndvN0dpVnZ3ajRfZWxDOUF0U1o4NTNGQmhIRGlzVHEyU0xCaU5jbk56azFuclN5SQ?oc=5",
       "displayTime": "12/08 10:37"
-    },
-    {
-      "id": "wire-c1fbb8",
-      "source": "The Washington Post",
-      "title": "Nvidia’s top lawyer appeared to contradict Jensen Huang in congressional interview",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObEZYb2ZobzUwRDUtb2pwSGhuOGNocXNJUWVkZVBSZF9tNFhWajZaUzNfUXJsbUJ2amgzWlFBaXRQd1ZXcEpORVpvQkpYZ2FWbEJZWnE1d1hMeDBBRi1wbEwzNHJkcEpZNXZRaVF2Z0FBYWZsb3JGeHBEYnZvcUZsZm55M21pTDY5cjBGM3RkR3VBNnNVRzl6VDVEdUNUYTlIbWNhbE5wcUQ0LTUzcWs0QnBlMG9fWEQtMFFZUG5UWi0xX1E0ZlFaOQ?oc=5",
-      "displayTime": "12/08 10:33"
-    },
-    {
-      "id": "wire-90c731",
-      "source": "FOX 5 Atlanta",
-      "title": "Bottoms outlines agenda, data center debate & UGA's SEC win",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBYdVdZMXIxanNKQ2U2a3c0dXpSTnhvODUwc0pFZFlzMGVieHpsbFFfd2kxVHVoanFZOV83U2VBaVFKRVVpME5KYUQzUVJQRzVyUVdIMzFkZWJ0c25ha3hyQXYzZXTSAWpBVV95cUxPdjRqNWEtMlZxYk0xREhTMlVGUGszSTJaQVY3cUJKckhaVklzbGZNMGlCdUQ0dEdFeHhuMEJBRFZpbUZtLWVGeEdwMjY4emFaSkNTSFdUMEJtWE1WTlpsMTRZSTBoc0pINnFn?oc=5",
-      "displayTime": "12/08 10:30"
-    },
-    {
-      "id": "wire-c607c5",
-      "source": "MS NOW",
-      "title": "Read Nvidia general counsel’s closed-door testimony before Congress",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0zNGtFTGVPV01uLU1PUV9ZS0t2SURsSzg3VFNTdHd1OHZnX1hqTlFYWjFyeUd1WERhSVAtQzZlMHdWVDE0ajJfZ2p6cHVkNVpUaTIyNjJObzZRc3BOLWtjREtPREtHWlZYT2gxaUNueGVBRnZ4VzJuMTdhZTZ1QQ?oc=5",
-      "displayTime": "12/08 10:29"
     }
   ]
 }
