@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 15:12 北京时间",
+  "updatedAt": "2026-12-08 16:37 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -59,12 +59,39 @@
   ],
   "news": [
     {
-      "id": "news-558a22",
+      "id": "news-0d1ef3",
       "channel": "Yahoo 聚合",
-      "title": "Nvidia 10-Q Delay: Some Board Members Reportedly Seek More Time Ahead Of Wednesday Deadline Amid Investor Lawsuit",
+      "title": "Where Will Nvidia Stock Be in 5 Years?",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRlNYQnh4QmcyU1pwcldmMDdLQVB4Yk84VVZocnBGeUVPMGZkTGJZZnZyU0V3dGFZcndhek5NVmJhRlpYMDRMdFR3YklMY0ZjRVBOVG5TMHAyRXRzOGNQZkVBZks1U1JEYmY1NTlOWXdFVjdjMzlTNlk0Rk9PU2tOMEl5QUVyOTdPalBuTk54anU3dw?oc=5",
-      "displayTime": "12/08 13:26",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQeW5IbGNDNklpa192QndNT3UtNmlTTU9aei15UlJrUzhkczJhNFJBbFIzWkZlS0J2bnJXVDNjZ2lJV1o4WC11UFhnVm9HQnhYOHNRRXJHdXRMZXloZGlWS1hHSHF3bElpd04xOHoyUlgxdTNiU0pDb1RDM0lEX3MzUWJGeTBfbWxTZkFNQ2ZQSmtnZWdhbmc?oc=5",
+      "displayTime": "12/08 14:20",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-a617ea",
+      "channel": "Yahoo 聚合",
+      "title": "China's trade surplus hits record $1.16 trillion as AI demand powers exports",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTXNrZnpBdG50RXVNMnpzODI1RGJQVVFNYWw0TVZlWkxrclF5OGZPV1g3QTlSZmt5a0xhaGFHQUZiVV83M0dqcjlLYVBYbXZlOFFka2tiZXdjZWNHWGgxcTNxdzhyWDlVZHpsSUlKTXZzSUVJc0hJOVgxWENaeE9QeHAtV0tfVHVMYjNiQXdqT3VmYVU?oc=5",
+      "displayTime": "12/08 13:18",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-f7a44c",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia Board Sued Over Jensen Huang’s Return as Investor Says CEO’s ‘Word Is Now in Question’",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSDFhOGNPcVJEcnF6d2tFWGJHMG1LMDBBVWYzSG94dzV4MUxjOU52bnd2aV9rWEVybk1BTTA0aUNQbmlzS1VGU0kzelBpZllOSHlPZm4xWVdsZzZzQmVmTFZWaXZiTDlpNFRZSER1SWhic0p2V2kwQU1WZGp6NTZUNXg3YmJ6aU9iLVlPenRCWkF4WFFmM0dZUlZ3?oc=5",
+      "displayTime": "12/08 12:51",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-44d0e0",
+      "channel": "Yahoo 聚合",
+      "title": "Prediction: Dec. 9 Will Be a Huge Day for Nvidia Investors",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPV1ZwU2trazFJU1lpSnJHcnJGTWZFYThnZXVKNGRjZUtvNGV1MHRJeWZYMTZlbU5RSnlMaVVhVWl5dXowVDdDUnlvT1RHWWpLemxnLWtieTNHQUg0eHlhVzd4dkdJNFMxRGVodEpCN3BuNjVmZlNmelJ4QlNsY1ZyREU4dG8wY2l1MW4yVVBfMTdNdU1S?oc=5",
+      "displayTime": "12/08 12:35",
       "tagClass": "text-emerald-300"
     },
     {
@@ -84,77 +111,50 @@
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOV01yQXZmaGlhVDhXU2d2RlpnTnJJQUJXMW1ta28yM1kyLTBXTnQxcUlqWk1WRWxzci1TUlhLZlZYM296dWx4UzJVYkJJU241cWZLVWtFNHEwZ1pRRGVNenpTMk94cFIyVHhMYkwzamNyNXU1Zk52Zm9ITVJvX0JOQTc0UXBhcTlWZWdMd3dHOER6MVNWdkJqVw?oc=5",
       "displayTime": "12/08 10:43",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-5cf1db",
-      "channel": "CNBC 科技",
-      "title": "Nvidia lawyer says earliest China chip diversion concern he recalls likely involved Supermicro",
-      "summary": "Nvidia blocked several deals involving Supermicro after looking into who would buy the servers, general counsel ...",
-      "link": "https://www.cnbc.com/2026/12/08/nvidia-blocked-several-prospective-supermicro-deals-tim-teter-says.html",
-      "displayTime": "12/08 10:17",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-74f55a",
-      "channel": "Yahoo 聚合",
-      "title": "Prediction: A $5,000 Investment in Nvidia Stock Today Will Be Worth This Much by 2030, According to a Wall Street Analyst",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTVpkbURSLTh1dTlLMVVRc3RtN0VDUnBsZXpFUW40Um1WMWkxQUNRUFNxTTVBWXVwM3pIZG94NEQ5M3NnRkV5ZHVKaUUwblNuR2NabHJvZnNfczhRc2JNeGMxWTJYNUEtU2FJclNmZ1JHdzZsWU4tLWV0amR4OEdiLXJldlNZemlIckNTRTB6dWlIRVJOUC1RQXFWcFRTMUZV?oc=5",
-      "displayTime": "12/08 09:20",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-44ced0",
-      "channel": "CNBC 科技",
-      "title": "Binance moves $15 billion in bitcoin, early miner shifts $714 million as quantum fears grow",
-      "summary": "Binance moved $15 billion in bitcoin to fresh wallets to quantum-computing concerns put older bitcoin addresses ...",
-      "link": "https://www.cnbc.com/2026/12/08/binance-bitcoin-quantum-fears.html",
-      "displayTime": "12/08 10:14",
-      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-f3d72e",
-      "source": "WSJ",
-      "title": "U.S. Treasury Yields Little Changed as Market Ponders Fed’s Rate Path Beyond Expected Hike",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNX3lZOE1YMW9MeFZPOVp3QTU2YnE4R1JoUHBGRzU2ZnpQSEMzY084Qkw0NWNCak4tVV9ZVUg0RFYyZGQxV1NhV1dMbThFeDc4RkRIcGhpaE1fY1Y1amlTWVVjQ1NYMXQzZld5Mk5QQW9UUzhSUXJnUEFYdDRjOFFUNjZSTUg3UjhKNkhtRzVEZ3ZtVFJhZEt3dGQwOG5HdlNFN280LVhJd2hHNHJHU1VDMHJKOWJnaEpMMlF0MWhOT19ZMHRTY0lXTUdDR3RJQ0FvMWNGdGdxSlU?oc=5",
-      "displayTime": "12/08 15:10"
+      "id": "wire-4ddb78",
+      "source": "WIRE",
+      "title": "Nvidia lawyer talks private deal - Northwest Arkansas Democrat-Gazette",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQRFJCUnBMSkMybXBZazFqT3M4ci14bG9sa2JVSFBxQlJDcjczWTJDdWhUdGxKRE9KTVVkR2hnOGdIYXJwVHZ1RVlIRDZiZHNTTWZ4YWJKazZXRVJmb21WM2Z5ZXljUDUweWNtNkY5ZG1NaVFRS3htWDZOTXZvc3phOHRfZUZGdF9xbUJPcllR?oc=5",
+      "displayTime": "12/08 16:31"
     },
     {
-      "id": "wire-8457f1",
-      "source": "Moomoo",
-      "title": "As the Federal Reserve's decision coincides with NVIDIA's rush to file its 10-Q, is the market bracing for a \"Super Wednesday\"?",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVUU4cVRBOXBHNG9ETm9OQWtNV3RydjhLRXN3ckMtS0NNUkVhbFlhYVp3ck5zblBCajJlWkhpYVhyc3VzQmtiVHFsN3l0b2o1cVRHQjl1QXFzR3h0Ny1SMGtfbGZOYlpfTFM2QlF0VHY1Nmk4Z1JvU1ZTVnRSRHE3T1Z6UHRoY3lwSlFmYmtWU19LaWY1SVRYYllOSmhLcUxlMXpv?oc=5",
-      "displayTime": "12/08 15:01"
+      "id": "wire-b152bb",
+      "source": "WIRE",
+      "title": "US market slips under weight of Nvidia, Tesla losses - Northwest Arkansas Democrat-Gazette",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNT1FpN21zajc3bzhPa25oTmpYTEpWZFA3aHBpNjNYYWlRTnlEbWxfRDBwVjh2Y3ZYcUJ0eEI0Z0tZM1ZxaWE4dDlrLWNoSEo5NVQ4M0JnNnJtTndLRDM4dl85SmJJXzExWUhUX2dlZ2U5YzJ6LTh6V252dnVSVFVlaURGczd0TXgxWi13aXB3SkpKQQ?oc=5",
+      "displayTime": "12/08 16:14"
     },
     {
-      "id": "wire-4534c8",
-      "source": "Reuters",
-      "title": "Nvidia lawyer says Megaspeed raised no 'red flags' during customer review",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOWdaZS1hdlZUWUNLdG1lTnpJbXUxV1FXWXJ6YTNLQUNYWHoyY2lEa1JpalFzSGQyLUVTY0s0WnA1ZHhMTXQ0U3hKQUtJZ2N3WGYzUTZKVF9jT2FKV21jREpzRHZvN0x4STFxc2k4OHR2bXF5czZ5RE1QbUtoaXA0NTk3LU5FTV9IR09YeG9vM1JldTVfbTZqSlAzRm9qV1FJMERJZDVhT3laeC1uaXdqdDNiM2d2bUVPbDVZ?oc=5",
-      "displayTime": "12/08 14:51"
-    },
-    {
-      "id": "wire-84b43b",
+      "id": "wire-e59b5f",
       "source": "Bloomberg.com",
-      "title": "Watch Nvidia Lawyer's Testimony Raises More Questions",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQdHd4SHFzWkJrWEhtX2hLY1BqS3JsRnFMRndTRldZZmVYQ2k1eWEwWVJtaDBTVFBnVmFTTkQxdmFNQzJEc2pvWEZMV002M3lTUjZQNmxRVDFhQ3ZHU1UxZmE4LXQ3WUxTVG5VODluSlp1REtJTEhMUVU3bTlZYUN4cmJQdHFLdw?oc=5",
-      "displayTime": "12/08 14:34"
+      "title": "Watch AI Trade Steadies After Nvidia Turmoil",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNVTAyalNkOV9HclVybFlTN2dnSWNMczdnQTFTTFd3OC1WSlo5MmFSbFN3bExVLVZWMXU2ai0yOURTd3RXYzhMemJtQTY2QTJHbjJCb003SWE0Y3ZYbjVMc2t5VEt1VHBNd3VoamhjNGpHdU52WUhpbnZUT1k1c0xpNTFyOUR3MnYw?oc=5",
+      "displayTime": "12/08 15:58"
     },
     {
-      "id": "wire-f56312",
-      "source": "Forbes",
-      "title": "Nvidia Pledged Extra $20 Million To White House Ballroom Weeks Before China Chip Sales Approval",
-      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOWU9TZ1pmUmtqSEh5bmtQQ2g0UE5rY293MW5VcFhKODhOQTVrSkFFNDZMWmJTcWxSZ0pudlRaQWVJSm9UbzJzOHotYlI4VFVNci1IckRnbXhVSm1maU9JUFZsakl1Qllja1YwWGU4cHBSemR4WGIzMmttbHphZzc0LXN0T2lXZjFXdGtLWVRoa3RzaFp1MFBHQ05xWG5wbjdKUjNremNZa2MtZXFuODRndV9XVm9JNVo5ZmVOLVlDUzI2Z192Y0d6d2k2Xy1GZC1TWlE4djlPSzhPbWZMZE5sU0RnVVVZWWJMb2xOUzdR?oc=5",
-      "displayTime": "12/08 14:30"
+      "id": "wire-5be78e",
+      "source": "CNBC",
+      "title": "Nvidia investor sues board for damage caused by rehiring Huang",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPQVNPaXF5b3pFVlU5dFQzR2JSTDV6dXZ6S0tMZm8xSUU1NEFHb25tQWU1ZklGUkFLTXNpeDFsVmFIcG4yRU9PT0F4ZkJ1M19hM3p3UXlTaER2TzJJSzFsZFFpVjBhTWdVNWluT3ZDcExoblQ4T01vNFFhQ1B6YmtqRzYzYW3SAYoBQVVfeXFMUEk4RlNNQm1ITU1YSlE4cURVbHFHVXdOQkt2cThrMXMzOFVmRlc1MVp2OXYxRWlqbll4LWpkeTRJRHNWUVdpRC1tR1lyenNDODlRRW1xR1NGRnR4MUI4UGdBa3Uwbm00dTRQd3B2MzVXWERLZlo3bjlWTHVKd1JUdWplVUlEZ3d0MlZB?oc=5",
+      "displayTime": "12/08 15:32"
     },
     {
-      "id": "wire-57c450",
-      "source": "Bloomberg.com",
-      "title": "Australian Bond Yields Signal Growing Bets on 2027 RBA Rate Cuts",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVWFGU2hGNTNWOXpnNmgwRFF2TnpBeXE1TDFIRHFBT3d5Ti1seE0taDFUVmRWQURONjlycU45Z0lVVUlFRnFXYklaZlNyR0RWWHVWcFFhbGhNY1FmN0ZzMS1XSlZmRXR1ZER0T0NTRGRaUGk1dGExamh6OTBtTnlCNTFzRDNKQUQtRkdLcmdKX3FBWnZweEo1SGFucjEwUnVuR090X3EwZkhrV241NHJFUg?oc=5",
-      "displayTime": "12/08 14:05"
+      "id": "wire-d9de77",
+      "source": "CNBC",
+      "title": "Treasury yields little changed ahead of Fed’s December meeting",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNSlB6UDRYRHZMQS0ySGhNZGFBXzlhcHlIbTR3ZUJTRkw4T1FTOEJyWEo0Z0tac2RhTW42c0drbjJuaHJyMHFFdEQtdU5KQnk3U1U1ZmVISVEwQ0pjZGZSb0xDSlh5eTk5ZV8zeGJuc1FXNU9rbVZqMU9PNFloYkNUQUhoM3NGZ9IBiwFBVV95cUxPaHpiTlhnUlVna1poU2lzeERRcGJ0OTZZeTYzQXgybFd4bWJNWFNrM2FLTk94ZFdRS1gycmxSMlJULWFzTEZQcFlkaGM4Nm8xRGRxWk83b1luWUk4ZzhmU1VaRHp4MElCYnRoSFJJaThVV0hnNXlfQndobW9EYVVFM2h1UnhsNDZudkRJ?oc=5",
+      "displayTime": "12/08 15:17"
+    },
+    {
+      "id": "wire-8994d3",
+      "source": "kpmg.com",
+      "title": "Corporate Controller & CAO Hot Topics: Strategic themes in SEC reporting and AI-enabled finance",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPRHp2cDZrN2Z0bHk4RFQ2X2I3Mzg1dFFzbUVGeEVHcUhOZXJ5c1V3RU12VGZIaXVWSEM3ZG1Kdm1qQm84YzVHZUZZRHl1THZJV0Z2SlEzZ0xsSmY2SDJzQmpmUGNHa3h2djJZcjZVMHQzMUVfbFdiMDN4blIzZnczU2NwU3QyNXFiakpEMmZJQV9rWlkzb3lRaFE5Y01JWmM3N1BzZHJaYnpvWnJyZC1rdTVyVXBBdzczblc4ZDR0bzU2RlAwczFuOVQtTWMzNHF6aDIyeg?oc=5",
+      "displayTime": "12/08 15:16"
     }
   ]
 }
