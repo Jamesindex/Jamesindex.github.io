@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 11:00 北京时间",
+  "updatedAt": "2026-12-08 11:59 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -86,15 +86,6 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-c5e632",
-      "channel": "Yahoo 聚合",
-      "title": "Bad News for Nvidia: Neoclouds Are Now Expected to Spend $515 Billion Less Through 2030",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQWmI4bTdzZWdxZ24wUXVaVUg4WXNySmU0NHhzR3dvZURieE01YTN0Z1JGNDE1MU1mUkdpbExpanBzMy05VEM3YlFheWdnY25scWJpVjlFZGFXUEZkcjY5SDVaMmhsN0ZCVHZvRGV5WUxSYXo0WkhMZG55WG5YMVgyR1YzNjhZX2JSREc3MXJ2R0VJMVdTMUdWTDlR?oc=5",
-      "displayTime": "12/08 07:35",
-      "tagClass": "text-emerald-300"
-    },
-    {
       "id": "news-a0d0d3",
       "channel": "Yahoo 聚合",
       "title": "Nvidia Stock Has Lost About 45% Since Its October Record. Here's Why I'm Staying on the Sidelines.",
@@ -111,50 +102,59 @@
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQekwzZGgzNEJSQkZNS21CNkdiZG5hS1BXWHVuWG1UWUIwWlgxeXpzdUVrb2dFTXVYTEZWRkhLaUszTlV4eUQtQjRYV0hHN1V5a1BXbnVIX2Nub2pJRTFiTC02NG00aGY1eXNLQ1ZUMVM3WGxTbk1FaFFaTXhac0kxYTc2Q1lFejEtV1BrSVNpM0JMNUcxaVNoVGQtekdHdw?oc=5",
       "displayTime": "12/08 08:33",
       "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-c5e632",
+      "channel": "Yahoo 聚合",
+      "title": "Bad News for Nvidia: Neoclouds Are Now Expected to Spend $515 Billion Less Through 2030",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQWmI4bTdzZWdxZ24wUXVaVUg4WXNySmU0NHhzR3dvZURieE01YTN0Z1JGNDE1MU1mUkdpbExpanBzMy05VEM3YlFheWdnY25scWJpVjlFZGFXUEZkcjY5SDVaMmhsN0ZCVHZvRGV5WUxSYXo0WkhMZG55WG5YMVgyR1YzNjhZX2JSREc3MXJ2R0VJMVdTMUdWTDlR?oc=5",
+      "displayTime": "12/08 07:35",
+      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-6ae5ae",
-      "source": "CASRAI",
-      "title": "Nvidia's secret China clause on Mellanox tech",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPOG03MmVYYjBLaVp3NmxqUDNxTlpSTlFma3JxX0ZCOXN3dmUtQ1ctZEtEX0lYdDd3eTVwY3oyYmJzemgzNGVENURkWGVqX0w2QUExZnBxN0htenA3MnlVVUkydkJDYk0xb2oydlYzcE83UV9vZFRENHNDNUhPMTJhYmhCNXNQRGI4QWJOTGVHd3U5aGxxbGRmTw?oc=5",
-      "displayTime": "12/08 10:58"
+      "id": "wire-404d8d",
+      "source": "New Castle News",
+      "title": "Nvidia CEO Jensen Huang faces bipartisan scrutiny at Senate hearing, in photos",
+      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQZ0RnWHl0TW1hbW41ZmRGZUtuZlA3a3FxLU5aVVdoYlBYOEM0RFNZUkxhYUxTRmc1Yk1hRHFJd2hfOU1DeElVUWZqSENCa2FsQU5BNS13NjJSNHFrYkpQLUJ0TW8tRlAxS01nX3ZxN1QzbHRFM1RuY0ZNVDJGeHZUODNzLUdVaXJYMEFNM09WaEw4YjUta2NpdGlFWTREa1AzNXBlZUd6dHRieGNWbkw0YnhHREZwbkNTcmt6eG12dW5pcEtTblFTLVJJV3ZnY3RPUUpUS0hNOTVwdHBmSGhwOEZhNDE4RnhDU0w5UG14WkEzYXI1cGlTdVF4YlhGbGc?oc=5",
+      "displayTime": "12/08 11:55"
     },
     {
-      "id": "wire-66eb2b",
-      "source": "WIRE",
-      "title": "The Ring Child Star David Dorfman Played Surprising Role in Nvidia CEO Investigation - E! News",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRnMzSVhwbjJHMmRMUGtKVzRfZmdBa2lSRTY3aVZWYjZlcUw1RmQyYV96MDdFaDJRQ1N2UEhrZHk1V0NlRGFUQXhGc3B5WXlHLUJYckp2Q1Z1V3AwbDNxaWFVODI4U0xWbkRjOTZwaV9mUk5qQ2dyd0hEWmFqN3ZLdWhPY1ExTTIyNWtkSk83andzcE9nNFhEQzZPbW9wOHc4ZTVleFRUa2x2Y0dtU0h3?oc=5",
-      "displayTime": "12/08 10:55"
+      "id": "wire-d4e7cb",
+      "source": "Seeking Alpha",
+      "title": "Nvidia board weighs further delay to quarterly filing, Semafor reports (NVDA:NASDAQ)",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOV1ZnbTBFOHkwZ2pBMElubERhZU9qWWVoZFNRcmNWUXZzSk1rZl83Y0l6TktHeDN3QVpnUXE5MlVQQjB0X0JSM2FrLUh5M0NZUlZ2U0FRMHFJa3Zkc0FydFFsZHRBbjBYVno4UmFla0NXTHVyS25MNDBnTXdHVDFUWU80b1hDLTdsUGdnOUREVzBJZjB1SUFCRHBmcnRCLXVCNXBSWnNNbHhUaEU?oc=5",
+      "displayTime": "12/08 11:47"
     },
     {
-      "id": "wire-c1fbb8",
+      "id": "wire-a79671",
       "source": "The Washington Post",
-      "title": "Nvidia’s top lawyer appeared to contradict Jensen Huang in congressional interview",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObEZYb2ZobzUwRDUtb2pwSGhuOGNocXNJUWVkZVBSZF9tNFhWajZaUzNfUXJsbUJ2amgzWlFBaXRQd1ZXcEpORVpvQkpYZ2FWbEJZWnE1d1hMeDBBRi1wbEwzNHJkcEpZNXZRaVF2Z0FBYWZsb3JGeHBEYnZvcUZsZm55M21pTDY5cjBGM3RkR3VBNnNVRzl6VDVEdUNUYTlIbWNhbE5wcUQ0LTUzcWs0QnBlMG9fWEQtMFFZUG5UWi0xX1E0ZlFaOQ?oc=5",
-      "displayTime": "12/08 10:55"
+      "title": "Vance urges greater focus on export controls after Nvidia grilling",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY2gwV0RMWmdCb29lbUxnOUctYjFMYmhPeFU2V0FVUmYxZlJZV3VuazZ4UDdBSVlTc1pYOUxRdkVjZWs0V1RnbTBHNktwY0pjM1BodndOSFl1Z2h5eFoxby1PbS1aTWQwSmJEbEFfeGxjZGFlQ3VYNFk2dTZVQVB0NXF4R0lhcWNwTXdSMzNYQkZ1U1BqVGFGMjRCNnNZTDM0bm1scTFPMGZwVUIyTk5ialNTVQ?oc=5",
+      "displayTime": "12/08 11:32"
     },
     {
-      "id": "wire-d9e4a0",
-      "source": "The National",
-      "title": "Nvidia's chief lawyer 'didn't know what Jensen Huang was thinking', transcript reveals",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUm9oYTlBejFTcEEtNU9MNTZvaEFOU3lJcWVYVlRiWjFTUGk0a05CcEU4YUlBdElsQmROSlFTaEhtNUVCRDhKTGxfN0tnSHlpVGpDR0Nub0UyXzBmQW9vdVR4MDNXR0w0WEFQWDV3NTV6M2dNMjgyd2RBSnNHUjdfa2xyLUoxelRxX202NVQzc3lzVmxfMU14YnBhaw?oc=5",
-      "displayTime": "12/08 10:41"
+      "id": "wire-296175",
+      "source": "Benzinga",
+      "title": "Nvidia Lawyer Saw ‘No Red Flags’ On Megaspeed, Where Alleged Chinese Intelligence-Linked Alice Huang Work",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNR21wSzFPNDFpNGFveDRObmtsalNQNHhfMkxWM3RtX0RjUUJqNHFTbkx2NUJsRzE3d1RoZzlweDZnZGI5SU5yUlcwMWJXY0JIVVJkbEcxaFVGN2V4VElJWnBwenlQY29jSGFKVTljRG9GSGVCQ2dOWk1VTmlvaVNyY3Nhd25MempIdmJFNw?oc=5",
+      "displayTime": "12/08 11:29"
     },
     {
-      "id": "wire-91c5ef",
+      "id": "wire-b9ab06",
+      "source": "The Washington Post",
+      "title": "AI & Tech Brief: Nvidia has more pain ahead",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQd0lwVDdyc3pRWHNiNWw3c0RSZGhNY0pzYlhEamRyWmVmOTVBbHRBalRQMU5jVzZsZEtfU3V0RC1NX09oQTlBLWlZUGZEZjZGdmVNS0FYTkxlOGFZTkdqeE9JY1dWVGU5cmgtM2tUQ0pXN1V0UFZ4aTFfVFdTQ25MN2JraEx4ZHNWVFFEMFR1dU5seEVoNzhWWHJlS3F4VlM5MGlZeDlPbUpmN0FIVGNlWVZJTQ?oc=5",
+      "displayTime": "12/08 11:23"
+    },
+    {
+      "id": "wire-4534c8",
       "source": "Reuters",
-      "title": "Nvidia races to meet earnings report deadline as directors mull further delay, Semafor reports",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSnROTkEtVk1WMjQtRTZqQ2tWcDhrbmlBbHlBaVppd3hCWEx1dzVxZnN2R1BWMGlYXzAwODdQSzF0dXh4NnZTSTRjZ1FicktOUTJzLU9faUdwb0V6WFl2a3dUbWJtS1c5N3B0eWkxZU1mS2J2MkZ6a0xYWXU0akN3X05OWDBHS19CWVM4UWswcEdRUHJXQzFaUmNPNGhZZE5ITnJoR1VjZDFCX05aMmFET252VzZXNDVkUk5LeFdDc2h1UQ?oc=5",
-      "displayTime": "12/08 10:37"
-    },
-    {
-      "id": "wire-11a6fb",
-      "source": "Bloomberg.com",
-      "title": "Asian Stocks to Drop as Nvidia Woes Roil AI Trade: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeW5uWnRZUzBwRzc4Ni1sYkZkdUVZS0lUX0hrTlp2eXJCWU5GMUJKQ3hVOHpUUlYzM3ZyZV81UTZMOUYxdWE4X2xiQkhyWnl1NmRSQW9zQzhDVzdFNjdCLWh1Q2VtSHQwTEhRa2pBREV0ajRzdmx2c1ZaNDFfVllTa3drdndvN0dpVnZ3ajRfZWxDOUF0U1o4NTNGQmhIRGlzVHEyU0xCaU5jbk56azFuclN5SQ?oc=5",
-      "displayTime": "12/08 10:37"
+      "title": "Nvidia lawyer says Megaspeed raised no 'red flags' during customer review",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOWdaZS1hdlZUWUNLdG1lTnpJbXUxV1FXWXJ6YTNLQUNYWHoyY2lEa1JpalFzSGQyLUVTY0s0WnA1ZHhMTXQ0U3hKQUtJZ2N3WGYzUTZKVF9jT2FKV21jREpzRHZvN0x4STFxc2k4OHR2bXF5czZ5RE1QbUtoaXA0NTk3LU5FTV9IR09YeG9vM1JldTVfbTZqSlAzRm9qV1FJMERJZDVhT3laeC1uaXdqdDNiM2d2bUVPbDVZ?oc=5",
+      "displayTime": "12/08 11:17"
     }
   ]
 }
