@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 21:58 北京时间",
+  "updatedAt": "2026-12-08 22:56 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -59,12 +59,39 @@
   ],
   "news": [
     {
+      "id": "news-a4bc54",
+      "channel": "CNBC 科技",
+      "title": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+      "summary": "Governments will inevitably step in and protect people from unsafe artificial intelligence, Smith argued.",
+      "link": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html",
+      "displayTime": "12/08 22:40",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-daa71e",
+      "channel": "CNBC 市场",
+      "title": "Fed survey: After a December hike, inflation worries point to another one by spring",
+      "summary": "Most of the survey respondents are convinced that the inflation problem facing Kevin Warsh and his Fed colleague...",
+      "link": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
+      "displayTime": "12/08 22:32",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-db0b07",
       "channel": "CNBC 市场",
       "title": "Peterson: Why this could be the last boring Fed meeting",
       "summary": "The new chairman wants to reshape how the Fed debates and communicates. He faces a wall of resistance.",
       "link": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
       "displayTime": "12/08 21:44",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-160683",
+      "channel": "CNBC 科技",
+      "title": "Amazon signs content creator Kai Cenat to multiyear deal spanning Twitch and Prime Video",
+      "summary": "Amazon signs Kai Cenat to a multiyear creator deal spanning Twitch, Prime Video, original shows, livestreams and...",
+      "link": "https://www.cnbc.com/2026/12/08/amazon-kai-cenat-creator-deal.html",
+      "displayTime": "12/08 22:00",
       "tagClass": "text-sky-300"
     },
     {
@@ -77,24 +104,6 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-b01206",
-      "channel": "Yahoo 聚合",
-      "title": "One of Micron's biggest bulls just slashed his price target by 33%. Wall Street is losing faith in the AI chip star",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNbFlzcW1UbG91cE9NNUstR3dwcjdseVBtNHlFbHFrWHpxVkYzcXRCRWRzSWVnX2IzQm9WNndyQXNUOG9vZl91bDlWQUVNN3VBcS1Qc09RMUQtS3I5SXJzcndCNVhBcmU5cm14UzlYcDlvMkxMTHJ5Mng0UW9ibHZTNlFpYUFjTFVQN01wRFFOdmNmUFhCVzVvMHd3Qjg5UHQyQXpNQlJZREpwVzFOSkcyOEpFY21JNkNZM091aVhBZEFZWTdseUI0endtMEtUVDJWdzFEdVoxZjhPWnQ0Q0tpTGM5bDhLTUVjRGxza2tDMy1jX1hpTUlXUjN6LVZpQnRjaGlFUzhnTQ?oc=5",
-      "displayTime": "12/08 19:03",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-a4bc54",
-      "channel": "CNBC 科技",
-      "title": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
-      "summary": "Governments will inevitably step in and protect people from unsafe artificial intelligence, Smith argued.",
-      "link": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html",
-      "displayTime": "12/08 20:00",
-      "tagClass": "text-sky-300"
-    },
-    {
       "id": "news-84bddc",
       "channel": "CNBC 科技",
       "title": "Nvidia is bouncing, but analyst says shares are stuck in 'the penalty box'",
@@ -102,24 +111,43 @@
       "link": "https://www.cnbc.com/2026/12/08/nvidia-is-bouncing-but-analyst-says-shares-are-stuck-in-the-penalty-box.html",
       "displayTime": "12/08 19:52",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-daa71e",
-      "channel": "CNBC 市场",
-      "title": "Fed survey: After a December hike, inflation worries point to another one by spring",
-      "summary": "Most of the survey respondents are convinced that the inflation problem facing Kevin Warsh and his Fed colleague...",
-      "link": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
-      "displayTime": "12/08 20:35",
-      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-c8ffde",
-      "source": "Alabama Daily News",
-      "title": "Nvidia agreed to ‘non public’ conditions with China to get key technology, testimony shows",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPRGpqdVB2MUJOT1pKbzFHRHRfSXFBandRaWJvbHlWSHZTT3BhVXF0eFRxS3lmSDBsbmU3Z0FDZGxYNUZzZy0tRW95NEFLc1doQ2xFNXRJZVBSM1JpTlBReWdfWHVzQ3pVV014aUEwWlNJdUlDelJlaTFhelJ1WkkydXdtUzdaNjAzY3dRR3FyMFZ5S3BlMWQxc1ZYMlFoTU9XSW53YzRGSHQxSk80TUpMSDdB?oc=5",
-      "displayTime": "12/08 21:44"
+      "id": "wire-f4c671",
+      "source": "The New York Times",
+      "title": "Executives at Nvidia Customer Were in Contact With China’s Spy Agency",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORml6UEo0S1BTUlRpQ19KYkFzN2JiLThVX2tfWkdrajlrSmlxTi11cFMxQzhwV2JiVXU3Vm9WaFVOWEdiMXozS1FsN1BMVGVnc0lyRXFlUXZXa0N1VWRhSmh0SWVxeHBtYTdvb0lNMnpYN2FfMmNrSHNQT29oT2V5bDhxcTYyQ3FRd3pHQg?oc=5",
+      "displayTime": "12/08 22:48"
+    },
+    {
+      "id": "wire-6eeb25",
+      "source": "Yahoo Finance",
+      "title": "Nvidia stock poised to snap 4-day losing streak as Trump defends company, chip sector stabalizes",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZW1BZWFpbjl3SXFSMU9LcDRRbU5GbUdtc1I4X2MxZU5XNlBuZ25vOE1PUFJ6b0tZQW0tX2RNaGpONW9TLUh1bFQxV3JmX2JXaGQ1NWlHd2N6QzdoR0x2c1JxOTlpSGpyWEstbzY5M05GdXp3UzB1TG9wUU5UX2w1OFpuUkFkTDhJWWZ6NVR6dTgxbHJJQTQxelFiVUZqZU1MVlRWOTgydGZkWlRHOG1wTTBsaVQ5a0JyY0hJbzFQY19NaERaWFlwaWYycjJVLUFObktJbmcyRFlXaXJkUFFGMw?oc=5",
+      "displayTime": "12/08 22:46"
+    },
+    {
+      "id": "wire-d9c5dc",
+      "source": "Bloomberg.com",
+      "title": "US Stock Futures Rise as Nvidia Gains After Four-Day Rout",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVTkzNGdHTEhpeXlZQVhRZlp5TGtNRjZpZWFDcW1kaHcwZlROTVBSUjBqb0xYRGZwaUN2ZHpzVXF0NUtRYkRsaUt2RGxDTVZoSFFJVXFIUnVwZU5rM09jUkJSWUV4WUNJZzhBMU1PZ1hhdXdWV1FpbXhLOXltR2MzT2NRd09QT1BfWjNjVDVuWVRDSmFfQ21oeWhSbnkwVnR1bGlaSHFhZGVPcFJs?oc=5",
+      "displayTime": "12/08 22:41"
+    },
+    {
+      "id": "wire-e6f5cc",
+      "source": "Nasdaq",
+      "title": "Jensen Huang's Return Sent Nvidia Soaring. Here Are 3 Artificial Intelligence (AI) Stocks That Didn't Bounce and Could Be Next.",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQZ3cySVNCQVJWaF9ZdXF3S3h5Zm9ibGNES1plYXhmZjNwbjVfUjQzVGtnSDVDS3pHTTNYNTNIUm0zZ0NQcUlpMG5sMURid0QwZ05CSUpBVHZXSktXM1dMUE1KSnJhSjVBSkNZak5WY2JvSWRhVXJmS0Y1bVRFTmZkZlJ3bk52cE15Mmp3N25CQ280VG9vYWtxWnJNT05iUWFialpoSURUcmpZNy1nMkZ2bURTYmtaMzFl?oc=5",
+      "displayTime": "12/08 22:02"
+    },
+    {
+      "id": "wire-0c3e29",
+      "source": "WIRE",
+      "title": "SEC Shuttered Inquiry of Trump’s World Liberty Financial - POGO | Project On Government Oversight",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUjg2aVdQcEdQSTFSNjBYVDFLd0tDR29SQmUyLXl4NGs4LUJKVW9VeTdPVmNLSWtZaUZldjdrNHhDVU1pbDJLNVRibHFUV2FDVjVkYkJrT3FhMkppWEtBZDlHTVdnTGVqQXBXVnVFQjZ4SlNzNFp6U0J4bVNuRXF2LVdoaG55dHNyYk9nV25VYnJFV2M?oc=5",
+      "displayTime": "12/08 22:00"
     },
     {
       "id": "wire-68de8f",
@@ -127,34 +155,6 @@
       "title": "SEC charges 26 people and 8 entities in cross-border anti-fraud effort",
       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOFk5SGFScWE2WGVNZWJnVVJYQXJvV0F3WnNTaW5UbWVtdWJuSFFJUHpaU0QxR05GZkJFcldsRmQzZlFFX1R4d2VFWUZIRVV0THVoMC1GUmVBc3Q3RW0xcFZyZkJlenlCQzM4N2FRYU9DQnpsYXozbjNxSGtnTGpMY0xsNS03VXpVcWVHcmhFaVFfazBUWkxubThDMktyMjV0Z09NVm9IQ2xYZTJVUlcxRnp5MS1MaE0?oc=5",
       "displayTime": "12/08 21:42"
-    },
-    {
-      "id": "wire-274dfc",
-      "source": "Yahoo Finance",
-      "title": "Nvidia stock poised to snap 4-day losing streak as Trump defends company, chip sector rises",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZW1BZWFpbjl3SXFSMU9LcDRRbU5GbUdtc1I4X2MxZU5XNlBuZ25vOE1PUFJ6b0tZQW0tX2RNaGpONW9TLUh1bFQxV3JmX2JXaGQ1NWlHd2N6QzdoR0x2c1JxOTlpSGpyWEstbzY5M05GdXp3UzB1TG9wUU5UX2w1OFpuUkFkTDhJWWZ6NVR6dTgxbHJJQTQxelFiVUZqZU1MVlRWOTgydGZkWlRHOG1wTTBsaVQ5a0JyY0hJbzFQY19NaERaWFlwaWYycjJVLUFObktJbmcyRFlXaXJkUFFGMw?oc=5",
-      "displayTime": "12/08 21:38"
-    },
-    {
-      "id": "wire-da9eef",
-      "source": "Forbes",
-      "title": "Nvidia Board Asked Top Lawyer If He Would Resign Over Jensen Huang’s Reinstatement",
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSnRIVWFDMjQzU2JTS2lxd2N2d05oV1EwVkx4RURYemZfWTJxbU5XcUVHbWsxWkNTZ2RHamliQ3N0c3p2MWFPRUk5Nnplc1JhMndjOVZaSUtvU0tmYlJUUEQtZndzanVpWWNQbks1VHpTdXRTX19lRHhTbGdoNGpRX2wzRENNVEU1MmVnT0Jqdk5OOVZjOExfbXhxN1p4R243SjNDRzRYakMtLXZBZUItdzRKSG9SWVYzaWNueE1DaDAtX3FVWUFiQ1dsMDY2WlRJ?oc=5",
-      "displayTime": "12/08 21:29"
-    },
-    {
-      "id": "wire-913cfd",
-      "source": "MarketWatch",
-      "title": "Nvidia’s stock is ‘a political target,’ claims analyst — and it’s given back nearly all the gains since Huang’s return",
-      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNOGRqYnYxVHpQU25URlRvYWE3czNVdWhyeHFlSkt6VE0tRFBVMjdORFdvUVNOLXhocmxzSlhXeVgyb3gyR0hHN2pfcnNXOG52NDBnQjJLZkw2d1MxME53bXRTSEIybHZ0cEhaazdKR0pfemJZa0Fuajg2V3N1akhodGdtQW1fZXZ6R1JIbnpJYWJJNmhZVTgxX1JEYlA1Y1lhX0U2M1JiSzNlcnNSeHVmSHBveUpudDVyS2Z4VElfTU44eEZUUVhTS19UTXVlUl9KSzdWRTNfVDhpRExCR1l4U1p5cHFvM05D?oc=5",
-      "displayTime": "12/08 21:19"
-    },
-    {
-      "id": "wire-68a821",
-      "source": "Semafor",
-      "title": "View / The boardroom legacy of Nvidia’s scandal is founders who can’t be fired",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdHh6M0U1em5kZWppaWdyNnNfM3cyWDFlVFRzVXJrR3lBWElCX1hsNlNpLWU4U1VheWktMnI3RUMwSVlPUnhNV3dXX21fSjFMclRPNy1EUFBaRXFzNjREcFVNT05ZSjVpb1FUeV9FOFZWdGhrM0hVbEhiM2xDQVRlczJ0ZEd2a2c4RDBWM3I5YzlxcHhoaHNjWlpWWm9YbU8yeXV2Vi1MU2hkWXAwekNLRFR3?oc=5",
-      "displayTime": "12/08 21:05"
     }
   ]
 }
