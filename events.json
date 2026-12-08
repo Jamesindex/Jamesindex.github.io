@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 10:22 北京时间",
+  "updatedAt": "2026-12-08 10:50 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -59,6 +59,24 @@
   ],
   "news": [
     {
+      "id": "news-5cf1db",
+      "channel": "CNBC 科技",
+      "title": "Nvidia lawyer says earliest China chip diversion concern he recalls likely involved Supermicro",
+      "summary": "Nvidia blocked several deals involving Supermicro after looking into who would buy the servers, general counsel ...",
+      "link": "https://www.cnbc.com/2026/12/08/nvidia-blocked-several-prospective-supermicro-deals-tim-teter-says.html",
+      "displayTime": "12/08 10:17",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-44ced0",
+      "channel": "CNBC 科技",
+      "title": "Binance moves $15 billion in bitcoin, early miner shifts $714 million as quantum fears grow",
+      "summary": "Binance moved $15 billion in bitcoin to fresh wallets to quantum-computing concerns put older bitcoin addresses ...",
+      "link": "https://www.cnbc.com/2026/12/08/binance-bitcoin-quantum-fears.html",
+      "displayTime": "12/08 10:14",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-d26679",
       "channel": "CNBC 科技",
       "title": "Vance says Jensen Huang hearing shows Congress should strengthen export controls",
@@ -66,6 +84,15 @@
       "link": "https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html",
       "displayTime": "12/08 07:29",
       "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-c5e632",
+      "channel": "Yahoo 聚合",
+      "title": "Bad News for Nvidia: Neoclouds Are Now Expected to Spend $515 Billion Less Through 2030",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQWmI4bTdzZWdxZ24wUXVaVUg4WXNySmU0NHhzR3dvZURieE01YTN0Z1JGNDE1MU1mUkdpbExpanBzMy05VEM3YlFheWdnY25scWJpVjlFZGFXUEZkcjY5SDVaMmhsN0ZCVHZvRGV5WUxSYXo0WkhMZG55WG5YMVgyR1YzNjhZX2JSREc3MXJ2R0VJMVdTMUdWTDlR?oc=5",
+      "displayTime": "12/08 07:35",
+      "tagClass": "text-emerald-300"
     },
     {
       "id": "news-4e3144",
@@ -77,40 +104,14 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-f9ea0a",
-      "channel": "CNBC 科技",
-      "title": "Tesla under pressure to find new growth driver as SpaceX merger talks hit wall",
-      "summary": "With a SpaceX merger off the table at least for now, Tesla investors need other reasons to buy Elon Musk's autom...",
-      "link": "https://www.cnbc.com/2026/12/07/tesla-under-pressure-to-find-growth-with-spacex-merger-talks-on-ice.html",
-      "displayTime": "12/08 07:36",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-6182ac",
+      "id": "news-a0d0d3",
       "channel": "Yahoo 聚合",
-      "title": "Stocks fall with Tesla, Nvidia; US yields and dollar ease ahead of Fed",
+      "title": "Nvidia Stock Has Lost About 45% Since Its October Record. Here's Why I'm Staying on the Sidelines.",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRjJHeFFpTS1kaU1INjUwZnpiTEtnLXJFNW9oZ21mSXQ2cEtoa2RleXVDNm56TDVHc0hsVi1qSkFJRmY4S3N2TkRuQUNrSGx2Yi1pemdvZ19QcGp4Z0dNLWQydzhPMFBoVlNFcTQ5b2NrZDlSZmh1N2RaRjd3Qlo1OUg2NUt0R05iN0x0REF0RV9KaVAyZXc?oc=5",
-      "displayTime": "12/08 06:36",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-3919f0",
-      "channel": "Yahoo 聚合",
-      "title": "Stock Market Today, Dec. 7: Nasdaq Tumbles as Nvidia's CEO Controversy and Anthropic's AI Slowdown Warning Rattle Wall Street",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdVV3eUZMNjRxRHFhVEMtYlFsM0dpR0hsdHdBbzluRUZCWktueVNTcUdwLVRoZUNYS01obHVkVEtQRXl0TTBCcEFUemY2VGNTUnhFSG9WZWZibmRhTVExMmFDanNaZTNlSUlxeEdES21CdHRKeHV6aFFoOEZuQzRMN1dMN1RhWkN2UDRfZVBUNGNBQ28?oc=5",
-      "displayTime": "12/08 06:32",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-87e26b",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia and other AI stocks drag Wall Street lower as Tesla tumbles 10% - Yahoo! Finance Canada",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOVUp2TmFXcUN0VGlGMUh4QktJRWNFeXNzWnFLQW1tdEt1ZXF0OUU3dHlvZ2tiRWItUWxsOFFIQ01kVUZBbVNVeXNnQlA3U2Fpamk1R3Q4Yml5VXdaZzY0NUlmTzdQVHdQMl9wZ1Exc2FZckZaUl9SOVpaODdBN2NGNDRPS2ptY25Wazd6Qw?oc=5",
-      "displayTime": "12/08 05:35",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPR2EtVWdjdkdJUllHN05fTXMwR3RUcVJkNE03YTYtTEZFRkpqbWo2b3oxVGEwazBtRThJcUlVbUU0NDdCWVVtaW1CMnktU0JGOEpwc1A1bHJMX3FUdGFoLXNOLUxLaFF3SGRaRm9UajVzaUJkRVRhQmRETHV5djdrSHBYNG1fbm5sbnd3MDk5U1JhNTdHWGc?oc=5",
+      "displayTime": "12/08 08:38",
       "tagClass": "text-emerald-300"
     }
-  ]
+  ],
+  "wires": []
 }
