@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 17:48 北京时间",
+  "updatedAt": "2026-12-08 18:43 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -59,6 +59,33 @@
   ],
   "news": [
     {
+      "id": "news-656959",
+      "channel": "CNBC 市场",
+      "title": "Peterson: Kevin Warsh wants a more open debate behind the Fed's closed doors",
+      "summary": "The new chairman wants to reshape how the Fed debates and communicates. He faces a wall of resistance.",
+      "link": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
+      "displayTime": "12/08 18:00",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-b995f2",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia board sued by investor for rehiring Huang after affairs",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPVVRGdFlXQno0Z0JtRzQyYkhOcy13Z3dwQUpRMUlsRThlUl9FMDVhWTBVSmZxdF9ZSC1rZXRIa1BUM2hZU3JVeE9NbF9ESWQzN0lvSU03M3FIUzVwSlFIcXY3bVRWbXplemxIOEJDdzNMcXV0SXctRTVtZVliZDRVVkF4bTNyLXNiMDNIZFJzV1g2Y2xSTGQyblNTVFA?oc=5",
+      "displayTime": "12/08 17:44",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-e04b1f",
+      "channel": "Yahoo 聚合",
+      "title": "Jensen Huang's odds of exiting Nvidia again are nearly a coin flip as a key Nvidia filing deadline looms",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNOGd6Y0ViSWlzcnZaekdCTDdIMnM3RGw2ODI5NDduZjZrYWZWOGdWWkp2M2VycDZmTmxmZlVrVWg5QW43V3Nxa05udU9OMms1c2xWX3BzTUNkbEdBSlpFc0VpZWNCM05ZTk53ZjBMS2dBTWFhR1JYYlh4OTZ2ZEs2aXd2RktZaEVKWFRydkNUNDAzQzExcUctTWs5cXBEcEVxeTJXRmk2MzJoNlhoNnBvenlRTjRkbVlUOTljeEota1M3UjNsZFQ2aWg0YllqVVZRNU9FM3F2ZGtIR0tLekxobzBvNU5zcEphbEJTZTE4M0F3dw?oc=5",
+      "displayTime": "12/08 17:42",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-0d1ef3",
       "channel": "Yahoo 聚合",
       "title": "Where Will Nvidia Stock Be in 5 Years?",
@@ -84,77 +111,50 @@
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRlNYQnh4QmcyU1pwcldmMDdLQVB4Yk84VVZocnBGeUVPMGZkTGJZZnZyU0V3dGFZcndhek5NVmJhRlpYMDRMdFR3YklMY0ZjRVBOVG5TMHAyRXRzOGNQZkVBZks1U1JEYmY1NTlOWXdFVjdjMzlTNlk0Rk9PU2tOMEl5QUVyOTdPalBuTk54anU3dw?oc=5",
       "displayTime": "12/08 13:26",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-f7a44c",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia Board Sued Over Jensen Huang’s Return as Investor Says CEO’s ‘Word Is Now in Question’",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSDFhOGNPcVJEcnF6d2tFWGJHMG1LMDBBVWYzSG94dzV4MUxjOU52bnd2aV9rWEVybk1BTTA0aUNQbmlzS1VGU0kzelBpZllOSHlPZm4xWVdsZzZzQmVmTFZWaXZiTDlpNFRZSER1SWhic0p2V2kwQU1WZGp6NTZUNXg3YmJ6aU9iLVlPenRCWkF4WFFmM0dZUlZ3?oc=5",
-      "displayTime": "12/08 12:51",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-44d0e0",
-      "channel": "Yahoo 聚合",
-      "title": "Prediction: Dec. 9 Will Be a Huge Day for Nvidia Investors",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPV1ZwU2trazFJU1lpSnJHcnJGTWZFYThnZXVKNGRjZUtvNGV1MHRJeWZYMTZlbU5RSnlMaVVhVWl5dXowVDdDUnlvT1RHWWpLemxnLWtieTNHQUg0eHlhVzd4dkdJNFMxRGVodEpCN3BuNjVmZlNmelJ4QlNsY1ZyREU4dG8wY2l1MW4yVVBfMTdNdU1S?oc=5",
-      "displayTime": "12/08 12:35",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-1eb5af",
-      "channel": "Yahoo 聚合",
-      "title": "OpenAI CFO Sarah Friar Reportedly Counters Revenue Slowdown Narrative",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOU0lBNmxNQjdEekMwZmVZQTVnQVBaZWd6YzFISXBJRmt2QkhLVC10cy01eUdIeE9FamdVRmczaEZoTmpfUlZNUnJRcm10SUpFd1kzLURvRUFhWnZRSXVsUjVTUGRyeW1UWVZDR3dydTFOZlVNaEpjNlpfTDNfVkQzX0lvbWc5cUdmNlZ2amFWRmhZazdwOTdtRDY2M3h1Zw?oc=5",
-      "displayTime": "12/08 12:09",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-da9eef",
-      "source": "Forbes",
-      "title": "Nvidia Board Asked Top Lawyer If He Would Resign Over Jensen Huang’s Reinstatement",
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSnRIVWFDMjQzU2JTS2lxd2N2d05oV1EwVkx4RURYemZfWTJxbU5XcUVHbWsxWkNTZ2RHamliQ3N0c3p2MWFPRUk5Nnplc1JhMndjOVZaSUtvU0tmYlJUUEQtZndzanVpWWNQbks1VHpTdXRTX19lRHhTbGdoNGpRX2wzRENNVEU1MmVnT0Jqdk5OOVZjOExfbXhxN1p4R243SjNDRzRYakMtLXZBZUItdzRKSG9SWVYzaWNueE1DaDAtX3FVWUFiQ1dsMDY2WlRJ?oc=5",
-      "displayTime": "12/08 17:30"
+      "id": "wire-05a1bd",
+      "source": "WSJ",
+      "title": "Why Jensen Huang’s Affair Is Now an Accounting Nightmare for Nvidia",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdXdpMU1SdkVPS3pBOUNCVkpqajRiWEZrQnlaUDgwaGdXNDRwcDVERjJwN1ZsVTlxQTRYMU84ME9xdnVkNlYzaTZsdEM1bmxqXzZSWVNKenVCT2lJWnBFU1I5VUx6ZWJRcWF2YUl0MWRudnJ3Y0pJcXpNbzg5eUNNV0FtOXdsaDltQUZoc2s5Zk5GVTV1dkZjd3lQRkpHTnZfSmNsdHFPdw?oc=5",
+      "displayTime": "12/08 18:30"
     },
     {
-      "id": "wire-3a6611",
+      "id": "wire-b771df",
+      "source": "Yahoo Finance",
+      "title": "Nvidia Blocked Some Super Micro Deals Over Concerns About Smuggled Chips",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOY21paUVjM005RjRRREJ0YlV6VXZHRzNwMW03Ym1jNjhiRVR0VkVoSEl3OVh3cklmalVVbzNZSFlzaVA5cHktdVhHZjE5eW04c0t3d3YxSF84U2hjVzlVdjZpaE9OVGRyZTdrZWFmdl9mc3N2eW9Ld1BSVlZjcHBFaHNKaHpILWFEWE0yMWFZV0lJcmw5UEtiZm9ZeHI?oc=5",
+      "displayTime": "12/08 18:27"
+    },
+    {
+      "id": "wire-11a6fb",
+      "source": "Bloomberg.com",
+      "title": "Asian Stocks to Drop as Nvidia Woes Roil AI Trade: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeW5uWnRZUzBwRzc4Ni1sYkZkdUVZS0lUX0hrTlp2eXJCWU5GMUJKQ3hVOHpUUlYzM3ZyZV81UTZMOUYxdWE4X2xiQkhyWnl1NmRSQW9zQzhDVzdFNjdCLWh1Q2VtSHQwTEhRa2pBREV0ajRzdmx2c1ZaNDFfVllTa3drdndvN0dpVnZ3ajRfZWxDOUF0U1o4NTNGQmhIRGlzVHEyU0xCaU5jbk56azFuclN5SQ?oc=5",
+      "displayTime": "12/08 18:22"
+    },
+    {
+      "id": "wire-4d147c",
+      "source": "Barron's",
+      "title": "Why Nvidia Stock Is Finding Overnight Trading a New Catalyst",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOODctWWFBbmJVMWdCOExETkktTld1Q2wzeWN1Q3BVbkdMRGxrTDRFckZrck41aUtpc3NvS1djWVRES0hkTHhPZDE3MURLclBSZ2xkSkRyc25GaUFVaVFwWWhNUUIzNUxtejhSQXFmUGN3QUxGdVFNWnRza1RxeU1URXc5RG5fS2h1?oc=5",
+      "displayTime": "12/08 18:04"
+    },
+    {
+      "id": "wire-2f95b0",
       "source": "WIRE",
-      "title": "Nvidia shareholder sues Huang, directors over CEO reinstatement - Anadolu Ajansı",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcG1ueTYxeG56Y3h2eWF0WGV2ZEY4SVpXT25Gb19aNVpkQkFsNFdWX0ZkUXpFaURySDFiNFdEMmVRek9CRXdoSjZwX2ItWDBOQ2ZjYkQ2N005U0UzbDJEU2Jmd1pSSW9oQnh4ZnFOaGtQV0dFN24xc1hna3lWWjZNZ0hUcnNRV3NVQldEaF8wU1lvclZ5QVlIVlEyaEpzbklxdFpLZUh3?oc=5",
-      "displayTime": "12/08 17:11"
+      "title": "Dollar Positioning Into the FOMC - Robin J Brooks | Substack",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE43UXJ6bXREb28yZDBySW5ETG5VNGdCd2lyb3BwQmdFOXBIMlM1N1JzLXB1Z2RhSF83U3lLTWZXUmNwLTlwZG84SThaaEhyTXdYMGlnZGoyWENtUTQtTUlZai11LTZQdU5YUFNiVjRqMGJ5NktNUzlj?oc=5",
+      "displayTime": "12/08 18:01"
     },
     {
-      "id": "wire-4f0fa9",
-      "source": "MarketWatch",
-      "title": "Nvidia is scrambling to beat an SEC filing deadline. History says late filers see their stocks struggle.",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPSi1yeDlRYjhHRkMwSUJvay1sOUdaT0U1dWF6X3hMU1d3ck43UFhweURCeDd0b0dhNEFFTmJxMUJXSlNfQ18xMmFqQ0tOVTlqRnZleFl5ZTJBRnpRZFQxVW1NM1pMX195U1J4ZVB4YlpWRXdpbkdlZEVYRzYwRjdSdFhJTUEzUDRJNWNKN2pDMGl3bmxNSksyellsaWN6c1pCZDhqY09fQXBQMms2OEg0R2xReWxKNXZ0RUNFRUc0VGhobTE0Yld5cUdRR29hNTVVTmtKSExKdGFGYUFDenc?oc=5",
-      "displayTime": "12/08 17:06"
-    },
-    {
-      "id": "wire-3a53d6",
-      "source": "Reuters",
-      "title": "Trump approval holds steady, rating on economy edges higher, Reuters/Ipsos poll finds",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRmJBTkNmUHE3bFZpbDNZdExwWTE5d2ZjVU11UFJoQ2JyVkxMZmN4TjU3TndPUnlUZjQ0U1RjYUZUTXJ2MTUyV0wwWlFGY0trZV85N1lYMG0wNWk4WVdOXzZpUEVGbTRSRDN4dWZvY19XYnNHdkJIM3JMVHp1ajZ6M3IyY3Y5aGFqdU93UElDU0xudnlKb2Q2R2d0YWZuc2tCSk5BTUpUM2p6QmlzQjlZT3NQVmROdTRxQzdqWVNKYm9qQQ?oc=5",
-      "displayTime": "12/08 16:54"
-    },
-    {
-      "id": "wire-9e5133",
-      "source": "The Arkansas Democrat-Gazette",
-      "title": "Nvidia lawyer talks private deal",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNc1J0ZlFxRHZoUm5vQkw2VnVfbnFNSWhQUnpkbEFzWFhiNjJKNV9ZeXZpa25jTDdLT3RlM0M5SnpzTU95a2pWVThGXzd6ZHU3dC1DN21LdU80TUtSMEY5bTBweWZRNmJYR0hFLWF3WlZlS3VTZ1VoN0NlbWVMeHQxV21hZWQxdExj?oc=5",
-      "displayTime": "12/08 16:31"
-    },
-    {
-      "id": "wire-75f135",
-      "source": "Virginia Business",
-      "title": "US lawmakers question Lutnick’s oversight amid Nvidia scandal",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNNXFlNTl4T0dlbVRRdDZsZktsMWRPMDhrWDZ5clB4OTNJbWFnSkRDUkhJOW9sWG1iUkE3eVZuYjQtVjFNVXFHbk9FTXFEX1VIa3JUT2psbTJ6Tl9SWlRNOXFBWVhDWnAzLXh3OFAtaUhHOFF5bmlkRVRKMlBQSFJtZXdmUHd3TjdjSHdCa1FLM0pKLVdyaWc?oc=5",
-      "displayTime": "12/08 16:26"
+      "id": "wire-855d06",
+      "source": "Nasdaq",
+      "title": "Prediction: This Will Be Nvidia's Stock Price by Year-End 2027 (Hint: It Implies a Big Move)",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWVc4Ti1kMXA2dWVocHNsbEVIcUlqMXZoeW5objRRYmE1dnpNVkdxaFBlSzRfbWJFOVEtOEFZdWtTOGVWREF5U0lXTWZuck9QYWFrVzh5N1pEV0tJdlMzNk4zeEJoSFVWejR1ZVFUMUQxQzVxVkswc1RwaGxJYmhJUGY4dE9wdjdrdW5ObGZCNzhmLUVZZ256czEtc1hPamljR2xwS1FIZmg0Tm1BNVE?oc=5",
+      "displayTime": "12/08 17:46"
     }
   ]
 }
