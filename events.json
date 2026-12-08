@@ -1,56 +1,61 @@
-[
-  {
-    "id": "fomc-2026-12",
-    "title": "FOMC 议息与点阵图",
-    "startDate": "2026-12-08",
-    "endDate": "2026-12-09",
-    "displayTime": "12/08–12/09",
-    "tagClass": "text-sky-300",
-    "summary": "看利率决议声明、SEP 点阵图路径与发布会措辞；影响美债长短端、美元及纳指估值。"
-  },
-  {
-    "id": "cpi-2026-11",
-    "title": "美国 11 月 CPI 发布",
-    "startDate": "2026-12-10",
-    "endDate": "2026-12-10",
-    "displayTime": "12/10 08:30 ET",
-    "tagClass": "text-amber-300",
-    "summary": "紧跟 FOMC 次日落地，重点看核心商品与服务通胀粘性；影响降息定价与盘前波动率。"
-  },
-  {
-    "id": "pce-2026-11",
-    "title": "美国 PCE 物价指数",
-    "startDate": "2026-12-23",
-    "endDate": "2026-12-23",
-    "displayTime": "12/23 08:30 ET",
-    "tagClass": "text-emerald-300",
-    "summary": "联储核心通胀锚点与年末流动性窗口交汇，观察实际消费与通胀降温节奏。"
-  },
-  {
-    "id": "fj-2026-12-07-f54488",
-    "title": "[FinancialJuice] S&P500 EURUSD OIL BITCOIN",
-    "startDate": "2026-12-07",
-    "endDate": "2026-12-08",
-    "displayTime": "FJ 快讯",
-    "tagClass": "text-amber-300",
-    "summary": "跟踪盘中突发快讯、利率与科技股定价反馈。"
-  },
-  {
-    "id": "fj-2026-12-07-5b1581",
-    "title": "[FinancialJuice] Enter your email address, and we’ll send you a",
-    "startDate": "2026-12-07",
-    "endDate": "2026-12-08",
-    "displayTime": "FJ 快讯",
-    "tagClass": "text-amber-300",
-    "summary": "跟踪盘中突发快讯、利率与科技股定价反馈。"
-  },
-  {
-    "id": "fj-2026-12-07-fcc534",
-    "title": "[FinancialJuice] S&P 500 Index",
-    "startDate": "2026-12-07",
-    "endDate": "2026-12-08",
-    "displayTime": "FJ 快讯",
-    "tagClass": "text-amber-300",
-    "summary": "跟踪盘中突发快讯、利率与科技股定价反馈。"
-  }
-]
+{
+  "updatedAt": "2026-12-08 00:57 UTC",
+  "baseDate": "2026-12-08",
+  "macros": [
+    {
+      "id": "fomc-2026-12",
+      "title": "FOMC 议息与点阵图",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-09",
+      "displayTime": "12/08–12/09",
+      "tagClass": "text-sky-300",
+      "summary": "看利率决议声明、SEP 点阵图路径与发布会措辞；影响美债长短端、美元及纳指估值。"
+    },
+    {
+      "id": "cpi-2026-11",
+      "title": "美国 11 月 CPI 发布",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-10",
+      "displayTime": "12/10 08:30 ET",
+      "tagClass": "text-amber-300",
+      "summary": "紧跟 FOMC 次日落地，重点看核心商品与服务通胀粘性；影响降息定价与盘前波动率。"
+    },
+    {
+      "id": "pce-2026-11",
+      "title": "美国 PCE 物价指数",
+      "startDate": "2026-12-23",
+      "endDate": "2026-12-23",
+      "displayTime": "12/23 08:30 ET",
+      "tagClass": "text-emerald-300",
+      "summary": "联储核心通胀锚点与年末流动性窗口交汇，观察实际消费与通胀降温节奏。"
+    },
+    {
+      "id": "cpi-2026-12",
+      "title": "美国 12 月 CPI 发布",
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-13",
+      "displayTime": "01/13 08:30 ET",
+      "tagClass": "text-amber-300",
+      "summary": "开年首份通胀成绩单，检验年初定价与长端美债方向。"
+    },
+    {
+      "id": "fomc-2027-01",
+      "title": "FOMC 议息会议",
+      "startDate": "2027-01-26",
+      "endDate": "2027-01-27",
+      "displayTime": "01/26–01/27",
+      "tagClass": "text-sky-300",
+      "summary": "2027 年首场议息窗口，观察政策表态与市场流动性预期。"
+    },
+    {
+      "id": "pce-2026-12",
+      "title": "美国 12 月 PCE 物价",
+      "startDate": "2027-01-29",
+      "endDate": "2027-01-29",
+      "displayTime": "01/29 08:30 ET",
+      "tagClass": "text-emerald-300",
+      "summary": "观察年末消费韧性与核心服务通胀回落斜率，验证一季度降息预期。"
+    }
+  ],
+  "news": []
+}
