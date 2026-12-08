@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 06:25 北京时间",
+  "updatedAt": "2026-12-09 07:26 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -64,7 +64,7 @@
       "title": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
       "summary": "The criminal case in the Southern District of New York is the first known prosecution related to the diversion o...",
       "link": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
-      "displayTime": "12/09 05:54",
+      "displayTime": "12/09 06:38",
       "tagClass": "text-sky-300"
     },
     {
@@ -74,6 +74,15 @@
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVEVkYzdKdE5oVm8xTldsTG04aGFQUGJLY3ZNY2dfaGpsdTloQi1TUzFxeUM0V21WaVNlQ1NQX2RuaEVMZG1DVEh3RHR6V0dUaUtteFJSZ0dNUEpsdHBvd3l6N2h2eWJ4aldSRUFNUllvSG5MLWdMOXdLMFNVSlh4cDI1by1ReTVCVlk2aGpOa1dzZw?oc=5",
       "displayTime": "12/09 05:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-87f986",
+      "channel": "Yahoo 聚合",
+      "title": "Chance of an AI accident 'is growing,' Microsoft president explains",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOX2o5d2VLZDY5aG5oNkpVbFZvRlhQbmNoUEVycmJDOHltS0h1NFFGSzBUTjNHTlZtSnlrUEdPMldoUDZjWlFrcEt1U2hMdDg0VEQxYlpWbE9kdHZOa1pmdlllVjRERTBBM2VpMUhOejY2TkZzWmwwd3BUSnBYcS1uZ2dkQ3B4VjNZWTFKY192dTdxNlZYUVBIelY5eVBHNjFieVhCLWxNRWE0Z05MTVdPWA?oc=5",
+      "displayTime": "12/09 05:45",
       "tagClass": "text-emerald-300"
     },
     {
@@ -102,59 +111,50 @@
       "link": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html",
       "displayTime": "12/09 03:52",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-ae27a7",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia's legal headache may only be beginning: Expert",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOV0NzV3NrS0g1V3o0bm1rQXp3WExQbktucG9qSHlaSDRhT3FkU3hDbGdMRVFiTGdzRWlyR1VqZy1QZEQyMmZtX1JqaHVubG52YjJzSmswUVZpLWJ4dVozUDZkdjk3WGg1WFZqa1VneEtLaFl3NUk1dEwxN2x4TWxObTNYMDA1NWlUWGJvWU16MnVaUkRIY3RmblBjU3NUV0NoaF81aElTbTZnTURu?oc=5",
-      "displayTime": "12/09 03:37",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-6d898e",
-      "source": "Semafor",
-      "title": "US charges Chinese executive with conspiring to divert Nvidia chips",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNM0UxbUlDRDEtcEMwcmpnUW1hVS1NQUVTanpnb2hidC03Skk0cHBKa1J6VDdFdGdRczlsUkhYa05tMG81dGY0Y1lDXy1QZUhiSDJtdU9mcFNBVjYzY012aFY5aWlhNV9sN2NPb09ZbTlyZy13UElsNFZxXzRPbS1zNE1LcG1TVnByYTR4SXhXa2pyX2cxTTZ0VTVyUFFpY1FFcjhQQ2JjeGIzWDlXNUdj?oc=5",
-      "displayTime": "12/09 06:14"
+      "id": "wire-57ba62",
+      "source": "ExecutiveGov",
+      "title": "Treasury Seeks Industry Input on AI Prototype for Foreign Intelligence Network",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQcEZHMUN6TEFmbVBQRE5ITi1PZGZJZW96WVdpNXI4Z2pOVHlIMU05WmdhQ0pRNno5S2d5b18wclEyaFFrZndmWWU3TWwtY1FiaVA2aEtMWVJGUk9FSHZjTmJQNU9OOUdzZWdUeXdBcFRFbFR1RUdEeVVuZ2hvT2NQSHNSWmNTb0VUS3ZlNWZDNE03ckp1UGlV?oc=5",
+      "displayTime": "12/09 07:01"
     },
     {
-      "id": "wire-e0a9d3",
-      "source": "Bloomberg.com",
-      "title": "Watch US Stock Bounce Fades as Nvidia Comes Under Pressure",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOSnRJZk0tbWpyWWt0SktZOUZzYjE4V1loY2d1bG11Tl9ydHNUMDYwQ2tIT3JESERvdXZCX2lyejRKazFMZEpHRlhZeHVmTDloV3BQWldnWUlxako0LTBkNUNjOHB6NXJ6NmctVHdUbXdiVWUtUDZuVk95NC1JTmVhTjN2dXNOQ1NTS1lIYkZJN2hfVVJhWTNabzRrM3ZvNWYzcW1Zb1Y3TUtmdHM?oc=5",
-      "displayTime": "12/09 06:13"
+      "id": "wire-473beb",
+      "source": "The Motley Fool",
+      "title": "1 Metric That Makes Nvidia a Screaming Buy for 2027",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2J0UjNPM0J5eXd1NFEwOXgzTUUxcnQ2NnVRY05yS3VQMmI5S1JWeU5Ic3VTaXRSTm1nUWpPdk5UVDRpVERRWndPblktX1BDS3dxMFZDZ09PbldwN0d5eUJ1cnBkSHJXTDhZYTFxcXl4amxNTWp4dHdmZjJsVkkwMEQxdmx0blRCVjQ1TTEtZTI3TzlYLWlpZnJn?oc=5",
+      "displayTime": "12/09 07:00"
     },
     {
-      "id": "wire-8ec949",
-      "source": "Reuters",
-      "title": "COMMENTARY: TRADING DAY Tech rebound doesn't include Nvidia",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQQXRPcGZkVHAxY192OXFILURJTG1TVmwwbmxtZlRQVmV3ZmNjU2dkbUQ0aDYxekdBVDd1b3hIX1J2R09mZ0UwZGlHem5tXzdCZzVHOXo2ODUyb2JYYzV1aS1GcGdWUTB5U1prZmtxNEk1dmM5cVoxcV9EZ3EtandnY25qc3NhdVIwTjJHVl9nVFBFWkN0RjhiU3NRaGFXUGtFaWhlUEdB?oc=5",
-      "displayTime": "12/09 06:12"
+      "id": "wire-36399d",
+      "source": "WSJ",
+      "title": "U.S. Accuses Chinese Executive of Helping Megaspeed Divert Nvidia Chips",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbHd6QTdVZXhDVWV5eXJRX2JPeElJdjh0VzB0bU51WkRhSnN6emZnWXIwTVdxR0F1a0lGQ2JpdzhiYXZrMkRIRm1BQWVrd3dPYkZCbTZTZUI1WDA3LU9tOTcyX0E2ZjhnOTVZWlpJUk5LSDkyRnVpWDAzcnpXRWQtaWdYTHQxTFV2N2M5dXBkRlRob3VnaHlKajRURVBwUFl6ak1PeWprVXRidFRFMnJV?oc=5",
+      "displayTime": "12/09 06:46"
     },
     {
-      "id": "wire-34e181",
-      "source": "CFO Dive",
-      "title": "4 takeaways from Nvidia’s SEC filing",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcnBqNVF1ZnlQYVR2c0Y1ZkpSREh4bVJCNkVZYnNPY203WjhqbHo0TWZFdnVrYmlsMUkxY0NvSTVKMEZKTG0wa0NYX1FVQ0twbE9rUDI3c0VLNUdJTVhRQTlZVW5UcTdoNE9yQ2RtNWl6c203Yi1GbXYzb2IyakNTMHZEWktRcUt1RDlra1lwbVE?oc=5",
-      "displayTime": "12/09 06:06"
+      "id": "wire-cf7039",
+      "source": "The Hill",
+      "title": "DOJ releases new charges in Nvidia chip smuggling case",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNS3hLX2U5dTdqZG8tcVFlQlJyNHVOZjZVLVFGRldWam9vQkd1UHJfNlBTNDRVLUFpcHRCUE1RN1k0NTJjRmtLQmRhalJfRHlQb0pfSWJkUktvbW1Jai15cWp3YWNPR2NRMUhQdnVja2tHVFZCSFdzZWlJdnczN0N6NkNneWtWbzlXM3o5Wl9pWkJyX1BxUU9GSlhMcTBvQXk3YlVzN0xuN2dBT0l3WEJCYjd30gG3AUFVX3lxTE9CZVVRSUxUUmZUQndCeDlOS05KTlRXR1hMQTFOU2MzSFJvS0FFYmdjSVpSMHJSd1A0Q2xwN0QzRy1Uc3paQkhxSTdDWDRpSHFwWk1fLW9CZTJfV2RGTG5fcjVVc2FUY01xTXZaR1BTTDJpRzlXbFZtQkR6ZUZRdGJjUXh1TUFVOTdFemlrY0NLYWtQOXcyZ0M0WGtPZnR1UmJ0NmVaQkhyelBXdUo0R1JBYlBjSGtNaw?oc=5",
+      "displayTime": "12/09 06:44"
     },
     {
-      "id": "wire-b7d81b",
-      "source": "The Washington Post",
-      "title": "Chinese CEO helped smuggle Nvidia technology to China, DOJ alleges",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeHRPTFRxMVFQQ0E3bWRZWTJlZktBV2lyUDVIUzc3bUJ4NV9MbDRXS0tYS2NfZjFXcnB1STRIdjI0cngyYWpiM1E4aVJVT3VUX3U1dTRDQ1lVLVZVZEN6bDJsVDNnOXZnX3U0U2tIektYbEQwYlNGMGt5QThmSHBRUkNnMUVDdTVYbFppaFIzSlhFMzg0eThqM3RBQ3Rvam1Ga3Nsb3F4Nk1QaVItRmxNMFQzWGViaElaNGlkZ2ZnUEI?oc=5",
-      "displayTime": "12/09 06:05"
+      "id": "wire-ca4060",
+      "source": "Al Jazeera",
+      "title": "Who’s the CEO allegedly working to divert Nvidia AI chips to China?",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORHJiZVlWS3V3SlhHdjFxb0JGMGdSdnIxWlczSUI0amFLVF9lMWlWc1VLY1hnNkg5Q28ydklsVjdiMC1QQWFscks2M0ZjMzJ3LVhtR0MxMW1Ra25zdklfYUtqYlBtbkVRWHVJVTZySGhRc3F5eEVZSlNOaExKdm9NRERuMncwZ1ZfeE8yS2d3UVpnVkdoQkV2VnVOUTBIOUxyckJvWTZNeGJEd9IBrwFBVV95cUxPRXlrMUgwRW56ZFVDWXZ3Vy12MTVMMlhPdFBUVVZRelZ4T05QNkpwYk1KcE93SnpUOVMwcllZc0lzN2RYTjkxV0JxVkc5UVZ1Q1R1by1wTTluRXI2UnpGb3JrNUFvZFBmSmxYZkIwWFhqUVBlS2hHQ1RkclVzb1VNVmkzeG1yeENGNjRvcWtDZ2J3eHdWQVljLWVyNnlBU0xWZG11MkgwXzhWa2s2bjU4?oc=5",
+      "displayTime": "12/09 06:29"
     },
     {
-      "id": "wire-b4019d",
-      "source": "AP News",
-      "title": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOanN1LWF4TzltU0tsRW1LaG5OcHNrOXN2dVlMcG8ta2JRS3NjalVSTk1Bc0xFS09sTVRPSVAyYUc5X2xxZkxaTGlfZzY5VndRZzlSYWVsOU1XeVVBRnhfUDFkekRtclVmSlJLTzN0YVZKaS1XeDFnWHBKZnUzS3JGTHNSRmxCM0V2Yzh3UDZVSkdfR2VyeE5UR3Vya1NhN1JJNFRRSmk2MExXWDg?oc=5",
-      "displayTime": "12/09 05:56"
+      "id": "wire-9108d0",
+      "source": "Orange County Register",
+      "title": "From Nvidia to U.S. Steel, federal dealmaking upends the free market",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQdUd2MTBUYm5CUmV5XzBYa2gwWGFBbEtuSnNUdzJoY05PQWRCTjJmTzBGSFR0emVSSzVwNG03djZCemxISHJOREhkOXIxMzhZMU4wQ2ZkOXZ0VGhQY2NlTE5nNDZZWVd2QVE3NFp5Sy12UWg1UGZHWGg2dXpMNFR0eEZraUJ4NkEyaEtVYk5RUEVkMVJ3T011LWlybHAtQnEwdnpiR2NEOTg?oc=5",
+      "displayTime": "12/09 06:26"
     }
   ]
 }
