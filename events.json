@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 09:18 北京时间",
+  "updatedAt": "2026-12-08 09:21 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -104,12 +104,12 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-fd44d7",
+      "id": "news-c1a489",
       "channel": "Yahoo 聚合",
-      "title": "Nvidia's 'secret agreement,' shareholder lawsuit send stock lower",
+      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVDd4SnJ0aTNMam5NVzlWMGlBM19vZFV5Ql80TnBnLUV6QW1vMUw5VkpzLUZxUnRuUUtFTnExNVVPTnpYbFVIUF9hTmlUeFlBRTg0ZDc1OEFPRGdlVXBUM2xGUERFLURWSkpFb1o3ZW5YNV8wSlVOUUZnaGthaXZIUHg0M1dkMHlIX1p1UzZDanE4WUtHRkxQa0g4WDlXRWtXT1pNcnhNNnZ5UGxmM1puT0xhTHM2OFZfR2dwbm1R?oc=5",
-      "displayTime": "12/08 05:13",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
+      "displayTime": "12/08 06:06",
       "tagClass": "text-emerald-300"
     }
   ]
