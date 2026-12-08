@@ -2,8 +2,8 @@ name: Track FinancialJuice & Update Events
 
 on:
   schedule:
-    - cron: "0 * * * *" # 每小时整点自动滚动更新一次
-  workflow_dispatch:  # 支持在 GitHub Actions 页面随时手动触发
+    - cron: "*/5 * * * *"  
+  workflow_dispatch: # 支持在 GitHub Actions 页面随时手动触发
 
 permissions:
   contents: write
