@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 03:43 北京时间",
+  "updatedAt": "2026-12-09 04:33 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -68,6 +68,15 @@
       "tagClass": "text-emerald-300"
     },
     {
+      "id": "news-39ef72",
+      "channel": "CNBC 科技",
+      "title": "Anthropic restricts Claude AI models from being used to break cryptography",
+      "summary": "The AI lab and OpenAI previously disclosed that their models had found weaknesses in some of the cryptography th...",
+      "link": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html",
+      "displayTime": "12/09 03:52",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-6f0584",
       "channel": "CNBC 科技",
       "title": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
@@ -86,6 +95,15 @@
       "tagClass": "text-sky-300"
     },
     {
+      "id": "news-5ea4d2",
+      "channel": "Yahoo 聚合",
+      "title": "President Trump's stocks are up in 2026, but crypto and Truth Social cost him $3 billion",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdXpMVzZGcHRsMzhfZC1JbDU0aWNZSUthSGVzT0ZQUXZ2WWxxSHlMN0YzT213cXYwOFVCZnFlYVdyOUFXOFl6QlNHSnp1NHpwNDFEVTFmbDM4OGJkaHBqUHBQVy0zdkFSQkZ5Q0dHd2g3ZW9MQ21fb0x3RkN6bEwyNDhITDhVRVhNVFNJdHpmUlBtQk5WZ3phYjRWbTJGVFg3aExQdFNKbjV5TGRTemo2OVZoVUVEeGQwR0pCc2FDRk9uVDNKRXJfb1p5dlBiNUMyVHVFLWRNWGdkQQ?oc=5",
+      "displayTime": "12/09 04:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-a9e09d",
       "channel": "Yahoo 聚合",
       "title": "Nvidia (NVDA) CEO Testimony And Delayed SEC Filings Put Governance In Focus",
@@ -93,68 +111,50 @@
       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSHVTMlNVaWNGdUhtNXAwYUo5TUIzampjYU5kMWlrZUo3X25KMTB0Yk5zTEZSOFgxWDJieFdMSG5LdWE2eDBlUUhSODVUUUwtN0dFZlVLQ1ppRkFscml4U3Q5QTAycDhtX2dKRWZhQ0tLUzZEc1R4djdUYnFSLXRuSG1xZ3I1Wm1zOHozRF95Y3FtMjZTcGtmMUtCaE5MS00?oc=5",
       "displayTime": "12/09 01:12",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-a48cc7",
-      "channel": "Yahoo 聚合",
-      "title": "Justice Department indicts Chinese executive in Nvidia chip smuggling case",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPRFpxc0RNbFNMcDZEdUpiMUUzX1FTbVlRZ0dzcFBzTGVWTFpZQ2lPZ044VUVmMy1iVGJuRURhbDRaRF9PVkhJUmJOaGxIcWxUQU55SEZYZ1RYejhiVHUxbEJrZ0xwbnY2VlVpN09XWEtQbzhGTnpkWWZIS2drZWpZUHlTWWlNNG9FNTQzaFpMTUQwMUN5ZTkxbncwbjlNS2lSbmotbTdTdEtlRXRjejZpY3A5TTExU0NSeWNDQzlmcGJiTUluUW02S081bEw4ajg?oc=5",
-      "displayTime": "12/09 01:45",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-39ef72",
-      "channel": "CNBC 科技",
-      "title": "Anthropic restricts Claude AI models from being used to break cryptography",
-      "summary": "The AI lab and OpenAI previously disclosed that their models had found weaknesses in some of the cryptography th...",
-      "link": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html",
-      "displayTime": "12/09 02:46",
-      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-51a5b1",
-      "source": "Soonersports.com",
-      "title": "Seven Sooners Named to All-SEC Teams",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSFRJS05mQ0g2REp6N3dRUld3VXNvQzVJaGRXVHBkVVhLTURwdlRRRDJVcHdsMkFQVFBOamZabDVtWThKZ2F4Rm0zNjN6R3REeHFaaGdxY2FkT3k1VjFwa3BOVlZTNTdfc0M2czk3QjNiRGN0RVNzSi1sSnd4eHFfRWE3WlZaOUlVSkduc0Jn?oc=5",
-      "displayTime": "12/09 03:39"
+      "id": "wire-b7d81b",
+      "source": "The Washington Post",
+      "title": "Chinese CEO helped smuggle Nvidia technology to China, DOJ alleges",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeHRPTFRxMVFQQ0E3bWRZWTJlZktBV2lyUDVIUzc3bUJ4NV9MbDRXS0tYS2NfZjFXcnB1STRIdjI0cngyYWpiM1E4aVJVT3VUX3U1dTRDQ1lVLVZVZEN6bDJsVDNnOXZnX3U0U2tIektYbEQwYlNGMGt5QThmSHBRUkNnMUVDdTVYbFppaFIzSlhFMzg0eThqM3RBQ3Rvam1Ga3Nsb3F4Nk1QaVItRmxNMFQzWGViaElaNGlkZ2ZnUEI?oc=5",
+      "displayTime": "12/09 04:27"
     },
     {
-      "id": "wire-3549b7",
-      "source": "Bloomberg.com",
-      "title": "Watch Nvidia Rebounds as Fed Decision Looms",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMEkyR1EzTlB5YWhIbUxNa04tVGZrdF9CbU43SGpnbUhEdFJoMVh0d01BR3VYaWxqajF1aF9VUlgyRlpNd3llaVp0ODFJRWp1U0ItZHluYmpQZmE0anVPV2JxUWZWU01qWlV2TzlXOG84YnhsWndjVnJvSEhHMmZyaTBadFhNWmZqYWFDemhKTGQ4UQ?oc=5",
-      "displayTime": "12/09 03:38"
+      "id": "wire-b4019d",
+      "source": "AP News",
+      "title": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOanN1LWF4TzltU0tsRW1LaG5OcHNrOXN2dVlMcG8ta2JRS3NjalVSTk1Bc0xFS09sTVRPSVAyYUc5X2xxZkxaTGlfZzY5VndRZzlSYWVsOU1XeVVBRnhfUDFkekRtclVmSlJLTzN0YVZKaS1XeDFnWHBKZnUzS3JGTHNSRmxCM0V2Yzh3UDZVSkdfR2VyeE5UR3Vya1NhN1JJNFRRSmk2MExXWDg?oc=5",
+      "displayTime": "12/09 04:23"
     },
     {
-      "id": "wire-4f3c0e",
+      "id": "wire-34dd37",
+      "source": "Vanderbilt Commodores",
+      "title": "Jones Earns First SEC Freshman of the Week Honor",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSHNYa0xfWVRCVFFtWVZjSXk2SE1UZFRnZmx4cTB4S3FUb2VSTlN5a2dSQVIyUjh0VmU4dTVIV2N6bVA2YWNXRGo4TkgyZTY3ZVNYYjNOREE1SGRrLVRaalZDbUZqekpienRYVmdLUnhQT29fMzRmYXAzVGJCZkNDdWg3N1F0RU1NRTQ0UU1SUWlEUjg?oc=5",
+      "displayTime": "12/09 04:04"
+    },
+    {
+      "id": "wire-9ac7ca",
       "source": "The New York Times",
-      "title": "U.S. Charges Executive With Helping Megaspeed Divert Nvidia Chips to China",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQc0FyMzRaWnpiOXI5TkN4RXFoN2xYLXVkMkU5aXNlN1dPSkVXRjFWcDRHbng0MWNpYWVzeEZJYWc2bVFFSUMxTmRnQURNMUZpa3NnMjFVSl9DSURuSkstZEZGMWUtemY1NXBVc2RDUUM0elpKU19KZ3J2dkxSbFRvVV9vUFlQTjJRNVVCbElxb25Mdmw1eWc?oc=5",
-      "displayTime": "12/09 03:32"
+      "title": "Megaspeed, an Nvidia Customer, Had Multiple Contacts With China’s Spy Agency",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORml6UEo0S1BTUlRpQ19KYkFzN2JiLThVX2tfWkdrajlrSmlxTi11cFMxQzhwV2JiVXU3Vm9WaFVOWEdiMXozS1FsN1BMVGVnc0lyRXFlUXZXa0N1VWRhSmh0SWVxeHBtYTdvb0lNMnpYN2FfMmNrSHNQT29oT2V5bDhxcTYyQ3FRd3pHQg?oc=5",
+      "displayTime": "12/09 04:01"
     },
     {
-      "id": "wire-25084a",
-      "source": "Yahoo Finance",
-      "title": "Nvidia stock wavers after 4-day losing streak as Trump defends company, chip sector attempts rebound",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZW1BZWFpbjl3SXFSMU9LcDRRbU5GbUdtc1I4X2MxZU5XNlBuZ25vOE1PUFJ6b0tZQW0tX2RNaGpONW9TLUh1bFQxV3JmX2JXaGQ1NWlHd2N6QzdoR0x2c1JxOTlpSGpyWEstbzY5M05GdXp3UzB1TG9wUU5UX2w1OFpuUkFkTDhJWWZ6NVR6dTgxbHJJQTQxelFiVUZqZU1MVlRWOTgydGZkWlRHOG1wTTBsaVQ5a0JyY0hJbzFQY19NaERaWFlwaWYycjJVLUFObktJbmcyRFlXaXJkUFFGMw?oc=5",
-      "displayTime": "12/09 03:29"
+      "id": "wire-17a84c",
+      "source": "Texas A&M Athletics",
+      "title": "DeSouze Named SEC Freshman of the Week - Texas A&M Aggies - Official Athletics Website",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB0R2ViSG9yd1Q1TXRzZXBxVGFVcGJtXzBUZGRBVE03R0NVcWZZT2FCXzFZS09DVlZhMnpLcXhDUFhwWkxHQ3BfUi0xOVdlTl9MM2pNckN5OGp2d1dqaWNaWWRiem42SHJEMk9PNXhyQl9QcDhLU1VOeFFpemQ3NHM?oc=5",
+      "displayTime": "12/09 03:58"
     },
     {
-      "id": "wire-09fb3c",
-      "source": "mutigers.com",
-      "title": "Record Nine Tigers Receive All-Conference Honors from SEC Coaches",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQS2ZHM3VUNjM5d3dmLTdjRW9KQUpYZFk3YmdrclNuMjU1NnZWdzZQVUdlRTdsX29Ncjc4VnlMU2g3OVg4aGZ6S2VuUFJ6X0hWUGd6Wk9rYzJIbkQtR3VtS0w4Y1BwSEI5ZkdwUUpCcE5UNkZRN3JDcnB6TlB1Q0g5blgtcXBpczhtZ2dlT1djdTh6NnI2LTFCbXVZQ3Jsb3p0Y0x3YQ?oc=5",
-      "displayTime": "12/09 03:25"
-    },
-    {
-      "id": "wire-0e12e9",
-      "source": "The Motley Fool",
-      "title": "Prediction: This Is What Nvidia Stock Will Do Over the Next 5 Years Based on Its $390 Billion in Supply Commitments",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNMm93NVZNTl9XUU1SNVBfLXNoVmNzcGs4MnpTSkFSR3dfU1J1UWQybUlXOHJJUEVwM0ZURGVKUm1SNjRGVzNkaG1hbUljaUNJU3d2Z2NKYkc2cFNSeFhqcnJnZHpScUpxYnVWQTkzWmVkZXdzNDdQLXdKaDVtbUZ3RVN2a1ZYNDR1c3NmSlBDdWdyeU1HbTAybFpIdmRFUEgxcTFBb1RBZGFaV3UxN0NTSGJ0ZTItRGI0b0dwMUZIZ1dfWXhYUkswdzFkX1VUSDNqb2xKZll1MjZrQlpLdTF2OUt5WG1MZTk5QUt6aXdMdVA?oc=5",
-      "displayTime": "12/09 03:21"
+      "id": "wire-0cd8bb",
+      "source": "NVIDIA Developer",
+      "title": "Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZG90b2lGb25JZnhNcE1pTTVScXBQeW1zU05ERkdxVUkzT1RYUXFSNVpxeWdYNWFvN0ZJd3h5ZmlGd05VVEY2NDZmSzBvOXJEMnV3TGp2NmlTVGVTOFlUUGlpcFFSMV9JMkdqYjB1T2FpdjdYbzc2NjhwakVyMDJ1YUpHTmZHdmh5R1RQZGRBc1FrM1pBZU5GWml5ZWpldUV3bF8xdk9RbjN3TVlSMTlCZ2pwWQ?oc=5",
+      "displayTime": "12/09 03:56"
     }
   ]
 }
