@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 23:54 北京时间",
+  "updatedAt": "2026-12-09 00:55 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -77,6 +77,33 @@
       "tagClass": "text-sky-300"
     },
     {
+      "id": "news-db0b07",
+      "channel": "CNBC 市场",
+      "title": "Peterson: Why this could be the last boring Fed meeting",
+      "summary": "The new chairman wants to reshape how the Fed debates and communicates. He faces a wall of resistance.",
+      "link": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
+      "displayTime": "12/09 00:05",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-d8151b",
+      "channel": "Yahoo 聚合",
+      "title": "Super Micro Stock Slides After Nvidia Reveals It Blocked Deals",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPNzlIM05hbFl0dXZiWkNCbWlFQ2pkM0w4bThwVUNzS0lYSHhzclJsV2dGLS1QWlJDdjYxTk93LWhWeDFfS3lBLXhrMUVNS2hsLW15SHBzcEE1eE96SWh5N2hwU3ROREJjVnZGN2MxVkJQYmVJcHNmOEFGUEc2RVZuSDYyUVRDcXhnUmFqOGt2bmd0WWE1WWhFeWt6Sy0?oc=5",
+      "displayTime": "12/08 23:47",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-e2dc05",
+      "channel": "Yahoo 聚合",
+      "title": "AEO API launches an AI visibility API for developers building AI search tracking into their products and workflows",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTURfU2hZYVpZelF2ZEJaRVdWWTVzc1ZBVEphMDBIWkJYNnAteVFwazRzODlScTZmSlEzb3N1REo0aUItSk1TX3VaVTFoeEJuMmRSZWJDYXMzNTNRY2R0anQ1Rk9DS25LTk9hS0ZTN0xMZmN2NUVXUUdtNEs2U3M5cWF3R1F1eUhyUlQ5Z0k4ZGQxNWtoMGJUV3l3?oc=5",
+      "displayTime": "12/09 00:08",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-952b2a",
       "channel": "Yahoo 聚合",
       "title": "Should Customer AI Rollout Require Action From NICE (TASE:NICE) Investors?",
@@ -84,77 +111,50 @@
       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRTVuQWtZRF9OZXRTazNtZGJha0FDX1ZOMHE0U25UdG1MVDhjbHFuT0FRQ1RvZjBiMy1VNElfWVRpOXFRTVdteEVYQ2RCQnREM1FEdHJZVGRwTHlJUEljRUUwTEJ3OGU3NTdvUFJPT3V5VEdYSW5jRHFxeTlCNVV5eTNCQmFUdUVhOVFjYXNYNi0zelNTWXVWdGdkNzM0SlU?oc=5",
       "displayTime": "12/08 23:15",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-c42cc8",
-      "channel": "Yahoo 聚合",
-      "title": "AI in Agriculture Market 2026-2034 | AI-Powered Precision Farming, Smart Irrigation, Drones and Predictive Analytics Driving the Market at 20.53% CAGR - Yahoo Finance UK",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPaElGdkktRHFJNVkwV0dJQk95b0JvTXdTV2J6d0QtaURILWg1SEhDelZzTzdSalVkR1dSRVNjODlvOU9SbFkycUZ6N1pNRGpLSGdHM0Q5dE16YWhaaGVFbXpPZ2psS0NfUUdnR0ZvNERPZzBDWXpXRDFhQzNCYTlvcnRNRkc4VVk?oc=5",
-      "displayTime": "12/08 23:37",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-160683",
-      "channel": "CNBC 科技",
-      "title": "Amazon signs content creator Kai Cenat to multiyear deal spanning Twitch and Prime Video",
-      "summary": "Amazon signs Kai Cenat to a multiyear creator deal spanning Twitch, Prime Video, original shows, livestreams and...",
-      "link": "https://www.cnbc.com/2026/12/08/amazon-kai-cenat-creator-deal.html",
-      "displayTime": "12/08 23:48",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-118cda",
-      "channel": "Yahoo 聚合",
-      "title": "Wall St set to open higher after AI-fueled declines; Nvidia gains",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVEVkYzdKdE5oVm8xTldsTG04aGFQUGJLY3ZNY2dfaGpsdTloQi1TUzFxeUM0V21WaVNlQ1NQX2RuaEVMZG1DVEh3RHR6V0dUaUtteFJSZ0dNUEpsdHBvd3l6N2h2eWJ4aldSRUFNUllvSG5MLWdMOXdLMFNVSlh4cDI1by1ReTVCVlk2aGpOa1dzZw?oc=5",
-      "displayTime": "12/08 22:09",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-5b0e46",
-      "source": "Washington Technology",
-      "title": "Treasury seeks AI for its Foreign Intelligence Network",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTkxJTkNUa21pQVlIenU1LWxTRWcwZnA1eVpEam5UV2FiV1NYckFoUDI0WVFVbTdlRi1YR2xEVVFfczBWNWJYOEx5NF9VRDJLa3JXNUZ1MGZHZHhsRWo0SFFBWWJ4R2gyamR2Yk01WU94NGkxQjMzMHBUVHhjQTZZTmlNaHVWbURYeFpUNFpEbDZ2SUxEcmZSazFfaWJEWmhoVk1MRDhLWW85VnRIZ0VmQ19MNHhGZ0hUSWU1V0U5Z1Y1MFNoM19ucWw0NkpJWldhQkE?oc=5",
-      "displayTime": "12/08 23:44"
+      "id": "wire-c80050",
+      "source": "Reuters",
+      "title": "US charges person working on behalf of Megaspeed with diverting Nvidia technology to China",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5",
+      "displayTime": "12/09 00:47"
     },
     {
-      "id": "wire-25084a",
-      "source": "Yahoo Finance",
-      "title": "Nvidia stock wavers after 4-day losing streak as Trump defends company, chip sector attempts rebound",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZW1BZWFpbjl3SXFSMU9LcDRRbU5GbUdtc1I4X2MxZU5XNlBuZ25vOE1PUFJ6b0tZQW0tX2RNaGpONW9TLUh1bFQxV3JmX2JXaGQ1NWlHd2N6QzdoR0x2c1JxOTlpSGpyWEstbzY5M05GdXp3UzB1TG9wUU5UX2w1OFpuUkFkTDhJWWZ6NVR6dTgxbHJJQTQxelFiVUZqZU1MVlRWOTgydGZkWlRHOG1wTTBsaVQ5a0JyY0hJbzFQY19NaERaWFlwaWYycjJVLUFObktJbmcyRFlXaXJkUFFGMw?oc=5",
-      "displayTime": "12/08 23:42"
+      "id": "wire-bcc5e4",
+      "source": "ESG Dive",
+      "title": "SEC: Investment advisers don’t need to vote every proxy",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQUpwN1F5WlVELXdVcTFtWXB4Zy1odXZGV0lmdXV5TTdrSTl6cmJaSk9OS3NmWDZJZ0R5OXlZT05ZNmgzeFp1a0UyQ05vUklIT2VYWlhXclEzWWlCclRsVE8wdnMyU2Z0b2dXOEduV1RfMFFpZ3JrOUZJS1BGLUNTeS1JQWpzS0FIeUprNGQzX01fWnl4T0UwNmgxcGVENF9B?oc=5",
+      "displayTime": "12/09 00:41"
     },
     {
-      "id": "wire-eacbfb",
-      "source": "Fierce Biotech",
-      "title": "Opposition mounts as Treasury weighs sweeping US investment crackdown on China-linked drugs",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZm53cFhYcTJrY2ZKTnFYMENtb2w3QWRVenl4SFZNc1R1OGlGcXU3OGNRVG9TYnZyQmc2MXQ2MjJGRmJqdWZwNVB1a0dwcTcxUllLbnFDRGNBVzJjTE9wdGdhWGdMLUo4T1dSeXZJVHY5SXNQSlZVeHFwNHFqcmIzS0hLamhfVkkwR3gxMElockNpeGNGS0M4Y0gxQkZGNHJwSnd0Z1dHZThmYVJFWmFvMGpLTkN2eTA5X291RVp2SE8?oc=5",
-      "displayTime": "12/08 23:30"
+      "id": "wire-cca2c3",
+      "source": "CNBC",
+      "title": "Big Technology's Alex Kantrowitz: Congress' questions to Sec. Lutnick will be 'pretty harsh'",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNckpqZDBOQVlycmlncVZ0M0VXV1EyRUV6WUprUEpvTTdTRkhkakh0S2dZbDNMWGZfSDVWQTJYRS1jdTcybGgxLWN3VVdQQ0ZVQk80Q05xb2dEOTFyT2FsQjgyUHhreW84ZXNMVWo4UUJYWWFzQWd1bmhqRVZ1YnZtM29GUGF1UlpoU1Y2bVpJeGhjWkJXeXJ4WUhUMU90MXNoOWVRczA1OTR0ajNlX3MzN2tzRloxMW9NcGFVd0R2dlZ6OFJLQVhBcg?oc=5",
+      "displayTime": "12/09 00:35"
     },
     {
-      "id": "wire-b542a1",
-      "source": "C-SPAN",
-      "title": "Treasury Secy. Bessent Says Sanctions Have Pushed Iran Into Economic Depression",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQWXQ2MHNCb1dMWHJIamR1RlY5ZC10ZWlkOUROSWFMS0FTTWdtLW9CY2JzR1RBLVJMbVAxYjhrYUxkNzhSOU5TckFNQzBldEt6ZnNXTVU4YnNWdTVhZExjNTYzU2pqSF9HdklNazZXdDJrbTloTnlrMVViY0NiZVU1Yk5kWlY3SG9wa1RwRDJhX0xuaS1aOHl3XzFsNkRTSGYwSmNxZ01YUHl6cU8wSVNvcGFSTFFRR1RkbkVmWk9fTjM3eHJrbGt3ZzBn?oc=5",
-      "displayTime": "12/08 23:20"
+      "id": "wire-32cb88",
+      "source": "CNBC",
+      "title": "Nvidia general counsel Teter: Nvidia added Megaspeed to its no-sell list in October 2025",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNcGUzMjg3S0hHLWdfLTBfN1N4RDctdVRyYlZtZ2o1R2dFSDFBaDFZa0FYeU42akR5aWhFMG42T3RVR1lzcU1pU0hBeHpOOGFpbVh5Zm9oazg4VjdhaUFGc3VoRjc5SkJIa2hUVENfeUxobWlLOHJKLUJkRDRZb3BSZnFWQnVNZ1dLNjJOcWVLT19EcjFYN3Ztc2pQVzQ4aWtILVVmTGVYVklZU0dHT3dqYURPbWNwTDI2YkpJQ3otdmIxbF83VnVaQ2hB?oc=5",
+      "displayTime": "12/09 00:26"
     },
     {
-      "id": "wire-139634",
+      "id": "wire-d9c5dc",
       "source": "Bloomberg",
-      "title": "Nvidia CEO Jenson Huang Is in the Wrong Role",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZncyUWJiNU43aGdkSWJVQ3A2em5rR29YSEIyTTdaWVJobF9fMGhIS013MWcxcWlhS3dJNERWV2dsNjE1QVpUNWFIYy1qbU1mQzZyRUUzdUtMZjdoOVI1TDl6TlBFZXlzRWpLQktzLWdBaDIta2VFUVlIR0JBdFpyU0Z2Mkpnd3hEaHdWSm1QTVBVdExOSlliQ01qQ3V1TFk?oc=5",
-      "displayTime": "12/08 23:16"
+      "title": "US Stock Futures Rise as Nvidia Gains After Four-Day Rout",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVTkzNGdHTEhpeXlZQVhRZlp5TGtNRjZpZWFDcW1kaHcwZlROTVBSUjBqb0xYRGZwaUN2ZHpzVXF0NUtRYkRsaUt2RGxDTVZoSFFJVXFIUnVwZU5rM09jUkJSWUV4WUNJZzhBMU1PZ1hhdXdWV1FpbXhLOXltR2MzT2NRd09QT1BfWjNjVDVuWVRDSmFfQ21oeWhSbnkwVnR1bGlaSHFhZGVPcFJs?oc=5",
+      "displayTime": "12/09 00:24"
     },
     {
-      "id": "wire-7f6297",
-      "source": "Investor's Business Daily",
-      "title": "A Historically Bad Month For Nvidia. It Was The Most Bought Stock.",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOSEtETi1IZzFCY3JnYWliT3NEVkNobktOd2lQUVZMZlBzdWRHS1pOampEc1R5YkhJcmttdTdlQ0RIcU02dkNTNzhUT01jaGlnSUIxcFU3NnoxVWxlSFRPd2lyRlFLRlBZa2xJUDZONTRnMkRpekFKRkJVcHhtOVFCSUI1TEp0NHhqRVZ5bU5EelFxdw?oc=5",
-      "displayTime": "12/08 23:16"
+      "id": "wire-c40c41",
+      "source": "Los Angeles Times",
+      "title": "Treasury sanctions Ukrainian-turned-Russian national and companies that helped transport Iranian oil",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPY0RlS21NN0thTnREQnRqdF9mUkt5Q1ZuaC13UktRMlRkakVRN1NDVHpsM2N2ZS1CVTB4cmJsUVUzUFRTc2VUMTloeEVlcGs5TllNYms5RVFvd1FxU3NtSFFyYkExUlF3Um1aWlFlQkFmZXROS3FOQVowN1JQbVZPTkN5dDRFSUp6bjA5X3JrQnZRbkVfVkpOWDliMmphblgwRTZMR2V6bkk0RnB1Zi1sZFI0UDVKRFRlTUNEa0ZNeFlHUHdmYUVFQ0p1N0FtRjVaY0Y5NE9SY3ViT0tyUU1VMDlBR1Q?oc=5",
+      "displayTime": "12/09 00:06"
     }
   ]
 }
