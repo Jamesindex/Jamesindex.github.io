@@ -1,1 +1,17 @@
-
+{
+  "refreshIntervalSec": 300,
+  "defaultChart": {
+    "tvSymbol": "NASDAQ:NVDA",
+    "title": "英伟达"
+  },
+  "limits": {
+    "macros": 6,
+    "news": 6,
+    "wires": 6
+  },
+  "labels": {
+    "newsSectionTitle": "财经实时滚动资讯",
+    "wireSectionTitle": "高频突发快讯（近 3 小时）",
+    "wireBadge": "Semafor · Bloomberg · Reuters · SEC · FOMC · NVDA · 10Y"
+  }
+}
