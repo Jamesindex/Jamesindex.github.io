@@ -66,8 +66,8 @@
         <button onclick="openApiModal()" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs text-sky-300">
           API
         </button>
-        <button onclick="toggleAllSections(true)" class="px-2 py-1 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-slate-400">展开</button>
-        <button onclick="toggleAllSections(false)" class="px-2 py-1 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-slate-400">折叠</button>
+        <button onclick="toggleAllSections(true)" class="px-2.5 py-1 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-slate-400">展开</button>
+        <button onclick="toggleAllSections(false)" class="px-2.5 py-1 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-slate-400">折叠</button>
       </div>
     </div>
   </header>
@@ -176,7 +176,7 @@
       </div>
     </section>
 
-    <!-- ==================== 4. AAII 散户资产配置 + 固定宏观日程 + 雅虎财经实时滚动资讯 ==================== -->
+    <!-- ==================== 4. AAII 散户资产配置 + 固定宏观日程 + 滚动资讯 + 高频突发快讯 ==================== -->
     <section id="sec-aaii" class="space-y-4">
       <div onclick="toggleSection('sec-aaii')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
@@ -208,7 +208,7 @@
           <canvas id="aaiiTrendChart"></canvas>
         </div>
 
-        <!-- 1. 原有固定宏观日程锚点（完整保留最多 6 条，一条不删） -->
+        <!-- 1. 原有固定宏观日程锚点（完整保留最多 6 条） -->
         <div class="pt-4 border-t border-white/[0.06] space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-200">近期重点宏观事件锚点（自动过滤已过期节点）</span>
@@ -217,16 +217,28 @@
           <div id="macrosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
         </div>
 
-        <!-- 2. 新增：雅虎财经实时滚动资讯（独立新增区块，不挤占上方固定宏观日程） -->
+        <!-- 2. 财经实时滚动资讯（保留英文原文 + 北京/美东双时间） -->
         <div class="pt-4 border-t border-white/[0.06] space-y-2.5">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold text-emerald-300">实时滚动资讯</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono-num">Yahoo RSS</span>
+              <span class="text-xs font-semibold text-emerald-300">财经实时滚动资讯</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono-num">RSS Stream</span>
             </div>
             <span id="newsUpdatedBadge" class="text-[10px] font-mono-num text-slate-500">自动同步</span>
           </div>
           <div id="yahooNewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+
+        <!-- 3. 新增：高频突发快讯栏（仅抓近 3 小时内含 Semafor/Bloomberg/Reuters/SEC/FOMC/Nvidia/Treasury 的短标题） -->
+        <div class="pt-4 border-t border-white/[0.06] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-semibold text-amber-300 truncate">高频突发快讯（近 3 小时）</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 font-mono-num shrink-0">Semafor · Bloomberg · Reuters · SEC · FOMC · NVDA · 10Y</span>
+            </div>
+            <span id="wireCountBadge" class="text-[10px] font-mono-num text-slate-500 shrink-0">0 条</span>
+          </div>
+          <div id="breakingWiresGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs"></div>
         </div>
       </div>
     </section>
@@ -369,7 +381,7 @@
 
   <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
   <script>
-    const DEFAULT_FINNHUB_KEY = "dcab80hr01qjh5orfjtgdcab80hr01qjh5orfju0";
+    const DEFAULT_FINNHUB_KEY = "";
 
     const FALLBACK_EVENTS = [
       { id: "fomc-2026-12", title: "FOMC 议息与点阵图", startDate: "2026-12-08", endDate: "2026-12-09", displayTime: "12/08–12/09", tagClass: "text-sky-300", summary: "看利率决议声明、SEP 点阵图路径与发布会措辞；影响美债长短端、美元及纳指估值。" },
@@ -503,6 +515,36 @@
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     }
 
+    function formatDualTime(rawDisplayTime) {
+      if (!rawDisplayTime) return '';
+      const m = rawDisplayTime.match(/^(\d{2})\/(\d{2})\s+(\d{2}):(\d{2})(?:\s*(UTC|北京|BJ))?$/i);
+      if (!m) return rawDisplayTime;
+
+      const now = new Date();
+      let year = now.getUTCFullYear();
+      const month = parseInt(m[1], 10) - 1;
+      const day = parseInt(m[2], 10);
+      const hour = parseInt(m[3], 10);
+      const minute = parseInt(m[4], 10);
+      const zone = (m[5] || '').toUpperCase();
+
+      if (month - now.getUTCMonth() > 6) year -= 1;
+
+      const baseUtcMs = zone === 'UTC'
+        ? Date.UTC(year, month, day, hour, minute)
+        : Date.UTC(year, month, day, hour - 8, minute);
+
+      if (isNaN(baseUtcMs)) return rawDisplayTime;
+
+      const pad = n => String(n).padStart(2, '0');
+      const bj = new Date(baseUtcMs + 8 * 3600 * 1000);
+      const et = new Date(baseUtcMs - 5 * 3600 * 1000);
+
+      const bjStr = `${pad(bj.getUTCMonth() + 1)}/${pad(bj.getUTCDate())} ${pad(bj.getUTCHours())}:${pad(bj.getUTCMinutes())} 京`;
+      const etStr = `${pad(et.getUTCMonth() + 1)}/${pad(et.getUTCDate())} ${pad(et.getUTCHours())}:${pad(et.getUTCMinutes())} 美东`;
+      return `${bjStr} · ${etStr}`;
+    }
+
     const globalMarkets = [
       { finnhub: 'SPY', badge: '标普', title: '美股大盘', subTitle: '标普500', score: 34, mode: 'sentiment', price: '7,405.98', change: '+0.06%', rangeText: 'SPY 波动率映射', source: 'S&P', tvSymbol: 'FOREXCOM:SPXUSD', tag: '原生' },
       { finnhub: 'QQQ', badge: '纳指', title: '纳斯达克', subTitle: '纳指100', score: 38, mode: 'sentiment', price: '27,367.56', change: '-0.57%', rangeText: 'QQQ 波动率映射', source: 'NASDAQ', tvSymbol: 'NASDAQ:NDX', tag: '科技' },
@@ -543,6 +585,7 @@
     async function loadEventsFromJSON() {
       let macros = FALLBACK_EVENTS;
       let newsList = [];
+      let wiresList = [];
       let updatedAt = '';
       let loadedFromFile = false;
 
@@ -556,13 +599,13 @@
           } else if (data && typeof data === 'object') {
             if (Array.isArray(data.macros) && data.macros.length > 0) macros = data.macros;
             if (Array.isArray(data.news)) newsList = data.news;
+            if (Array.isArray(data.wires)) wiresList = data.wires;
             updatedAt = data.updatedAt || '';
           }
         }
       } catch (e) {}
 
       const today = getLocalDateISO();
-      // 完整保留最多 6 条未过期的固定宏观日程
       const activeMacros = macros
         .filter(ev => !ev.endDate || ev.endDate >= today)
         .slice(0, 6);
@@ -587,10 +630,9 @@
         }
       }
 
-      // 独立渲染雅虎财经实时滚动资讯（最多 6 条）
       const newsGrid = document.getElementById('yahooNewsGrid');
       const newsBadge = document.getElementById('newsUpdatedBadge');
-      if (newsBadge) newsBadge.textContent = updatedAt ? `更新于 ${updatedAt}` : 'Yahoo Finance';
+      if (newsBadge) newsBadge.textContent = updatedAt ? `更新于 ${updatedAt}` : 'RSS Stream';
 
       if (newsGrid) {
         if (newsList.length === 0) {
@@ -600,11 +642,37 @@
             <a href="${item.link || 'https://finance.yahoo.com'}" target="_blank" rel="noopener"
               class="block p-3 rounded-xl bg-black/30 hover:bg-white/[0.04] border border-white/[0.06] hover:border-emerald-500/30 transition space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.05] ${item.tagClass || 'text-emerald-300'}">${item.channel || 'Yahoo'}</span>
-                <span class="font-mono-num text-[10px] text-slate-500 shrink-0">${item.displayTime || ''} ↗</span>
+                <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.05] ${item.tagClass || 'text-emerald-300'} shrink-0">${item.channel || 'RSS'}</span>
+                <span class="font-mono-num text-[10px] text-slate-500 truncate text-right">${formatDualTime(item.displayTime)} ↗</span>
               </div>
-              <div class="font-semibold text-slate-100 leading-snug line-clamp-2">${item.title}</div>
+              <div class="font-semibold text-slate-100 leading-snug line-clamp-2">${item.title || ''}</div>
               <p class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">${item.summary || ''}</p>
+            </a>
+          `).join('');
+        }
+      }
+
+      // 渲染近 3 小时高频突发快讯栏
+      const wiresGrid = document.getElementById('breakingWiresGrid');
+      const wireCountBadge = document.getElementById('wireCountBadge');
+      const sliceWires = Array.isArray(wiresList) ? wiresList.slice(0, 6) : [];
+      if (wireCountBadge) wireCountBadge.textContent = `${sliceWires.length} 条`;
+
+      if (wiresGrid) {
+        if (sliceWires.length === 0) {
+          wiresGrid.innerHTML = `<div class="col-span-2 p-3 rounded-xl bg-black/25 border border-white/[0.06] text-slate-400">近 3 小时暂无命中核心信源/标的的新短讯。</div>`;
+        } else {
+          wiresGrid.innerHTML = sliceWires.map(w => `
+            <a href="${w.link || 'https://news.google.com'}" target="_blank" rel="noopener"
+              class="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-black/35 hover:bg-white/[0.04] border border-amber-500/15 hover:border-amber-400/35 transition">
+              <div class="min-w-0 space-y-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-mono-num font-semibold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 shrink-0">*${w.source || 'WIRE'}</span>
+                  <span class="font-mono-num text-[10px] text-slate-500 truncate">${formatDualTime(w.displayTime)}</span>
+                </div>
+                <div class="font-medium text-slate-100 leading-snug line-clamp-2">${w.title || ''}</div>
+              </div>
+              <span class="text-slate-500 text-xs font-mono-num shrink-0 pt-0.5">↗</span>
             </a>
           `).join('');
         }
