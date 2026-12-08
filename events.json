@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 13:01 北京时间",
+  "updatedAt": "2026-12-08 14:00 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -115,46 +115,46 @@
   ],
   "wires": [
     {
-      "id": "wire-f7a44c",
+      "id": "wire-6ebdb2",
       "source": "Benzinga",
-      "title": "Nvidia Board Sued Over Jensen Huang’s Return as Investor Says CEO’s ‘Word Is Now in Question’",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTW9LMFM1dnBJMy1ZVW5IQXhBc1Y1cC1oQ3BFeUtKNjBxZUNWR2xLNlVoU05nT21UUUcxVS1mbHhldFEwc0RPWnh6S0tsbWRzSktBaWJUa2JZVF9PLTVBeU5NaEFQdGlqUUpGbHFZNEZyeldIWlpuWk1XVU9LLTlNRmtESk81QV9XMk00bEo2ZlB2RmRWV1VsREdzMS1EUEpLa3hRdDljd1hrRzlFX3NPbnVQYkRwcmlwX3ltN1dMb0I2S0hEY29RUVVhak5aRFZKS3lRanpVa0Jtdw?oc=5",
-      "displayTime": "12/08 12:51"
+      "title": "JD Vance Defends His Role In Jensen Huang’s Nvidia Return, Says CEO Wasn’t Under Investigation: ‘Doesn’t",
+      "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNVlkzOW1nYnZkaXVURTBBblQxODY1THR5WjBHSHJFeENzYjUtYzJQZko3ZlNFcGpKLUt4RmJ0a1RBWmtlZU5JRjFDZGE2LTZkTWVZWGVNZTJMQnFKLW9zbHdxaFBOSXk3N20zd0tfZkZGNzBqeU1lSUFLRV9wTGppeWZNczJBejg5QjNKSFdQRDE2VHI5WVNIZGo5a2ZOeE95T0l5bVdoQ0dGOFNMZkpsYTYyX0JHdDhuUHB4b0tUcWxWWVVqQUNBd1UwY2F1Q2hoSkZDeTJjMXJwVFFDX3pmODhTWVZrNVNZZVJMLUJHZU9DLXBDR3U4dHhBem9BOVNXV3JJYktkNENQbDV2?oc=5",
+      "displayTime": "12/08 13:53"
     },
     {
-      "id": "wire-11a6fb",
-      "source": "Bloomberg.com",
-      "title": "Asian Stocks to Drop as Nvidia Woes Roil AI Trade: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeW5uWnRZUzBwRzc4Ni1sYkZkdUVZS0lUX0hrTlp2eXJCWU5GMUJKQ3hVOHpUUlYzM3ZyZV81UTZMOUYxdWE4X2xiQkhyWnl1NmRSQW9zQzhDVzdFNjdCLWh1Q2VtSHQwTEhRa2pBREV0ajRzdmx2c1ZaNDFfVllTa3drdndvN0dpVnZ3ajRfZWxDOUF0U1o4NTNGQmhIRGlzVHEyU0xCaU5jbk56azFuclN5SQ?oc=5",
-      "displayTime": "12/08 12:47"
+      "id": "wire-f99673",
+      "source": "Editor and Publisher",
+      "title": "Reuters launches Reuters Sports to meet growing global demand for multi-format sports content and storytelling",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQS2RPWXZJZGJteHAtVVdXQzNHRXVOQTZ0b3kxeWxaVFVZM3JBR0pqUUFxM3VRUXRnQXpXQVpVRWZxZnpHR21WYml5YUdBR2ZBQXR5QlR4ZVMyYmp5dHQ1MEFFbmFTZ1gtd0M1aTM4LTdEV25BVFhzMC13V0cxRV95aTJIX2kyeHBnRC12d1dOSWVmWHhCQjd4eFQ5UUZjT3Q3Y2dYSDZ4ZU5oU2FrWUNwT3dxbGlPaFk1NkZZVUk1WWxlREpYZDQtTmpGQzFZQW1qeVVkSlVyMF9rNk9RdkNwbA?oc=5",
+      "displayTime": "12/08 13:53"
     },
     {
-      "id": "wire-b7fc00",
-      "source": "Briefs Finance",
-      "title": "Nvidia Scrutiny; AMD Distances Itself",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOc0FadW9yX2wtUUhfanZ5UGtURzAxRzJORk5wMW9SOEhEOW13bjN6S200UUhjY2d6NXBIM2d5X3hTeWt2ZUIzMXYwaGZPZGtUYmtweGxzd3Nwb3c2Q1VQMHp1ZGNkUUgzSER3SERybWVCU3hISFBVNDhKQk1UMktEMHNFVFItVC1McXc?oc=5",
-      "displayTime": "12/08 12:47"
+      "id": "wire-994564",
+      "source": "Benzinga",
+      "title": "Nvidia Board Reportedly Wants More Time on Delayed Report - NVIDIA (NASDAQ:NVDA)",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTV9GV3dZYlhXVWJUN0Y2aV9VRmh0eF9XazN5eXZ2QXFwZEFqNWtYeHNPWURhVXlwRHc5dTVnRm1TamJSaC1JaU4zUG9hSnptMFNrU2VVWGYxZ3ZjTGxPam5PR005QksyVEpiNG5ITkYzQjcxNVhyQ1c4NU8yWVBJTDFja3JWRDVNTS1CUlNHZXFIeDVnU1k4MzNBMGpPRzdsNXU1by04cHhwZnNDcV9HR2g0aEdHX2p1TGdrdXNmeVlmRmNBLVRGdA?oc=5",
+      "displayTime": "12/08 13:51"
     },
     {
-      "id": "wire-d964c1",
-      "source": "WAFF",
-      "title": "Madison approves youth softball tournament during SEC championship week",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWlVjSmxkZG1qWEpnUDRYTDNfc092T012Ti1aeWJkZENiT1JsU2JmNjhPS0YwNXVxSkxIcUljRm13WDhBZUozNFNpZnYxaklrNGhBWDlWQWV6WXdkWXFpQnlhdjdqajZFUGFyLUl0X1NaalRXNGVOSThXWU1ISGgzNDAxUWs4c3lheXdZeDYxdFlyRk10amhCTGl0MkJwVnVZT0NYSnpWWdIBuwFBVV95cUxNa3RDeENWQkZaTWl6bVVBTlcyRDJ5bl8tV1RxT0ZDSTNPSUV3cTQ4Ym9vUEFGbUFhV1pGRUNDcEJ3RjAycWF4Umx4b1d2M1VUX3dhM29RMXZYRTNVeGY5aFc5VVlIbDRUSmpFZDI1TkdPcFBIajFzdVRFN0tfTFFNWFA0OGxRQi1mdGpqSDJHb1p6X05TbDEtTTBRR2tKdXMzb1g1UVZmVEJKSXRMSHNadXdqUm1wbTNpbGh3?oc=5",
-      "displayTime": "12/08 12:45"
+      "id": "wire-c36629",
+      "source": "LSUsports.net",
+      "title": "Gallery: Volleyball vs Texas A&M at SEC Tournament Round 2",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPTjk3TERKT1kzeDluV0RWWHZCU1hadFFfcHZFTHhCZ2lYMUs4cUh2SEk1UU9QeU5GZU1CbzRYZUlhVEZlRmswSFJxNENZSDNYcUdzTzdZWnB0T0hhaC1GWG50RGpWYkdlenVaZkhCSzJFVkpXX2VLZ0xPNE9DckRkT1NTOHFRVHNoZUJtR1pJbUgwYVBXS002d2dPRWw3dw?oc=5",
+      "displayTime": "12/08 13:50"
     },
     {
-      "id": "wire-282631",
-      "source": "Yahoo Finance",
-      "title": "LLY 8-K & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5mS0pRZ251bWVOX0dfVGdvV0JsNWlKZW5fai1LZ3NqdmhyV3lCTGFudUg1cWhSUUEtOVFaOG5zMGVLRUNtM01tQkdfZjV5Zl9TMk9IUkp3akxFNGRZTUs4VXA4a0JlUWl2ajVHNmkwUThydl85V3c?oc=5",
-      "displayTime": "12/08 12:35"
+      "id": "wire-1d6627",
+      "source": "WNY Labor Today",
+      "title": "Strike ‘Averted’ At Reuters As Unionized Journalists Reach Tentative Contract Deal - Agreement ‘Lifts Wages 12%’ Over Three Years, ‘Sets New Standards For Discretionary Pay Fairness’ & ‘Includes New Guardrails On AI & Protections For Workers On Visas",
+      "link": "https://news.google.com/rss/articles/CBMitgNBVV95cUxPcnZhR0YxSktSY3p4TTZKMEtKcU5HQmxXazloNlFNZUR3Y0I3QTJXYUdQNElkbklXT3ZUM3d0d3NtQ1JmaklzUEpDS0RxeFRuR2F3VFd0djhmclg5TV9oTnJIM05aczBnUmNhWGhkdHhTek54Z3FSSFl1bWVON3daVUNweWNOajZVWlFJYV9VTkw4bldLamU1VDlLVXo3bmZHZWxDdnFpeEVPVTUycjBwX29qMXhibUU4ZTB1WFd4OGdfcUFBM1JEcnRaYTFtd1otN2ZvLVdVSzNyY25YLXNxenE2RmVmNC03WnBVdXJoYUdnamh5a0JEZXI1T1ZheDNqY1ZYeGsyVU8yWW43amg2ZU1LWFNUZUR6b2RBSTNvUHNseXdQUDJQSVZ1azg0SDZhOHRsOEFJV2RZMEtHby1uYWd2RDh2WnV6RDY0UTJPLVVvS0pKTTM1NkNWNS1sTE8yTUdmWUVWMzRaWkVyWFVYakNxYjU4RUNjZHBGdDlWWFJoX1JzTlFzT241bGJGcjg4eFJSNGZ4NE9CX2N1amlaanJ3UWR6ejJRbzVKbnlHUi1NTWREbUE?oc=5",
+      "displayTime": "12/08 13:43"
     },
     {
-      "id": "wire-9a90be",
-      "source": "Gizmodo",
-      "title": "Nvidia Reportedly Considers Delaying Its Already Delayed 10-Q",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRVFzVXQ4R0FwZGJhaENVZWlSaUVZcEdsek1xcDQ2MW9VNW9ITV9xTHV5c2t2bFdORzZXcFd2YXFQdzJYXzNsX0xScDdxWVM0Q2IxY2UwZlNzTHI0LVdoME1JXzRLOHMzMlJYVjhZeEFFZFJ1RnBPTk1NQjJTRHh0MThKSUMwbGZJeC1nZDJGQ1NTbmh5dXRSSHkzWGZwWDg?oc=5",
-      "displayTime": "12/08 12:27"
+      "id": "wire-ac7b76",
+      "source": "LSUsports.net",
+      "title": "Gallery: Volleyball vs South Carolina at SEC Tournament Round 1",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUWJ1cVRnNUJuNG5SLUE1LUNhaG80dUY1OWFTRlNyc1V3ZXFXbmI0alBpeENyU2V4NWpvc2dBejNVN3JzcFNhMFZlNTVUR0RPNjRMcWNWNXBreVlBSVc2NGh5NHNHQldITzZWT01ScVJqaW5IRGJpdGo2SzVKYzZrbjBLRkRhbzJlaTN2TzhjUlpMVVRGbmFvNzhGTkEzZ2JMOXc?oc=5",
+      "displayTime": "12/08 13:40"
     }
   ]
 }
