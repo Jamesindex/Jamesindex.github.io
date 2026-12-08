@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 01:02 UTC",
+  "updatedAt": "2026-12-08 09:18 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -59,22 +59,13 @@
   ],
   "news": [
     {
-      "id": "news-03a82b",
-      "channel": "MarketWatch",
-      "title": "How Apple’s stock earned the title of ‘super’ staple within your portfolio, according to an analyst",
-      "summary": "Apple is winning over investors with its steady upgrade cycle and share buybacks while the rest of Big Tech spen...",
-      "link": "https://www.marketwatch.com/story/how-apples-stock-earned-the-title-of-super-staple-within-your-portfolio-according-to-an-analyst-2c027125?mod=mw_rss_topstories",
-      "displayTime": "12/08 00:38 UTC",
-      "tagClass": "text-amber-300"
-    },
-    {
-      "id": "news-c5a286",
-      "channel": "MarketWatch",
-      "title": "How 23/5 stock trading is going as Nasdaq and NYSE Arca launch overnight hours",
-      "summary": "It’s been a tough start to December for investors. U.S. stocks fell again on Monday.",
-      "link": "https://www.marketwatch.com/story/how-23-5-stock-trading-is-going-as-nasdaq-and-nyse-arca-launch-overnight-hours-d10ad8aa?mod=mw_rss_topstories",
-      "displayTime": "12/08 00:27 UTC",
-      "tagClass": "text-amber-300"
+      "id": "news-d26679",
+      "channel": "CNBC 科技",
+      "title": "Vance says Jensen Huang hearing shows Congress should strengthen export controls",
+      "summary": "The Trump administration's handling of export controls is a growing concern for Congress as it widens its invest...",
+      "link": "https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html",
+      "displayTime": "12/08 07:29",
+      "tagClass": "text-sky-300"
     },
     {
       "id": "news-f9ea0a",
@@ -82,35 +73,44 @@
       "title": "Tesla under pressure to find new growth driver as SpaceX merger talks hit wall",
       "summary": "With a SpaceX merger off the table at least for now, Tesla investors need other reasons to buy Elon Musk's autom...",
       "link": "https://www.cnbc.com/2026/12/07/tesla-under-pressure-to-find-growth-with-spacex-merger-talks-on-ice.html",
-      "displayTime": "12/07 23:36 UTC",
+      "displayTime": "12/08 07:36",
       "tagClass": "text-sky-300"
     },
     {
       "id": "news-6182ac",
       "channel": "Yahoo 聚合",
       "title": "Stocks fall with Tesla, Nvidia; US yields and dollar ease ahead of Fed",
-      "summary": "来源：Yahoo 聚合 · 点击卡片直达原文详情。",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRjJHeFFpTS1kaU1INjUwZnpiTEtnLXJFNW9oZ21mSXQ2cEtoa2RleXVDNm56TDVHc0hsVi1qSkFJRmY4S3N2TkRuQUNrSGx2Yi1pemdvZ19QcGp4Z0dNLWQydzhPMFBoVlNFcTQ5b2NrZDlSZmh1N2RaRjd3Qlo1OUg2NUt0R05iN0x0REF0RV9KaVAyZXc?oc=5",
-      "displayTime": "12/07 22:36 UTC",
+      "displayTime": "12/08 06:36",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-d26679",
-      "channel": "CNBC 科技",
-      "title": "Vance says Jensen Huang hearing shows Congress should strengthen export controls",
-      "summary": "The Trump administration's handling of export controls is a growing concern for Congress as it widens its invest...",
-      "link": "https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html",
-      "displayTime": "12/07 23:29 UTC",
-      "tagClass": "text-sky-300"
+      "id": "news-3919f0",
+      "channel": "Yahoo 聚合",
+      "title": "Stock Market Today, Dec. 7: Nasdaq Tumbles as Nvidia's CEO Controversy and Anthropic's AI Slowdown Warning Rattle Wall Street",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdVV3eUZMNjRxRHFhVEMtYlFsM0dpR0hsdHdBbzluRUZCWktueVNTcUdwLVRoZUNYS01obHVkVEtQRXl0TTBCcEFUemY2VGNTUnhFSG9WZWZibmRhTVExMmFDanNaZTNlSUlxeEdES21CdHRKeHV6aFFoOEZuQzRMN1dMN1RhWkN2UDRfZVBUNGNBQ28?oc=5",
+      "displayTime": "12/08 06:32",
+      "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-6b43e1",
-      "channel": "MarketWatch",
-      "title": "My husband’s family cut us out of his grandmother’s will and ghosted us. How can we get justice?",
-      "summary": "“We tried emailing his uncle to ask why we didn’t get our money, but he won’t call or email us back.”",
-      "link": "https://www.marketwatch.com/story/my-husbands-family-cut-us-out-of-his-grandmothers-will-and-ghosted-us-were-we-cheated-38aebdf7?mod=mw_rss_topstories",
-      "displayTime": "12/07 23:15 UTC",
-      "tagClass": "text-amber-300"
+      "id": "news-87e26b",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia and other AI stocks drag Wall Street lower as Tesla tumbles 10% - Yahoo! Finance Canada",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOVUp2TmFXcUN0VGlGMUh4QktJRWNFeXNzWnFLQW1tdEt1ZXF0OUU3dHlvZ2tiRWItUWxsOFFIQ01kVUZBbVNVeXNnQlA3U2Fpamk1R3Q4Yml5VXdaZzY0NUlmTzdQVHdQMl9wZ1Exc2FZckZaUl9SOVpaODdBN2NGNDRPS2ptY25Wazd6Qw?oc=5",
+      "displayTime": "12/08 05:35",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-fd44d7",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia's 'secret agreement,' shareholder lawsuit send stock lower",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVDd4SnJ0aTNMam5NVzlWMGlBM19vZFV5Ql80TnBnLUV6QW1vMUw5VkpzLUZxUnRuUUtFTnExNVVPTnpYbFVIUF9hTmlUeFlBRTg0ZDc1OEFPRGdlVXBUM2xGUERFLURWSkpFb1o3ZW5YNV8wSlVOUUZnaGthaXZIUHg0M1dkMHlIX1p1UzZDanE4WUtHRkxQa0g4WDlXRWtXT1pNcnhNNnZ5UGxmM1puT0xhTHM2OFZfR2dwbm1R?oc=5",
+      "displayTime": "12/08 05:13",
+      "tagClass": "text-emerald-300"
     }
   ]
 }
