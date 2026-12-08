@@ -4,28 +4,49 @@ import json
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 EVENTS_FILE = ROOT_DIR / "events.json"
+BJ_TZ = timezone(timedelta(hours=8))
 
-# 多源高可用 RSS 池（CNBC + MarketWatch + Google News 聚合美股/雅虎财经，绕开 Yahoo 云机房限流）
+# 仅保留免费可读的财经与科技源（已移除 MarketWatch，避免订阅/注册弹窗）
 NEWS_FEEDS = [
     ("CNBC 财经", "https://www.cnbc.com/id/10000664/device/rss/rss.html"),
     ("CNBC 科技", "https://www.cnbc.com/id/19854910/device/rss/rss.html"),
-    ("MarketWatch", "https://feeds.marketwatch.com/marketwatch/topstories/"),
+    ("CNBC 市场", "https://www.cnbc.com/id/20910258/device/rss/rss.html"),
     ("Yahoo 聚合", "https://news.google.com/rss/search?q=when:24h+site:finance.yahoo.com+(Fed+OR+Nvidia+OR+Treasury+OR+AI+OR+CPI+OR+Nasdaq)&hl=en-US&gl=US&ceid=US:en"),
 ]
 
-PRIORITY_KEYWORDS = [
+# 白名单：必须至少命中其中一个词才放行
+REQUIRED_FINANCE_KEYWORDS = [
     "fed", "fomc", "powell", "cpi", "pce", "inflation", "treasury", "yield", "rate", "rates",
-    "nvidia", "nvda", "broadcom", "avgo", "tsmc", "tsm", "ai", "semiconductor", "chip", "chips",
-    "apple", "microsoft", "google", "meta", "amazon", "tesla", "earnings", "jobs", "payroll",
-    "oil", "gold", "tariff", "gdp", "nasdaq", "s&p"
+    "bond", "bonds", "dollar", "forex", "stock", "stocks", "market", "markets", "wall street",
+    "s&p", "nasdaq", "dow", "etf", "index", "equity", "equities", "hedge fund", "wall st",
+    "nvidia", "nvda", "broadcom", "avgo", "tsmc", "tsm", "amd", "intel", "micron", "asml",
+    "ai", "semiconductor", "chip", "chips", "data center", "cloud", "hyperscaler",
+    "apple", "aapl", "microsoft", "msft", "google", "googl", "meta", "amazon", "amzn", "tesla", "tsla",
+    "earnings", "revenue", "guidance", "buyback", "ipo", "merger", "antitrust", "export",
+    "jobs", "payroll", "unemployment", "gdp", "recession", "tariff", "tariffs",
+    "oil", "crude", "brent", "wti", "gold", "silver", "copper", "bitcoin", "crypto", "ecb", "boj"
 ]
 
+# 黑名单：剔除个人家务/遗产/情感问答类内容
+NOISE_KEYWORDS = [
+    "husband", "wife", "grandmother", "grandfather", "will and", "ghosted",
+    "divorce", "marriage", "wedding", "boyfriend", "girlfriend", "inheritance",
+    "my mother-in-law", "my father-in-law", "estranged", "child support", "alimony"
+]
+
+# 高权重排序加分词
+HIGH_PRIORITY_KEYWORDS = [
+    "fed", "fomc", "powell", "cpi", "pce", "treasury", "yield",
+    "nvidia", "nvda", "broadcom", "avgo", "tsmc", "tsm", "ai", "semiconductor", "chip"
+]
+
+# 完整保留原有固定宏观日程池（按日期自动过滤已过期节点）
 CORE_MACRO_ANCHORS = [
     {
         "id": "fomc-2026-12",
@@ -89,6 +110,12 @@ def clean_text(raw: str) -> str:
     return re.sub(r"\s+", " ", txt).strip()
 
 
+def contains_word(blob: str, kw: str) -> bool:
+    if len(kw) <= 3 and kw.isalpha():
+        return re.search(rf"\b{re.escape(kw)}\b", blob) is not None
+    return kw in blob
+
+
 def fetch_realtime_news(limit: int = 6) -> list[dict]:
     collected = []
     seen_titles = set()
@@ -110,7 +137,6 @@ def fetch_realtime_news(limit: int = 6) -> list[dict]:
 
             for item in items:
                 title = clean_text(item.findtext("title") or "")
-                # 去掉 Google News 标题末尾自带的 " - Yahoo Finance" 后缀，让标题更干净
                 title = re.sub(r"\s+-\s+Yahoo Finance$", "", title, flags=re.I).strip()
                 desc = clean_text(item.findtext("description") or "")
                 link = (item.findtext("link") or "").strip()
@@ -121,6 +147,15 @@ def fetch_realtime_news(limit: int = 6) -> list[dict]:
                 norm_key = title.lower()
                 if norm_key in seen_titles:
                     continue
+
+                blob = f"{title} {desc}".lower()
+
+                if any(nk in blob for nk in NOISE_KEYWORDS):
+                    continue
+
+                if not any(contains_word(blob, kw) for kw in REQUIRED_FINANCE_KEYWORDS):
+                    continue
+
                 seen_titles.add(norm_key)
 
                 pub_time_str = ""
@@ -129,21 +164,19 @@ def fetch_realtime_news(limit: int = 6) -> list[dict]:
                     try:
                         dt = parsedate_to_datetime(pub_raw)
                         sort_ts = dt.timestamp()
-                        pub_time_str = dt.astimezone(timezone.utc).strftime("%m/%d %H:%M UTC")
+                        pub_time_str = dt.astimezone(BJ_TZ).strftime("%m/%d %H:%M")
                     except Exception:
                         pub_time_str = ""
 
-                blob = f"{title} {desc}".lower()
-                kw_score = sum(2 for kw in PRIORITY_KEYWORDS if kw in blob)
+                kw_score = sum(3 for kw in HIGH_PRIORITY_KEYWORDS if contains_word(blob, kw))
 
-                # Google News 的 description 通常是 HTML 链接列表，过滤掉无效片段
                 if "news.google.com" in url or len(desc) < 18 or desc.lower().startswith(title[:20].lower()):
-                    real_summary = f"来源：{channel} · 点击卡片直达原文详情。"
+                    real_summary = f"Source: {channel} · Click card to open full article."
                 else:
                     real_summary = desc[:112] + ("..." if len(desc) > 115 else "")
 
                 digest = hashlib.md5(title.encode("utf-8")).hexdigest()[:6]
-                tag_color = "text-sky-300" if "CNBC" in channel else ("text-emerald-300" if "Yahoo" in channel else "text-amber-300")
+                tag_color = "text-sky-300" if "CNBC" in channel else "text-emerald-300"
 
                 collected.append({
                     "id": f"news-{digest}",
@@ -160,7 +193,7 @@ def fetch_realtime_news(limit: int = 6) -> list[dict]:
             print(f"[FEED WARN] {channel} failed: {exc}")
             continue
 
-    collected.sort(key=lambda x: (x["sortTs"] > 0, round(x["sortTs"] / 3600), x["score"]), reverse=True)
+    collected.sort(key=lambda x: (x["sortTs"] > 0, round(x["sortTs"] / 7200), x["score"]), reverse=True)
 
     results = []
     for it in collected[:limit]:
@@ -172,8 +205,9 @@ def fetch_realtime_news(limit: int = 6) -> list[dict]:
 
 def main() -> None:
     now_utc = datetime.now(timezone.utc)
+    now_bj = now_utc.astimezone(BJ_TZ)
     today_str = now_utc.strftime("%Y-%m-%d")
-    updated_at_str = now_utc.strftime("%Y-%m-%d %H:%M UTC")
+    updated_at_str = now_bj.strftime("%Y-%m-%d %H:%M 北京时间")
 
     upcoming_macros = sorted(
         [ev for ev in CORE_MACRO_ANCHORS if ev["endDate"] >= today_str],
