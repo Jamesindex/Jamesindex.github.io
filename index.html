@@ -176,7 +176,7 @@
       </div>
     </section>
 
-    <!-- ==================== 4. AAII 散户资产配置 + 动态重点事件窗口 ==================== -->
+    <!-- ==================== 4. AAII 散户资产配置 + 固定宏观日程 + 雅虎财经实时滚动资讯 ==================== -->
     <section id="sec-aaii" class="space-y-4">
       <div onclick="toggleSection('sec-aaii')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
@@ -208,13 +208,25 @@
           <canvas id="aaiiTrendChart"></canvas>
         </div>
 
-        <!-- 动态重点事件窗口（读取 events.json，展示最多 6 条：宏观锚点 + 雅虎财经滚动热点） -->
+        <!-- 1. 原有固定宏观日程锚点（完整保留最多 6 条，一条不删） -->
         <div class="pt-4 border-t border-white/[0.06] space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-200">近期重点事件与雅虎财经滚动热点（自动过滤已过期节点）</span>
+            <span class="text-xs font-semibold text-slate-200">近期重点宏观事件锚点（自动过滤已过期节点）</span>
             <span id="eventsSourceBadge" class="text-[10px] font-mono-num text-slate-500">events.json</span>
           </div>
-          <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+          <div id="macrosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+
+        <!-- 2. 新增：雅虎财经实时滚动资讯（独立新增区块，不挤占上方固定宏观日程） -->
+        <div class="pt-4 border-t border-white/[0.06] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-emerald-300">雅虎财经实时滚动资讯</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono-num">Yahoo RSS</span>
+            </div>
+            <span id="newsUpdatedBadge" class="text-[10px] font-mono-num text-slate-500">自动同步</span>
+          </div>
+          <div id="yahooNewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
         </div>
       </div>
     </section>
@@ -357,12 +369,15 @@
 
   <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
   <script>
-    const DEFAULT_FINNHUB_KEY = "";
+    const DEFAULT_FINNHUB_KEY = "dcab80hr01qjh5orfjtgdcab80hr01qjh5orfju0";
 
     const FALLBACK_EVENTS = [
       { id: "fomc-2026-12", title: "FOMC 议息与点阵图", startDate: "2026-12-08", endDate: "2026-12-09", displayTime: "12/08–12/09", tagClass: "text-sky-300", summary: "看利率决议声明、SEP 点阵图路径与发布会措辞；影响美债长短端、美元及纳指估值。" },
       { id: "cpi-2026-11", title: "美国 11 月 CPI 发布", startDate: "2026-12-10", endDate: "2026-12-10", displayTime: "12/10 08:30 ET", tagClass: "text-amber-300", summary: "紧跟 FOMC 次日落地，重点看核心商品与服务通胀粘性；影响降息定价与盘前波动率。" },
-      { id: "pce-2026-11", title: "美国 PCE 物价指数", startDate: "2026-12-23", endDate: "2026-12-23", displayTime: "12/23 08:30 ET", tagClass: "text-emerald-300", summary: "联储核心通胀锚点与年末流动性窗口交汇，观察实际消费与通胀降温节奏。" }
+      { id: "pce-2026-11", title: "美国 PCE 物价指数", startDate: "2026-12-23", endDate: "2026-12-23", displayTime: "12/23 08:30 ET", tagClass: "text-emerald-300", summary: "联储核心通胀锚点与年末流动性窗口交汇，观察实际消费与通胀降温节奏。" },
+      { id: "cpi-2026-12", title: "美国 12 月 CPI 发布", startDate: "2027-01-13", endDate: "2027-01-13", displayTime: "01/13 08:30 ET", tagClass: "text-amber-300", summary: "开年首份通胀成绩单，检验年初定价与长端美债方向。" },
+      { id: "fomc-2027-01", title: "FOMC 议息会议", startDate: "2027-01-26", endDate: "2027-01-27", displayTime: "01/26–01/27", tagClass: "text-sky-300", summary: "2027 年首场议息窗口，观察政策表态与市场流动性预期。" },
+      { id: "pce-2026-12", title: "美国 12 月 PCE 物价", startDate: "2027-01-29", endDate: "2027-01-29", displayTime: "01/29 08:30 ET", tagClass: "text-emerald-300", summary: "观察年末消费韧性与核心服务通胀回落斜率，验证一季度降息预期。" }
     ];
 
     const FALLBACK_MACRO = {
@@ -526,44 +541,74 @@
     let macroCompareInstance = null;
 
     async function loadEventsFromJSON() {
-      let rawEvents = FALLBACK_EVENTS;
+      let macros = FALLBACK_EVENTS;
+      let newsList = [];
+      let updatedAt = '';
       let loadedFromFile = false;
+
       try {
         const res = await fetch('./events.json', { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            rawEvents = data;
-            loadedFromFile = true;
+          loadedFromFile = true;
+          if (Array.isArray(data)) {
+            macros = data;
+          } else if (data && typeof data === 'object') {
+            if (Array.isArray(data.macros) && data.macros.length > 0) macros = data.macros;
+            if (Array.isArray(data.news)) newsList = data.news;
+            updatedAt = data.updatedAt || '';
           }
         }
       } catch (e) {}
 
       const today = getLocalDateISO();
-      // 保留 endDate >= 今天的事件，最多展示 6 条（宏观锚点 + 雅虎财经热点）
-      const activeEvents = rawEvents
+      // 完整保留最多 6 条未过期的固定宏观日程
+      const activeMacros = macros
         .filter(ev => !ev.endDate || ev.endDate >= today)
         .slice(0, 6);
 
-      const grid = document.getElementById('eventsGrid');
+      const macrosGrid = document.getElementById('macrosGrid');
       const badge = document.getElementById('eventsSourceBadge');
       if (badge) badge.textContent = loadedFromFile ? `events.json · 基准 ${today}` : `内置兜底 · 基准 ${today}`;
-      if (!grid) return;
 
-      if (activeEvents.length === 0) {
-        grid.innerHTML = `<div class="col-span-3 p-3 rounded-xl bg-black/30 border border-white/[0.06] text-slate-400">当前无未过期事件，请等待定时任务或手动更新 events.json。</div>`;
-        return;
+      if (macrosGrid) {
+        if (activeMacros.length === 0) {
+          macrosGrid.innerHTML = `<div class="col-span-3 p-3 rounded-xl bg-black/30 border border-white/[0.06] text-slate-400">当前无未过期宏观日程。</div>`;
+        } else {
+          macrosGrid.innerHTML = activeMacros.map(ev => `
+            <div class="p-3 rounded-xl bg-black/30 border border-white/[0.06] space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold ${ev.tagClass || 'text-sky-300'}">${ev.title}</span>
+                <span class="font-mono-num text-[11px] text-slate-400 shrink-0">${ev.displayTime || ev.startDate || ''}</span>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">${ev.summary || ''}</p>
+            </div>
+          `).join('');
+        }
       }
 
-      grid.innerHTML = activeEvents.map(ev => `
-        <div class="p-3 rounded-xl bg-black/30 border border-white/[0.06] space-y-1">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-semibold ${ev.tagClass || 'text-sky-300'}">${ev.title}</span>
-            <span class="font-mono-num text-[11px] text-slate-400 shrink-0">${ev.displayTime || ev.startDate || ''}</span>
-          </div>
-          <p class="text-[11px] text-slate-400 leading-relaxed">${ev.summary || ''}</p>
-        </div>
-      `).join('');
+      // 独立渲染雅虎财经实时滚动资讯（最多 6 条）
+      const newsGrid = document.getElementById('yahooNewsGrid');
+      const newsBadge = document.getElementById('newsUpdatedBadge');
+      if (newsBadge) newsBadge.textContent = updatedAt ? `更新于 ${updatedAt}` : 'Yahoo Finance';
+
+      if (newsGrid) {
+        if (newsList.length === 0) {
+          newsGrid.innerHTML = `<div class="col-span-3 p-3 rounded-xl bg-black/30 border border-white/[0.06] text-slate-400">暂无滚动资讯，等待 GitHub Actions 同步或点击右上角刷新。</div>`;
+        } else {
+          newsGrid.innerHTML = newsList.slice(0, 6).map(item => `
+            <a href="${item.link || 'https://finance.yahoo.com'}" target="_blank" rel="noopener"
+              class="block p-3 rounded-xl bg-black/30 hover:bg-white/[0.04] border border-white/[0.06] hover:border-emerald-500/30 transition space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.05] ${item.tagClass || 'text-emerald-300'}">${item.channel || 'Yahoo'}</span>
+                <span class="font-mono-num text-[10px] text-slate-500 shrink-0">${item.displayTime || ''} ↗</span>
+              </div>
+              <div class="font-semibold text-slate-100 leading-snug line-clamp-2">${item.title}</div>
+              <p class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">${item.summary || ''}</p>
+            </a>
+          `).join('');
+        }
+      }
     }
 
     async function loadMacroFromJSON() {
