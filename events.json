@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 10:50 北京时间",
+  "updatedAt": "2026-12-08 10:53 北京时间",
   "baseDate": "2026-12-08",
   "macros": [
     {
@@ -113,5 +113,48 @@
       "tagClass": "text-emerald-300"
     }
   ],
-  "wires": []
+  "wires": [
+    {
+      "id": "wire-d9e4a0",
+      "source": "The National",
+      "title": "Nvidia's chief lawyer 'didn't know what Jensen Huang was thinking', transcript reveals",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUm9oYTlBejFTcEEtNU9MNTZvaEFOU3lJcWVYVlRiWjFTUGk0a05CcEU4YUlBdElsQmROSlFTaEhtNUVCRDhKTGxfN0tnSHlpVGpDR0Nub0UyXzBmQW9vdVR4MDNXR0w0WEFQWDV3NTV6M2dNMjgyd2RBSnNHUjdfa2xyLUoxelRxX202NVQzc3lzVmxfMU14YnBhaw?oc=5",
+      "displayTime": "12/08 10:41"
+    },
+    {
+      "id": "wire-91c5ef",
+      "source": "Reuters",
+      "title": "Nvidia races to meet earnings report deadline as directors mull further delay, Semafor reports",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSnROTkEtVk1WMjQtRTZqQ2tWcDhrbmlBbHlBaVppd3hCWEx1dzVxZnN2R1BWMGlYXzAwODdQSzF0dXh4NnZTSTRjZ1FicktOUTJzLU9faUdwb0V6WFl2a3dUbWJtS1c5N3B0eWkxZU1mS2J2MkZ6a0xYWXU0akN3X05OWDBHS19CWVM4UWswcEdRUHJXQzFaUmNPNGhZZE5ITnJoR1VjZDFCX05aMmFET252VzZXNDVkUk5LeFdDc2h1UQ?oc=5",
+      "displayTime": "12/08 10:37"
+    },
+    {
+      "id": "wire-11a6fb",
+      "source": "Bloomberg.com",
+      "title": "Asian Stocks to Drop as Nvidia Woes Roil AI Trade: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeW5uWnRZUzBwRzc4Ni1sYkZkdUVZS0lUX0hrTlp2eXJCWU5GMUJKQ3hVOHpUUlYzM3ZyZV81UTZMOUYxdWE4X2xiQkhyWnl1NmRSQW9zQzhDVzdFNjdCLWh1Q2VtSHQwTEhRa2pBREV0ajRzdmx2c1ZaNDFfVllTa3drdndvN0dpVnZ3ajRfZWxDOUF0U1o4NTNGQmhIRGlzVHEyU0xCaU5jbk56azFuclN5SQ?oc=5",
+      "displayTime": "12/08 10:37"
+    },
+    {
+      "id": "wire-c1fbb8",
+      "source": "The Washington Post",
+      "title": "Nvidia’s top lawyer appeared to contradict Jensen Huang in congressional interview",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObEZYb2ZobzUwRDUtb2pwSGhuOGNocXNJUWVkZVBSZF9tNFhWajZaUzNfUXJsbUJ2amgzWlFBaXRQd1ZXcEpORVpvQkpYZ2FWbEJZWnE1d1hMeDBBRi1wbEwzNHJkcEpZNXZRaVF2Z0FBYWZsb3JGeHBEYnZvcUZsZm55M21pTDY5cjBGM3RkR3VBNnNVRzl6VDVEdUNUYTlIbWNhbE5wcUQ0LTUzcWs0QnBlMG9fWEQtMFFZUG5UWi0xX1E0ZlFaOQ?oc=5",
+      "displayTime": "12/08 10:33"
+    },
+    {
+      "id": "wire-90c731",
+      "source": "FOX 5 Atlanta",
+      "title": "Bottoms outlines agenda, data center debate & UGA's SEC win",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBYdVdZMXIxanNKQ2U2a3c0dXpSTnhvODUwc0pFZFlzMGVieHpsbFFfd2kxVHVoanFZOV83U2VBaVFKRVVpME5KYUQzUVJQRzVyUVdIMzFkZWJ0c25ha3hyQXYzZXTSAWpBVV95cUxPdjRqNWEtMlZxYk0xREhTMlVGUGszSTJaQVY3cUJKckhaVklzbGZNMGlCdUQ0dEdFeHhuMEJBRFZpbUZtLWVGeEdwMjY4emFaSkNTSFdUMEJtWE1WTlpsMTRZSTBoc0pINnFn?oc=5",
+      "displayTime": "12/08 10:30"
+    },
+    {
+      "id": "wire-c607c5",
+      "source": "MS NOW",
+      "title": "Read Nvidia general counsel’s closed-door testimony before Congress",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0zNGtFTGVPV01uLU1PUV9ZS0t2SURsSzg3VFNTdHd1OHZnX1hqTlFYWjFyeUd1WERhSVAtQzZlMHdWVDE0ajJfZ2p6cHVkNVpUaTIyNjJObzZRc3BOLWtjREtPREtHWlZYT2gxaUNueGVBRnZ4VzJuMTdhZTZ1QQ?oc=5",
+      "displayTime": "12/08 10:29"
+    }
+  ]
 }
