@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 09:49 北京时间",
+  "updatedAt": "2026-12-09 10:53 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -59,6 +59,15 @@
   ],
   "news": [
     {
+      "id": "news-80955b",
+      "channel": "Yahoo 聚合",
+      "title": "U.S. stock futures dip with Fed rate hike, Nvidia filing in focus",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOcEdBMEdzZy1oWmNnRkRqS2s1OE5rRHduQzM5QmlGWDBSMkxWTUpaOEpRQlhNTGxpaGw0RGZSUDJtaHBOc1UzUUliM1FmV3phbE5PM1VpVTQwUlliLXRWemg2Qi02ZlUtQWdXNV84X0ZRSUZmR3QwMHNaeHdabUZaR0J1SDYtNkhWYi1fdk1JNUliZw?oc=5",
+      "displayTime": "12/09 09:08",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-14d4ad",
       "channel": "CNBC 市场",
       "title": "Trump demands lowest rates ‘of any Country’ ahead of Fed policy verdict",
@@ -66,6 +75,15 @@
       "link": "https://www.cnbc.com/2026/12/09/trump-fed-rate-decision-policy.html",
       "displayTime": "12/09 09:48",
       "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-45c7be",
+      "channel": "Yahoo 聚合",
+      "title": "Microsoft Security Chief Warns AI Attacks Demand AI Defenses",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYjhweTR5UUhjRk1udDZUbkdXRm5mc0V3T054V09KOGVWZGgweHZHNFI0VTJmMm1Kdi1aU2RJYVR0ZTZwdzFCb3R1NHg3TENsWmpPMnZIXzBVQldVMGlVY1o4MmRCUEhVbUREN0hldFp4Q1U0enNUVm5USG5Mb05zNlMyRGdHS01Jcl82UF92UFF6SjdNVjRDbjZtbGFidw?oc=5",
+      "displayTime": "12/09 10:12",
+      "tagClass": "text-emerald-300"
     },
     {
       "id": "news-90a61c",
@@ -93,68 +111,50 @@
       "link": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
       "displayTime": "12/09 08:23",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-5706ed",
-      "channel": "CNBC 科技",
-      "title": "ChatGPT generated graphic and violent scenarios for Tumbler Ridge mass shooter: Court filing",
-      "summary": "The chatbot created \"lengthy narratives depicting Van Rootselaar committing mass shootings in school settings,\" ...",
-      "link": "https://www.cnbc.com/2026/12/08/chatgpt-tumbler-ridge-shooter.html",
-      "displayTime": "12/09 08:43",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-91c534",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia stock posts 5th day of losses as Trump defends company, chip sector rebound fades",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZW1BZWFpbjl3SXFSMU9LcDRRbU5GbUdtc1I4X2MxZU5XNlBuZ25vOE1PUFJ6b0tZQW0tX2RNaGpONW9TLUh1bFQxV3JmX2JXaGQ1NWlHd2N6QzdoR0x2c1JxOTlpSGpyWEstbzY5M05GdXp3UzB1TG9wUU5UX2w1OFpuUkFkTDhJWWZ6NVR6dTgxbHJJQTQxelFiVUZqZU1MVlRWOTgydGZkWlRHOG1wTTBsaVQ5a0JyY0hJbzFQY19NaERaWFlwaWYycjJVLUFObktJbmcyRFlXaXJkUFFGMw?oc=5",
-      "displayTime": "12/09 05:09",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-a04999",
-      "source": "R&D World",
-      "title": "NVIDIA cuPlasma fusion library joins DOE Genesis Mission",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOOFp2UHh2ZERDRlNoRTJFOUp4UjdwNnhJOVEwWjFyU3VVMXNiUmRGQUlCWE50U1hfNlpJeFRGdVBoVEtFTTFnYWM1TWk1c0gybFB0SmN1WTJ1SEdYMUMxd0otMldxVXM0RFZYd0pRNEx3MVlGclhrclBQdXhRWWRCalZObw?oc=5",
-      "displayTime": "12/09 09:29"
-    },
-    {
-      "id": "wire-d1d6ec",
-      "source": "Bloomberg.com",
-      "title": "Nvidia Rushes to File 10-Q With Key Fundraising Tool at Risk",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcFZIUnppNEY4YXdNRUx6UHBVNjd5Q2lvS1plRVp0RWtDb2o3WkxFLWhacXBnY1lUaV9FWi1GbmRrYng4VGI5TnJ6Y3o3U2FFQk90ZXN5aFBBTWw0ZTNFTDNKTGFYcDlNcVVQM0dsVHIzVGI0TXRGR29MOGFHVHNTeUxjRGxJdm1ReUk3d3ZpOHdqNkk1R0JwTnF1aHpaNG5lYmU5ZlRsM2JKNzg4Sm1jNQ?oc=5",
-      "displayTime": "12/09 09:22"
+      "id": "wire-6378e7",
+      "source": "Reuters",
+      "title": "Asian shares dip on tech losses as Nvidia, Fed jitters weigh",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPa1pEQXRRWEVodDc3WlRrYVQ4YnZrcWoyd2tMYW1CYXdiZklmVEVEVU9QdjRZM01xbnA2VjNmLWhRQkFFeTBxaFBoVXdadlgxS0RwYk5ZSjZoX0FKU0c0dGpFRGF1MkExNXg2d25XWTBwU1RGSi1tX1J4azllVWVsb01sUQ?oc=5",
+      "displayTime": "12/09 10:30"
     },
     {
       "id": "wire-6c4f3e",
       "source": "The Washington Post",
       "title": "Chinese CEO worked with Megaspeed to smuggle Nvidia chips, Justice Dept. alleges",
       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeHRPTFRxMVFQQ0E3bWRZWTJlZktBV2lyUDVIUzc3bUJ4NV9MbDRXS0tYS2NfZjFXcnB1STRIdjI0cngyYWpiM1E4aVJVT3VUX3U1dTRDQ1lVLVZVZEN6bDJsVDNnOXZnX3U0U2tIektYbEQwYlNGMGt5QThmSHBRUkNnMUVDdTVYbFppaFIzSlhFMzg0eThqM3RBQ3Rvam1Ga3Nsb3F4Nk1QaVItRmxNMFQzWGViaElaNGlkZ2ZnUEI?oc=5",
-      "displayTime": "12/09 09:04"
+      "displayTime": "12/09 10:27"
     },
     {
-      "id": "wire-cfc82a",
-      "source": "LSUsports.net",
-      "title": "Eight Tigers Named to All-SEC Football Teams",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSVhQdnd3anlVZkhCc3FBcF9MbWEtYi1fSm80ZUVxLUc5dlpOVy13aWNFbzY2M2wtU0wySjNnWkZpZDNDd2NsVVdaOWZXa2NMaFM3SkxMa2ltcFlTTThfb190SHBqMC1yT1ctNW9kRWExYklUR1VVY2hDa1BXNllmZ0xZS2ozQ2Fjdmc?oc=5",
-      "displayTime": "12/09 09:03"
+      "id": "wire-f23f8f",
+      "source": "247Sports",
+      "title": "SEC sack leader Colin Simmons on his return to the field against Georgia, 'I still got a ways to go.'",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOT0VvVm1KekN3eTlHYkxBaXZ1emRUUkZmWTVFSGRmSndua3laZFFiN09lZjg1VUNWTE5PZUVqakl2SWRkNDg0VlRQQno3X19GN3ZuQXR0RDNQajJHazYtUGx0SEtGSElZQzB6MHNyUmxyZG4waFB6Tjlrd1Bld1hWYnliOU9PTTFwd3pxejdkWE1TZkMydm9BMjVTS21KN29QaXVPRWIyNDdMOXdJME9ad19aMGhfYWszQWhtR0E4S1hfRS1OVDZxd0c0emY0RDFrNkdONC1Za1FoYVU0MDZiNGxjQ3dxSmM?oc=5",
+      "displayTime": "12/09 10:15"
     },
     {
-      "id": "wire-077660",
-      "source": "WIRE",
-      "title": "Your $300,000 in VGT Holds $140,505 in Apple, Microsoft and Nvidia - 24/7 Wall St.",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNU0ZrRV9qbkc3WjlTVTBuWXBRUUppbVhrZ3JQNW1mZzZZTVVnRkVCUm9IMFFmYnJRX2dhcDRkMThQMWdxRmN4NE1WSi1ULVZESVNBRHRFR25VT2o3d3JuUFc3VVdQdWxsaGZzekVGeEVNUWppLS1Scl9RZkthQnVuSjVUTlMyZWxKU0JsQTR2d1ktUEtPVUp4aDFMMXV5eHBqbXNzVjdJUmFmay1oN0E?oc=5",
-      "displayTime": "12/09 09:03"
+      "id": "wire-4fd59a",
+      "source": "Reuters",
+      "title": "Rupee's upward momentum faces test from rising US yields, potential outflow",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQng4UHphTzBiWHdxRlpUQ3dWdTZ3V2VHUW9peHJOUWZTUWZaU29JQ0d5NWJEQk5XS0VEY19pd1FjTUxmOURHdVowTmQxVGZXRklIb3RFejJZTVktR3liSVpSWlQ5M3lvWnlPWFdhQkpaSHdVWHVfVlRZUWVjelN5ZmJNWnNYdnJ3RHZiQ0pfTzFFcDJTZjRWOGZjQzJJMHRWUU1OVjNRcnlCUkRydm5Vd0FvQ1NSMGM?oc=5",
+      "displayTime": "12/09 10:14"
     },
     {
-      "id": "wire-e71083",
-      "source": "Ole Miss Athletics",
-      "title": "Football Trio Earn All-Conference Honors from SEC",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNNTZXbW93ZFZpc2NtaEJXZS04M1lIVXlaaFNuUkxQS2lOQmFHQ25jWENhZVZ6MUxaS1cxaEhrRS0wZjNtb3BHZ0c2VDl5d055LWN5N0RBLUpKUDZXRVh1TDJKZV85ekNxX2Vnc3dnRHV2Q28xNzdsbUs4VmtxbzM4S2FPcjQwSmVibmZ5dTN5YWlsUTBQ?oc=5",
-      "displayTime": "12/09 09:00"
+      "id": "wire-6ddd9f",
+      "source": "OU Daily",
+      "title": "OU football players named to All-SEC teams.",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQZUxGQTF3LWlTZWNseTdialVNakhOdGJJMVRhSWpDNWNzbFFmTzFjSjlNeDJOaU1PTUJ1WVBXVFRDNjl0Vjk5aTI0RmJadmFmMVNEOTRnMXVKUk5rbmpSVTJuUzVENGJsT09kdXhpWGgxV0FTbnY0NjhTTktobGhRbE53dVI1bDNpU2N4YUtDQlhXZExVX3pWVzVESkVOMmJmYWJGbFJKc0pnTjVJcm43NEc1djFienZ4WmhpWWZoRDljOHc?oc=5",
+      "displayTime": "12/09 10:14"
+    },
+    {
+      "id": "wire-7d96fd",
+      "source": "Al Jazeera",
+      "title": "An economic ‘reckoning’? US Treasury’s Bessent announces new Iran sanctions",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZ2Rjel9kT25JUVRpQkwtWDFoYlgxQnNzZk94eU43dk95dFRsbjhLRGlod2NodWxONGpPY1Aza2xpSDc2UUJJTFN5QkRYZEJ1R0tZVDI1Mkg2YWpCLVk2V1IxcGhndml3RzZLVzJfQlJZWXl5RXVWdUFCenBUWFdVbzFIZ3daNFRxSTg1QkxqQm5XR2VwTkNxQXhpRjNRRk9TLVV0NUc5ZWdDOFlDYlg1eUh30gG3AUFVX3lxTE5YWl9YQWo1b3hXUUphTW1oZWNDeXhfT3AyaDliWmcxM0FZUGpzZ0tKSEtxOWwtdWtNWnl1NTVHbTBITU1YNFBGRl92LUlPa1FvUDhPVW9xSVZnT0RhZlNoUFlOVTNVbnpjYkdlbVJoeWRXMHlhR0lHc2twczkyQnQ2M3BQRW1qdjdFcEUwVXpMcTl4dnRCTjB2ZklieFNiUXJYbkhuXzVPRF9TS0R5TjFDQy0xRGtvTQ?oc=5",
+      "displayTime": "12/09 10:10"
     }
   ]
 }
