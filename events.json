@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 12:09 北京时间",
+  "updatedAt": "2026-12-09 13:40 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -64,7 +64,7 @@
       "title": "Megaspeed executives reportedly linked to China spy agency as U.S. brings chip-diversion charges",
       "summary": "Multiple Megaspeed executives were reportedly in contact with China’s top spy agency as U.S. prosecutors brought...",
       "link": "https://www.cnbc.com/2026/12/09/megaspeed-nvidia-china-spy-chip-diversion.html",
-      "displayTime": "12/09 11:29",
+      "displayTime": "12/09 12:12",
       "tagClass": "text-sky-300"
     },
     {
@@ -95,21 +95,21 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-80955b",
+      "id": "news-5cc990",
       "channel": "Yahoo 聚合",
-      "title": "U.S. stock futures dip with Fed rate hike, Nvidia filing in focus",
+      "title": "Bitcoin steadies at $47k with Fed rate hike in focus; GameStop dumps all its coins",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOcEdBMEdzZy1oWmNnRkRqS2s1OE5rRHduQzM5QmlGWDBSMkxWTUpaOEpRQlhNTGxpaGw0RGZSUDJtaHBOc1UzUUliM1FmV3phbE5PM1VpVTQwUlliLXRWemg2Qi02ZlUtQWdXNV84X0ZRSUZmR3QwMHNaeHdabUZaR0J1SDYtNkhWYi1fdk1JNUliZw?oc=5",
-      "displayTime": "12/09 09:08",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONF9aamFwT0ZobmJuOXNDTHkwV3k3LXJuTWd4TlVrVXFicmFSYnpFeXdzWmtQYlFHajFiMUlrMjhBcUpKVXRmY3hBV21fMG9YeTlucThrcFhSaTZVVF9ibXBQU3hUYW5MMzA0R2RyT0tOOVExVG1xX01Bc1NFU2I0UVRRQTQxcW9Sb3dXaG5LUDdDSnp3UWJZTmRn?oc=5",
+      "displayTime": "12/09 11:44",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-45c7be",
+      "id": "news-a73e2b",
       "channel": "Yahoo 聚合",
-      "title": "Microsoft Security Chief Warns AI Attacks Demand AI Defenses",
+      "title": "Is Flex (FLEX) Undervalued On Its AI And Automation Push?",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYjhweTR5UUhjRk1udDZUbkdXRm5mc0V3T054V09KOGVWZGgweHZHNFI0VTJmMm1Kdi1aU2RJYVR0ZTZwdzFCb3R1NHg3TENsWmpPMnZIXzBVQldVMGlVY1o4MmRCUEhVbUREN0hldFp4Q1U0enNUVm5USG5Mb05zNlMyRGdHS01Jcl82UF92UFF6SjdNVjRDbjZtbGFidw?oc=5",
-      "displayTime": "12/09 10:12",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORE5kcTJ6WmwwazZUNEpqTldCMDBhdHNyVzJtS3hOeE83X2pGblBwWTlrRzhMdzhxR2lWT2JkUEJyazZ1em1IejQ4Z0VvblN3aGludDJhWmwxMTJYZ05VY0JPVEtSSjVzV3h5dUNXTmppWjExOHoyMHBFaHlVdGZSLTVVcDZEZ2UzamwzeGF6V0dFLWdHVXYxZE12d1ZFS2w3?oc=5",
+      "displayTime": "12/09 12:25",
       "tagClass": "text-emerald-300"
     }
   ],
@@ -119,42 +119,42 @@
       "source": "The Washington Post",
       "title": "Chinese CEO worked with Megaspeed to smuggle Nvidia chips, Justice Dept. alleges",
       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeHRPTFRxMVFQQ0E3bWRZWTJlZktBV2lyUDVIUzc3bUJ4NV9MbDRXS0tYS2NfZjFXcnB1STRIdjI0cngyYWpiM1E4aVJVT3VUX3U1dTRDQ1lVLVZVZEN6bDJsVDNnOXZnX3U0U2tIektYbEQwYlNGMGt5QThmSHBRUkNnMUVDdTVYbFppaFIzSlhFMzg0eThqM3RBQ3Rvam1Ga3Nsb3F4Nk1QaVItRmxNMFQzWGViaElaNGlkZ2ZnUEI?oc=5",
-      "displayTime": "12/09 11:57"
+      "displayTime": "12/09 13:27"
     },
     {
-      "id": "wire-25f657",
-      "source": "CNN",
-      "title": "Scott Jennings on Nvidia scandal: Have ‘a little patience here’",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWUZFQmRYd2NBTkZ5YUpsSHFETEN3b3hoWVZKdVdDV0hhLXpfQWtCaHg1Tm9fQVFMa2VTTWN0SmhrVHdfY3doaGZSTC1KXy1vdS1tMF9lamttNW5lRnBpdU9uVWNrSVVWNnN0U2ZDekxpTk0yQ2xrbE8tNk1aLVF4MF83WjJLOTRZb1hDNHNVd1pudktJZmI3SzNKVjRQMnltaUxkVWlFQVdLdw?oc=5",
-      "displayTime": "12/09 11:35"
+      "id": "wire-1a123e",
+      "source": "Southeastern Conference",
+      "title": "Detailing how Arkansas can grow into an elite SEC team",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQNFZJdmhKNXdzS0huQjBRSGlWczk0UXdVUmhrZE1LbXVjSTcyYlQzdDBjNndjUktfaExucFB0NkRvV0VHQzl1YVdKZVZveTFLMTNzam1VOXJDelFjcE9TVzNlVEFMX0VFUTlqcDJkWG81NlpnZFNzckRMSHU0WTJWYkNReEVjNmdBYXRZeEFYeVdoR25sT0hrcnU3VQ?oc=5",
+      "displayTime": "12/09 13:15"
     },
     {
-      "id": "wire-2066fd",
-      "source": "shattered.io",
-      "title": "Megaspeed Nvidia Case: $2.5B Servers Alleged",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTlRoY0czLWRrU2ppUDVNNUk5T3g5VHRBbzRJNHpfRW5KVUhWUktSejg5Tl9UMWJaMFI3bDcxWm9icjRRdXh2NUF0enVZa2p0NEJzNlJONXFLanhaWUI5OTFfQXQ3SEllUjVFZGstQzJ4SUowX3FneGI1V241QzBuc0hUalcyMDYxV0Q4NDNlcnhvNW03OHJfVw?oc=5",
-      "displayTime": "12/09 11:34"
+      "id": "wire-9ceab9",
+      "source": "BioSpace",
+      "title": "SEC ruling gives biopharma dealmakers a new play: the CVR spin",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNallfMmw3VTFaOXExUUlKZXdnUE5pLTRma1VSa0tQSTBpOTA4R0IxbUwxcVZSamdtV0Z4UllRTE5xT2cyb18wNVdFVmVBd1hVWXF5NG1mbGxSb1N4eUYyck8zSlJ3QVhOekw2SkxXSkg4ZmFYV09PdWRxT1NSQ0pxNFJoR3VSQmRVdXI3QzZWVHVOZU5rUFFtdXdsTQ?oc=5",
+      "displayTime": "12/09 13:07"
     },
     {
-      "id": "wire-8a4ced",
-      "source": "PBS",
-      "title": "DOJ accuses Chinese CEO of smuggling Nvidia chips into China",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8xY0J4c1RBeGxjb1BPMURDX2d5QmliWVNMb3ZhUjBxRG1LNkppX3hQcFkzVWN1YzdJYmtqVUtYcmx2elRKb0Y3MG5wUC1uLWFERUdpN2ZyeVk2ZWxLRlJF?oc=5",
-      "displayTime": "12/09 11:27"
+      "id": "wire-187171",
+      "source": "Bloomberg.com",
+      "title": "Nvidia Chips Diverted by Chinese Executive, US Says",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNM240UVQweUViR0VPOVdMai1EX0k2RUU1dTZIdExEalhYSGRzNldiUTVadHdNUXFuVkNoSWQ4SW1ibkZ0akxnYkdYMjNYaGV5eVVONHVUMkZKR196VG5wLXhoS2Z0Mnota2lGUk1idHpkWXRGeDhMamFuQ1VmaEZYT0hsUGZxU1N6XzkyN2pCdjBURG55Xzh4WjY3cHV1ZFd2WkdPU0pVNA?oc=5",
+      "displayTime": "12/09 13:01"
     },
     {
-      "id": "wire-8ef909",
-      "source": "NBC News",
-      "title": "Dec. 8: Deadly elementary school shooting, Nvidia chips smuggling charges",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxObF9uQ1ZxU3BVR3RhYmJaNGM3c3lDM1gzUHdaUm9wQW9BQTdhdmY0MEtDNldnLW5kckxWMTJyLTk5OHlwNTBKczdmdHlXems2YkNjQ0prNkVQb0NvNmpKaFpVX1piYzV6aEoxSk9vZFlBZGxfV3cxRllCNHlMcEJwaDUwdTk5cHFZbFFUakZDOXBHWDBTUnUyeGN6bzZZTnNz?oc=5",
-      "displayTime": "12/09 11:24"
+      "id": "wire-7437f1",
+      "source": "ABC7 New York",
+      "title": "3 charged with allegedly diverting Nvidia tech to China for Megaspeed",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE81ZjY1QmdZaXB4U2xNcjYzRk9ycEU3RFhYbk92ZF90QVlJRG01VG5uSWZ3R2RPaUZ6aDBfNUkydXhEMEJvOG1DcXNhbF9NRnc?oc=5",
+      "displayTime": "12/09 12:58"
     },
     {
-      "id": "wire-076e52",
-      "source": "LiveNOW from FOX",
-      "title": "Chinese missile parts supplier, Megaspeed linked in $2.5B Nvidia server smuggling case",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaUluZTBoMmlodzhXX2ZEa3lLM0FBci1MakNVc2lreGVqUkRyMHJZNkVndmlsSXR4eTFhdmkzdjlTNEN6Y0YyUzBmZUg5MVZuSFkzOV9rei1TM1VCNzhycXU1c0Z5emVTeW9Db0tCdDFwZndWa2o4b3Azczd4elVVa0ROZEd3eHp5WW93WHZzdVpPU3ZWbHE2RW1VSjhTNXNUb2pmdF85V1VQTmPSAbABQVVfeXFMTjViOW5vd0JDZm93LWVhNnJKS0lYQnhYMEJFWTNYYlcxUkhLSk45Uk9zZnUxOHllYzFkM1JCLTRwWFpoV0FRc0duYzRzQ1U5QzJHZDg2TnNFOGEta3pPR3l1QTZpXzB5Wm5hMzQ4QjlYNDFpS3V6OGg3NzJQQnA5X1BYYWJmSHlvRnRfRFdHRTNNdDdVOEdaZ2Nka3QxYjhPYXVKY24zMm9CcXZQMU94Zlo?oc=5",
-      "displayTime": "12/09 11:18"
+      "id": "wire-51e805",
+      "source": "WSJ",
+      "title": "The Lawyer With Unenviable Task of Investigating What Happened at Nvidia",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWTVBSVJLaENaSDgtaGowSGYyU1NBRTg1Q19KTlFzWjRrNndSNFhZNngtQXNwaU5MemRGMl9YWlRVblF5eEpzSjVERXJId2xrQXE1WUFVSzJGc3pFQmhKU3lyTHp6U1dENldKV2tVRUlsblVHZjFuV0oyRV82VjlBbnNHZw?oc=5",
+      "displayTime": "12/09 12:50"
     }
   ]
 }
