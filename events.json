@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 13:40 北京时间",
+  "updatedAt": "2026-12-09 15:18 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -59,6 +59,24 @@
   ],
   "news": [
     {
+      "id": "news-b27d00",
+      "channel": "CNBC 财经",
+      "title": "Jamie Dimon, David Solomon to attend White House AI security meeting",
+      "summary": "CEOs from JPMorgan Chase, Goldman Sachs and IBM are set to join JD Vance and Jay Clayton at a White House AI sec...",
+      "link": "https://www.cnbc.com/2026/12/09/white-house-ai-security-meeting.html",
+      "displayTime": "12/09 14:03",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-6378e7",
+      "channel": "Yahoo 聚合",
+      "title": "Asian shares dip on tech losses as Nvidia, Fed jitters weigh",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNVmlUNkh2UVg0YmZtNENkNVYzVl9JU0M1cmdwRVFWY05SRmpHYkw3bHNDNmJfZ3RJcV9YcmJlVXV2eVVSdUtHQjRWOGJpR2VRZUpmVHpJekZJY3F1aU1OQTNXbmxTQkp0QmhVRzQ4MzJOSy1YcTFDZkpJaHpLYTFyYzJadWxYZVFGLXVmdmdkUzVRZlotdmFiV29QVmhxc3YzMkE?oc=5",
+      "displayTime": "12/09 12:04",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-3aaa0c",
       "channel": "CNBC 科技",
       "title": "Megaspeed executives reportedly linked to China spy agency as U.S. brings chip-diversion charges",
@@ -93,68 +111,50 @@
       "link": "https://www.cnbc.com/2026/12/09/trump-fed-rate-decision-policy.html",
       "displayTime": "12/09 11:15",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-5cc990",
-      "channel": "Yahoo 聚合",
-      "title": "Bitcoin steadies at $47k with Fed rate hike in focus; GameStop dumps all its coins",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONF9aamFwT0ZobmJuOXNDTHkwV3k3LXJuTWd4TlVrVXFicmFSYnpFeXdzWmtQYlFHajFiMUlrMjhBcUpKVXRmY3hBV21fMG9YeTlucThrcFhSaTZVVF9ibXBQU3hUYW5MMzA0R2RyT0tOOVExVG1xX01Bc1NFU2I0UVRRQTQxcW9Sb3dXaG5LUDdDSnp3UWJZTmRn?oc=5",
-      "displayTime": "12/09 11:44",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-a73e2b",
-      "channel": "Yahoo 聚合",
-      "title": "Is Flex (FLEX) Undervalued On Its AI And Automation Push?",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORE5kcTJ6WmwwazZUNEpqTldCMDBhdHNyVzJtS3hOeE83X2pGblBwWTlrRzhMdzhxR2lWT2JkUEJyazZ1em1IejQ4Z0VvblN3aGludDJhWmwxMTJYZ05VY0JPVEtSSjVzV3h5dUNXTmppWjExOHoyMHBFaHlVdGZSLTVVcDZEZ2UzamwzeGF6V0dFLWdHVXYxZE12d1ZFS2w3?oc=5",
-      "displayTime": "12/09 12:25",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
+    {
+      "id": "wire-c90905",
+      "source": "CME Group",
+      "title": "E-mini S&P 500 futures fell 1% ahead of December FOMC decision.",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOczJEcmVtVW14VE9mVTduREJacE1hMU5Nb3d1bjdHYVFUcmZwbks1RDF3dy1uQUlpdUhrV01oclFDWVNpSDRtRGNNRFNJSFAwNHhzcDhTdzdzemlXRXRDcG5rdkpVSHNlbC1SSkR4SFllR19IM3BHNzdORUE4WFp3UXE4SF8tUHNEX3dwSjVuTU1EVTFYNnM0QUpybDdIU0VueVR2Rl9vdlB5REJ2NDFJ?oc=5",
+      "displayTime": "12/09 15:09"
+    },
     {
       "id": "wire-6c4f3e",
       "source": "The Washington Post",
       "title": "Chinese CEO worked with Megaspeed to smuggle Nvidia chips, Justice Dept. alleges",
       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeHRPTFRxMVFQQ0E3bWRZWTJlZktBV2lyUDVIUzc3bUJ4NV9MbDRXS0tYS2NfZjFXcnB1STRIdjI0cngyYWpiM1E4aVJVT3VUX3U1dTRDQ1lVLVZVZEN6bDJsVDNnOXZnX3U0U2tIektYbEQwYlNGMGt5QThmSHBRUkNnMUVDdTVYbFppaFIzSlhFMzg0eThqM3RBQ3Rvam1Ga3Nsb3F4Nk1QaVItRmxNMFQzWGViaElaNGlkZ2ZnUEI?oc=5",
-      "displayTime": "12/09 13:27"
+      "displayTime": "12/09 15:06"
     },
     {
-      "id": "wire-1a123e",
-      "source": "Southeastern Conference",
-      "title": "Detailing how Arkansas can grow into an elite SEC team",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQNFZJdmhKNXdzS0huQjBRSGlWczk0UXdVUmhrZE1LbXVjSTcyYlQzdDBjNndjUktfaExucFB0NkRvV0VHQzl1YVdKZVZveTFLMTNzam1VOXJDelFjcE9TVzNlVEFMX0VFUTlqcDJkWG81NlpnZFNzckRMSHU0WTJWYkNReEVjNmdBYXRZeEFYeVdoR25sT0hrcnU3VQ?oc=5",
-      "displayTime": "12/09 13:15"
+      "id": "wire-38f949",
+      "source": "Howl.Link",
+      "title": "Russian strikes injure seven people in Ukraine's Zaporizhzhia, official says | Reuters",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1tVjNSZVoySTJOc2E1b3MzcG96c2RSS01CaldxUTVVcTVVZjA2YXBrcndDeGEzUXI0djU0?oc=5",
+      "displayTime": "12/09 14:57"
     },
     {
-      "id": "wire-9ceab9",
-      "source": "BioSpace",
-      "title": "SEC ruling gives biopharma dealmakers a new play: the CVR spin",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNallfMmw3VTFaOXExUUlKZXdnUE5pLTRma1VSa0tQSTBpOTA4R0IxbUwxcVZSamdtV0Z4UllRTE5xT2cyb18wNVdFVmVBd1hVWXF5NG1mbGxSb1N4eUYyck8zSlJ3QVhOekw2SkxXSkg4ZmFYV09PdWRxT1NSQ0pxNFJoR3VSQmRVdXI3QzZWVHVOZU5rUFFtdXdsTQ?oc=5",
-      "displayTime": "12/09 13:07"
-    },
-    {
-      "id": "wire-187171",
-      "source": "Bloomberg.com",
-      "title": "Nvidia Chips Diverted by Chinese Executive, US Says",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNM240UVQweUViR0VPOVdMai1EX0k2RUU1dTZIdExEalhYSGRzNldiUTVadHdNUXFuVkNoSWQ4SW1ibkZ0akxnYkdYMjNYaGV5eVVONHVUMkZKR196VG5wLXhoS2Z0Mnota2lGUk1idHpkWXRGeDhMamFuQ1VmaEZYT0hsUGZxU1N6XzkyN2pCdjBURG55Xzh4WjY3cHV1ZFd2WkdPU0pVNA?oc=5",
-      "displayTime": "12/09 13:01"
-    },
-    {
-      "id": "wire-7437f1",
-      "source": "ABC7 New York",
-      "title": "3 charged with allegedly diverting Nvidia tech to China for Megaspeed",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE81ZjY1QmdZaXB4U2xNcjYzRk9ycEU3RFhYbk92ZF90QVlJRG01VG5uSWZ3R2RPaUZ6aDBfNUkydXhEMEJvOG1DcXNhbF9NRnc?oc=5",
-      "displayTime": "12/09 12:58"
-    },
-    {
-      "id": "wire-51e805",
+      "id": "wire-aa1cb2",
       "source": "WSJ",
-      "title": "The Lawyer With Unenviable Task of Investigating What Happened at Nvidia",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWTVBSVJLaENaSDgtaGowSGYyU1NBRTg1Q19KTlFzWjRrNndSNFhZNngtQXNwaU5MemRGMl9YWlRVblF5eEpzSjVERXJId2xrQXE1WUFVSzJGc3pFQmhKU3lyTHp6U1dENldKV2tVRUlsblVHZjFuV0oyRV82VjlBbnNHZw?oc=5",
-      "displayTime": "12/09 12:50"
+      "title": "U.S. Treasury Yields Fall Ahead of Anticipated 25-Basis-Point Fed Interest-Rate Hike",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNdU5VV2diQXRWNmFXUHZZZnZLUEJXU1dKMUlWcVAzUHB4eDlibTNSb0ptdDFvOGI1UjVrejRtMlc0UEM2Z2tGVEpVWGVUYVNWNXVDMUFIRy1nM282MDZnRVp1SE1INHJtSnJmWTh3Q0VZSGtaT3NSbHR4M3UxMFphbV8wUEEyZUk2NXB1Z2JvV2FkV3FtdDJJZ2Z3ckdlb01zM0xjaDYtZVRhQkVueFo4al8xdUVvaXpWX0UyanA5NENyZEVkRGVvUFZvaWpqcGc2bnc?oc=5",
+      "displayTime": "12/09 14:54"
+    },
+    {
+      "id": "wire-baed23",
+      "source": "Nasdaq",
+      "title": "Jensen Huang Is Back at Nvidia. These Stocks Could Be Surprise Winners.",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONTExNHdoMEJfVmpBWW1jWDdoNGZBZWc0MDRyVDVTVk9LWENRQV9OamxaTjlEdlNoMjl2QWVobGt4MXdCcXFhS0NJb1BiZVNMeW1zQmhGcFNKay1heXdaRXNFdkp3ekw5OThzZVdQRDFjSTZjNnNkcEF3VzBadjB2M0NRVFB1OFRDZ3d3ZWQ4VGpjMEpqUlR0TGZ3NA?oc=5",
+      "displayTime": "12/09 14:50"
+    },
+    {
+      "id": "wire-505ea1",
+      "source": "KTVU",
+      "title": "Nvidia faces shareholder class-action lawsuit over CEO rehiring and alleged concealed affairs",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMmNpam1scHlWRlQ5Vmd0S1ptWTctdlYxZXdGM25xcldOS2pQZEdZeUtMb3BPT1BWd3EyMkVOUzZIZkpRd1JLMnRzeDhib3NFVzhBMW9nTXVLNHBBU3J4R29JX0daeW45dXlVd3JIVWdJZVE3N0V0T0VRczd3N2dBeEJTc0dYY05HeDlycDQxS2E1aGJJNVFMWkxQaUxTdGRxbS13ZFVWTC1JeUxiaG5QUlJEMzZYUdIBuwFBVV95cUxOZGkwaktzS2IzYnNPNGwwSTRkTnphUXFrZEdLMWNDa3lGejBFTkc5djg3V29kb2F1cER6d2Zyczd0eWhkcVFxb05ubk5Gd1d4d1h2RHk0dy1PSW9KWlVvQjFvN2dmQkZmUE1ieEZDeVBQcmUtWGd5djh5YXVmbFVPV050SE4zRHpwSnRJSWNkM1djOW83T1FRTV91UEhHd2NIMEtFOGNGR01WZVhaMWdDYmVrbGk5OThIel9V?oc=5",
+      "displayTime": "12/09 14:22"
     }
   ]
 }
