@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 22:33 北京时间",
+  "updatedAt": "2026-12-10 00:14 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -59,102 +59,102 @@
   ],
   "news": [
     {
-      "id": "news-a62958",
+      "id": "news-40a3d9",
       "channel": "Yahoo 聚合",
-      "title": "Global stocks steady ahead of Fed, AI jitters persist",
+      "title": "Wall Street ticks higher as chip gains offset megacap weakness; Fed decision awaited",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNVmlUNkh2UVg0YmZtNENkNVYzVl9JU0M1cmdwRVFWY05SRmpHYkw3bHNDNmJfZ3RJcV9YcmJlVXV2eVVSdUtHQjRWOGJpR2VRZUpmVHpJekZJY3F1aU1OQTNXbmxTQkp0QmhVRzQ4MzJOSy1YcTFDZkpJaHpLYTFyYzJadWxYZVFGLXVmdmdkUzVRZlotdmFiV29QVmhxc3YzMkE?oc=5",
-      "displayTime": "12/09 21:04",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQU3gxMG5lRHNVM2dEU0hkNVdaR2xJbkJOdG5ValBSbVJOUVhlNFk5dmtpYmszLUdHM1lFYVZxV25RUHdVLXc5WnA4anZKclFzVGwyczJqWEpUSnd0d0I0dE9RRHlOUDFvQjZOMFVpWDliWDllam56c050czAteHJjcURjaVRzOVo5WW15UWNDSzRESVZvWlE?oc=5",
+      "displayTime": "12/09 23:28",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-11310f",
+      "id": "news-63885e",
       "channel": "Yahoo 聚合",
-      "title": "AMD Shakes Up Its Leadership in the Middle of the AI Chip Race",
+      "title": "Nvidia stock poised to snap 5-day losing streak as investors await financial 10-Q report",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORW1uUHpQdDEyalZfM1owUUNwWm5ldDBFOG94ZmRBNkRfXzZZV21VeTNzS1dFaEMyQzFVXzRTNVFnV05yTTlhUmw4amdEVm9WUHllcTIyNGlvSjJMcE9nbnZXX3N4SlEtNjZVaGZBdGRBNlJJT3ItczRxbk14UWlsV0ctYTVqZmozWWNac3BmZDNqQm9pdkxZaDBSbw?oc=5",
-      "displayTime": "12/09 21:13",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNb1Jpd1Y5YmtZaUo2TUJ4bzFuYWd4bHQ1bE84eGc0X1VZWlFzZ2g3RjFQMGh3MUtXUlVyU0FHUURZV3V5ZVRFQlB3RFdrTlNSVkhJRXhwbDZWdnBjdzFzVmxudG52ZUJhaDdfVEl1bkdaSnpwUi1Yc3gxeFVTUHpXbTQwbEptWkhWTEFHai1HdTRhN2Nqbk1sSlFVd0FqWkxJYTAxYm50QzBQdjVCS0x2TF9BbDhGXzRTUjRXRkRSS2xkcTBRbG1mTXV2RXo1Q1UwdW1vSkRMVkVDSEM0dFE?oc=5",
+      "displayTime": "12/09 23:02",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-b68bab",
-      "channel": "CNBC 科技",
-      "title": "Wealthy households are being targeted by AI-driven cyberattacks. Many lack basic protections",
-      "summary": "AI is accelerating cyberattacks and wealthy households are not prepared for it.",
-      "link": "https://www.cnbc.com/2026/12/09/wealthy-households-ai-cyberattacks.html",
-      "displayTime": "12/09 22:31",
-      "tagClass": "text-sky-300"
+      "id": "news-ad2af0",
+      "channel": "Yahoo 聚合",
+      "title": "Agentic AI in the Semantic Layer and Knowledge Graph Market 2026-2031 | Enterprise Adoption Drives 24.57% CAGR and a $3.21 Billion Opportunity - Yahoo Finance UK",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPamFFV3lfcnEyc3prd2xocjRnSGg5bVVBUVFFMVlDZjZQQXk3QnllalJFZm5zeTAtSXVuN3l6c1V6RWhRSW9scXVERVdXdVloRnhhbnFyWUoyVXdzNzVTMk85a2JGcEtlUmtLNmhpdnNCRDdGOXBwZ1o5YUFhQlIyeVhoS1B5NlVMU2U5MQ?oc=5",
+      "displayTime": "12/09 23:34",
+      "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-1f76d5",
-      "channel": "CNBC 科技",
-      "title": "The AI industry’s era of ‘tremendous self-policing’ is over",
-      "summary": "In the 10 weeks since President Trump hosted a lunch for leaders in AI, the regulatory outlook for those in atte...",
-      "link": "https://www.cnbc.com/2026/12/09/the-ai-industrys-era-of-tremendous-self-policing-is-over.html",
-      "displayTime": "12/09 21:53",
-      "tagClass": "text-sky-300"
+      "id": "news-d51ad9",
+      "channel": "Yahoo 聚合",
+      "title": "Twilio (TWLO) Positioned to Monetize AI Agent Activity Across Digital Engagement Channels",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVVgzVkhLbjI2U2xRUmY5dVNBQlZrdkhOZWUzN2VsXzdVN19mbFBoSWIwRTFDR2pXZ0pObW5IOHlEeEFkeGdZS3dOdS1qQzY0YTAxUzUtOTB1T2ZsS0ZhUDQzMk4zLW5WX0tOTzF5V0NDMWxtQ0NqamNLTDg0czBZMFB0bHJmTG1vMUFKZTZhaEFUNTRoMnJQcjRBRThFdEpT?oc=5",
+      "displayTime": "12/09 23:35",
+      "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-ad30ba",
-      "channel": "CNBC 科技",
-      "title": "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks",
-      "summary": "\"Being able to defend at machine speed is extremely important,\" the FBI's Cyber Division's Deputy Assistant Dire...",
-      "link": "https://www.cnbc.com/2026/12/09/fbi-ai-cyberattacks-machine-speed.html",
-      "displayTime": "12/09 21:25",
-      "tagClass": "text-sky-300"
+      "id": "news-bc71fc",
+      "channel": "Yahoo 聚合",
+      "title": "AI-Powered Corporate Training Market Forecast 2026-2031 | Cloud Adoption and Continuous Reskilling Propel Market to USD 18.19 Billion by 2031 - Yahoo Finance UK",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQlk1aUxHZ1BiZVhoa0t1dTV6OHVaWEFxdFpvbmw5SHU0Q2Q2NHlnVG0xLWg4VFBuRWRLSENpWUd6SWdtbzRoQ1ZRZ2tRT0RLVlVPTFU3eHNuM2U1SEJKTU9MbkxHWVJ5cTNmaDR2UHluVXNoLTlFUVVwalZvLXRkWEk0a1NZOUw2cWxxU2Rn?oc=5",
+      "displayTime": "12/09 23:32",
+      "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-3aaa0c",
-      "channel": "CNBC 科技",
-      "title": "Megaspeed executives reportedly linked to China spy agency as U.S. brings chip-diversion charges",
-      "summary": "Multiple Megaspeed executives were reportedly in contact with China’s top spy agency as U.S. prosecutors brought...",
-      "link": "https://www.cnbc.com/2026/12/09/megaspeed-nvidia-china-spy-chip-diversion.html",
-      "displayTime": "12/09 21:34",
-      "tagClass": "text-sky-300"
+      "id": "news-569fae",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia’s 10-Q deadline looms. These analysts think the chip giant will miss it.",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZDdQVzFoTDdoMG44ZnpzX2VsWGhnS3JLT3FCcGpTYUdsZUZlUEZXZnQ3WDdmRzBHTjljUy11QUk2MlZ5LS1vNVNZdDFBemMwajIzWmM3Y1FuUmxLekVxVlNpSGsxb05UYkwzMmw3eVBUZmJXTzZhc2JwWEUzTEg4LWk4WTlaOU01U1VZcWhsUE1aSDRPQ1E?oc=5",
+      "displayTime": "12/09 22:07",
+      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
-    {
-      "id": "wire-ca9ef7",
-      "source": "CNBC",
-      "title": "Here are Wednesday's biggest analyst calls: Nvidia, SpaceX, Oracle, Citigroup, GE Aerospace & more",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSUpuMUtQdGlQSElTTE5RRktxTUhmS0x3LW15X3NwSVZBbHQyYU9oQ1g4NU90X3BHeXhzajJCb3ZyVWVkazdPSjBNS0dPRkVsWmpkeUk1VGZlOENUYVI2NnE0WVJ4UlBkNzl3U0M5aUxLSVNnZzd1M19MZ0FuYWJPSEljUnJ5emd6SzNySm9tN3I?oc=5",
-      "displayTime": "12/09 21:47"
-    },
-    {
-      "id": "wire-edd4b2",
-      "source": "Bloomberg.com",
-      "title": "Former US VP Mike Pence on GOP Policy, Nvidia Fallout, 2028 Election",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOclE0MkxsXzQ1UVFNRm04ekJPakhrRDdHQ04zaFJubndUbTZERzRxU2dBZ0thdVJ0ZFg2OHBjR3UxWHZiUnJfS3djTTVFVDVuR0lJRk1aRmtkTzdrc20xNW9zajg3emM0SlBwVlNrRk9KeU8wSW9SN1R3WXZGVzZHRkktaU15T1YxWjlDT294QnZqSXRrT3FmNG02QU5zZDJBTnFkSk5oSFAzUF82VXBoUEJuTWxWZVZEUTRxczdqdVlsSzJHYkJZ?oc=5",
-      "displayTime": "12/09 21:35"
-    },
-    {
-      "id": "wire-d4db3b",
-      "source": "investingLive",
-      "title": "Nvidia stock finally breaks higher. Here's why this recovery looks different",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOLVk2R1NJSFBaakFxWHhHQ3pDS3VnUUpmN1llOGlBald5cHZ6bEVZdlhvc0ppdGNZbkpMQkVyQmhBejRQSlhTX3BUTVloY0NKTnl5eGJWOWdpVFNrdmdsTXgtUlgzeXhWRENSdjFfTFhuR3U5N3NZRm9KUUVFVGJUeU5jZkdhOTFHWE1oem9NaW9kUDBoUUdkdWJQLWJHUWVTZlVXMUp1NVU3UTlvbUE?oc=5",
-      "displayTime": "12/09 21:29"
-    },
     {
       "id": "wire-193e6e",
       "source": "Barron's",
       "title": "Nvidia’s 10-Q and Huang Baggage Are ‘Distractions,’ Why the Stock Will Still Double",
       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1fZkk3ZTQ1SkpPbERKdU1EeDE3cS1PN0VXenMxNHZLc19IZS1nWVRLNTcwdm5lRHpPWVZTZncxcGctajZBb0lXZFIwTFpIZmVLNFBPMldaUUItd1FDQ0xsTG9PQ1VGYXRTd2JEMG1sMWh4bnRuMG1od3E2emctZw?oc=5",
-      "displayTime": "12/09 21:23"
+      "displayTime": "12/09 23:48"
     },
     {
-      "id": "wire-38cbce",
-      "source": "Barron's",
-      "title": "Nvidia Stock: Hold Your Nose and Wait.",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOLUY0alhiSC1nZ29jTko3U0VUTmx4WjJvNlFtTHlEcktrSFZ0YllZa0hjYlJDZXVVNld6dzJLT2ZveTl0bjlBYkE4emxvNl9LNDNPWjZET3hQaGhVSk9EYVoxMUxsUWZVUnQzM3Q3WGE3SlVqY1duQURwYkFRb0s2ek5TUDM?oc=5",
-      "displayTime": "12/09 21:13"
+      "id": "wire-e0ec75",
+      "source": "Semafor",
+      "title": "Incoming Senate Investigations chair floats subpoenaing Nvidia’s board",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNOFlGV1o3a204YUFhTFpXNHpybDdrTEdrSEs3TlJpZ1JZN2dReVc5MUN3OXdIbHIxLUx6bE1FLUpJMW11c3lWMDFxdnhVbVFseFJKckxuVFduaVV6ZnZFYXVxTThMalJ3S3dvcmh4amUzVnNTME5ERkI4VEhXdTB6cFJLLXB1LUdlckpNQ011OUVEcjVmeVJrUkFXVGZxWnBkS2hGa2JTdEhCYzJGcUsyeEpn?oc=5",
+      "displayTime": "12/09 23:47"
     },
     {
-      "id": "wire-e2004e",
+      "id": "wire-2fb6ca",
       "source": "Reuters",
-      "title": "Probe adds pressure on Nvidia ahead of delayed chip shipment figures",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE04UXdTZk85QURfQ3RkeHEwbU5Zbk5ubkxGVXFrcjVsS1VBNlZybDd5Q0RCenplbzZVbmNRd3B3VlAyQmRWLXZhek5jM1YtOWRTYUctc0Z5bFIwZk02SjJnMUFDbGh0M1U?oc=5",
-      "displayTime": "12/09 21:09"
+      "title": "Corporate resistance tests SEC's vision for blockchain-based stock trading",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSXFiZThTRUN3RXFRR3pOWnlxTnc0eGN5dlV2dnRNRndFVWtoUURFelVCNFgxcTI3eDVsZHF3UG9TOFhiVXVwYThwdkhVOU1TMkIteDljc05pMGREOGVsd2t3cWdWV3NUdTE2RXhmS09GQ0tGU0FfSXpvWGc3bVQ5RVFkSUQtbGxqU1NEcTlQcGVyai1GdHE4Q2hHOFE1Y1JQQjlITDRibk00cFd3ZU9ZZVhrSE0zYkprcGxuRXdGWQ?oc=5",
+      "displayTime": "12/09 23:20"
+    },
+    {
+      "id": "wire-688e82",
+      "source": "Nasdaq",
+      "title": "Here’s How Much Nvidia Stock Will Be Worth by the End of 2027, According to Wall Street Analysts",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdERieVlGdktkdDZUSzBLTUJsMlA5OWl0YTVFOWx4UWN3RFNMaUtqcXBpRlRmNHpRS05PWXh1Q0VYbU9Ic2ozVldfMHBBMDVPYUctSTJuZ3NVZVJGMHpqdzNGTFBUVENsMDU2MWV2bEMtVG5GVmFwa19HcHNCNUlhM1RmclpzNFJsZWlLNVpHaVA0VFd0eVhqZHcyNTQxZmVrZG9yV2Z1czlnWmtwLVhQd2dLOA?oc=5",
+      "displayTime": "12/09 23:05"
+    },
+    {
+      "id": "wire-63885e",
+      "source": "Yahoo Finance",
+      "title": "Nvidia stock poised to snap 5-day losing streak as investors await financial 10-Q report",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNb1Jpd1Y5YmtZaUo2TUJ4bzFuYWd4bHQ1bE84eGc0X1VZWlFzZ2g3RjFQMGh3MUtXUlVyU0FHUURZV3V5ZVRFQlB3RFdrTlNSVkhJRXhwbDZWdnBjdzFzVmxudG52ZUJhaDdfVEl1bkdaSnpwUi1Yc3gxeFVTUHpXbTQwbEptWkhWTEFHai1HdTRhN2Nqbk1sSlFVd0FqWkxJYTAxYm50QzBQdjVCS0x2TF9BbDhGXzRTUjRXRkRSS2xkcTBRbG1mTXV2RXo1Q1UwdW1vSkRMVkVDSEM0dFE?oc=5",
+      "displayTime": "12/09 23:02"
+    },
+    {
+      "id": "wire-732e80",
+      "source": "CNBC",
+      "title": "Nvidia and this beaten-down neocloud stock are buys, Canaccord says",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOU2U2SnN2UEJlSDFPRWVQQWU1dVdhZ0lrRDlBNXJ6YnFRUkIyMXBSbXZPNW9XdUV6ZVctU0xGVjVva3hqZXF3T1hiUVloSmhsc0F4RE9WWDBxSVczUG5PM0pTYU1RemRxdFNYUWxaQ0drbVBjbXFsT2lvZllLcmhxMDBKS2VGc2ZHT1VCTGxKZ1VleXpjcDlTenRzRUFDOEFxTlB3bFh3?oc=5",
+      "displayTime": "12/09 23:01"
     }
   ]
 }
