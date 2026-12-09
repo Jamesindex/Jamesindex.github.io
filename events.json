@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 02:43 北京时间",
+  "updatedAt": "2026-12-10 03:52 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -64,97 +64,97 @@
       "title": "Nvidia prioritized growth over governance. Now it's paying the price",
       "summary": "As Jensen Huang grew Nvidia into the world's most valuable company, the chipmaker's corporate controls never mat...",
       "link": "https://www.cnbc.com/2026/12/09/nvidia-jensen-huang-governance-controls.html",
-      "displayTime": "12/10 02:00",
+      "displayTime": "12/10 03:51",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-778bf4",
+      "id": "news-093aa7",
+      "channel": "CNBC 市场",
+      "title": "Here is what changed in the new Fed statement",
+      "summary": "This is a comparison of Wednesday's Federal Open Market Committee statement with the one issued after the Fed's ...",
+      "link": "https://www.cnbc.com/2026/12/09/fed-decision-redline.html",
+      "displayTime": "12/10 03:17",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-1cfd02",
       "channel": "Yahoo 聚合",
-      "title": "Megaspeed distances itself from Chinese CEO accused in scheme to divert Nvidia chips to China - Yahoo! Finance Canada",
+      "title": "Fed raises interest rates by quarter percentage point, projects at least two more hikes next year",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVlVjcnlxSnJpSmppN3ZJaUgxTHR3cVFTRzFfd1pMcW9YTXFGSHVDSm44cFAtS08yWnppUUV5dnhyd2hvWHRXbnphT2EtdE50WjgyMEZvaTlUbldsSUU5Tmd4TExUMTc3Qkg3cWRqRnJQU3BWWlhQaGpud0dMRXpHWXE0ODRPSWJQR3hoaFhCR2E?oc=5",
-      "displayTime": "12/10 01:40",
+      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPTXhGcG1ZWmptclYwU01ZYVhja3Y1UHFIRXZUSEd5Y2FVbDlPcFh2U2RFeENKRDZ6QXB5MmVfaGNGX2NESEZka0ZWNWFwZnNPQXkzbC15S1NydkRhVWdWeXNndEZTZmlxWVRiYklxcVh1Z0dBdnZhMHlGaFBJcndaWThTbFJLQVlqVGlhUlBFbzBWWXZxVXoxdXlKZGVOaHJpWWFQa0tuYXVKeW5lNmM2dFo5WE05ck5PRlZGczd3Mm94NFRsSG5aZC10WkNrMm1LX3hobE15QzJ4c09MY0U0VndlYjZ5VlBMWDlEeFN1R1NMQQ?oc=5",
+      "displayTime": "12/10 03:22",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-6cb930",
-      "channel": "CNBC 科技",
-      "title": "Broadcom set to report earnings as Wall Street grows more skeptical of AI buildout",
-      "summary": "Broadcom's earnings report comes as AI buildout concerns continue to spark an extended selloff.",
-      "link": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
-      "displayTime": "12/10 01:10",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-4bafda",
-      "channel": "CNBC 科技",
-      "title": "Google looks to close AI agent gap with Gemini ‘minis’ virtual co-workers",
-      "summary": "The Gemini AI \"minis\" agents work across Microsoft 365 and Slack, and Google will support models from OpenAI and...",
-      "link": "https://www.cnbc.com/2026/12/09/google-gemini-minis-ai-agents.html",
-      "displayTime": "12/10 01:40",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-aec9be",
-      "channel": "CNBC 市场",
-      "title": "Liesman: Amid renewed pressure, Warsh is set to defy Trump on rates…again",
-      "summary": "Respondents in the latest CNBC Fed Survey give Fed Chair Kevin Warsh a C+ for his overall monetary policy. But i...",
-      "link": "https://www.cnbc.com/2026/12/09/kevin-warsh-trump-fed-rate-hike.html",
-      "displayTime": "12/10 01:41",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-ee37af",
+      "id": "news-8b5bc6",
       "channel": "Yahoo 聚合",
-      "title": "Stock Market Midday, Dec. 9: Investors Await Fed Rate Decision and Chewy Soars Almost 30%",
+      "title": "US Fed raises interest rates despite extraordinary Trump pressure",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWEFsYmhNbXU3TmtmSGdFLUtWZjAyMjFwZWE0VmJ0amlfWUItRDRaUmNxNmJrX1VheU9QN052Sjdlcks4TjgyUE52bEZmX3pZbkp0eDE5RjRndkR3VjdKMkg1d2gyZURFTE5pNm1OcnhUT1BVWkZhLXBVeG1TYk11YVZuQlpuQ1gtdi1ZZzA2WU5wc0c4?oc=5",
-      "displayTime": "12/10 01:36",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPMFZoV0ZUY2VwNU9RV0UyOV9hZW1HOVNtZ3hmTkFPZjhFZklOelN0MXIwc0ZraDB6WUdfMDJ6Z1NDeGZvdXY3eTRDT21OQmFDWjZiS2VHZFFSNzN5Q2V5T3JiZFRPc1MyWUZIMkdPNTMwUzFtRl8zaER3MUlkTFdSa21LcG1abE9TSVpoX3o3eE5sRGRtU3Q4?oc=5",
+      "displayTime": "12/10 03:14",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-0f77ad",
+      "channel": "Yahoo 聚合",
+      "title": "What the Fed's interest rate hike means for your bank accounts, loans, credit cards, and investments",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQRmI0cnh0clcwd1ZNOVJBZTRXQUxidXA5ZFk0Q05CVkZZTzgyaTJDYk9fVWJ0NmZWMXh6SlpEVmhJaEtELW5PUGRzenhDV09samZFOUFGNnNja2Fwc0xTbGVOYWJUZk5najFpTlFjSFd1WkUxdm80N2JOTmw5LUlXM2o1M2hzNnptM3M3M1k3emFiLXlFQW9BT29TT1VhdVUzdkR3WnhGRy1vdHhTMzdwM0NrS2xvTFpQb0VJbXFQNU5FQlItZjZkZVhCSjFUT3lzZzUwZ0RRcHFCUFczcndNcEhKZkQxVEY2RjBOaVRUQWpmdmZaNG9NVjd0M2ltU3M?oc=5",
+      "displayTime": "12/10 03:02",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-d6c0fb",
+      "channel": "Yahoo 聚合",
+      "title": "Wall Street steadies before Fed; chips offset tech weakness",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQU3gxMG5lRHNVM2dEU0hkNVdaR2xJbkJOdG5ValBSbVJOUVhlNFk5dmtpYmszLUdHM1lFYVZxV25RUHdVLXc5WnA4anZKclFzVGwyczJqWEpUSnd0d0I0dE9RRHlOUDFvQjZOMFVpWDliWDllam56c050czAteHJjcURjaVRzOVo5WW15UWNDSzRESVZvWlE?oc=5",
+      "displayTime": "12/10 01:05",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-e527eb",
-      "source": "The Washington Post",
-      "title": "Megaspeed denies it directed man to smuggle Nvidia chips to China",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbnZ5M1k4TzZYYUo5bndobUxoelFEWXF6YnBrS0RNQU9BcFVDeVhxVHRYSGpTZUhXc0loSm0xamRPUUNBQ3FWam9kRmcyOXNhTUFmWGx5SUVLdEFYRk1OY2tNS2NXZDRRMXlOckFJelRfNXZIYjF0aHBORFNoYlJoZ21hUTMtbFdqSjZ5a2NCOWl1TjVIeGVXVmhQOFhtVnZvNlBVQ2lJeklDdkFlZVdST0ppOA?oc=5",
-      "displayTime": "12/10 02:27"
+      "id": "wire-d4462d",
+      "source": "Bloomberg",
+      "title": "Watch Nvidia's China Chip Scandal Deepens",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUV9kZGxaWS1zMC1lR2pud2FXTk1WY1NJM2M3bF84aFh3dzNMcUZmb1A3Z042b1RzQXQtanZkYzRnNm1jOGVCeHZ5SFpGTGx4c1BXSm9DUjRDbFY4VG0zcEFrTE5GN3V5SG9UUkExM0dlbnJ4TVhzV1Z6ZnYyd1BGZHRaRzJDaVk?oc=5",
+      "displayTime": "12/10 03:49"
     },
     {
-      "id": "wire-7212cc",
-      "source": "Fortune",
-      "title": "Franklin Templeton chief says Nvidia's scandal shows why CEOs must follow HR policies",
-      "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOV0lvZ3YtY0pKVWtoV3VkUTdQaGFXZldVRkdfV3NEUTEtRGdVX2s0Ulh0QS1QTm5QZXZtMXpaR0Vtckw2ZkpsMEdXNEtxV3BFeEw2T19odFdITmt5TEJ6V094eDIxRkdDQVVQQXNfZzBnME84Vnh1VTMyWlVlc3pFdlU5Z29iMVVjNHJhQkVObnF1MFZuNjNYc1FqZlZ4V3JwWWdHQjJuaXhHbzllaTdEU0doMWVSQk5SRlM5azB0dHI0TlU2b1NzOVhEVDVPeWxGUGZhXy1MMzVtc1ZUX2xhUlJ1MldaUTdwUXZPRkxrREhPWGZlSEd5QjVzMmdmb0xadnZBUXBiOA?oc=5",
-      "displayTime": "12/10 02:23"
+      "id": "wire-d5539d",
+      "source": "Indeed Hiring Lab",
+      "title": "December 2026 FOMC Reaction: A Long Road Back to Price Stability",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5jSl9uYU9pZlFSdnlBOGl6cFlrZHFlMXZ4SHB3eEZHaF92T0hrT3RoN1phNkJadi1NVzBONHRrbkVVSUlvRUJrYjdsbUFUZy01ZnZZZ2tMTzlIN1IzdUUzSFBmNll0MkEyTGVMdlNUQ2NSLVZ2WTl3?oc=5",
+      "displayTime": "12/10 03:29"
     },
     {
-      "id": "wire-42ff64",
-      "source": "Nasdaq",
-      "title": "Stocks Mixed as FOMC Decision Awaited",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE40TWFvTzkxdkpjWWg3Uk5YRUdXeHpJSnhGUjU3aXByejVFTFE5VDBfY3hpZTFmVHZSNFRsV2laZDdzR1JIWllDcDhTbWFsZEVEZnpSVDNUa2tzLXQ0VzdqcGt1SW00Y1dqOWJ2ZXVLbktkcW1P?oc=5",
-      "displayTime": "12/10 02:19"
+      "id": "wire-6e7062",
+      "source": "Bloomberg",
+      "title": "Watch Nvidia Investor Cuts Stake as AI Spending Growth Slows",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWXB1MVIwZngzVEpqYjlrQ0VCWDB3QUZsRWN4SjBsSFV1RWhtN1prQ2FDejRPX0Y2VWFWWFh0aDdUNkdoQ1FnWTk4V2cyc1VzbkNoY2E3cGREN3lCci02bWZRbXFUY3pXWEttY1M2dzZKRFZZOHljYzA0cnFqRU5KQTZzeV9tT3BPUDA5S2FnYXRWM0VhX21mMmVoNmc1eGpMS1lPVU5URkF2YW1QZVE?oc=5",
+      "displayTime": "12/10 03:21"
     },
     {
-      "id": "wire-8fa537",
-      "source": "Nasdaq",
-      "title": "Stocks Higher as FOMC Decision Awaited",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1Wblo3QjI2Z3Jmb2dkQUl5WG5CdkdWdk9sMkc2NVBGTXBINUVoWXhlSWx6RjY1UFFERU85T01lOU81WXdkSGNpVFpBRWo1N0Rvc0h1bWJwWkEtNkxxaWVmekxiUlNqUUdsMmF6Tm5VOGhhdGFobkE?oc=5",
-      "displayTime": "12/10 02:15"
+      "id": "wire-4baed8",
+      "source": "Southeastern Conference",
+      "title": "2026 SEC Football Awards presented by Allstate announced",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPR2VwY0QyWEdsRFlTaW9Hb2REM0o3MHRubllyQk1FdzFVUVNtSHZLNzNNZXhsTHBOTGp0WE9WeEx5ZDZ0Njk3c19ySjhhVlBtWnlDZms5SzRFY0NSanlyZGtfWEhLdHhJY0JqbEl3bExuSm8zeTI3MmJiLVJoVnVNSW4wRHoyZjMzV0hlSFF0cVpIelBySklBQkU3SQ?oc=5",
+      "displayTime": "12/10 03:17"
     },
     {
-      "id": "wire-5d3ea2",
-      "source": "Investing.com",
-      "title": "Nvidia stock rises 2% amid speculation company will meet 10-Q deadline",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMW5xbGRqaXVIS0t0QVZjd1dINEF4YkdZbTRTYnRvZ0s4MFNjejBNakR0RXdaSVRXcDVfeHJfemxBY3pxVzlfLXZnVFh0WE5GMWo4Z0owczZ4b2U2ZUR4cncxMUU5OXNrcndkYnU4MkdROGN1MEhDY0lrTGx0RkJPVkkzWi1HNWhsdEV0MHdaOFh4Y1lUaGMwWGpPQXMtQXVYQXM3alRFb1pLT1dYMDV5dW4wUWJQdTU5MGMwSG81YlpsMnc?oc=5",
-      "displayTime": "12/10 02:11"
-    },
-    {
-      "id": "wire-c6898d",
+      "id": "wire-ea3697",
       "source": "The Motley Fool",
-      "title": "Prediction: Nvidia Will Be Worth More Than $5 Trillion by 2028. Here's the Math.",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQzVSYnhucGdURXl4Y3Z2bFBGUXhPQU1wRWlrcVdZSzhJMU16dnhqMkU0bzBhLTkzTUpFbDViVEVqLUI5U3ZhUERUSnk4Q0dHcm5kb3JNZk9UTUxiNFZkZFNlVTJDSGlqU0lUOHdIMFhpNE9HRFNlUXFfUzF3eGE3NURTWGJTZ2pPVTVidDJJQWRFQWNVVms2UE5HbnZtTk1nUjVIdW5BbWxVQjlHS0JQNkJVTFRFZlF4NlBFT1Utaw?oc=5",
-      "displayTime": "12/10 02:05"
+      "title": "CNBC’s Jim Cramer Just Issued a Blistering Rebuke of Nvidia CEO Jensen Huang",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxObjhxdzM4RkFoUXVPOWRNdFBvSmwzQ0lacHlHVXhCTWE5SFE4bEZ0bEVlV1l4cHd0Nk05QUV5cEpVb296am5TYS1GbWNLRktLNTlrOXgwX254aVh0cTdKVFFUVTVyTUdqaXZDYVFPOEdnQ3pyUTZaWW5HWm1xb2VSM19jemdXbUJyeDhtSTRIalktMGV4YktKRk9xcFZfbVJ3bGhjeG0zUDFaazRNMHBmc1MtaWNmbVR0MWR3?oc=5",
+      "displayTime": "12/10 03:13"
+    },
+    {
+      "id": "wire-5dcf65",
+      "source": "WIRE",
+      "title": "Stockton, Smart Honored With SEC Individual Awards - University of Georgia Athletics",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMFRaTTdwaWt4REwtc0RlZFJDVTBvQm10bjVpdnNYYldmanhyTEdRVUdnYlhGeTJNSUVMYV9GcFpyMjZqWVNhN0tUY3FfM0RWSDVYQVVpRGdEWTlJeTdrRXdyWFJnYVJ4SXZvWXhlUnJ6RDJpNWx0OHN6c1k1VV9UWWxSMHZ4RllJYllUaUlJckY0NFh1Z2YxX2EtWUtPZw?oc=5",
+      "displayTime": "12/10 03:12"
     }
   ]
 }
