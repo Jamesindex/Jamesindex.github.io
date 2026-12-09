@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 01:44 北京时间",
+  "updatedAt": "2026-12-10 02:43 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -59,6 +59,33 @@
   ],
   "news": [
     {
+      "id": "news-8de714",
+      "channel": "CNBC 科技",
+      "title": "Nvidia prioritized growth over governance. Now it's paying the price",
+      "summary": "As Jensen Huang grew Nvidia into the world's most valuable company, the chipmaker's corporate controls never mat...",
+      "link": "https://www.cnbc.com/2026/12/09/nvidia-jensen-huang-governance-controls.html",
+      "displayTime": "12/10 02:00",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-778bf4",
+      "channel": "Yahoo 聚合",
+      "title": "Megaspeed distances itself from Chinese CEO accused in scheme to divert Nvidia chips to China - Yahoo! Finance Canada",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVlVjcnlxSnJpSmppN3ZJaUgxTHR3cVFTRzFfd1pMcW9YTXFGSHVDSm44cFAtS08yWnppUUV5dnhyd2hvWHRXbnphT2EtdE50WjgyMEZvaTlUbldsSUU5Tmd4TExUMTc3Qkg3cWRqRnJQU3BWWlhQaGpud0dMRXpHWXE0ODRPSWJQR3hoaFhCR2E?oc=5",
+      "displayTime": "12/10 01:40",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-6cb930",
+      "channel": "CNBC 科技",
+      "title": "Broadcom set to report earnings as Wall Street grows more skeptical of AI buildout",
+      "summary": "Broadcom's earnings report comes as AI buildout concerns continue to spark an extended selloff.",
+      "link": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
+      "displayTime": "12/10 01:10",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-4bafda",
       "channel": "CNBC 科技",
       "title": "Google looks to close AI agent gap with Gemini ‘minis’ virtual co-workers",
@@ -77,84 +104,57 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-40a3d9",
+      "id": "news-ee37af",
       "channel": "Yahoo 聚合",
-      "title": "Wall Street ticks higher as chip gains offset megacap weakness; Fed decision awaited",
+      "title": "Stock Market Midday, Dec. 9: Investors Await Fed Rate Decision and Chewy Soars Almost 30%",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQU3gxMG5lRHNVM2dEU0hkNVdaR2xJbkJOdG5ValBSbVJOUVhlNFk5dmtpYmszLUdHM1lFYVZxV25RUHdVLXc5WnA4anZKclFzVGwyczJqWEpUSnd0d0I0dE9RRHlOUDFvQjZOMFVpWDliWDllam56c050czAteHJjcURjaVRzOVo5WW15UWNDSzRESVZvWlE?oc=5",
-      "displayTime": "12/09 23:28",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-63885e",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia stock poised to snap 5-day losing streak as investors await financial 10-Q report",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNb1Jpd1Y5YmtZaUo2TUJ4bzFuYWd4bHQ1bE84eGc0X1VZWlFzZ2g3RjFQMGh3MUtXUlVyU0FHUURZV3V5ZVRFQlB3RFdrTlNSVkhJRXhwbDZWdnBjdzFzVmxudG52ZUJhaDdfVEl1bkdaSnpwUi1Yc3gxeFVTUHpXbTQwbEptWkhWTEFHai1HdTRhN2Nqbk1sSlFVd0FqWkxJYTAxYm50QzBQdjVCS0x2TF9BbDhGXzRTUjRXRkRSS2xkcTBRbG1mTXV2RXo1Q1UwdW1vSkRMVkVDSEM0dFE?oc=5",
-      "displayTime": "12/09 23:02",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-24836b",
-      "channel": "Yahoo 聚合",
-      "title": "The AI data center boom is making it harder to build anything else",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdFhTLW14bjVfUkd2MkVfclVDX1BMV1ZjNml4cUVYdUtjNm93WWxPZHpLNllyZlpYYmNqQVFaUWpJenpMdGhmWGJSYThuLWZtdjk0alZXb0pLdGtGVHAzU1p6SXpYclJqVkJHN2E2c1pRWHhIdjRNdWtxTVViMWo0VEtPSXZvZE1sY0RiVEVUNGxBTHVXbWRNUDFqX2Vtc1BPbUlrdmFRcUZ6RnJuMDhycFZlOVEwZjdDTzAySGZJUVFZcGdP?oc=5",
-      "displayTime": "12/09 23:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-5d3ea2",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia stock rises 2% amid speculation company will meet 10-Q deadline",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNUkZ2UTFmZ1NMUS1EREVnLWcxczBsN1dmNHduekpvT1pZZ3VLc0U4UlhTbmhVMFVGNEc4YzU5eWdQTDFTNjRybXdMVVVOY3VaNDlVZmJ5WmRVUElLOVlSczJKNTdWV05qSERSZTVEWkdqMVdCc0daT0JIbUs2b19WVWlndWVHbmRnMW91TzNJQ3FrWEdH?oc=5",
-      "displayTime": "12/09 23:18",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWEFsYmhNbXU3TmtmSGdFLUtWZjAyMjFwZWE0VmJ0amlfWUItRDRaUmNxNmJrX1VheU9QN052Sjdlcks4TjgyUE52bEZmX3pZbkp0eDE5RjRndkR3VjdKMkg1d2gyZURFTE5pNm1OcnhUT1BVWkZhLXBVeG1TYk11YVZuQlpuQ1gtdi1ZZzA2WU5wc0c4?oc=5",
+      "displayTime": "12/10 01:36",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-b0d6c4",
-      "source": "Bloomberg.com",
-      "title": "Watch Nvidia Turns Positive Ahead of Deadline to File Delayed 10-Q",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVUpjLTB1alpHU2xNMHdNZC1fRWh2MkJWeEp2YkpxX09aVjYxaFFwQ1R0UTI1Z1dqS3RGWjRuS1ZTV2h4VW5SWkJ0VVFQUDc2cmk3ckdjQnpuV3FScGV2NGpWclExS1Qtc3FTT0hqSVN4UHVqdXBlNEw1MDhwQnlpMGRTMVljQUpwMEhfWUlMbTY?oc=5",
-      "displayTime": "12/10 01:33"
+      "id": "wire-e527eb",
+      "source": "The Washington Post",
+      "title": "Megaspeed denies it directed man to smuggle Nvidia chips to China",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbnZ5M1k4TzZYYUo5bndobUxoelFEWXF6YnBrS0RNQU9BcFVDeVhxVHRYSGpTZUhXc0loSm0xamRPUUNBQ3FWam9kRmcyOXNhTUFmWGx5SUVLdEFYRk1OY2tNS2NXZDRRMXlOckFJelRfNXZIYjF0aHBORFNoYlJoZ21hUTMtbFdqSjZ5a2NCOWl1TjVIeGVXVmhQOFhtVnZvNlBVQ2lJeklDdkFlZVdST0ppOA?oc=5",
+      "displayTime": "12/10 02:27"
     },
     {
-      "id": "wire-142db2",
-      "source": "WIRE",
-      "title": "Nvidia chips were illegally sent to China - 1A | Speak Freely",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE50N25uNTV2MUVSdk9DcXdhZV9pZHB3N1NWZURQTVlkZkhnRVVsOUVhZ3FWMXFSQUZmS0ZFbWZlVVAyMHhxVTZaNm13dGQzbVg4OU02ZWFSTlRMaW9jOU9OaU5UZkxzMFdhUE5JZEZvRUluUjNyWWpLSw?oc=5",
-      "displayTime": "12/10 01:24"
+      "id": "wire-7212cc",
+      "source": "Fortune",
+      "title": "Franklin Templeton chief says Nvidia's scandal shows why CEOs must follow HR policies",
+      "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOV0lvZ3YtY0pKVWtoV3VkUTdQaGFXZldVRkdfV3NEUTEtRGdVX2s0Ulh0QS1QTm5QZXZtMXpaR0Vtckw2ZkpsMEdXNEtxV3BFeEw2T19odFdITmt5TEJ6V094eDIxRkdDQVVQQXNfZzBnME84Vnh1VTMyWlVlc3pFdlU5Z29iMVVjNHJhQkVObnF1MFZuNjNYc1FqZlZ4V3JwWWdHQjJuaXhHbzllaTdEU0doMWVSQk5SRlM5azB0dHI0TlU2b1NzOVhEVDVPeWxGUGZhXy1MMzVtc1ZUX2xhUlJ1MldaUTdwUXZPRkxrREhPWGZlSEd5QjVzMmdmb0xadnZBUXBiOA?oc=5",
+      "displayTime": "12/10 02:23"
     },
     {
-      "id": "wire-65ce7d",
-      "source": "Barron's",
-      "title": "Nvidia, Micron, Broadcom, Coinbase, AeroVironment, and More Stocks That Explain Today’s Market",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBGOEQyRmZDUDlCbjJTQWc1S2t5Ym90a2pQZXNfRVJVNXkzWXdoZEtTTko4cEY5MURsbDUwTC1JazdYUWRwYTNCb19rRVFRNjB6RldabkVkZ1BIUlpjME0wM2pTNkU?oc=5",
-      "displayTime": "12/10 01:09"
+      "id": "wire-42ff64",
+      "source": "Nasdaq",
+      "title": "Stocks Mixed as FOMC Decision Awaited",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE40TWFvTzkxdkpjWWg3Uk5YRUdXeHpJSnhGUjU3aXByejVFTFE5VDBfY3hpZTFmVHZSNFRsV2laZDdzR1JIWllDcDhTbWFsZEVEZnpSVDNUa2tzLXQ0VzdqcGt1SW00Y1dqOWJ2ZXVLbktkcW1P?oc=5",
+      "displayTime": "12/10 02:19"
     },
     {
-      "id": "wire-41b999",
-      "source": "CNBC",
-      "title": "Nvidia faces 10-Q filing deadline as Broadcom readies earnings",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxObWxIcjJESWhRd1QtT3pMTWRNV0NtY0RqMWtqSHBLMWpmdk9FX1U4WW1YbFhzRVE5VUNyaWNqZXU1YkJ3WHZ5SGdOdW91eklZaXN5QWktS1JZUlhTODRLbEwzc2c3YVFPY2ExcU0zcUxKeUhublNxbm9CQ3RyV01sVk5RVEkzUTdoTk1EOVhDY3k4UUhOSmlJWnIxNnYzU3ZkSm1GaXJkWEQ?oc=5",
-      "displayTime": "12/10 01:08"
+      "id": "wire-8fa537",
+      "source": "Nasdaq",
+      "title": "Stocks Higher as FOMC Decision Awaited",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1Wblo3QjI2Z3Jmb2dkQUl5WG5CdkdWdk9sMkc2NVBGTXBINUVoWXhlSWx6RjY1UFFERU85T01lOU81WXdkSGNpVFpBRWo1N0Rvc0h1bWJwWkEtNkxxaWVmekxiUlNqUUdsMmF6Tm5VOGhhdGFobkE?oc=5",
+      "displayTime": "12/10 02:15"
     },
     {
-      "id": "wire-2fb6ca",
-      "source": "Reuters",
-      "title": "Corporate resistance tests SEC's vision for blockchain-based stock trading",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSXFiZThTRUN3RXFRR3pOWnlxTnc0eGN5dlV2dnRNRndFVWtoUURFelVCNFgxcTI3eDVsZHF3UG9TOFhiVXVwYThwdkhVOU1TMkIteDljc05pMGREOGVsd2t3cWdWV3NUdTE2RXhmS09GQ0tGU0FfSXpvWGc3bVQ5RVFkSUQtbGxqU1NEcTlQcGVyai1GdHE4Q2hHOFE1Y1JQQjlITDRibk00cFd3ZU9ZZVhrSE0zYkprcGxuRXdGWQ?oc=5",
-      "displayTime": "12/10 01:07"
+      "id": "wire-5d3ea2",
+      "source": "Investing.com",
+      "title": "Nvidia stock rises 2% amid speculation company will meet 10-Q deadline",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMW5xbGRqaXVIS0t0QVZjd1dINEF4YkdZbTRTYnRvZ0s4MFNjejBNakR0RXdaSVRXcDVfeHJfemxBY3pxVzlfLXZnVFh0WE5GMWo4Z0owczZ4b2U2ZUR4cncxMUU5OXNrcndkYnU4MkdROGN1MEhDY0lrTGx0RkJPVkkzWi1HNWhsdEV0MHdaOFh4Y1lUaGMwWGpPQXMtQXVYQXM3alRFb1pLT1dYMDV5dW4wUWJQdTU5MGMwSG81YlpsMnc?oc=5",
+      "displayTime": "12/10 02:11"
     },
     {
-      "id": "wire-d7b79f",
-      "source": "Briefs Finance",
-      "title": "Jensen Huang Moves $26B in Nvidia Shares to GRATs",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNRXNfUUg0emNFdE00NnE0Sng3Zkh3Z2ZIM2lRakJ3d2NLTkI5SU10TEt4RmFFOWw2QzFVZTh4cFRFX0F6YVNUNU1wcFIzLWtla2hnMXhNZDJTLVVFcjF5Wl9kR19KWFBoVDRJTHNFblhYWEs1MWVEdklqcE15N3JUYzRuclk2anZCOVM4amNkNExVZw?oc=5",
-      "displayTime": "12/10 01:04"
+      "id": "wire-c6898d",
+      "source": "The Motley Fool",
+      "title": "Prediction: Nvidia Will Be Worth More Than $5 Trillion by 2028. Here's the Math.",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQzVSYnhucGdURXl4Y3Z2bFBGUXhPQU1wRWlrcVdZSzhJMU16dnhqMkU0bzBhLTkzTUpFbDViVEVqLUI5U3ZhUERUSnk4Q0dHcm5kb3JNZk9UTUxiNFZkZFNlVTJDSGlqU0lUOHdIMFhpNE9HRFNlUXFfUzF3eGE3NURTWGJTZ2pPVTVidDJJQWRFQWNVVms2UE5HbnZtTk1nUjVIdW5BbWxVQjlHS0JQNkJVTFRFZlF4NlBFT1Utaw?oc=5",
+      "displayTime": "12/10 02:05"
     }
   ]
 }
