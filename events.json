@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 08:24 北京时间",
+  "updatedAt": "2026-12-09 09:49 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -59,12 +59,30 @@
   ],
   "news": [
     {
+      "id": "news-14d4ad",
+      "channel": "CNBC 市场",
+      "title": "Trump demands lowest rates ‘of any Country’ ahead of Fed policy verdict",
+      "summary": "The Fed is expected to raise rates by 25 basis points to 4%-4.25% as it seeks to tame above-target inflation.",
+      "link": "https://www.cnbc.com/2026/12/09/trump-fed-rate-decision-policy.html",
+      "displayTime": "12/09 09:48",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-90a61c",
+      "channel": "CNBC 科技",
+      "title": "Marvell CEO defends Lumentum deal, touting earnings potential despite stock sell-off",
+      "summary": "Marvell Technology CEO Matt Murphy defended the chipmaker's planned acquisition of Lumentum.",
+      "link": "https://www.cnbc.com/2026/12/08/marvell-ceo-defends-lumentum-deal-despite-steep-stock-sell-off.html",
+      "displayTime": "12/09 08:24",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-b03e85",
       "channel": "CNBC 科技",
       "title": "Samsung shares fall after $14.5 billion Modexus buyout deal to expand AI cooling business",
       "summary": "Samsung is expanding its AI data center cooling business with a $14.5 billion acquisition of U.S.-based Modexus ...",
       "link": "https://www.cnbc.com/2026/12/09/samsung-modexus-data-center-ai-cooling-.html",
-      "displayTime": "12/09 08:10",
+      "displayTime": "12/09 08:45",
       "tagClass": "text-sky-300"
     },
     {
@@ -77,84 +95,66 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-8d73be",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia Stock Price Forecast — What Top Analysts Expect After 21% Slide in NVDA Shares",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTG0waHpuVE5YbVV5OXhPLU8wNXIxa3hRM01MWlZrTWVSN0xNbzFJbXc5NUtmVnBtOVlzdmNGRnpMVVlQNEdZMW5MQ1Zva2pkMThmZG1sdzFzWm1jRkJlRXpkWl83enR0aEJta3R3WWNuTEQzVm9qbXhwMVRXdndmcE9nOUVUd0lkWEFfbjRDUFJZQ0pnMFJyTmtiTWE?oc=5",
-      "displayTime": "12/09 05:52",
-      "tagClass": "text-emerald-300"
+      "id": "news-5706ed",
+      "channel": "CNBC 科技",
+      "title": "ChatGPT generated graphic and violent scenarios for Tumbler Ridge mass shooter: Court filing",
+      "summary": "The chatbot created \"lengthy narratives depicting Van Rootselaar committing mass shootings in school settings,\" ...",
+      "link": "https://www.cnbc.com/2026/12/08/chatgpt-tumbler-ridge-shooter.html",
+      "displayTime": "12/09 08:43",
+      "tagClass": "text-sky-300"
     },
     {
-      "id": "news-d3e3da",
+      "id": "news-91c534",
       "channel": "Yahoo 聚合",
-      "title": "Cracks Emerge in Memory Supercycle After Threats to AI Demand",
+      "title": "Nvidia stock posts 5th day of losses as Trump defends company, chip sector rebound fades",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPODJwX1JuWlVTV1hKY0FuVDh3Z3YxRkxvYUQzZHptdlQ0VDFfWmxBWG5CNXdybzltUEViTUVBenZDc3Q4Z29HdHkyV2gwYVRvNFZfb2NMUmdZbDRQTlBzYW9XeUpsVS01alNhT1hyMXhzcHJWczNKNW9SNXIwM3BzTXlYZ1BkOWJnZElteEF3bmtCRWVnTlQ1M3Q2eFNLT3lkOGxVMDVn?oc=5",
-      "displayTime": "12/09 06:30",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-f28670",
-      "channel": "Yahoo 聚合",
-      "title": "Wall Street indexes advance as tech rebounds, investors await Fed decision",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVEVkYzdKdE5oVm8xTldsTG04aGFQUGJLY3ZNY2dfaGpsdTloQi1TUzFxeUM0V21WaVNlQ1NQX2RuaEVMZG1DVEh3RHR6V0dUaUtteFJSZ0dNUEpsdHBvd3l6N2h2eWJ4aldSRUFNUllvSG5MLWdMOXdLMFNVSlh4cDI1by1ReTVCVlk2aGpOa1dzZw?oc=5",
-      "displayTime": "12/09 05:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-f1a504",
-      "channel": "Yahoo 聚合",
-      "title": "Trading Day: Tech rebound doesn't include Nvidia",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQXVyelNrUFB4dWhhVFJqVUxhNVM1M3lKN1Bfc0RpaXpHMFI4RGhmU0NBbEdERnBSZ0hHQVVoNnhYZ2RGUzljTGRONUVYYlczN1JOakRIcEJxNG1kM2l5NGdYQmRZdkpyZFpZTE5mWVVXaGNDaVlLaWhrWDFBWk16NFNMRFowQU1DeU9uXy1CNkVvSUNJODVvaS12UHc?oc=5",
-      "displayTime": "12/09 06:12",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZW1BZWFpbjl3SXFSMU9LcDRRbU5GbUdtc1I4X2MxZU5XNlBuZ25vOE1PUFJ6b0tZQW0tX2RNaGpONW9TLUh1bFQxV3JmX2JXaGQ1NWlHd2N6QzdoR0x2c1JxOTlpSGpyWEstbzY5M05GdXp3UzB1TG9wUU5UX2w1OFpuUkFkTDhJWWZ6NVR6dTgxbHJJQTQxelFiVUZqZU1MVlRWOTgydGZkWlRHOG1wTTBsaVQ5a0JyY0hJbzFQY19NaERaWFlwaWYycjJVLUFObktJbmcyRFlXaXJkUFFGMw?oc=5",
+      "displayTime": "12/09 05:09",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-7763dd",
-      "source": "Reuters",
-      "title": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5",
-      "displayTime": "12/09 08:07"
+      "id": "wire-a04999",
+      "source": "R&D World",
+      "title": "NVIDIA cuPlasma fusion library joins DOE Genesis Mission",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOOFp2UHh2ZERDRlNoRTJFOUp4UjdwNnhJOVEwWjFyU3VVMXNiUmRGQUlCWE50U1hfNlpJeFRGdVBoVEtFTTFnYWM1TWk1c0gybFB0SmN1WTJ1SEdYMUMxd0otMldxVXM0RFZYd0pRNEx3MVlGclhrclBQdXhRWWRCalZObw?oc=5",
+      "displayTime": "12/09 09:29"
     },
     {
-      "id": "wire-351848",
+      "id": "wire-d1d6ec",
       "source": "Bloomberg.com",
-      "title": "Watch Toomey Says Nvidia Probe Has ‘A Long Way to Go’",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOTRlcHk4cExBZ1ctNkYwNGxkdEhocGlHRWprY3hRUzN1VnF2ZzN1NURyZ2tLOEViUXpSRHJPU1ZSWUlUdlVfbFlJUkZ0b1E3T0RXc3Bjako5Slh6TElvbTlsV2lWa0N3dE9aUHNybk92M1h2UGZRbUNUMTF2MGUwY01lcmNyNEQwUzJVQ0swR09Pb1cydW1wdDRrSTFxWUx4U0E?oc=5",
-      "displayTime": "12/09 08:06"
+      "title": "Nvidia Rushes to File 10-Q With Key Fundraising Tool at Risk",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcFZIUnppNEY4YXdNRUx6UHBVNjd5Q2lvS1plRVp0RWtDb2o3WkxFLWhacXBnY1lUaV9FWi1GbmRrYng4VGI5TnJ6Y3o3U2FFQk90ZXN5aFBBTWw0ZTNFTDNKTGFYcDlNcVVQM0dsVHIzVGI0TXRGR29MOGFHVHNTeUxjRGxJdm1ReUk3d3ZpOHdqNkk1R0JwTnF1aHpaNG5lYmU5ZlRsM2JKNzg4Sm1jNQ?oc=5",
+      "displayTime": "12/09 09:22"
     },
     {
-      "id": "wire-67afc8",
-      "source": "NBC News",
-      "title": "Chinese CEO charged with smuggling Nvidia chips",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQRGpub0tqdk1iSG15TG9HRGdTdXAtcXVtVVA0ZmpjUkp2eGNieFhWTTd4R09ERGlZYlpCM3hOZFJTamZPZEM1QTFmQVNaUEFWck00WkFpWmMxd1hSVmxCOHdTN2xlcUVkQjNVY09LQ2w2WDFKLVlYd25tcWpVM3MwQlBzdDZiMkRtSjByb3NiVmpQR0Nna0hpenhqYjdjTkd3dGkycFZR?oc=5",
-      "displayTime": "12/09 07:58"
+      "id": "wire-6c4f3e",
+      "source": "The Washington Post",
+      "title": "Chinese CEO worked with Megaspeed to smuggle Nvidia chips, Justice Dept. alleges",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeHRPTFRxMVFQQ0E3bWRZWTJlZktBV2lyUDVIUzc3bUJ4NV9MbDRXS0tYS2NfZjFXcnB1STRIdjI0cngyYWpiM1E4aVJVT3VUX3U1dTRDQ1lVLVZVZEN6bDJsVDNnOXZnX3U0U2tIektYbEQwYlNGMGt5QThmSHBRUkNnMUVDdTVYbFppaFIzSlhFMzg0eThqM3RBQ3Rvam1Ga3Nsb3F4Nk1QaVItRmxNMFQzWGViaElaNGlkZ2ZnUEI?oc=5",
+      "displayTime": "12/09 09:04"
     },
     {
-      "id": "wire-20b6c7",
-      "source": "Barron's",
-      "title": "SEC Charges 26 Traders, Alleging They Helped in U.S.-Listed China Stock Frauds",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBwYlh4d291NGlNdVhxWDhmSmpzZjZGWmNHZ2pxMHBmUjJHd3BHZ3ZzbmhFTDhhMjAxY1QzaUZuVjhidFRfX3MyaEZsY3BkMUhyNmdQbHowV21FTldSbGFBTjNCLS1kSFVLalhJdnVLOVFCQQ?oc=5",
-      "displayTime": "12/09 07:57"
+      "id": "wire-cfc82a",
+      "source": "LSUsports.net",
+      "title": "Eight Tigers Named to All-SEC Football Teams",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSVhQdnd3anlVZkhCc3FBcF9MbWEtYi1fSm80ZUVxLUc5dlpOVy13aWNFbzY2M2wtU0wySjNnWkZpZDNDd2NsVVdaOWZXa2NMaFM3SkxMa2ltcFlTTThfb190SHBqMC1yT1ctNW9kRWExYklUR1VVY2hDa1BXNllmZ0xZS2ozQ2Fjdmc?oc=5",
+      "displayTime": "12/09 09:03"
     },
     {
-      "id": "wire-cf4339",
-      "source": "Fox Business",
-      "title": "Investing expert says Nvidia must change 'rapidly' after CEO scandal",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1oNGY1a2N0N0c4OU1IaXJvdVlUcFhwb2szQ0Jib0o3b3c5d3BMNFZxLW92b3ZpelNMT0ZTTnlpN3NENWZXVlFjUHdOQ3FidVVMbkpFVVVWZ2hwaGs?oc=5",
-      "displayTime": "12/09 07:49"
-    },
-    {
-      "id": "wire-b4de19",
+      "id": "wire-077660",
       "source": "WIRE",
-      "title": "Bulldogs Rack Up 10 All-SEC Selections - University of Georgia Athletics",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNekFhVk9wbWdqckRJVDVvT3VqenVFQmltMUhxY3ZEZ25ENGtteDRJUm9pNWp1MXVuRW1hdEQxQldJNDlXMEpVRlJHM2hQTVRzYlBzTmNkVDg5OUUxdzN6dzJhS29qa1FaZEtLVUtMbG82dW9VSXAteUJsaXVJTFAxdUpkVXZaRUExbXBNclJYRQ?oc=5",
-      "displayTime": "12/09 07:45"
+      "title": "Your $300,000 in VGT Holds $140,505 in Apple, Microsoft and Nvidia - 24/7 Wall St.",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNU0ZrRV9qbkc3WjlTVTBuWXBRUUppbVhrZ3JQNW1mZzZZTVVnRkVCUm9IMFFmYnJRX2dhcDRkMThQMWdxRmN4NE1WSi1ULVZESVNBRHRFR25VT2o3d3JuUFc3VVdQdWxsaGZzekVGeEVNUWppLS1Scl9RZkthQnVuSjVUTlMyZWxKU0JsQTR2d1ktUEtPVUp4aDFMMXV5eHBqbXNzVjdJUmFmay1oN0E?oc=5",
+      "displayTime": "12/09 09:03"
+    },
+    {
+      "id": "wire-e71083",
+      "source": "Ole Miss Athletics",
+      "title": "Football Trio Earn All-Conference Honors from SEC",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNNTZXbW93ZFZpc2NtaEJXZS04M1lIVXlaaFNuUkxQS2lOQmFHQ25jWENhZVZ6MUxaS1cxaEhrRS0wZjNtb3BHZ0c2VDl5d055LWN5N0RBLUpKUDZXRVh1TDJKZV85ekNxX2Vnc3dnRHV2Q28xNzdsbUs4VmtxbzM4S2FPcjQwSmVibmZ5dTN5YWlsUTBQ?oc=5",
+      "displayTime": "12/09 09:00"
     }
   ]
 }
