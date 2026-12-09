@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 15:18 北京时间",
+  "updatedAt": "2026-12-09 17:18 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -59,102 +59,102 @@
   ],
   "news": [
     {
-      "id": "news-b27d00",
-      "channel": "CNBC 财经",
-      "title": "Jamie Dimon, David Solomon to attend White House AI security meeting",
-      "summary": "CEOs from JPMorgan Chase, Goldman Sachs and IBM are set to join JD Vance and Jay Clayton at a White House AI sec...",
-      "link": "https://www.cnbc.com/2026/12/09/white-house-ai-security-meeting.html",
-      "displayTime": "12/09 14:03",
-      "tagClass": "text-sky-300"
-    },
-    {
       "id": "news-6378e7",
       "channel": "Yahoo 聚合",
       "title": "Asian shares dip on tech losses as Nvidia, Fed jitters weigh",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNVmlUNkh2UVg0YmZtNENkNVYzVl9JU0M1cmdwRVFWY05SRmpHYkw3bHNDNmJfZ3RJcV9YcmJlVXV2eVVSdUtHQjRWOGJpR2VRZUpmVHpJekZJY3F1aU1OQTNXbmxTQkp0QmhVRzQ4MzJOSy1YcTFDZkpJaHpLYTFyYzJadWxYZVFGLXVmdmdkUzVRZlotdmFiV29QVmhxc3YzMkE?oc=5",
-      "displayTime": "12/09 12:04",
+      "displayTime": "12/09 15:09",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-3aaa0c",
-      "channel": "CNBC 科技",
-      "title": "Megaspeed executives reportedly linked to China spy agency as U.S. brings chip-diversion charges",
-      "summary": "Multiple Megaspeed executives were reportedly in contact with China’s top spy agency as U.S. prosecutors brought...",
-      "link": "https://www.cnbc.com/2026/12/09/megaspeed-nvidia-china-spy-chip-diversion.html",
-      "displayTime": "12/09 12:12",
+      "id": "news-b27d00",
+      "channel": "CNBC 财经",
+      "title": "Jamie Dimon, David Solomon to attend White House AI security meeting",
+      "summary": "CEOs from JPMorgan Chase, Goldman Sachs and IBM are set to join JD Vance and Jay Clayton at a White House AI sec...",
+      "link": "https://www.cnbc.com/2026/12/09/white-house-ai-security-meeting.html",
+      "displayTime": "12/09 16:47",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-b03e85",
-      "channel": "CNBC 科技",
-      "title": "Samsung shares fall after $14.5 billion Modexus buyout deal to expand AI cooling business",
-      "summary": "Samsung is expanding its AI data center cooling business with a $14.5 billion acquisition of U.S.-based Modexus ...",
-      "link": "https://www.cnbc.com/2026/12/09/samsung-modexus-data-center-ai-cooling-.html",
-      "displayTime": "12/09 11:58",
-      "tagClass": "text-sky-300"
+      "id": "news-648a47",
+      "channel": "Yahoo 聚合",
+      "title": "NVDA Stock Could Follow Apple’s Playbook, Gene Munster Says — Even 85% Sales Growth May Not Ease 2028 Fears",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMmRYbkdwcXlCTm5naWlKZktyaUd2UlUwM21PZ3Vrdm45dzBlNm1GLUJaTDV5ZlREQVk2S3I0SWpWbkYwMjFYQlVsX1JldlFDbWNVWFBDZTNoVjFhcTlsUE5TTVJKaHU2bDVveGw5TGExcFdTUk5wWmllT1pXcVFHWF9CUk56bll3X3JlaFd2TFd2WTBzY2hKUzJVclY?oc=5",
+      "displayTime": "12/09 15:26",
+      "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-6f0584",
-      "channel": "CNBC 科技",
-      "title": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
-      "summary": "The criminal case in the Southern District of New York is the first known prosecution related to the diversion o...",
-      "link": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
-      "displayTime": "12/09 11:22",
-      "tagClass": "text-sky-300"
+      "id": "news-0d30ea",
+      "channel": "Yahoo 聚合",
+      "title": "‘Months Of Scrutiny And Headline Risks’: JPMorgan Reportedly Maintains Underweight On NVDA Stock — Analyst Flags Financial Risks Building",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPcW5DcHlPekF0NjZJNkI1X0FYNktZdGtQVXppei1CNDBzLXV4eEcwODF3YXZxRXRNT21GdlkzUjZxRmc5aGliTW1mXzNNcVc2NHhZM2dxQ1hUUTZaVVliQmQwU0Z6QzFtNVpEclFnMl9qd1ZTdkcxbXFJdGJlS1ZvZ2ZqY3V3cFN0OEpRMV85QllUWmNnelNad2JLcm9nanpNTHh4ZmpHVQ?oc=5",
+      "displayTime": "12/09 14:50",
+      "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-14d4ad",
-      "channel": "CNBC 市场",
-      "title": "Trump demands lowest rates ‘of any Country’ ahead of Fed policy verdict",
-      "summary": "The Fed is expected to raise rates by 25 basis points to 4%-4.25% as it seeks to tame above-target inflation.",
-      "link": "https://www.cnbc.com/2026/12/09/trump-fed-rate-decision-policy.html",
-      "displayTime": "12/09 11:15",
-      "tagClass": "text-sky-300"
+      "id": "news-6623e4",
+      "channel": "Yahoo 聚合",
+      "title": "Trump reportedly emails Federal Reserve governors directly to press for lower interest rates",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOXzBvNU5mLThreXdBVnMtS0tMTV9BXzBrRElLMUNCMGpwakNkRlJYMHNwMjdTbmhtMnhfd0hBNXpUc0stTVVVZlNlb1c0ZWVIaF9POU9zZTY4T1o2alFCQU1ISmpudFVpM0lnc2QtOGVkc2k4YVNuM3ZJS3ExWXc4N0RwUmdueTVEQkllTTRtSTVCcndQZTNNM09Qa0NfcElBblJRamg4bkswQQ?oc=5",
+      "displayTime": "12/09 13:29",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-bcd434",
+      "channel": "Yahoo 聚合",
+      "title": "META_TITLE_QUOTE",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5QVkVnNXlCX0x5VnlSd3lkUzJQVEkwbWJpWjFLb2I0RXh0c3owa0pqUWxOME5QVGZjVmYtWnFFalJaVGI0Z0dGdHpsRk4?oc=5",
+      "displayTime": "12/09 13:35",
+      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-c90905",
-      "source": "CME Group",
-      "title": "E-mini S&P 500 futures fell 1% ahead of December FOMC decision.",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOczJEcmVtVW14VE9mVTduREJacE1hMU5Nb3d1bjdHYVFUcmZwbks1RDF3dy1uQUlpdUhrV01oclFDWVNpSDRtRGNNRFNJSFAwNHhzcDhTdzdzemlXRXRDcG5rdkpVSHNlbC1SSkR4SFllR19IM3BHNzdORUE4WFp3UXE4SF8tUHNEX3dwSjVuTU1EVTFYNnM0QUpybDdIU0VueVR2Rl9vdlB5REJ2NDFJ?oc=5",
-      "displayTime": "12/09 15:09"
+      "id": "wire-92cbf9",
+      "source": "Bloomberg",
+      "title": "Watch US Accuses Chinese Executive in Nvidia Chip Smuggling Case",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQSmJSMkswX3VORTVReWhtZ19oWUp0MUQyQ1FiTVRXMEd0U1lpRncwbzZQdHJjT3pDbGpjUXAtOXcxMk11V1N0QkZLZDlZTUNkdU5Yd3lHMk9uREF4eXZjQ0NHM000V2V1cTRQY1ZaTnVJZVc4c3RMM1BKRjFLcDg5OWNNSVJLaHVz?oc=5",
+      "displayTime": "12/09 16:33"
     },
     {
-      "id": "wire-6c4f3e",
-      "source": "The Washington Post",
-      "title": "Chinese CEO worked with Megaspeed to smuggle Nvidia chips, Justice Dept. alleges",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeHRPTFRxMVFQQ0E3bWRZWTJlZktBV2lyUDVIUzc3bUJ4NV9MbDRXS0tYS2NfZjFXcnB1STRIdjI0cngyYWpiM1E4aVJVT3VUX3U1dTRDQ1lVLVZVZEN6bDJsVDNnOXZnX3U0U2tIektYbEQwYlNGMGt5QThmSHBRUkNnMUVDdTVYbFppaFIzSlhFMzg0eThqM3RBQ3Rvam1Ga3Nsb3F4Nk1QaVItRmxNMFQzWGViaElaNGlkZ2ZnUEI?oc=5",
-      "displayTime": "12/09 15:06"
+      "id": "wire-4be169",
+      "source": "Bloomberg",
+      "title": "Watch Nvidia Fears Overshadow the FOMC: Market Analysis",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPN25MU1FJTGxYUk1tYkZ6eWZ5TkZBbThhUXk5c1BBcDM2OFVzUGZJckMxREZVRURSbnA5Wm1UeVRJR0k1TnlGWUdLQjlNLTNWVExKNVNGZHpuQmltdHJhLTdKbnhzeGZiclczTXVyR0tHeEI3dlZ4SlVMTFNwRFY5TkFTZlBianNQYlplTWVTRkxqZ05rM1dTNnNrY2lZV0ZQamM4Vg?oc=5",
+      "displayTime": "12/09 16:18"
     },
     {
-      "id": "wire-38f949",
-      "source": "Howl.Link",
-      "title": "Russian strikes injure seven people in Ukraine's Zaporizhzhia, official says | Reuters",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1tVjNSZVoySTJOc2E1b3MzcG96c2RSS01CaldxUTVVcTVVZjA2YXBrcndDeGEzUXI0djU0?oc=5",
-      "displayTime": "12/09 14:57"
+      "id": "wire-22389c",
+      "source": "Bloomberg",
+      "title": "Watch DOJ Case Heaps Scrutiny on Nvidia Ahead of 10-Q Filing",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNOGZGZUFBVzBZSTFKWnJVQ0FybFIycHNNTTF4WFk2VUo2dmlCbEhEdk5JVkFnWE1yTzNfN2pwX2JSOENKc1lGSnhuaVlyVDM5N2I4S1k2MmFaUTZ4YlRkX2ZWRm0tQldCaDg2XzhfUWtrN2ZZN2JFZ01aNmlJcTRlUnFNVUxrd0VtMXZna0RJVWdpMkxVRUN2dUNmUk9CaTN4Y3RHWUJOTkxBV2xuVkE?oc=5",
+      "displayTime": "12/09 16:04"
     },
     {
-      "id": "wire-aa1cb2",
-      "source": "WSJ",
-      "title": "U.S. Treasury Yields Fall Ahead of Anticipated 25-Basis-Point Fed Interest-Rate Hike",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNdU5VV2diQXRWNmFXUHZZZnZLUEJXU1dKMUlWcVAzUHB4eDlibTNSb0ptdDFvOGI1UjVrejRtMlc0UEM2Z2tGVEpVWGVUYVNWNXVDMUFIRy1nM282MDZnRVp1SE1INHJtSnJmWTh3Q0VZSGtaT3NSbHR4M3UxMFphbV8wUEEyZUk2NXB1Z2JvV2FkV3FtdDJJZ2Z3ckdlb01zM0xjaDYtZVRhQkVueFo4al8xdUVvaXpWX0UyanA5NENyZEVkRGVvUFZvaWpqcGc2bnc?oc=5",
-      "displayTime": "12/09 14:54"
+      "id": "wire-cc6aad",
+      "source": "Fortune",
+      "title": "Lutnick’s Commerce Dept. has been letting Chinese companies use Nvidia chips on U.S. soil all along",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOa1FJZF9XNmpRMzVSalZOeVZBRnNWVHZYbng3TFctLWFUYjlkUy1BNTYyVXJRY043WWl2TU5JTUtSLTJVN3o5cHhkVkFQZm1ZQ25RckFLd1NJRHlnYllZalJQa1hPQnNjdElzWERsQV9XTFBOWDFuZGlXRnFLaXgydXVfOG8wN0ZZSnFUbGYyc25vRmcwcHMydGtPM1lIVHEybWFwaThUeTNQQXBxaUxQYk4yYjlWWnVHejZuNlRkZ09CZw?oc=5",
+      "displayTime": "12/09 16:00"
     },
     {
-      "id": "wire-baed23",
-      "source": "Nasdaq",
-      "title": "Jensen Huang Is Back at Nvidia. These Stocks Could Be Surprise Winners.",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONTExNHdoMEJfVmpBWW1jWDdoNGZBZWc0MDRyVDVTVk9LWENRQV9OamxaTjlEdlNoMjl2QWVobGt4MXdCcXFhS0NJb1BiZVNMeW1zQmhGcFNKay1heXdaRXNFdkp3ekw5OThzZVdQRDFjSTZjNnNkcEF3VzBadjB2M0NRVFB1OFRDZ3d3ZWQ4VGpjMEpqUlR0TGZ3NA?oc=5",
-      "displayTime": "12/09 14:50"
+      "id": "wire-a934fe",
+      "source": "Fox News",
+      "title": "Nvidia top lawyer surprised CEO Jensen Huang brought personal phone to China",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOaUVkR1ZZSmxTVDFobGs1RVlJX296SkVtMGNBbzJYZHllbzQtVmRIMllNRjFZZENHV0JCWDB4OFFHcTM0dUtvV2JqUkY3VzdITDhJVmlqa3lxLXhGZHREajMzbndrVXcyMW9NREZJZmkxQ0l1aTJrYXlVLU5GTFpVRTd2VlUtaHNoVEhmazR1dXI4X2VQT0lTdnBhek9XbFFldEo4WmxDZDJnd9IBrwFBVV95cUxPcnMzSDl5dFotSHJXalhUQmJlS1U0VG9DZ3FvWWdMTjk3SnVzOHZaVU04ZUZncFYtdkdoYUJ1akpsa3dfS291RFlDc1VCZUJVaTNBaHJ0TU91Z1VVT3Zwc05sMWJ6M1hTWFZvd2JDaHYzYVVsVmRwSkdMQW84Q0tXcEhLRkN0Wm9ZTXowSjdHX3hlMkdkZm94YVVLNG5VMEd1Y2llTUpPVUIzQkdBdTdZ?oc=5",
+      "displayTime": "12/09 15:49"
     },
     {
-      "id": "wire-505ea1",
-      "source": "KTVU",
-      "title": "Nvidia faces shareholder class-action lawsuit over CEO rehiring and alleged concealed affairs",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMmNpam1scHlWRlQ5Vmd0S1ptWTctdlYxZXdGM25xcldOS2pQZEdZeUtMb3BPT1BWd3EyMkVOUzZIZkpRd1JLMnRzeDhib3NFVzhBMW9nTXVLNHBBU3J4R29JX0daeW45dXlVd3JIVWdJZVE3N0V0T0VRczd3N2dBeEJTc0dYY05HeDlycDQxS2E1aGJJNVFMWkxQaUxTdGRxbS13ZFVWTC1JeUxiaG5QUlJEMzZYUdIBuwFBVV95cUxOZGkwaktzS2IzYnNPNGwwSTRkTnphUXFrZEdLMWNDa3lGejBFTkc5djg3V29kb2F1cER6d2Zyczd0eWhkcVFxb05ubk5Gd1d4d1h2RHk0dy1PSW9KWlVvQjFvN2dmQkZmUE1ieEZDeVBQcmUtWGd5djh5YXVmbFVPV050SE4zRHpwSnRJSWNkM1djOW83T1FRTV91UEhHd2NIMEtFOGNGR01WZVhaMWdDYmVrbGk5OThIel9V?oc=5",
-      "displayTime": "12/09 14:22"
+      "id": "wire-6f93ab",
+      "source": "Benzinga",
+      "title": "‘A Damaged Jensen Is Still Better’: Dan Ives Warns Nvidia CEO’s Odds Could Fall Further, Says US Governme",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQW5yM3I4akRtR2xLbGs3MmhXWHhNdVFGTDd2Sy1MdUxTS1cxc3pUUXFTOVEyN2NMQnFUb2VBY2liMUg4dWx5bW1yT0tFcVZtOFl5THh2cEhsSlZEUlJlOWFRWGhOeUdfa0ZkekhNNjVjTy16bXdoQkUyZFlpRmFYRm9RQ0plUE95Zlp4TF91RjlmbXFfRldvZUVfRWZ2YnBjM09EMHZ3LUtSUjV1SDlqbjA3WFZMcUpNZGs3empoWTJnUmFPUWVR?oc=5",
+      "displayTime": "12/09 15:45"
     }
   ]
 }
