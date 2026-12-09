@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 04:55 北京时间",
+  "updatedAt": "2026-12-10 05:56 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -59,102 +59,102 @@
   ],
   "news": [
     {
-      "id": "news-8de714",
+      "id": "news-f51e55",
+      "channel": "Yahoo 聚合",
+      "title": "Fed unanimously raises rates; Treasury yields pull back",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYXV0enZIZDVXUW92REREdWRhVXJJSXh1OEtFZ1hlMG1OUUpFUVF1aEhZWHQ1bUQ2WUozWndrM0hLendReTZjLTFyQlpDdHRweGVXOTd4Rk1xVlYzajd0MFdndk9RbFpWZDZFNnVNMlhmQkZkbFJTN3FYOEQ2NE1oZkFEQlhrWnJadzhWZjcyX2l6cFhvOTNEWlpDWEZKSzVpWnc?oc=5",
+      "displayTime": "12/10 05:07",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-988423",
       "channel": "CNBC 科技",
-      "title": "Nvidia prioritized growth over governance. Now it's paying the price",
-      "summary": "As Jensen Huang grew Nvidia into the world's most valuable company, the chipmaker's corporate controls never mat...",
-      "link": "https://www.cnbc.com/2026/12/09/nvidia-jensen-huang-governance-controls.html",
-      "displayTime": "12/10 03:51",
+      "title": "Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245%",
+      "summary": "Broadcom's earnings report lands as AI buildout concerns continue to spark an extended selloff.",
+      "link": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
+      "displayTime": "12/10 05:38",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-dc9527",
-      "channel": "Yahoo 聚合",
-      "title": "US stocks and yields fall; Fed hikes, signals more rate increases",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNVmlUNkh2UVg0YmZtNENkNVYzVl9JU0M1cmdwRVFWY05SRmpHYkw3bHNDNmJfZ3RJcV9YcmJlVXV2eVVSdUtHQjRWOGJpR2VRZUpmVHpJekZJY3F1aU1OQTNXbmxTQkp0QmhVRzQ4MzJOSy1YcTFDZkpJaHpLYTFyYzJadWxYZVFGLXVmdmdkUzVRZlotdmFiV29QVmhxc3YzMkE?oc=5",
-      "displayTime": "12/10 04:32",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-f2d901",
-      "channel": "Yahoo 聚合",
-      "title": "A closer look at the Fed's projections for unemployment, GDP, & AI momentum",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZ3Jrc0F0S0lDQjJ2U01YLTZfS1FVekdFa1o3UEJQYkpia0szekNuZERialZkYlNtVTlKU01PYWpfWTZJVzJLdzYyQ0pITHBsdDVFWFM3cHFfZnJNUWdxYnNtY2xycGo1LTlBUTIybTFGRXpjS1p2VHhYdWZDN1JLVGI5NmYtM1FWbWxFbEZqWW1pLTZ6Zmo2dmhZel8yN19iVlZxdTdTQml6ZzdqUDEyYVdEU1pKZlFBb1E?oc=5",
-      "displayTime": "12/10 03:42",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-e9284a",
-      "channel": "Yahoo 聚合",
-      "title": "As NVIDIA & Fed Rattle Markets, Buy These 3 Earnings Growth Stocks Now",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNWWF5WVI5UHE5XzduTlp3dU56THJpYU5VMVMwLTBVclBLeFcwTkxabF9rcENxekFYWVVOTGktWHg1VnVTdm1tMUFCc2Z3Qzd1bTlPVENTT2hxSkRBTHBBbWt6TFV4MWptWWhhbUFJTkE4OUh6TjAxMTVDY04wOFZKRW1FY3U3c1Z0V09IRnVCX0k4TGl3dE42RVpR?oc=5",
-      "displayTime": "12/10 03:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-c2e7cb",
-      "channel": "Yahoo 聚合",
-      "title": "Tokyo Electron Stocks Slide 8.03% as Nvidia Filing Doubts Hit Asian Chip Equipment Names",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNNWI2QzNOWDhqWE01cjl6bjFZZkhzNGY2QVdkT1B1a1h3OGZKdm8yRUctTTdQR0M3S0FKdVZKZXlmRldObGh5M3BlWU1saW1MUF9GQXpkcGEzTGk5UkRsbGJZTmpvMWJnVDdKZkxkQ2xLS3NxdTNFSU85c3l1SERmVmhsQTQwTWxycmx2RFVZSGJJRDNPOFBYY1BB?oc=5",
-      "displayTime": "12/10 03:22",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-093aa7",
+      "id": "news-1c6426",
       "channel": "CNBC 市场",
-      "title": "Here is what changed in the new Fed statement",
-      "summary": "This is a comparison of Wednesday's Federal Open Market Committee statement with the one issued after the Fed's ...",
-      "link": "https://www.cnbc.com/2026/12/09/fed-decision-redline.html",
-      "displayTime": "12/10 03:17",
+      "title": "The closely watched CPI inflation report will be released Thursday. Here's what to expect",
+      "summary": "The monthly look at the consumer price index is expected to show a headline decline of 0.1%.",
+      "link": "https://www.cnbc.com/2026/12/09/cpi-inflation-november-2026.html",
+      "displayTime": "12/10 05:38",
       "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-1def29",
+      "channel": "Yahoo 聚合",
+      "title": "S&P 500 finishes near flat after Fed raises rates, flags more hikes",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQU3gxMG5lRHNVM2dEU0hkNVdaR2xJbkJOdG5ValBSbVJOUVhlNFk5dmtpYmszLUdHM1lFYVZxV25RUHdVLXc5WnA4anZKclFzVGwyczJqWEpUSnd0d0I0dE9RRHlOUDFvQjZOMFVpWDliWDllam56c050czAteHJjcURjaVRzOVo5WW15UWNDSzRESVZvWlE?oc=5",
+      "displayTime": "12/10 05:38",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-8b5bc6",
+      "channel": "Yahoo 聚合",
+      "title": "US Fed raises interest rates despite extraordinary Trump pressure",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPMFZoV0ZUY2VwNU9RV0UyOV9hZW1HOVNtZ3hmTkFPZjhFZklOelN0MXIwc0ZraDB6WUdfMDJ6Z1NDeGZvdXY3eTRDT21OQmFDWjZiS2VHZFFSNzN5Q2V5T3JiZFRPc1MyWUZIMkdPNTMwUzFtRl8zaER3MUlkTFdSa21LcG1abE9TSVpoX3o3eE5sRGRtU3Q4?oc=5",
+      "displayTime": "12/10 05:40",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-fe239a",
+      "channel": "Yahoo 聚合",
+      "title": "Adobe stock sinks as 2027 revenue forecast disappoints",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOX2F6VkVlUmZ6dEpSVjhKd0NBNzFKUkpsTGxTckNEWXRERUZlWjFTTFpPRFUwanI2VkoyT1Y2Z21zS2dFRUFQN2pxQnVNeW5ORFI4WUNsVUpjV3hycDItSEpBVWRESS1xa1RYWGJuWW5HVEtZRWRfeFpaZGNkT0lrMHJmYS1iTTc0NXJRbVVlbWJJTHlnQlBjaXUxNjVZam9iMW1tOV9aYUU0T3JodWRzZDBoaHRiWFBsSHNmcHdwN3E4Ti1IRHV6WUZkZ3ZIelYxQnJFeDVkcUdRR2g4RGpyTA?oc=5",
+      "displayTime": "12/10 05:20",
+      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-d0874a",
+      "id": "wire-501997",
+      "source": "Reuters",
+      "title": "Nvidia files delayed quarterly report as governance, China chip scrutiny mounts",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUDZCY2lJcjQ2ckh0RWRMaS1LZU1xSG5lX2JwQjk4VE1XWjk3WFNkNFREc2VTWHlrOXNNOW4zS3lMdG1IQmtTcEQtUTllX09CZHZLaHZJdHV4YlpaaHpSWHN6ZnBWd1VhZFloS25EVy1YVThfS09FbDFiMEJsSjU1bDFlRkhCUGZrSk5lZkRUZk5xeUFsVFhQRWNwcVo3bGJjWGM3emhlU0N0N3ktQlVnS0FXSWo5OFluMi1sc2EycUI?oc=5",
+      "displayTime": "12/10 05:52"
+    },
+    {
+      "id": "wire-e683e2",
+      "source": "CFO Dive",
+      "title": "SEC enforcement chief explores lessons learned from ADM accounting case",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOeVItWG9vcWwtNnZLcjFUTm44RExzRHdpcTBVdWF4dEtFRm1DbUxWa0hKaFN4WXA2eW5Kc1BaSUNCXzdCWGJDZzZqcU1TemlLUlFHN3JGVzY5Y0hCTlowaHV4TUhQYkhZS0dGMTJzbHRPSXJBR05UeHVKcUJrSkx2bEZqZlB5SHJnODhmcjJTel9BbFBQaTNhd2plYWlVSjFCMU9BM2x3YTFiLVg0?oc=5",
+      "displayTime": "12/10 05:52"
+    },
+    {
+      "id": "wire-a3f118",
       "source": "Bloomberg",
-      "title": "Watch 2026 Bloomberg Tech London Highlights",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPaHRuS0Q3X3ljenZVakRlbm1QZDdyX201QVJ2Z2JmdmhxSXoxSnh5OEhubWp4UHpJZEV5aUt3VWcwbFJOcEFzNmlUMVlvQ3JBdFhJQzBmZ0xLTTU3QkZBbTFLYklIc2Y2S3RXdl8tVWJyajdjMHRYUTNMT2NmZFBHTXItMUltRERmS1pDTzE1Mkx4X0NHZkFj?oc=5",
-      "displayTime": "12/10 04:45"
+      "title": "Nvidia Files Latest Quarterly Report Before Final SEC Deadline",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYnVYaGMyazlZMWFqZHVoMFVCRWRSNlhRQTNGT2cxeXp2c2w5SWV3bk05bDA4Z2l3cmk0U2lzNnU3TGl3VzJrNTRlSFBLZmo1OEY1U1pkcjVTaG04eTBCb0dVOVRsN3gyTWFFNjFhRGhtVTNFcHc4NzJRODFBUlk4SmVCNHA1aVQ1RHNhNk5nSDNtRm0zSU1PVkF3THF3akRmdnA3aE5rSkZZLUYyZ0NFNHZDTQ?oc=5",
+      "displayTime": "12/10 05:44"
     },
     {
-      "id": "wire-bbe3e6",
-      "source": "The Motley Fool",
-      "title": "Prediction: This Will Be Nvidia's Stock Price by the End of 2027",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPR29Ma1BHaVNmRkVVdUltMDR0X0x2bmdtd2hnckVHY0h3dEZPalVBLXBQcFFTcDQ2djEzdFFEYm1pVjMwczhjUGhBUi1QZXZFdExBSFR3V2RlZk5GcmhDNWRPZTI0YUxTQjVLcndScVV1ZE0zY3lLTnBxNUtNTkRLS0l2NWxoNVkzbWpNOURWWnlDS2RnZUtZajFFdFdScUg3Ym9DdnNEbmtuQQ?oc=5",
-      "displayTime": "12/10 04:30"
-    },
-    {
-      "id": "wire-374bbc",
+      "id": "wire-b15173",
       "source": "CNBC",
-      "title": "Options Action: Fed, Nvidia 10-Q, Broadcom earnings",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZVpKd3A4M3NsUmVxdHBtcEI0MXZCRk0tWl92dUx2akgwSHYwWEMzb2RUVGFheUs2U1V0NzNKY1RnQlBJajFYQmtjYzhIcGdMaU5rTlBMMmwzR1RBOVhxMXBGa3lQRnpyQ1YzNnRBWUdOSklUWmpJOFQ3U05OVlpFc21YeFBXZVhmNzNKbmN4a19ibkhkOHc?oc=5",
-      "displayTime": "12/10 04:29"
+      "title": "Nvidia files delayed 10-Q report after missing last week’s deadline",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOd1V3S1YwcG9LbU13T3F5ellfWUNjbWwxLWs4Y2lYalVHaURCM0xfTTRDSzg2QnlPSTY4N2RXU1hlajNWNHQzZHZvRGdyV0YzZ0VsWkpLY2NvbU1SQ0IxMGhBNTJVMkgxRFBUOEJwbzRlUkl0QnI5NDg2QkJPbllWODB0MEpoYzVNNlA5Y24zT0liUdIBlwFBVV95cUxQRGJhYlFoTEozZ3BXOUVLVW5QUWQ2ZXp4c2hpZEEya2c0dzB0WDQwM0gtdnI1dmdYSDNBVHRBb3RsUEVkVEtXT0tTRUN3cGhuZndxVWJtdVZhd3d5M0J4dkdEeUJvSWE3eVJxVmZmZFNWcUx2UHI0WUNFSklyaHRlSU5ud3dneThRcHh2RHRuNnEtYjAxb0Jz?oc=5",
+      "displayTime": "12/10 05:42"
     },
     {
-      "id": "wire-f51e55",
-      "source": "Yahoo Finance",
-      "title": "Fed unanimously raises rates; Treasury yields pull back",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYXV0enZIZDVXUW92REREdWRhVXJJSXh1OEtFZ1hlMG1OUUpFUVF1aEhZWHQ1bUQ2WUozWndrM0hLendReTZjLTFyQlpDdHRweGVXOTd4Rk1xVlYzajd0MFdndk9RbFpWZDZFNnVNMlhmQkZkbFJTN3FYOEQ2NE1oZkFEQlhrWnJadzhWZjcyX2l6cFhvOTNEWlpDWEZKSzVpWnc?oc=5",
-      "displayTime": "12/10 04:25"
+      "id": "wire-65ce7d",
+      "source": "Barron's",
+      "title": "Nvidia, Micron, Broadcom, Coinbase, AeroVironment, and More Stocks That Explain Today’s Market",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBGOEQyRmZDUDlCbjJTQWc1S2t5Ym90a2pQZXNfRVJVNXkzWXdoZEtTTko4cEY5MURsbDUwTC1JazdYUWRwYTNCb19rRVFRNjB6RldabkVkZ1BIUlpjME0wM2pTNkU?oc=5",
+      "displayTime": "12/10 05:39"
     },
     {
-      "id": "wire-896704",
-      "source": "Bloomberg",
-      "title": "S&P 500 Falls Before Fed Despite Nvidia’s Rebound: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcVg1NDdHUlE5TlFVZ3VmbFIySHQycGUwN2ZEdlRrNEVjZEpmNUhqbFRWeUlCQWZMU3RCNC1uM0IxdTVGNzF5X1dybGJNNWhiVURDODdSMzVDbHQtSHRjczF3WG5pdkVDUGV4cUJRa05ONllLZDB3RVNOdHpSLTdLelEtN3ZyMFQ2cV84Z1VIWHo5U0JT?oc=5",
-      "displayTime": "12/10 04:25"
-    },
-    {
-      "id": "wire-b2aed3",
-      "source": "Yahoo Finance",
-      "title": "Nvidia Has Lost “Over Two Trillion Dollars” and Trades at a Single-Digit Multiple, per Josh Brown. Time to Buy?",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbm9HdGlyQVFGOWlSRElQdWdiVGc2QndIRTJNRWRXNERuLTBTNERsaV9aMXBUVzdBdGxPdWFFZWdHM0FlcE5VbDZYNWdzM1NSdGlpc3hjR3JVMnV3STZ2OENRbEtUUVoyejZ5bHU0TDFhd3dCbjVCcWdQdk1pRlAxS3lBeFdBUzVxNnhKQW1wUjd3VENiYzBnOE13?oc=5",
-      "displayTime": "12/10 04:22"
+      "id": "wire-616e4f",
+      "source": "marketscreener.com",
+      "title": "Alert on Nvidia filing its 10-Q with the US SEC has been withdrawn",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOanZNMTFQQmhHMVhQM2xScHQ0MS0tc3hUT3FHVHFQREhUN0g2X21pa0NGLVhDRFNaTFk2b0J1RUNuMFV0bC1VUFJJQ3ZNVEhsdUhWRGNBVzRWWnJ4UUFacVpKVHFoSzNLM1VPajhkTXZ6bFdZUjdsbzVHUWNJaUE5VlhENUZXVnBlV0pJalBMd2VqU1RlZmJkdERsTGpUMVhFc1Z1Si1tdGpEX3ktcmFSbTV4OG5QTlIyWmpz?oc=5",
+      "displayTime": "12/10 05:38"
     }
   ]
 }
