@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 20:43 北京时间",
+  "updatedAt": "2026-12-09 22:33 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -59,12 +59,30 @@
   ],
   "news": [
     {
-      "id": "news-b27d00",
-      "channel": "CNBC 财经",
-      "title": "Jamie Dimon, David Solomon to attend White House AI security meeting",
-      "summary": "CEOs from JPMorgan Chase, Goldman Sachs and IBM are set to join JD Vance and Jay Clayton at a White House AI sec...",
-      "link": "https://www.cnbc.com/2026/12/09/white-house-ai-security-meeting.html",
-      "displayTime": "12/09 20:26",
+      "id": "news-a62958",
+      "channel": "Yahoo 聚合",
+      "title": "Global stocks steady ahead of Fed, AI jitters persist",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNVmlUNkh2UVg0YmZtNENkNVYzVl9JU0M1cmdwRVFWY05SRmpHYkw3bHNDNmJfZ3RJcV9YcmJlVXV2eVVSdUtHQjRWOGJpR2VRZUpmVHpJekZJY3F1aU1OQTNXbmxTQkp0QmhVRzQ4MzJOSy1YcTFDZkpJaHpLYTFyYzJadWxYZVFGLXVmdmdkUzVRZlotdmFiV29QVmhxc3YzMkE?oc=5",
+      "displayTime": "12/09 21:04",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-11310f",
+      "channel": "Yahoo 聚合",
+      "title": "AMD Shakes Up Its Leadership in the Middle of the AI Chip Race",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORW1uUHpQdDEyalZfM1owUUNwWm5ldDBFOG94ZmRBNkRfXzZZV21VeTNzS1dFaEMyQzFVXzRTNVFnV05yTTlhUmw4amdEVm9WUHllcTIyNGlvSjJMcE9nbnZXX3N4SlEtNjZVaGZBdGRBNlJJT3ItczRxbk14UWlsV0ctYTVqZmozWWNac3BmZDNqQm9pdkxZaDBSbw?oc=5",
+      "displayTime": "12/09 21:13",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-b68bab",
+      "channel": "CNBC 科技",
+      "title": "Wealthy households are being targeted by AI-driven cyberattacks. Many lack basic protections",
+      "summary": "AI is accelerating cyberattacks and wealthy households are not prepared for it.",
+      "link": "https://www.cnbc.com/2026/12/09/wealthy-households-ai-cyberattacks.html",
+      "displayTime": "12/09 22:31",
       "tagClass": "text-sky-300"
     },
     {
@@ -73,88 +91,70 @@
       "title": "The AI industry’s era of ‘tremendous self-policing’ is over",
       "summary": "In the 10 weeks since President Trump hosted a lunch for leaders in AI, the regulatory outlook for those in atte...",
       "link": "https://www.cnbc.com/2026/12/09/the-ai-industrys-era-of-tremendous-self-policing-is-over.html",
-      "displayTime": "12/09 20:00",
+      "displayTime": "12/09 21:53",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-0d49cc",
-      "channel": "Yahoo 聚合",
-      "title": "Big Tech AI spending on track to top $1 trillion, rivaling dot-com telecom boom: Chart of the Day",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNQS1JRWtZS3VMY1hpQWpMZ245WTBJaGVPeUUxSnZFbzhnaDhmcktYcmt2enh1MlpnYWlPV2JQbHpwZjZaTTFYVVduV3FNeVFEZGpYQjF1OFlpMTdXMXFCSkV4NkxKUDhoazd3ZlRfbzRkMXZZXy1Bc1JSTTd4eHpsVU5rOTVNb3FMS1ZycEJ0dEtvTmQwb1MtLWpYX3B5eDBiOWtxMFVTekR1cW5Rd2xqblRpVjA2TnhHdnYtYW5pTVRDZnJWa1BVaHdiVDNqSTZzSXNzRXd1RUFtdE5xZ2F3QzRjMTZNdw?oc=5",
-      "displayTime": "12/09 19:00",
-      "tagClass": "text-emerald-300"
+      "id": "news-ad30ba",
+      "channel": "CNBC 科技",
+      "title": "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks",
+      "summary": "\"Being able to defend at machine speed is extremely important,\" the FBI's Cyber Division's Deputy Assistant Dire...",
+      "link": "https://www.cnbc.com/2026/12/09/fbi-ai-cyberattacks-machine-speed.html",
+      "displayTime": "12/09 21:25",
+      "tagClass": "text-sky-300"
     },
     {
-      "id": "news-acdafa",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia now has espionage-thriller levels of risk — which is exactly what Wall Street hates most",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQTmFJbjRIbG53MTJxUDIyTTJNUzYxc0tGM21VUldqTU5LRHcyYWlyRzZLb29MQlRZVEtIbF9vRG9uRlA2b0l0ZXBKN1pQSmNJaFFzWmkxZl9EdDdjWE5vcFhQNHF2dnBZWUJ1TzlWWk5TNGJSdDl1a2RSUU83TmtsME9JZDZBSjg5NEhMN1YzOXVhXzNaaW5PSE9tTzRGb25PcEVzb0MyWDAwbzZXajdXYlJxY0Z3dXlNa0lSZm9yZzRiVVNTVHJTUVhNTGl5SDZCVDhjREN0V21yTEt1eENCVC1YdVFHZGJtZUE?oc=5",
-      "displayTime": "12/09 19:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-7b755d",
-      "channel": "Yahoo 聚合",
-      "title": "Fed poised to unveil rate hike, updated policymaker projections",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTXRvTTNJd0ZzeUpiVWt3V0J1VFlleW5FUTJfSVNhSWtBekFOamxfQi1xSFhWVG5hY1J1eFNoeDhwMk1FWXRWWVVtbzl4VEtKNDYzUTdKcEx5V3k4MENHLVBsLTRTNnNHcDFWNVNPMGJ2WFp5aVFjam54S3k2UnVMU3RSaEN6VzFMZnFOaFBhMlBCR1QtdjVv?oc=5",
-      "displayTime": "12/09 19:23",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-9ca999",
-      "channel": "Yahoo 聚合",
-      "title": "Trump Blames The Fed For A “Dead” Housing Market And Demands A “Giant” Rate Cut, Before His Own Fed Chair Kevin Warsh Is Expected To Raise Rates",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbnhwNjB3VTdiUUJ4cVlELUwxN193dExoc01DVEhRdW9SSnQxSG5PUDFSdUptSG5pbzVJcXd2QnpBelgtTFh1YWRkdk9PbEpvdFNJNm9KZXJWRjZtbHpqcndKNjZaS09aVXRHbHFlVTV5WXE5ZDdGdkhzSFYya0hjazFTcDhsVjVZZGV1QzdDbV9QcFNpMDZRSFVB?oc=5",
-      "displayTime": "12/09 17:06",
-      "tagClass": "text-emerald-300"
+      "id": "news-3aaa0c",
+      "channel": "CNBC 科技",
+      "title": "Megaspeed executives reportedly linked to China spy agency as U.S. brings chip-diversion charges",
+      "summary": "Multiple Megaspeed executives were reportedly in contact with China’s top spy agency as U.S. prosecutors brought...",
+      "link": "https://www.cnbc.com/2026/12/09/megaspeed-nvidia-china-spy-chip-diversion.html",
+      "displayTime": "12/09 21:34",
+      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-d83246",
-      "source": "Reuters",
-      "title": "ECB to hike rates on December 17 and again next quarter, economists say: Reuters poll",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQlV0NUZzbWpZZFhVWlRmTkZ1Y3VQYnV6SVJjb2ZrV042d3MzRHhWYTh2TEQwYlJmVTdtTmVfeXFPZGNtT1VkeUhDdGNGTVRQOTNleElGNE5zNmdGY0U5RVRxN0V4RndJT0JyMmZhY1hmV1dpcmd5NXlpdEQ2N0JuU3ZnMXFBa0dRZGhPSnRHaUpkeENWQ1pvZ2Q5TDNhbFdtem91Wg?oc=5",
-      "displayTime": "12/09 20:25"
-    },
-    {
-      "id": "wire-b01d05",
+      "id": "wire-ca9ef7",
       "source": "CNBC",
-      "title": "Options traders see historic earnings move for this Nvidia-linked giant",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNYmZ4anBsV2ZJemF4QmNydHNPZ0FyNWQwTHFXa0EybUI3bXBGcGtwMVpKOFBmVHFRREd4ajZMbmhUU29YYmp2VHJwVTJaQTlXVDdCWGJ2N1pDc1NyWUpUSE1oSjlkZ3ZDd0Z1b3UxbVVxbURMaGxlR0JHZW5FaFpQdEtadzhYeTY2NWtnN2tCLURLWW10YUhFWWJkUWxVd3VjSjVVYXBYc3FmU2050gGyAUFVX3lxTE9MV1lZMVpVUzRJRDZNdjExQnFmRUZ6VUtDUWZvUlBieGNMNkNvdVZTWXpCZS15ZnJ5R0FOaHV1c1RuVDRyNjRrTzZPcHo2Nnd1VlZlRTIzU1UtamtGc0g5SXdNcS1tU2VrZFZGWUdUbmVIaHdGNk5hWHV0YmZsUDRaaTNRaUU1NzM1Y2dJcmYwbUltZ0szQ2lldi1LVkhBTW9sMUxJQjhWUXBhSjRtV1pGa2c?oc=5",
-      "displayTime": "12/09 20:21"
+      "title": "Here are Wednesday's biggest analyst calls: Nvidia, SpaceX, Oracle, Citigroup, GE Aerospace & more",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSUpuMUtQdGlQSElTTE5RRktxTUhmS0x3LW15X3NwSVZBbHQyYU9oQ1g4NU90X3BHeXhzajJCb3ZyVWVkazdPSjBNS0dPRkVsWmpkeUk1VGZlOENUYVI2NnE0WVJ4UlBkNzl3U0M5aUxLSVNnZzd1M19MZ0FuYWJPSEljUnJ5emd6SzNySm9tN3I?oc=5",
+      "displayTime": "12/09 21:47"
     },
     {
-      "id": "wire-96727a",
+      "id": "wire-edd4b2",
       "source": "Bloomberg.com",
-      "title": "Watch Nvidia Scrutiny Hits AI Trade, Bloomberg's Women, Money & Power Begins",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNN2MxZ2hXRUdtajlqOGZyNjRBMlRadENuSjdmMHF2UnZqTTkzVjM5MzVpZzN5aWhOb3k0OTE2Y3FRSlNkelA2NEQxSFR4ai04cF9OZXlGNTN2aXBMcmcySEFlaDNyMEFtSnJwdHY2bkUtUy16SkVpTXMxR0tQLWhIZFJJTTNEdDBWUVVn?oc=5",
-      "displayTime": "12/09 20:15"
+      "title": "Former US VP Mike Pence on GOP Policy, Nvidia Fallout, 2028 Election",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOclE0MkxsXzQ1UVFNRm04ekJPakhrRDdHQ04zaFJubndUbTZERzRxU2dBZ0thdVJ0ZFg2OHBjR3UxWHZiUnJfS3djTTVFVDVuR0lJRk1aRmtkTzdrc20xNW9zajg3emM0SlBwVlNrRk9KeU8wSW9SN1R3WXZGVzZHRkktaU15T1YxWjlDT294QnZqSXRrT3FmNG02QU5zZDJBTnFkSk5oSFAzUF82VXBoUEJuTWxWZVZEUTRxczdqdVlsSzJHYkJZ?oc=5",
+      "displayTime": "12/09 21:35"
     },
     {
-      "id": "wire-6610db",
+      "id": "wire-d4db3b",
+      "source": "investingLive",
+      "title": "Nvidia stock finally breaks higher. Here's why this recovery looks different",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOLVk2R1NJSFBaakFxWHhHQ3pDS3VnUUpmN1llOGlBald5cHZ6bEVZdlhvc0ppdGNZbkpMQkVyQmhBejRQSlhTX3BUTVloY0NKTnl5eGJWOWdpVFNrdmdsTXgtUlgzeXhWRENSdjFfTFhuR3U5N3NZRm9KUUVFVGJUeU5jZkdhOTFHWE1oem9NaW9kUDBoUUdkdWJQLWJHUWVTZlVXMUp1NVU3UTlvbUE?oc=5",
+      "displayTime": "12/09 21:29"
+    },
+    {
+      "id": "wire-193e6e",
       "source": "Barron's",
-      "title": "Micron Stock Joins AI Rivals Trapped In the Nvidia Danger Zone",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBjVzVDbndqQzYycFFxXzZyVXlMbE9PMm5VYUlXU0JIWmN0Y3N2ZjJ1Y2ZIaFI1Nmo2RkYyejBFZVhUeWt5QXRoXzF0cHUxS1lPNWhvVXlZTlZYcjJIRDF5eXNXRzdCRmNrWS1fanppdHBUemZUWGZNcTlKUQ?oc=5",
-      "displayTime": "12/09 19:42"
+      "title": "Nvidia’s 10-Q and Huang Baggage Are ‘Distractions,’ Why the Stock Will Still Double",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1fZkk3ZTQ1SkpPbERKdU1EeDE3cS1PN0VXenMxNHZLc19IZS1nWVRLNTcwdm5lRHpPWVZTZncxcGctajZBb0lXZFIwTFpIZmVLNFBPMldaUUItd1FDQ0xsTG9PQ1VGYXRTd2JEMG1sMWh4bnRuMG1od3E2emctZw?oc=5",
+      "displayTime": "12/09 21:23"
     },
     {
-      "id": "wire-a3e02c",
-      "source": "NPR",
-      "title": "DOJ accuses businessman of working with Megaspeed to smuggle Nvidia chips into China",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQdmFKdjNXSHg1dWFveWk4cGNyelNyN3AtOTlJd3VOcW9zWWZQU3hyMHVvRG1qeFVWR29haWh4VndCa2I4dDNYSG9WcFlGSkh5cVZmY2RNaFB4cnJBeTFGa05saWdlRk5JV0c2SDR4LWszRkJwX09yanVrTlBZMjJuT2RBVUVoT3dSZDI2Z21hUnRCVDhFckxqQzlLRXpGejZPbXNJZ2F2UF94c1RRa2dpZjl1SmloR3BibDBYZFduWmZpSlJVWHNsRQ?oc=5",
-      "displayTime": "12/09 19:41"
+      "id": "wire-38cbce",
+      "source": "Barron's",
+      "title": "Nvidia Stock: Hold Your Nose and Wait.",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOLUY0alhiSC1nZ29jTko3U0VUTmx4WjJvNlFtTHlEcktrSFZ0YllZa0hjYlJDZXVVNld6dzJLT2ZveTl0bjlBYkE4emxvNl9LNDNPWjZET3hQaGhVSk9EYVoxMUxsUWZVUnQzM3Q3WGE3SlVqY1duQURwYkFRb0s2ek5TUDM?oc=5",
+      "displayTime": "12/09 21:13"
     },
     {
-      "id": "wire-ff1005",
-      "source": "NPR",
-      "title": "Former FBI deputy director on new indictments in Nvidia chip smuggling case",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQM0lfZHJzT25xMHdWS1BMaXRQLWlCRlJUX2sxY1phXzdRckhXczlRdG1OQk1vYzdqQmVpRWV0TWJsckJObUtvUWkyUV9JekdJVzRoWElCeVNfVWhiUW5HMnpZOE9scEhtN1ktYUllRXBMVGthek5TWVY0M2otMVhPc1FOWmNGM3lwZDZUZ0V0V0RDSEYzSzVCZGlPbThVLVk3ZWdFQUVaMGx6WXVhUUFkWk1UOVRoV0JMWU93Qw?oc=5",
-      "displayTime": "12/09 19:41"
+      "id": "wire-e2004e",
+      "source": "Reuters",
+      "title": "Probe adds pressure on Nvidia ahead of delayed chip shipment figures",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE04UXdTZk85QURfQ3RkeHEwbU5Zbk5ubkxGVXFrcjVsS1VBNlZybDd5Q0RCenplbzZVbmNRd3B3VlAyQmRWLXZhek5jM1YtOWRTYUctc0Z5bFIwZk02SjJnMUFDbGh0M1U?oc=5",
+      "displayTime": "12/09 21:09"
     }
   ]
 }
