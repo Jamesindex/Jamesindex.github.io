@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 06:59 北京时间",
+  "updatedAt": "2026-12-10 07:56 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -59,6 +59,24 @@
   ],
   "news": [
     {
+      "id": "news-f96aaa",
+      "channel": "CNBC 科技",
+      "title": "Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed and others",
+      "summary": "The Nvidia finance team was working overnight to meet the filing deadline, according to a person familiar with t...",
+      "link": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
+      "displayTime": "12/10 07:53",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-988423",
+      "channel": "CNBC 科技",
+      "title": "Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245%",
+      "summary": "Broadcom's earnings report lands as AI buildout concerns continue to spark an extended selloff.",
+      "link": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
+      "displayTime": "12/10 07:12",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-f51e55",
       "channel": "Yahoo 聚合",
       "title": "Fed unanimously raises rates; Treasury yields pull back",
@@ -68,39 +86,21 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-f96aaa",
-      "channel": "CNBC 科技",
-      "title": "Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed and others",
-      "summary": "The Nvidia finance team was working overnight to meet the filing deadline, according to a person familiar with t...",
-      "link": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
-      "displayTime": "12/10 06:54",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-988423",
-      "channel": "CNBC 科技",
-      "title": "Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245%",
-      "summary": "Broadcom's earnings report lands as AI buildout concerns continue to spark an extended selloff.",
-      "link": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
-      "displayTime": "12/10 06:27",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-83f8cf",
-      "channel": "Yahoo 聚合",
-      "title": "How Nvidia's chips move across the world",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWjE4M2N3NmpzN0lzdjRYMlZFTV80TWF6UEhuNFVjdXJhTWI2T0Z6dlpDNms3RzItb3Y4R1RkTWl6TFlGYk14TlNEcTJ6a2IwNGJKZ2c1TlNfQ3YxX21rWjBiMzRnREhHRURJQWpCb1AwdUJxdElabGZHSkY1QWZEWjdrYVNfQ1UwOFVkaGdfUFdLalpVMnoteGl3LWhtM3RM?oc=5",
-      "displayTime": "12/10 05:29",
-      "tagClass": "text-emerald-300"
-    },
-    {
       "id": "news-f90411",
       "channel": "Yahoo 聚合",
       "title": "Deirdre Bosa on what the Fed's 25 bps hike means for AI stocks",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVkR1TzBkbG4weEJITllabXRxYkxhT0pNaGJIaU9jSklQMWRqck5peFJUY1l6TWNiYUcwUFlkLS1GdHRXNWlLZUZ1bllNZDBLWGxTN3Rsb1N3MTJaMzZaRGp1ZjRrLU5zTUNncGVXZkhuZmNuSzRfUE1jMEFoSEhhdm1hVTZwVkEzNk9CTG5HZlZQalBEUFFfaGtRZGFPbFBsa0RkNkVBWi1aN1Y1?oc=5",
       "displayTime": "12/10 05:24",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-e9ad5c",
+      "channel": "Yahoo 聚合",
+      "title": "Broadcom surges as AI chip growth drives stronger-than-expected outlook",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeTh3OHc0MjJ1ZWpVTEJkNUEwaHNUQ3QtSzdRenJ1U0tVWTdPN2x4amVXYjN4THJ0Y1JOT29jOUtxV1l0VUdOejBkOGpOYmgwRDFzZkkzVlVMWHJTdjJhc3lRbDY3VkN2amxMalpianVPRVZicWJhRC1CdXI2R3gwMV92a2pXX1dJVGVKRGx3NERnZzFmYWF5RFFB?oc=5",
+      "displayTime": "12/10 05:52",
       "tagClass": "text-emerald-300"
     },
     {
@@ -115,46 +115,46 @@
   ],
   "wires": [
     {
-      "id": "wire-a037cf",
-      "source": "WLWT",
-      "title": "Nvidia says it may owe large fines related to Taiwan deliveries as it reviews export compliance",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPOWhoU040eGdNbDNZQnJTckNCTkJMNExtSXF3blVhTUZTR1VtOUpacW1JNG02NWRQVGtOOWtXUDY2UVhEQzBUZm9HclZnMEtCa2NlZlVKbS1CV19uMGlaUy1hcmM5YTRkWTlJTmdTc3pXeUF6aWFmSVBpX1p6TkxqNHExa3RnbWhRTm9IcFBR?oc=5",
-      "displayTime": "12/10 06:54"
+      "id": "wire-4b4a2d",
+      "source": "Politico",
+      "title": "Nvidia outlines sweeping federal, state probes in new filing",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPLWdfMGRjTUtWOGNtQXUxZXowU0lOZ2JjS2cwTHRCRGVwY3ZDc0ZOcTJIMUVfZFZtNG5QN3F5aUk4dFFwU2lwLWlObXV4cldlS19zZ2FtOUlsWjV0OE9paGdiZmZlaWtJRFJSSzlYZHpnWEpabnlZN3VKa2JBZzNHZjFHTDJSeU9nb3JMLXY3TXVPek9NcVl4OUJB?oc=5",
+      "displayTime": "12/10 07:50"
     },
     {
-      "id": "wire-b84cd2",
-      "source": "CNBC",
-      "title": "Nvidia 10Q: Not restating Q3 earnings",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQbU5oYkw1dTJRVTdFaWFpZzMtakE4Q2p5OVo0YmRGUlJmeWd6ZzVfbTBYQUVxdkx2bEpDcE5LSEo0cWNTaXlrUXZ3aFZ2Qm5jQWZaOHBBZGNBUGlzenRhQlc2ajdab19nZjVZTVlfNVFTWmo1MDBEX0p3aEdwZDFsNUNaUVJldw?oc=5",
-      "displayTime": "12/10 06:34"
+      "id": "wire-0cb9a6",
+      "source": "NPR",
+      "title": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE44dnVLMG9IS2k0a2J4X1dTM0tNc1lybXhsZ0xwSmo1OVJGYlNlMWF3bDBOcWpIMjNvS3FwWTVleGtOR3hfdnRLeFdCVDl1MVRpVWZ5ME1qczQwTXljTmhZR3JlZXFrNXlnWE1HX3I0bEQxeWhhTi1Ub1MyMA?oc=5",
+      "displayTime": "12/10 07:47"
     },
     {
-      "id": "wire-36e00d",
-      "source": "Axios",
-      "title": "Nvidia just filed its delayed quarterly financial report",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE56cC1aVjhzRnZJd3hFczVzLTJkVmt4dEN5TDEtQ3Fuam4zNHVJc1dGSTQzY2xvYW9EM01TdllPdEY3b1BKSm40UVRseE4wR3QwX0pXdzIzak9Lc1Rjb3A5NVVObzA2ejA5UGE1XzNyX0UxOWJYMnc?oc=5",
-      "displayTime": "12/10 06:33"
+      "id": "wire-5061ea",
+      "source": "The Washington Post",
+      "title": "Nvidia says it may owe large fines as it reviews chip shipments in Taiwan",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNNlVoNy1hbVdZU2NELTRhTG4zeGFVSGdWeUdhWEtOVi1OdHRtZXlfSWV0S3VKN3puSVJjQ293MVBjRldoYzYwQVZVRkNzcUNlazkxdnh6RWtwcy1yQmJRbkcxTG56TV9LbEdwX3Z6OHEzZXVfREhnRTc5U0dST0h1b3hiX1JJX2NnV2NQMl9RZmZTN0NNb1BBblJRdWlabGhRdHhELTh3b0MyOVY1Y2VjVmxIZk84b2lNSXZzX3l3?oc=5",
+      "displayTime": "12/10 07:45"
     },
     {
-      "id": "wire-c9f32e",
-      "source": "Bloomberg",
-      "title": "Watch Nvidia Files Delayed 10-Q Ahead of Final Deadline, Warns of 'Material' Fines",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeGh2b0FXYndGNjR5bmhvLUdaclFTU3JhcmJPZWJaUTZLM1FoZUd4eHA3YnFJMGZQNDFJQ1Z5TTVaSFl2UlEyWG5MUmFuWHBFdUlHbXBNMktKdGJjSVZ4TE1BTTMwek8zQ2tzMFhWOXFKc2JwemJVZjVUbVVSTkN4aWdfM1VZU2ZMUUNfN0VJV2k2ekREYUpoWXR3TXdNd1J4cmE0NFFnVmNTOFZB?oc=5",
-      "displayTime": "12/10 06:33"
+      "id": "wire-7d7ff5",
+      "source": "Florida Gators",
+      "title": "Jadan Baugh and Jayden Woods Named to AP All-SEC First Team",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPV0kwMG91b2tuU2tBWHFTZjBmZ2FxTU5Zbm9JVjR4dU5EMkloU3BTZWNLbTU5aUtDem5QMVlEQzlCcTVoVnBHTk4zZGo1dkI1MjkwVVdabjRxT2dBQlRmMmdBa2xpV2wtVU1jVFlrNmVIUlNCTlRFcjRxa0lFaVZCZnlSWXVEaUFITG8tNGo5NTJMb1k1VTdqSjhKcFhIaFZnQVhJNVBFX0pUMHBzSVE?oc=5",
+      "displayTime": "12/10 07:41"
     },
     {
-      "id": "wire-84dd2c",
-      "source": "Reuters",
-      "title": "Nvidia shares rise after it files its delayed quarterly report, slashes CEO Huang's pay",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPN3gzVjhzakNFVUhXYnEweWdoQWhXc2RESXU5SUFSLWtaOHBfYV9Lazh4Ymw1MXdxaFMyZTIybHhjdnNFYWdnOXhoUEdnREFmN2o2ZDR0ckhsMXhCbG55NnVjRVU1UWV5REtwUzExeTkwSTQ5MVdPNWVHS3hUM200cTZ1Z19yUHFYdGNhelh2VGhCdlZ3RTdReDdmNnE1Mk1XbUZQaWRxMUVuTDJ3MXRXd1RsMDItMl9DS2RheS1SaG5jQW5zN0E?oc=5",
-      "displayTime": "12/10 06:31"
+      "id": "wire-e527eb",
+      "source": "The Washington Post",
+      "title": "Megaspeed denies it directed man to smuggle Nvidia chips to China",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbnZ5M1k4TzZYYUo5bndobUxoelFEWXF6YnBrS0RNQU9BcFVDeVhxVHRYSGpTZUhXc0loSm0xamRPUUNBQ3FWam9kRmcyOXNhTUFmWGx5SUVLdEFYRk1OY2tNS2NXZDRRMXlOckFJelRfNXZIYjF0aHBORFNoYlJoZ21hUTMtbFdqSjZ5a2NCOWl1TjVIeGVXVmhQOFhtVnZvNlBVQ2lJeklDdkFlZVdST0ppOA?oc=5",
+      "displayTime": "12/10 07:40"
     },
     {
-      "id": "wire-cb04fb",
-      "source": "CNBC",
-      "title": "Nvidia files 10Q and 8K",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5adzh5X3BTTWNYQnlBR2ZyRzFTVkRoSUJ0b3FlQnNxMXo4a29Wd29CQkxuX2Fwc1c3QUtWNUFqR0RGZmd2OEtGeF8yRUo3clpDVExJWWdNYWwyZXppUllQVkVKZkxLX1RGS0Qtbk93YUJxUktj?oc=5",
-      "displayTime": "12/10 06:25"
+      "id": "wire-9bb420",
+      "source": "MUFG Research",
+      "title": "December 2026 FOMC Recap",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ZZlZaWEJfT0VBVDBjTzBqREVMNm1lSnhxWDBtMWszX2ktc2lnSENPenJDRE1abF9vRmVkdGhBdjV2RXFaZjdHcWRKbHBILVF4REQ1XzAzSDhiNHU2Q25sY3ZhUmVTOUxxTTI4OQ?oc=5",
+      "displayTime": "12/10 07:39"
     }
   ]
 }
