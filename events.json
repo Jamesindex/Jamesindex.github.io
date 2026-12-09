@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 17:23 北京时间",
+  "updatedAt": "2026-12-09 19:09 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -59,6 +59,33 @@
   ],
   "news": [
     {
+      "id": "news-ae27a7",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia's legal headache may only be beginning: Expert",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOV0NzV3NrS0g1V3o0bm1rQXp3WExQbktucG9qSHlaSDRhT3FkU3hDbGdMRVFiTGdzRWlyR1VqZy1QZEQyMmZtX1JqaHVubG52YjJzSmswUVZpLWJ4dVozUDZkdjk3WGg1WFZqa1VneEtLaFl3NUk1dEwxN2x4TWxObTNYMDA1NWlUWGJvWU16MnVaUkRIY3RmblBjU3NUV0NoaF81aElTbTZnTURu?oc=5",
+      "displayTime": "12/09 18:26",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-9ca999",
+      "channel": "Yahoo 聚合",
+      "title": "Trump Blames The Fed For A “Dead” Housing Market And Demands A “Giant” Rate Cut, Before His Own Fed Chair Kevin Warsh Is Expected To Raise Rates",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbnhwNjB3VTdiUUJ4cVlELUwxN193dExoc01DVEhRdW9SSnQxSG5PUDFSdUptSG5pbzVJcXd2QnpBelgtTFh1YWRkdk9PbEpvdFNJNm9KZXJWRjZtbHpqcndKNjZaS09aVXRHbHFlVTV5WXE5ZDdGdkhzSFYya0hjazFTcDhsVjVZZGV1QzdDbV9QcFNpMDZRSFVB?oc=5",
+      "displayTime": "12/09 17:06",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-d5095f",
+      "channel": "Yahoo 聚合",
+      "title": "31.4% of Berkshire's Portfolio Is Parked in 3 AI Stocks. Here's the One I'd Buy Today.",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQcEdMeDRELUlucEtrNFQyQTd6Qml4TFY5LXQwa1JNbUFIRXk0UjAxSFpXV3U4NzVmMWVfa0paTUw2OFBEblEtdFAyTjFrby1VaDlzTFo0TVdtT0JlZ2MxcThBVF8tcjNUZC1GS2hRTFl0TlZaZDVCel85YzZXa1MzUjBuTWF2U3VUX1luS0ZkSUNrX250ZHgwYnE4U1c?oc=5",
+      "displayTime": "12/09 17:35",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-6378e7",
       "channel": "Yahoo 聚合",
       "title": "Asian shares dip on tech losses as Nvidia, Fed jitters weigh",
@@ -84,33 +111,6 @@
       "link": "https://www.cnbc.com/2026/12/09/fbi-ai-cyberattacks-machine-speed.html",
       "displayTime": "12/09 16:47",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-648a47",
-      "channel": "Yahoo 聚合",
-      "title": "NVDA Stock Could Follow Apple’s Playbook, Gene Munster Says — Even 85% Sales Growth May Not Ease 2028 Fears",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMmRYbkdwcXlCTm5naWlKZktyaUd2UlUwM21PZ3Vrdm45dzBlNm1GLUJaTDV5ZlREQVk2S3I0SWpWbkYwMjFYQlVsX1JldlFDbWNVWFBDZTNoVjFhcTlsUE5TTVJKaHU2bDVveGw5TGExcFdTUk5wWmllT1pXcVFHWF9CUk56bll3X3JlaFd2TFd2WTBzY2hKUzJVclY?oc=5",
-      "displayTime": "12/09 15:26",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-0d30ea",
-      "channel": "Yahoo 聚合",
-      "title": "‘Months Of Scrutiny And Headline Risks’: JPMorgan Reportedly Maintains Underweight On NVDA Stock — Analyst Flags Financial Risks Building",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPcW5DcHlPekF0NjZJNkI1X0FYNktZdGtQVXppei1CNDBzLXV4eEcwODF3YXZxRXRNT21GdlkzUjZxRmc5aGliTW1mXzNNcVc2NHhZM2dxQ1hUUTZaVVliQmQwU0Z6QzFtNVpEclFnMl9qd1ZTdkcxbXFJdGJlS1ZvZ2ZqY3V3cFN0OEpRMV85QllUWmNnelNad2JLcm9nanpNTHh4ZmpHVQ?oc=5",
-      "displayTime": "12/09 14:50",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-6623e4",
-      "channel": "Yahoo 聚合",
-      "title": "Trump reportedly emails Federal Reserve governors directly to press for lower interest rates",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOXzBvNU5mLThreXdBVnMtS0tMTV9BXzBrRElLMUNCMGpwakNkRlJYMHNwMjdTbmhtMnhfd0hBNXpUc0stTVVVZlNlb1c0ZWVIaF9POU9zZTY4T1o2alFCQU1ISmpudFVpM0lnc2QtOGVkc2k4YVNuM3ZJS3ExWXc4N0RwUmdueTVEQkllTTRtSTVCcndQZTNNM09Qa0NfcElBblJRamg4bkswQQ?oc=5",
-      "displayTime": "12/09 13:29",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
