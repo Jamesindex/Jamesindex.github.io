@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 00:14 北京时间",
+  "updatedAt": "2026-12-10 01:44 北京时间",
   "baseDate": "2026-12-09",
   "macros": [
     {
@@ -59,6 +59,24 @@
   ],
   "news": [
     {
+      "id": "news-4bafda",
+      "channel": "CNBC 科技",
+      "title": "Google looks to close AI agent gap with Gemini ‘minis’ virtual co-workers",
+      "summary": "The Gemini AI \"minis\" agents work across Microsoft 365 and Slack, and Google will support models from OpenAI and...",
+      "link": "https://www.cnbc.com/2026/12/09/google-gemini-minis-ai-agents.html",
+      "displayTime": "12/10 01:40",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-aec9be",
+      "channel": "CNBC 市场",
+      "title": "Liesman: Amid renewed pressure, Warsh is set to defy Trump on rates…again",
+      "summary": "Respondents in the latest CNBC Fed Survey give Fed Chair Kevin Warsh a C+ for his overall monetary policy. But i...",
+      "link": "https://www.cnbc.com/2026/12/09/kevin-warsh-trump-fed-rate-hike.html",
+      "displayTime": "12/10 01:41",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-40a3d9",
       "channel": "Yahoo 聚合",
       "title": "Wall Street ticks higher as chip gains offset megacap weakness; Fed decision awaited",
@@ -77,84 +95,66 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-ad2af0",
+      "id": "news-24836b",
       "channel": "Yahoo 聚合",
-      "title": "Agentic AI in the Semantic Layer and Knowledge Graph Market 2026-2031 | Enterprise Adoption Drives 24.57% CAGR and a $3.21 Billion Opportunity - Yahoo Finance UK",
+      "title": "The AI data center boom is making it harder to build anything else",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPamFFV3lfcnEyc3prd2xocjRnSGg5bVVBUVFFMVlDZjZQQXk3QnllalJFZm5zeTAtSXVuN3l6c1V6RWhRSW9scXVERVdXdVloRnhhbnFyWUoyVXdzNzVTMk85a2JGcEtlUmtLNmhpdnNCRDdGOXBwZ1o5YUFhQlIyeVhoS1B5NlVMU2U5MQ?oc=5",
-      "displayTime": "12/09 23:34",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdFhTLW14bjVfUkd2MkVfclVDX1BMV1ZjNml4cUVYdUtjNm93WWxPZHpLNllyZlpYYmNqQVFaUWpJenpMdGhmWGJSYThuLWZtdjk0alZXb0pLdGtGVHAzU1p6SXpYclJqVkJHN2E2c1pRWHhIdjRNdWtxTVViMWo0VEtPSXZvZE1sY0RiVEVUNGxBTHVXbWRNUDFqX2Vtc1BPbUlrdmFRcUZ6RnJuMDhycFZlOVEwZjdDTzAySGZJUVFZcGdP?oc=5",
+      "displayTime": "12/09 23:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-d51ad9",
+      "id": "news-5d3ea2",
       "channel": "Yahoo 聚合",
-      "title": "Twilio (TWLO) Positioned to Monetize AI Agent Activity Across Digital Engagement Channels",
+      "title": "Nvidia stock rises 2% amid speculation company will meet 10-Q deadline",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVVgzVkhLbjI2U2xRUmY5dVNBQlZrdkhOZWUzN2VsXzdVN19mbFBoSWIwRTFDR2pXZ0pObW5IOHlEeEFkeGdZS3dOdS1qQzY0YTAxUzUtOTB1T2ZsS0ZhUDQzMk4zLW5WX0tOTzF5V0NDMWxtQ0NqamNLTDg0czBZMFB0bHJmTG1vMUFKZTZhaEFUNTRoMnJQcjRBRThFdEpT?oc=5",
-      "displayTime": "12/09 23:35",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-bc71fc",
-      "channel": "Yahoo 聚合",
-      "title": "AI-Powered Corporate Training Market Forecast 2026-2031 | Cloud Adoption and Continuous Reskilling Propel Market to USD 18.19 Billion by 2031 - Yahoo Finance UK",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQlk1aUxHZ1BiZVhoa0t1dTV6OHVaWEFxdFpvbmw5SHU0Q2Q2NHlnVG0xLWg4VFBuRWRLSENpWUd6SWdtbzRoQ1ZRZ2tRT0RLVlVPTFU3eHNuM2U1SEJKTU9MbkxHWVJ5cTNmaDR2UHluVXNoLTlFUVVwalZvLXRkWEk0a1NZOUw2cWxxU2Rn?oc=5",
-      "displayTime": "12/09 23:32",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-569fae",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia’s 10-Q deadline looms. These analysts think the chip giant will miss it.",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZDdQVzFoTDdoMG44ZnpzX2VsWGhnS3JLT3FCcGpTYUdsZUZlUEZXZnQ3WDdmRzBHTjljUy11QUk2MlZ5LS1vNVNZdDFBemMwajIzWmM3Y1FuUmxLekVxVlNpSGsxb05UYkwzMmw3eVBUZmJXTzZhc2JwWEUzTEg4LWk4WTlaOU01U1VZcWhsUE1aSDRPQ1E?oc=5",
-      "displayTime": "12/09 22:07",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNUkZ2UTFmZ1NMUS1EREVnLWcxczBsN1dmNHduekpvT1pZZ3VLc0U4UlhTbmhVMFVGNEc4YzU5eWdQTDFTNjRybXdMVVVOY3VaNDlVZmJ5WmRVUElLOVlSczJKNTdWV05qSERSZTVEWkdqMVdCc0daT0JIbUs2b19WVWlndWVHbmRnMW91TzNJQ3FrWEdH?oc=5",
+      "displayTime": "12/09 23:18",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-193e6e",
-      "source": "Barron's",
-      "title": "Nvidia’s 10-Q and Huang Baggage Are ‘Distractions,’ Why the Stock Will Still Double",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1fZkk3ZTQ1SkpPbERKdU1EeDE3cS1PN0VXenMxNHZLc19IZS1nWVRLNTcwdm5lRHpPWVZTZncxcGctajZBb0lXZFIwTFpIZmVLNFBPMldaUUItd1FDQ0xsTG9PQ1VGYXRTd2JEMG1sMWh4bnRuMG1od3E2emctZw?oc=5",
-      "displayTime": "12/09 23:48"
+      "id": "wire-b0d6c4",
+      "source": "Bloomberg.com",
+      "title": "Watch Nvidia Turns Positive Ahead of Deadline to File Delayed 10-Q",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVUpjLTB1alpHU2xNMHdNZC1fRWh2MkJWeEp2YkpxX09aVjYxaFFwQ1R0UTI1Z1dqS3RGWjRuS1ZTV2h4VW5SWkJ0VVFQUDc2cmk3ckdjQnpuV3FScGV2NGpWclExS1Qtc3FTT0hqSVN4UHVqdXBlNEw1MDhwQnlpMGRTMVljQUpwMEhfWUlMbTY?oc=5",
+      "displayTime": "12/10 01:33"
     },
     {
-      "id": "wire-e0ec75",
-      "source": "Semafor",
-      "title": "Incoming Senate Investigations chair floats subpoenaing Nvidia’s board",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNOFlGV1o3a204YUFhTFpXNHpybDdrTEdrSEs3TlJpZ1JZN2dReVc5MUN3OXdIbHIxLUx6bE1FLUpJMW11c3lWMDFxdnhVbVFseFJKckxuVFduaVV6ZnZFYXVxTThMalJ3S3dvcmh4amUzVnNTME5ERkI4VEhXdTB6cFJLLXB1LUdlckpNQ011OUVEcjVmeVJrUkFXVGZxWnBkS2hGa2JTdEhCYzJGcUsyeEpn?oc=5",
-      "displayTime": "12/09 23:47"
+      "id": "wire-142db2",
+      "source": "WIRE",
+      "title": "Nvidia chips were illegally sent to China - 1A | Speak Freely",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE50N25uNTV2MUVSdk9DcXdhZV9pZHB3N1NWZURQTVlkZkhnRVVsOUVhZ3FWMXFSQUZmS0ZFbWZlVVAyMHhxVTZaNm13dGQzbVg4OU02ZWFSTlRMaW9jOU9OaU5UZkxzMFdhUE5JZEZvRUluUjNyWWpLSw?oc=5",
+      "displayTime": "12/10 01:24"
+    },
+    {
+      "id": "wire-65ce7d",
+      "source": "Barron's",
+      "title": "Nvidia, Micron, Broadcom, Coinbase, AeroVironment, and More Stocks That Explain Today’s Market",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBGOEQyRmZDUDlCbjJTQWc1S2t5Ym90a2pQZXNfRVJVNXkzWXdoZEtTTko4cEY5MURsbDUwTC1JazdYUWRwYTNCb19rRVFRNjB6RldabkVkZ1BIUlpjME0wM2pTNkU?oc=5",
+      "displayTime": "12/10 01:09"
+    },
+    {
+      "id": "wire-41b999",
+      "source": "CNBC",
+      "title": "Nvidia faces 10-Q filing deadline as Broadcom readies earnings",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxObWxIcjJESWhRd1QtT3pMTWRNV0NtY0RqMWtqSHBLMWpmdk9FX1U4WW1YbFhzRVE5VUNyaWNqZXU1YkJ3WHZ5SGdOdW91eklZaXN5QWktS1JZUlhTODRLbEwzc2c3YVFPY2ExcU0zcUxKeUhublNxbm9CQ3RyV01sVk5RVEkzUTdoTk1EOVhDY3k4UUhOSmlJWnIxNnYzU3ZkSm1GaXJkWEQ?oc=5",
+      "displayTime": "12/10 01:08"
     },
     {
       "id": "wire-2fb6ca",
       "source": "Reuters",
       "title": "Corporate resistance tests SEC's vision for blockchain-based stock trading",
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSXFiZThTRUN3RXFRR3pOWnlxTnc0eGN5dlV2dnRNRndFVWtoUURFelVCNFgxcTI3eDVsZHF3UG9TOFhiVXVwYThwdkhVOU1TMkIteDljc05pMGREOGVsd2t3cWdWV3NUdTE2RXhmS09GQ0tGU0FfSXpvWGc3bVQ5RVFkSUQtbGxqU1NEcTlQcGVyai1GdHE4Q2hHOFE1Y1JQQjlITDRibk00cFd3ZU9ZZVhrSE0zYkprcGxuRXdGWQ?oc=5",
-      "displayTime": "12/09 23:20"
+      "displayTime": "12/10 01:07"
     },
     {
-      "id": "wire-688e82",
-      "source": "Nasdaq",
-      "title": "Here’s How Much Nvidia Stock Will Be Worth by the End of 2027, According to Wall Street Analysts",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdERieVlGdktkdDZUSzBLTUJsMlA5OWl0YTVFOWx4UWN3RFNMaUtqcXBpRlRmNHpRS05PWXh1Q0VYbU9Ic2ozVldfMHBBMDVPYUctSTJuZ3NVZVJGMHpqdzNGTFBUVENsMDU2MWV2bEMtVG5GVmFwa19HcHNCNUlhM1RmclpzNFJsZWlLNVpHaVA0VFd0eVhqZHcyNTQxZmVrZG9yV2Z1czlnWmtwLVhQd2dLOA?oc=5",
-      "displayTime": "12/09 23:05"
-    },
-    {
-      "id": "wire-63885e",
-      "source": "Yahoo Finance",
-      "title": "Nvidia stock poised to snap 5-day losing streak as investors await financial 10-Q report",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNb1Jpd1Y5YmtZaUo2TUJ4bzFuYWd4bHQ1bE84eGc0X1VZWlFzZ2g3RjFQMGh3MUtXUlVyU0FHUURZV3V5ZVRFQlB3RFdrTlNSVkhJRXhwbDZWdnBjdzFzVmxudG52ZUJhaDdfVEl1bkdaSnpwUi1Yc3gxeFVTUHpXbTQwbEptWkhWTEFHai1HdTRhN2Nqbk1sSlFVd0FqWkxJYTAxYm50QzBQdjVCS0x2TF9BbDhGXzRTUjRXRkRSS2xkcTBRbG1mTXV2RXo1Q1UwdW1vSkRMVkVDSEM0dFE?oc=5",
-      "displayTime": "12/09 23:02"
-    },
-    {
-      "id": "wire-732e80",
-      "source": "CNBC",
-      "title": "Nvidia and this beaten-down neocloud stock are buys, Canaccord says",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOU2U2SnN2UEJlSDFPRWVQQWU1dVdhZ0lrRDlBNXJ6YnFRUkIyMXBSbXZPNW9XdUV6ZVctU0xGVjVva3hqZXF3T1hiUVloSmhsc0F4RE9WWDBxSVczUG5PM0pTYU1RemRxdFNYUWxaQ0drbVBjbXFsT2lvZllLcmhxMDBKS2VGc2ZHT1VCTGxKZ1VleXpjcDlTenRzRUFDOEFxTlB3bFh3?oc=5",
-      "displayTime": "12/09 23:01"
+      "id": "wire-d7b79f",
+      "source": "Briefs Finance",
+      "title": "Jensen Huang Moves $26B in Nvidia Shares to GRATs",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNRXNfUUg0emNFdE00NnE0Sng3Zkh3Z2ZIM2lRakJ3d2NLTkI5SU10TEt4RmFFOWw2QzFVZTh4cFRFX0F6YVNUNU1wcFIzLWtla2hnMXhNZDJTLVVFcjF5Wl9kR19KWFBoVDRJTHNFblhYWEs1MWVEdklqcE15N3JUYzRuclk2anZCOVM4amNkNExVZw?oc=5",
+      "displayTime": "12/10 01:04"
     }
   ]
 }
