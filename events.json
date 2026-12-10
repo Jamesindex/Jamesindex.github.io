@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 16:51 北京时间",
+  "updatedAt": "2026-12-10 17:44 北京时间",
   "baseDate": "2026-12-10",
   "macros": [
     {
@@ -50,6 +50,15 @@
   ],
   "news": [
     {
+      "id": "news-3219d8",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia files delayed 10-Q revealing 'multiple securities lawsuits' related to Megaspeed, Jensen Huang's salary falls to $1",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNRHNIaUcwd2ZVNjdoZnozSHJIbWRmRHBLX0FmVXJBY1M1TXpZMHNvbGZzSjI3cGEzc0Y5WmF2blZTbTgxMlQzbklvRkF5VXdWQlZzU2xOYm9SMnlRT1BvSDY4YUJ0eHdSdVVFYXlrLVR5QURiSnlsdVR0bnpmdlV3aEFfakNLMFBMN0ZzTUFMMzI5dmNOUzA3UEhNMFhLc1p0djZyam1LYWZ5NjJRMWxPREtVcnlrY1o2Rng2eFVNMUxSc0JJb3AtcHVLUUF6WFdIdm54b3IzbU1XT2ZUV0x6Q252ajU2Qlc0S0htTnZEbFpjOWxheU1LcGYxTzhfWGhuUzRMekFmdG4?oc=5",
+      "displayTime": "12/10 17:28",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-7694d4",
       "channel": "CNBC 科技",
       "title": "Former Supermicro sales director sues, alleging he was fired after flagging a China deal involving Nvidia chips",
@@ -68,6 +77,15 @@
       "tagClass": "text-sky-300"
     },
     {
+      "id": "news-8ee07d",
+      "channel": "Yahoo 聚合",
+      "title": "Dan Ives Cuts Jensen Huang’s Odds Of Staying Nvidia CEO To 70% — Sees A Decision Within 4 Weeks",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNMF85MHlSRTRHMVBhRU50M2c4aDJ3aGVmYlltRlRvWFRVTHZ3cEtseVJ2dXhjbVgwZ3FRa0h4SVc3VENvalRSYlJXT09EVWtldmxISFlDYmZKVVM4R2xwM3pEZ1pYcnhwZ0oxVEliZ2FEWVgyb3JRbjVMN0pFR2tLMUM3UDBWVkJiNk52UWtXdnRoNUR0RGc?oc=5",
+      "displayTime": "12/10 16:04",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-23febe",
       "channel": "Yahoo 聚合",
       "title": "Asian stocks lifted by Fed rate optimism after latest hike - Yahoo Finance Singapore",
@@ -77,75 +95,57 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-e47f3a",
-      "channel": "CNBC 科技",
-      "title": "TSMC’s November sales jump as AI chip demand stays strong",
-      "summary": "TSMC's November sales jump as global demand for AI chips remains strong.",
-      "link": "https://www.cnbc.com/2026/12/10/tsmcs-trade-surge-november.html",
-      "displayTime": "12/10 13:56",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-ad30ba",
-      "channel": "CNBC 科技",
-      "title": "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks",
-      "summary": "\"Being able to defend at machine speed is extremely important,\" the FBI's Cyber Division's Assistant Director Ja...",
-      "link": "https://www.cnbc.com/2026/12/09/fbi-ai-cyberattacks-machine-speed.html",
-      "displayTime": "12/10 14:20",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-cf38b3",
-      "channel": "CNBC 科技",
-      "title": "Mamdani-backed Amazon delivery bill faces vote next week, targeting tech giant’s NYC network",
-      "summary": "Amazon said NYC customers may be hit with a $5 surcharge, or it may move its operations out of the city if the Z...",
-      "link": "https://www.cnbc.com/2026/12/10/amazon-nyc-delivery-protection-act-vote.html",
-      "displayTime": "12/10 13:47",
-      "tagClass": "text-sky-300"
+      "id": "news-4ba977",
+      "channel": "Yahoo 聚合",
+      "title": "Meta Platforms, Inc. (META) Stock Price, News, Quote & History",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9xUkhVQWwwajZlWkxJNzUyWVB3bWZoazBrbGVaS0RlMjRaVVdBaGtOajVZYmU3cXlGZUkwUjVWbk5hU04wN1hjYUU2UGM4Zw?oc=5",
+      "displayTime": "12/10 16:16",
+      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-15e95e",
+      "id": "wire-9489ac",
+      "source": "Reuters",
+      "title": "Nvidia cuts Huang's pay to $1 amid mounting legal woes",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9wZEdIc0E3clBXSGQ3OG9feXN5QVVOR0xYMTFkSGNycEEzWGZaem1kT1dfSFYwUnZHWG1uNE85YjNSZF9oc3dSclVKMDdfTWRLaWZBQW1hbzhUMXlYODNEUjRHaWVHb0U?oc=5",
+      "displayTime": "12/10 17:31"
+    },
+    {
+      "id": "wire-eff726",
       "source": "Bloomberg.com",
-      "title": "Watch Nvidia Faces China Curbs, Goldman Sees 30% Upside for China Stocks",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOWptcEFIZWREUWtuTXhyd1c4OUtiZVNWNEh3c1cwUzVGUDhab05TTWRobUlXcGJ5c1Y3eGZWbHJuMElyaXlXSkNqUWZnNmJ2dXBiRERQdkhZNUVqZDV0QlVCT3hlOXpvN1dMUkpGelllbUdRR1p3NlhYRS01MU9hTXVLN2lkcVZqbWlXWm94UXA5bHFNVklV?oc=5",
-      "displayTime": "12/10 16:43"
+      "title": "Nvidia Turmoil Rolls On With `Material’ Fine Warning",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQaTg3TlotRGFyZ1BQbkM1SlZwRmJJUVhvY3BLSHViSUJzQ0JjZ3dwdUR0TURNV0hBMm83WFozZm82aTEzdENSMDI0VXhmeWRfN0dncmNwOXVNUERIY0xXSWJtX1hjOU5oQlJLbTJJQWx1a3YxOFRBZ2NFVGUweDN2MVZwWVp3Mm5xZG12Vi1yMXNlOHpvamxjNmZRODg5VzNDOUZaMVNxQQ?oc=5",
+      "displayTime": "12/10 17:30"
     },
     {
-      "id": "wire-ecad51",
+      "id": "wire-fcc0df",
+      "source": "WIRE",
+      "title": "What we're learning about Nvidia chip smuggling, including new criminal charges - Texas Public Radio | TPR",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbjVkcFVRVVZic2FpTHJ4Qy1qa1VjdWVUQzM3eHlQRlVGbVBGQnBhNGFILWFvQ25zNUk1QjdhQnRzNGdUNXEyaXVVQkZHLTdqOEZzc1pNTVNzblE1ak9EZmstdjRMZ2Jlc2owaV95RVdZelpFZUdyQ1NRdFFsNVVTUG1uMXViTzJmM3F2SS1yTGVmS1dhQTJ6d0QxR2ZNM19rcG1Zd1dXYVBKR2Vx?oc=5",
+      "displayTime": "12/10 17:29"
+    },
+    {
+      "id": "wire-3219d8",
+      "source": "Yahoo Finance",
+      "title": "Nvidia files delayed 10-Q revealing 'multiple securities lawsuits' related to Megaspeed, Jensen Huang's salary falls to $1",
+      "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNRHNIaUcwd2ZVNjdoZnozSHJIbWRmRHBLX0FmVXJBY1M1TXpZMHNvbGZzSjI3cGEzc0Y5WmF2blZTbTgxMlQzbklvRkF5VXdWQlZzU2xOYm9SMnlRT1BvSDY4YUJ0eHdSdVVFYXlrLVR5QURiSnlsdVR0bnpmdlV3aEFfakNLMFBMN0ZzTUFMMzI5dmNOUzA3UEhNMFhLc1p0djZyam1LYWZ5NjJRMWxPREtVcnlrY1o2Rng2eFVNMUxSc0JJb3AtcHVLUUF6WFdIdm54b3IzbU1XT2ZUV0x6Q252ajU2Qlc0S0htTnZEbFpjOWxheU1LcGYxTzhfWGhuUzRMekFmdG4?oc=5",
+      "displayTime": "12/10 17:28"
+    },
+    {
+      "id": "wire-0facb6",
+      "source": "CNBC",
+      "title": "Treasury yields are little changed after Fed hike as traders await inflation data",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9NRV91YzZfcWZnMDllYkw3Sm15blFYOGRHTThkSENXWFkydDkyV2hYTmNzMWRDb05hQWFjdFlWTE1DWU15cjBqa0FwcERQelhWYWV1MUwtUWhxSWwzR0J5NGx3Vk1RQlJUUkVlNDRCd9IBdEFVX3lxTE5Ua0R0TWtBRXNLVGZNV0s3YXNoVWZGanFuenJVRlJNY0J6WG0zSEZZdnlHVlk4MF9MRG5yMEd5SDV4LTM0RTNKNmtsSUxxMWRkZ0JkT1psblNjVzNRQnNfMG5RSFVUYlFKNFFUMXJ6TUoyNFEt?oc=5",
+      "displayTime": "12/10 17:21"
+    },
+    {
+      "id": "wire-eae41f",
       "source": "Bloomberg.com",
-      "title": "US Stock Futures Rise After Fed Hike, Nvidia Gains: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONWQwZnRLUEM4RmN1UGtCN19Vc3EtLWlzVzVReXQ4VEhsRXZxUmZjX2dXMUxQZ0d4bklsSmRzUUxQY0tVRy1wT1RvS3MwNDlTT2FIRXBpNHpyRXp0V2JMMk9reEk4SEtPaVEtbzc2NzNZTmJad3hRVG5Kb3VjNF9nN09SUjBpaWcxaGtqR2xfcDlsS1J3?oc=5",
-      "displayTime": "12/10 16:37"
-    },
-    {
-      "id": "wire-1835d7",
-      "source": "Bloomberg.com",
-      "title": "Watch Nvidia Warns of 'Material' Fines, Cuts Jensen Huang’s Salary to $1",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeVhZcDdxOXREMVNRV2RfVndzWXozWGdoUXZVczVVYm0xNGNCRjZtN0MxS1NET1lTTVBHTU5KVHgweEcwZWVHSW0wLTl4bWlEWlpDV0V4UlpkMTNodExkbU52U3U1UjFwXzYxSkZ0YVZzTUF4WEgtRzFCdWM4dEMxRTAxT2U3UHZk?oc=5",
-      "displayTime": "12/10 16:33"
-    },
-    {
-      "id": "wire-4c6023",
-      "source": "The Arkansas Democrat-Gazette",
-      "title": "AP All-SEC: QB Gunner Stockton and coach Kirby Smart land top honors for No. 1 Georgia",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVzNncThvTnJKQjFNMWR3OVFnSXB4Nk9xc2Z0OW1ONVluOVMycUk5ZVp6cjVpWHNIeFp4cTV6QUpRNW9VTVpxYTlYN0FoN1VXbURaUUFZM3VwSEVZcEYzcVJ2WVpkaTVCYzBBOHFpcXR3RWNOMWJJYUdwblBSM19OX1ZTdEk2dlZ3Y0JiQkVCT2VURWk4bXdWeEVn?oc=5",
-      "displayTime": "12/10 16:26"
-    },
-    {
-      "id": "wire-bb2486",
-      "source": "Boston Herald",
-      "title": "Lucas: Chipping away at the Nvidia scandal",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPN0ZpS3o3VmNicWZRbFJNTWRHVXdISVdRTVE5cEI0MHRaZlJpdWZsNE1CeHJIbjRCVzBGd2JtZlJwSmg1ekZqNG40SDB4Z043OU0yN0lpVS1uOV8wN1h0dEZFV1JOM1RvQllQQS0wQVFiMkZvTFVwSmtzRWxtVmpfcUhqRHBwU0o0QXc?oc=5",
-      "displayTime": "12/10 16:24"
-    },
-    {
-      "id": "wire-416404",
-      "source": "Forbes",
-      "title": "Jensen Huang’s Scandal Costs Him Up To $189 Million In Nvidia Stock Awards—And Cuts His Salary To $1",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPVjI3S0lmQ2RBcVNyckRlMU1xSzJvRzA1QTgxeTdZTmdmY0xFb1dSdTZwY295aktydlI5YXNwNy1PQjBaemwwWnFaUXdJSWx5MVNmYjNlWHpUQk9RRm1FYmRkVklOZDZQM2hrODhoM2I5dXdyZTcydnp3M0ZSc2pTMzh1OURmaUxWVTEyOHNZTnlyNUNHSVk3SndoZ1ZWY2tsUkFWN2pLTnAtTDh6NmNpSmdQV3BUcnd0WHB3QlM4OVl0dGMtdmdWUGczd1RFTHpVOG83aXZ2anhzNjhIbkRfSjNCMzVWZw?oc=5",
-      "displayTime": "12/10 16:22"
+      "title": "Nvidia Chip Prices Jump 30% in China Black Market After US Curbs",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdmc0TGJyVnJ5aWVJRWdrQTZ5a0l5RGlxbEhhNUM0YTB1ZHo2NTVsVWZ3emkteUJGbV92LXZYeV9reDRpbXpTdmRBZnJPRW5sMUhTQXBicnh3dFlRZF9NNEc5dTAyclFWb2Vla1czcXFvMUhkZHh6X3FvdGQ4WWFEUnNDbno5MEVldWVFc1NFc2UyZnE5VWlZZTdLWUpmTWRfbkNrM2E4QWdiQU9MRDI5X3hnVmI?oc=5",
+      "displayTime": "12/10 17:12"
     }
   ]
 }
