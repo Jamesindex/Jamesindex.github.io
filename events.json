@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 14:35 北京时间",
+  "updatedAt": "2026-12-10 15:03 北京时间",
   "baseDate": "2026-12-10",
   "macros": [
     {
@@ -106,46 +106,46 @@
   ],
   "wires": [
     {
-      "id": "wire-7f121d",
-      "source": "Ticker News",
-      "title": "Jensen Huang returns as Nvidia CEO with $1 salary",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5LczZoYVhaemplT3N5em83enBlb0lwOHlXVFRPWXF5YXhwRTFOenFkdHpDcnVTczg3NFNXMnJaaFdjZHEzWFlUSVZsWTFwdnZSQXRra2w1MDlGNTNsWmpVTUVnTG8xTUhBcEEtV2NYbDJOWTVVRi1IYWhIYV84bHc?oc=5",
-      "displayTime": "12/10 14:33"
+      "id": "wire-cee481",
+      "source": "i24NEWS",
+      "title": "Nvidia Cuts Jensen Huang’s Salary To $1 After His Return As CEO",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZ1JMelFxYVFiQ0IxdVZPeHU2MXo0cnNOanp0MHdNY2JNMmNDaThTOHNhWF83Q1B6Z0RDRUtXN3RQQmJ3TmExOGZKaFNudVFFN195bmcyUFVvTDl4cnU3eXp6VGZqeWhETnZIaTJ3MDg2M3paVFJ3SVhlMkd4NWlFZndZeWhrNFRESnZqNkVmTVl4dTk2cDFTTEhTYWhNNk5nZUFHVkp6eWVEWi00NUNTRURyNHpXR3U3azhLbEt3?oc=5",
+      "displayTime": "12/10 14:55"
     },
     {
-      "id": "wire-4ac3ff",
-      "source": "Lock Haven Express",
-      "title": "Stockton, Smart lead way on All-SEC football team",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMFBiZ3BLSVUycUhtNndtdkRwMk5GZWgzdWpXSktvMC1vY0pPVjUzU3FjMGlUWmJWQXk4NlpfTjhMcFRsN210cWh4UFBzYUpMZ1pOSEx6Rm42U1VjWFFuaFZGQ1VKM2tIckh4YkNCb1U5NF9aLUNDZGlPaXg3ZVlXdllRd0tZZV9DV3FlNjVwc0twUDBR?oc=5",
-      "displayTime": "12/10 14:22"
+      "id": "wire-1e25e2",
+      "source": "VitalLaw.com",
+      "title": "SEC NEWS AND SPEECHES—26...",
+      "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPZjVfZjJOX1FWOU4xdThGTlM2LS00LXRjWTZBeFo2YlFGUDBVVC02NktrYjZQNVFQSHVrVGRnWVRIc0lzWGNEa01ETFBlUXRyM3Y1eTV4alhHY3hXLWZUYjEyU0ZxekUzSFNwclFGM2FBSkpNVGZNenJuRHlVQ1NreW90Um1jNl9SZnJEYWdwcFdtWmZrMmw2dWcyM3A1RFVnNS04Q1ZvVWljdWFwSTF1V1RkREtRRHZnTndZc0VyT2lEWm1pbWtfcWRJRWNIbFF6MWVVNmpRVXFRNDdhamZRYVhmVmlCbENEX0VIYlQzdEc1cUpKQ3ZfcFhCZlpqdG1QT1Q5d0NMUmZxLVJl?oc=5",
+      "displayTime": "12/10 14:52"
     },
     {
-      "id": "wire-c1d07b",
-      "source": "WSJ",
-      "title": "Nvidia-Backed Nscale Pauses Anthropic Data-Center Work Amid Financing Holdup",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZDhrMjhFVHZBWkVLNVBNQ1lfNUhNNjZlWUN3NjZrWFZqa0dnRHlQOVdQVEpxRl92ZjZnWER5Y2wwNmNrbFV0SlpfZWxTY1BqaVRaZUt1ME1zX2dSVzRfZjhqTG5SX191UmJOcXpCcXhudVFzUTF0cnA2TjhTOEVNcjhKY0UwRUJqVjJ2eGQ2WDVYZW5xQkhZVTdzOVRtS0lHUkdFeWZoMmdzeEQ5QmR5bjRQZw?oc=5",
-      "displayTime": "12/10 14:20"
+      "id": "wire-9106a3",
+      "source": "DW.com",
+      "title": "Nvidia chief Jensen Huang's salary slashed to nominal $1",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPODZWSGhsQmZQMVVDWVNENVRBWDQ4VXlFWmhrOVgxRFJIUHAyZWtqNWlnSVFEd2NhLWMzM0dGRDJQNGUwM1NwVTBmdVVKY3VOWUltNzNDS3dsNTNIemlVRW90MjNyWEJhcFExRi10YW1lWGM2Y05Va3pzS1BONGNGSC0teVJiQdIBhgFBVV95cUxNU1duaVcwRnZkMUVFVzZMS3B4WURNNXpGSDVuR1dzRklPQURzaXdZMm9jLXFQYU8yNkxlcnNEaVE5VDA3QWN0djdOMHJIam0tdGJyc0NkVzlmOXlLbnpWTmo4WlNvV0FSdXh0eGRIb3lhODBnWF9ESzFHX1k0bnZzbFlWMExOUQ?oc=5",
+      "displayTime": "12/10 14:45"
     },
     {
-      "id": "wire-cc5501",
-      "source": "Bloomberg",
-      "title": "Watch Nvidia Files Delayed 10-Q Report, Cuts Huang’s Salary to $1",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPd19odWtIbnBKN3J6T2lWR29tdm5YdVp5bjcxX0huM1BTaGpyS2xjbU9vUG9PWEFTb0FvTXY0UUdLdDlGMGlPM21odUdNRS1uV28yTGRoeG5Td1l2RXdrVHRZWjdvNk1QT1Z1VVotT0M0ZG02cndNTDIxVjNQM0E0Y1hna0tHb1k?oc=5",
-      "displayTime": "12/10 14:07"
+      "id": "wire-48fcf0",
+      "source": "Forbes",
+      "title": "Nvidia Warns Of Risks To Classified U.S. Government Contracts As It Reviews Security Clearance Compliance",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOVFBKbHdWZFFlNjFqY2prbXFlTm5oWVNTY2Q4NTA4RVZfRUdmdGVLRlY3Smh4TzFMMG9RSkZqZWV3WlhGTDV4STA5ZlI4ZF9Mek5rZWs0Wk52a2hoVXpzSUxOdzJmOFJ2TTEzVXZnQ3NPVW1oR2JIZ3lpSzJlMENUTno0aTIwNGhPMDgwRHZYMzdwNEVrQnpxTW1pLThDa3dGOTZMZ3VfNmdLU2RJWldWSEkxNGQybXo2SGh5MEtpTDhjeDc3czJRLVg1dmNSdlhoVnBNQVpRdUQ?oc=5",
+      "displayTime": "12/10 14:41"
     },
     {
-      "id": "wire-83d70d",
-      "source": "Defense One",
-      "title": "Drone warfare belies Nvidia CEO’s claims that China’s military can’t use older chips",
-      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNZUhhZFNPQUN6aExzNC1TM3hKMXplUmp4aDNRYTZtc2V0RXRkX29DdmJoaFV6V1RWaV9jTklUX05JRVhVbDNPRTR0WEpTeXRkYy00aGI0dVpaUUhXcDFrU2IxSDJ1a3Ita29DaEFKUUdtN2VaVnhZUTQ5eXF6VEwwWklXNHVNUXlkaXNkdGJFRjBfQWVRX2U2WXg5Vnlod1pDQTc2M1B0V24zMFJqdGhMYk11el91bHl4a1FWbkNGQmVMaEJlR2RqV0tJelpEdmlTUlBGM1V0MFZtZF80aXZ1ZEtjb2t2eVVuYWh3OUU3SWJYSFNfcmc?oc=5",
-      "displayTime": "12/10 13:51"
-    },
-    {
-      "id": "wire-074462",
+      "id": "wire-5439fe",
       "source": "Rural Radio Network",
-      "title": "KNEB-AM 960 AM – 100.3 FM - Why Nvidia delayed release of its latest quarterly report",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZkFlSjl3VGFxTThxbXRoRDBCV2dlZVJZUWptbjd3a01jV3hBSHprempvNW5VSWlyVFdTbGNSUlVKRXRmbENxUlktc0k4Um9adHRHVWRrSEtWTmI2a3UxQW9jYTZfTHN6N01EYnNXdHROV0V3a2RlVjZaZUVKYzNfZVhIRFYyV3pQallnXzZCQmtpLVJmQzJOZ2ZMNlBxdUprUXI2Y0JUUFh5djR2ajVMZFR3?oc=5",
-      "displayTime": "12/10 13:49"
+      "title": "Nvidia CEO Jensen Huang returning to House for classified hearing",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNaGJZbzFsT0Z3T1ZkTWVyMWo2UTQ5b3lLa0RVQmJRVWRadFgxLTZuQjFSbDJNRXVDbEo5Sm5GT1ZmcXJnNVhSUU81VERwQTFOSHdkYk1lUGd0TUtNSVF1ekJJWVJsRFRzZFpTOWotYUtvYUt3SHBYVllpeDNhUjN5dlJMOEtuejYtR2k2bF83Rm93bkV4TXdhYkZBZEhmVTZGTEE5elBXelZJUGxXcHNmbGtaVmJaWDlQdWo0R0dmeHk?oc=5",
+      "displayTime": "12/10 14:36"
+    },
+    {
+      "id": "wire-efc062",
+      "source": "Rural Radio Network",
+      "title": "Why Nvidia delayed release of its latest quarterly report",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQ2NmeUplS1JCcWpBSVMxV0FPRUoxdXIyamJIUVdtMUFIQ1FybW1TcmpXMXNscUF5enpHd3ByM3ZyYmtzZ0IzTHZBQ3RFYV9PVkNyNFNBeGQxM0dsLVNKU0h1S0NJNGYtcGo5YVo2Z1hNQkFNaTEwZ3FTZmJ1emVoVHRpay1xdGNBV2UyM2R3S3dOVl94d0dtaUJFeF9HdHYzUmZURlgyX0Fvbl9hc0h6bGRYMGt1UQ?oc=5",
+      "displayTime": "12/10 14:35"
     }
   ]
 }
