@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-11 01:06 北京时间",
+  "updatedAt": "2026-12-11 02:33 北京时间",
   "marketDate": "2026-12-09",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
   "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
   "allZeroWeightFallback": false,
   "compositeScore": 72,
-  "linearScore": 71,
-  "nonlinearAdj": 1,
+  "linearScore": 72,
+  "nonlinearAdj": 0,
   "weightCoverage": 100.0,
   "riskLevel": "警戒积聚",
   "badgeClass": "text-amber-400 bg-amber-500/15 border-amber-500/30",
@@ -32,9 +32,9 @@
   "raw": {
     "buffettRatio": 231.5,
     "shillerCape": 38.3,
-    "hyOas": 3.6,
-    "creditMidrankPct": 94.6,
-    "creditSampleN": 785,
+    "hyOas": 3.65,
+    "creditMidrankPct": 95.4,
+    "creditSampleN": 786,
     "t10y2y": 0.14,
     "vooDev200Pct": -1.47,
     "vix": 20.73
@@ -166,14 +166,14 @@
       "id": "credit",
       "title": "信用利差",
       "subTitle": "高收益债 OAS · Midrank 分位",
-      "value": "3.60%",
-      "score": 76,
+      "value": "3.65%",
+      "score": 77,
       "weight": 0.16,
       "effectiveWeight": 0.16,
-      "contribution": 12.2,
-      "dataState": "最新(2026-12-08)",
+      "contribution": 12.3,
+      "dataState": "最新(2026-12-09)",
       "zeroWeightExcluded": false,
-      "note": "Midrank 94.6% (N=785)",
+      "note": "Midrank 95.4% (N=786)",
       "tvSymbol": "AMEX:HYG"
     },
     {
@@ -265,7 +265,7 @@
     },
     {
       "marketDate": "2026-12-09",
-      "recordedAt": "12/11 01:06",
+      "recordedAt": "12/11 02:33",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
@@ -278,8 +278,8 @@
         "fg": 0.16
       },
       "score": 72,
-      "linearScore": 71,
-      "nonlinearAdj": 1
+      "linearScore": 72,
+      "nonlinearAdj": 0
     },
     {
       "marketDate": "2026-12-10",
