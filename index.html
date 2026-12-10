@@ -176,12 +176,13 @@
       </div>
     </section>
 
-    <!-- ==================== 3.5 独立模块：美股系统性风险监测仪（US Crash Monitor） ==================== -->
+    <!-- ==================== 3.5 专业版独立模块：美股崩盘风险监测仪（VOO / QQQ 五维模型） ==================== -->
     <section id="sec-crash-monitor" class="space-y-4">
       <div onclick="toggleSection('sec-crash-monitor')" class="flex items-center justify-between cursor-pointer select-none">
-        <div class="flex items-center gap-2">
-          <h2 class="text-lg sm:text-xl font-bold text-white">美股系统性风险监测仪</h2>
-          <span id="crashRiskBadge" class="text-[11px] font-mono-num px-2 py-0.5 rounded-full border text-rose-400 bg-rose-500/15 border-rose-500/30">76 · 高度脆弱</span>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h2 class="text-lg sm:text-xl font-bold text-white">美股崩盘风险监测仪（VOO / QQQ）</h2>
+          <span id="crashRiskBadge" class="text-[11px] font-mono-num px-2 py-0.5 rounded-full border text-rose-400 bg-rose-500/15 border-rose-500/30">74 · 风险积聚</span>
+          <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.04] text-slate-400 border border-white/[0.07]">5维加权 · 200-DMA</span>
           <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
@@ -190,20 +191,41 @@
       </div>
 
       <div class="section-body rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5 space-y-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-          <div class="lg:col-span-4 p-4 rounded-xl bg-black/30 border border-white/[0.06] flex flex-col items-center text-center space-y-2">
-            <div class="text-xs font-semibold text-slate-300">系统性风险积聚总分（0–100）</div>
-            <div id="crashGaugeWrap" class="w-full"></div>
-            <div class="-mt-8">
-              <div id="crashScoreNum" class="text-3xl font-extrabold font-mono-num text-rose-400">76</div>
-              <div class="text-[10px] text-slate-500 mt-0.5">低分安全 · 高分高估脆弱</div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- 左列：综合风险总分 + 策略立场 + 风险分走势图 -->
+          <div class="lg:col-span-5 p-4 rounded-xl bg-black/30 border border-white/[0.06] flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-200">综合崩盘风险分（0–100）</span>
+              <span class="text-[10px] font-mono-num text-slate-500">0=低险 · 100=高脆弱</span>
             </div>
-            <p id="crashSummaryText" class="text-[11px] text-slate-400 leading-relaxed pt-1">
-              综合估值泡沫度、美债期限利差与信用波动率加权测算。
-            </p>
+
+            <div class="flex flex-col items-center">
+              <div id="crashGaugeWrap" class="w-full"></div>
+              <div class="-mt-8 text-center">
+                <div id="crashScoreNum" class="text-3xl font-extrabold font-mono-num text-rose-400">74</div>
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06] space-y-1">
+              <div class="text-[10px] font-mono-num text-amber-300">VOO / QQQ 战术提示</div>
+              <p id="crashStanceText" class="text-[11px] text-slate-300 leading-relaxed">
+                综合估值、利差、200日均线乖离与波动率评估当前市场脆弱度。
+              </p>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              <div class="flex items-center justify-between text-[10px] font-mono-num text-slate-400">
+                <span>近期风险分演变</span>
+                <span>动态序列</span>
+              </div>
+              <div class="h-[135px] w-full">
+                <canvas id="crashHistoryChart"></canvas>
+              </div>
+            </div>
           </div>
 
-          <div id="crashFactorsGrid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <!-- 右列：5 维核心因子明细 -->
+          <div id="crashFactorsGrid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start"></div>
         </div>
       </div>
     </section>
@@ -649,6 +671,7 @@
     let currentChartSymbol = APP_CONFIG.defaultChart.tvSymbol;
     let macroTrendInstance = null;
     let macroCompareInstance = null;
+    let crashHistoryInstance = null;
 
     async function loadEventsFromJSON() {
       let macros = FALLBACK_EVENTS;
@@ -845,6 +868,7 @@
 
       const score = Number(data.compositeScore) || 0;
       const color = data.color || '#f59e0b';
+
       const badge = document.getElementById('crashRiskBadge');
       if (badge) {
         badge.textContent = `${score} · ${data.riskLevel || ''}`;
@@ -858,8 +882,8 @@
         scoreEl.textContent = score;
         scoreEl.style.color = color;
       }
-      const sumEl = document.getElementById('crashSummaryText');
-      if (sumEl && data.summary) sumEl.textContent = data.summary;
+      const stanceEl = document.getElementById('crashStanceText');
+      if (stanceEl && data.stance) stanceEl.textContent = data.stance;
 
       const gaugeWrap = document.getElementById('crashGaugeWrap');
       if (gaugeWrap) {
@@ -886,6 +910,36 @@
         `;
       }
 
+      const histCtx = document.getElementById('crashHistoryChart');
+      if (histCtx && typeof Chart !== 'undefined' && Array.isArray(data.history) && data.history.length > 0) {
+        if (crashHistoryInstance) crashHistoryInstance.destroy();
+        crashHistoryInstance = new Chart(histCtx, {
+          type: 'line',
+          data: {
+            labels: data.history.map(h => h.date || h.day || ''),
+            datasets: [{
+              label: '崩盘风险分',
+              data: data.history.map(h => Number(h.score) || 0),
+              borderColor: color,
+              backgroundColor: `${color}22`,
+              borderWidth: 2,
+              fill: true,
+              tension: 0.25,
+              pointRadius: 2.5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 9 } } },
+              y: { min: 0, max: 100, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 9 } } }
+            }
+          }
+        });
+      }
+
       const grid = document.getElementById('crashFactorsGrid');
       if (grid && Array.isArray(data.factors)) {
         grid.innerHTML = data.factors.map(f => {
@@ -893,21 +947,24 @@
           return `
             <div onclick="openSymbolChart('${f.tvSymbol || 'FOREXCOM:SPXUSD'}', '${f.title}')"
               class="p-3.5 rounded-xl bg-black/30 hover:bg-white/[0.04] border border-white/[0.06] hover:border-sky-500/35 cursor-pointer transition space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <div class="text-xs font-bold text-white">${f.title}</div>
-                  <div class="text-[10px] text-slate-400">${f.subTitle || ''}</div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white truncate">${f.title}</span>
+                    <span class="text-[10px] font-mono-num px-1.5 py-0.2 rounded bg-white/[0.06] text-slate-300 shrink-0">${f.weight || ''}</span>
+                  </div>
+                  <div class="text-[10px] text-slate-400 truncate">${f.subTitle || ''}</div>
                 </div>
-                <div class="text-right">
+                <div class="text-right shrink-0">
                   <div class="text-sm font-extrabold font-mono-num text-slate-100">${f.value}</div>
-                  <div class="text-[10px] font-mono-num text-slate-400">风险分 ${f.score}/100</div>
+                  <div class="text-[10px] font-mono-num text-slate-400">风险 ${f.score}/100</div>
                 </div>
               </div>
               <div class="w-full h-1.5 rounded-full bg-white/[0.07] overflow-hidden">
                 <div class="h-full ${barColor} rounded-full" style="width: ${Math.max(5, Math.min(100, f.score))}%"></div>
               </div>
-              <div class="flex items-center justify-between text-[10px] text-slate-400">
-                <span>${f.status || ''}</span>
+              <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400">
+                <span class="truncate">${f.status || ''}</span>
                 <span class="font-mono-num text-slate-500 truncate max-w-[55%]">${f.note || ''}</span>
               </div>
             </div>
