@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 19:29 北京时间",
+  "updatedAt": "2026-12-10 20:10 北京时间",
   "baseDate": "2026-12-10",
   "macros": [
     {
@@ -50,12 +50,30 @@
   ],
   "news": [
     {
+      "id": "news-48fde6",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia just put a giant warning label on its own stock",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMlN5TW5rVlNNRE1qNFlRV0IwZ21SUkEtTXVQVHJTWUVhWUFHWTRXcExwTHpxaU9oSTUtUmVKRkFDb0hYUkhiem5SYnJuLUlGcXRiMjZ6enBSYUJQN1psUS15eWxoaWJqdnpoVFZEWGRYVi1SZEJWZXdXNUxHM0hUR29mcno0bF9CTEl6M2M2VWpFZ0ViMkxmSWE5ZFU0UUhEdFlSQmk1RTJCTmk0amVCaQ?oc=5",
+      "displayTime": "12/10 19:05",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-784bd2",
       "channel": "Yahoo 聚合",
       "title": "Nvidia lists losing Jensen Huang, investigations as new risk factors in delayed 10-Q filing",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
       "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOSndJWW9ESGJmWjJCMzlBejlQWHVPbU15MkVaM2FrVTc1VmNOOFNVM0lvRktpWDV0ZUtJNi1mZHJuN1hUVklFNWdCVl8wbHdqU0s0WUVQRThpSVJ2M3JtQm5xZjNRMTN2OVpDTTFHTTg3enNRNHBPMVVQZ3plMXZrbU8zcF9JOFNOU0Fwc3FYQUJnSFhNdVJBUWRZaXNWZnFEUkwxanZGUWxRcy12NzFrdjhoWFpUZ0ZZcXMzWjBtb2pHelVkQXRrTEpwcWFsQ0o0T3VnVUJSemlINEF0SU0xV1VLZEo?oc=5",
       "displayTime": "12/10 17:26",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-299de5",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia Shares Trade Near Flat as Delayed Quarterly Filing Discloses Potential Export-Control Fines and Financing Risks",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOR1Z5YVJxVTdaa24xeVNndnZUYU0td2lVOXBxMzUySmZGOG1tbFlzY2RSUkowNzF6OXB4QXBfSzR2WTMxMWxRcWRkbGZHZXpBUk5UaXg3N3FXVnpyT181bzhKMjllc1h3MnF1eTdiZU0xUjdSNFZ0d1NuMER5X0xGb2k4Sm1rRW1ocVU2am5mZ1NOWHRnRmdFZA?oc=5",
+      "displayTime": "12/10 18:47",
       "tagClass": "text-emerald-300"
     },
     {
@@ -84,68 +102,50 @@
       "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5wLXdlSm5MT0hsWEI2RjNWUHB6R3FYWEYzbi0ydDM4NGFScjNIZmYwYlpGQzRVWmdrVHJHcnRJdFdrMkxFczJqYnE2VFNWQQ?oc=5",
       "displayTime": "12/10 17:53",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-3de21b",
-      "channel": "Yahoo 聚合",
-      "title": "Yahoo Finance - Stock Market Live, Quotes, Business & Finance News",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiP0FVX3lxTFBBTy1pM1poaEROWTVTNDVTYVdvTDZEWmM1VDhGdlUzWW1OUXNvQ3RmZTVZQ3BGVlhvbTlWNFNhUQ?oc=5",
-      "displayTime": "12/10 17:30",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-7694d4",
-      "channel": "CNBC 科技",
-      "title": "Former Supermicro sales director sues, alleging he was fired after flagging a China deal involving Nvidia chips",
-      "summary": "A former sales director sued Supermicro and CEO Charles Liang, alleging he was fired after flagging a possible e...",
-      "link": "https://www.cnbc.com/2026/12/10/supermicro-china-nvidia-chip-lawsuit.html",
-      "displayTime": "12/10 15:18",
-      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-0f78a8",
-      "source": "Reuters",
-      "title": "Heating bills top Americans' holiday spending worry list, Reuters/Ipsos poll finds",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVWFNV0pMcm1PQzFhQzRCWlROSDExeWw4N2NBaUF6NGhWa0d3OVhHLXl2MklTZUxNRDc1c1hGaldGajNaS1B4Slc4Wmgzb2ZHeGZza3ViMjZUbmo0MFJyRFpzY0JwaUd3WDdnS04tRUxvamJzNXFTbUdnM2xhc0dzRldLWUVYanNQV1ZUSU1wM3pYa2wtY0w4VjFTNkFnZkxRQmFtX2lOT2RtcWNzZ1hxX3lSTjBvTkxnNXhjU2pURk5Odw?oc=5",
-      "displayTime": "12/10 19:24"
+      "id": "wire-5a75c2",
+      "source": "Politico",
+      "title": "How Nvidia and Microsoft rallied tech execs against new AI rules",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOM2ltTGpWWjRQeV8xSlhYaHNfbmJFbkdobHhNS3RlUkdzamRxU1VkUFBBR3lhOG5keDVyMk1SSWxKajgzdFRuZUM1MmxnV2hNalJWMVhUR1hzYTNoRTlYMHZqemhScUtEUWtfOFc2TGxaaWhnd3k5eWkyWlZrQ21YOE44SE0xY0dNZ1lZQnl4V3pvUW5sX0NiTFdrVzE5NGM?oc=5",
+      "displayTime": "12/10 20:01"
     },
     {
-      "id": "wire-5b4706",
+      "id": "wire-211f55",
+      "source": "CNBC",
+      "title": "Nvidia's late quarterly filing removes 'worst-case outcomes.' But Huang's troubles remain",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNN3dkMnJsVFdxYXJ2eDExdm1WOUUyZ1BSeWdGWk0tXzZfc2RBSl92YUVaN3BPNjRwTmkzZGdKQXNxejYtYlppYUM3ZHcxejlqNnN3NWVpZUlEMUtzeGtHVi1sRGxVSFBZLVFZVXg4a01qR1E2TlJReUhfaE5TSGd2YVpR0gGHAUFVX3lxTE9wLVI4cXRVMDNmOW5TUUNBWkhvTGFXUDFyc1RPZG5hWUNzT1NtRDM2SjktRGQwT3RJYy15ZlVKa1hseTVYODk1M3pFZm81d2NEUlNvTHJKUy1ucmZ1OTNzYmkzcmhOY3lScURkYVRVejNzWjlzcWFEZVJPVXdVY2VpTVl6X1IyMA?oc=5",
+      "displayTime": "12/10 20:00"
+    },
+    {
+      "id": "wire-fa2abf",
+      "source": "WSJ",
+      "title": "Nvidia Files Its Delayed 10-Q, Awards CFO $15 Million Retention Bonus",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdnNVamZyLWVMOWI4VmQ0ZDY1djZQSGVxX2lQM01sZ3lEQzE0aDZyWDJDQkgwN3A3anBJZmI1WEdlWUM2UENMM2NiNG5yYnNMTHBfYTBTWk9GZXVqY3RVcjlNUXVwVy1mNE5ENTAwbXVobUt2TlJ2NXZ2UHlhalA3MXQwRElTQ3MxMXR2RXRWUUdiXzJUdzMzeHk1X3NacnJCSnlySWh4eC1LNjZo?oc=5",
+      "displayTime": "12/10 19:58"
+    },
+    {
+      "id": "wire-52b8bc",
+      "source": "Semafor",
+      "title": "Nvidia CEO Jensen Huang faces US lawmakers again",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNekVUNGU4ODJpZzZNMVpvNkJ2RlFoR3dQUjVoNVVDWnZJbjFzZHZNSk5fakV0V2UyMXNtR1BIbDRHNkNscndPS194T2dDWVRadThOeDFLMXVTOS12NGd5bHFsSWhYeGJGdzlnQUVYbG42andPYkw1OXFaTkdZRnkzU0RHT2R1STZZZmZCeTlKMnF3QQ?oc=5",
+      "displayTime": "12/10 19:52"
+    },
+    {
+      "id": "wire-8c5d7e",
       "source": "Barron's",
-      "title": "Why Nvidia Stock’s 10-Q Relief Rally Is Already Fading",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9MREhJU2dPclhOUzBjaTZqUDRIazRQbFlIX1E1dzd4ejR4bWx3VFc2RFZudy02aWJ2YjEwcnA0OFF0cGdVMmVKMHg3UE05T3NaQ3Q1TVNCTGhIOFhjT2VSVHN5Z3Y3dmZZLW1uLU9za3VkdEd2Sl9nUE54d04?oc=5",
-      "displayTime": "12/10 19:11"
+      "title": "Nvidia, Broadcom, Sandisk, Adobe, and More Stocks That Explain Today’s Market",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBUOVI4eFk4SzN2MGFGQlF1TzdYSExSTVFaWjg1UVUwSjJENWN1b2QyM2ttTUdUVXdYRS1SaG45V3dLaTVRZ25mbmlNRXJTZTl1dXcyZTY2dlBzbS1hcUFKalRDVDA?oc=5",
+      "displayTime": "12/10 19:41"
     },
     {
-      "id": "wire-48fde6",
-      "source": "Yahoo Finance",
-      "title": "Nvidia just put a giant warning label on its own stock",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMlN5TW5rVlNNRE1qNFlRV0IwZ21SUkEtTXVQVHJTWUVhWUFHWTRXcExwTHpxaU9oSTUtUmVKRkFDb0hYUkhiem5SYnJuLUlGcXRiMjZ6enBSYUJQN1psUS15eWxoaWJqdnpoVFZEWGRYVi1SZEJWZXdXNUxHM0hUR29mcno0bF9CTEl6M2M2VWpFZ0ViMkxmSWE5ZFU0UUhEdFlSQmk1RTJCTmk0amVCaQ?oc=5",
-      "displayTime": "12/10 19:05"
-    },
-    {
-      "id": "wire-6d1c8b",
-      "source": "Yahoo Finance",
-      "title": "Taiwan says it is in contact with Nvidia over review of deliveries",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOczRyOUMtOUZ4NmVqelB5UDdudDR1S2JRdVZ3Ry02TmpYdVRJNmRaM2RSMzFtcDdka2d2MU9HUVRLdkMwYWQyLVl5WUJUMUszMjFxaGgyLTZBVHRNYTE4ZlBobEl6T2dSOUpqdVVDNkZFTEJKOTMxV2I4UWVSckJ3bnJVYmtBVDFjazVOYUU4SGZkNVF0RDZBa3V0aw?oc=5",
-      "displayTime": "12/10 19:05"
-    },
-    {
-      "id": "wire-71593a",
-      "source": "WIRE",
-      "title": "Nvidia and Starlink show why Washington needs more than export controls to keep its technology from adversaries - Bulletin of the Atomic Scientists",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNOGttdThnSjBib0NxMnVOV3dZM3Rsa1gzVUdpNmNFZnF6RFZGU0YxTXFmNzh3aUNmcGJsN3ZQNzBXMjZsQ3djS1ZZQ21GRlFDT1l4RmhhV1FwUEhVNW15OC0zRUR5VjlyVUVTRWs4Rko0aHhSemFtT0hEZzk1MHJlYUhKcXlDVFN2VEdyVWxiWEVDNk1yV0hzREJNLTRnenN4X0pPMXB5TkYxVFBZWnBON0lvSlBHaWU2c1doVFNfX2JudmlDckhiU3lGRHFoY1lEZ2FtaGxrSUsxSTBM?oc=5",
-      "displayTime": "12/10 19:03"
-    },
-    {
-      "id": "wire-5240d0",
-      "source": "Mashable",
-      "title": "Nvidia cuts CEO Jensen Huang's pay to $1",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1STk5LV0V0RW4tZ0FDRDZ2dDRkRjVfbV9hbGpfNGF4RzdwZzRxZEFWeEo5aC1wVFpPbUlMSzh3S1o1VTlFY0tLZ3dHN0VIdzdTdXkyQVk3S0I5TjdLZ1U2SFN3Vjh1bHF0MUJpeGxDZw?oc=5",
-      "displayTime": "12/10 19:01"
+      "id": "wire-6f8bb8",
+      "source": "Bloomberg.com",
+      "title": "Nvidia’s Huang Faces Another Grilling Over China Chip Access",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNNGlOZU1HbGMxdWd5MnB5R0JUUFd2LW9PbFNKR3BvdUt2Ulp1M2EtNVVEdFJSeHAtdnppRm1WU3hOUS13U2ZJY2h3Qkw3RmJBTXlkRC1oT2NqbHRTUC1jV3h3ZWVCWV9EeUo4am1HckQyV0JsRGFkaFJWbm5TcUljcE1GNnVyMEs2a3NmTjF6dHZDUnQ2VlZleE9XOVVwcU9DdGRPLWlSRktvXzBJQTdJMHZfUWcxSk1SMXllNkpsdG13Zzc4TmNqN0p3bw?oc=5",
+      "displayTime": "12/10 19:39"
     }
   ]
 }
