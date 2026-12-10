@@ -212,7 +212,7 @@ def merge_voo_bars(cached_bars: list[dict], fresh_bars: list[dict]) -> list[dict
     return merged[-450:]
 
 
-def _bars_to_voo_payload(bars: list[dict], source_label: str) -> dict:
+def _bars_to_voo_payload(bars: list[dict], source_label: str, has_fresh: bool) -> dict:
     last_b = bars[-1]
     prev_b = bars[-2] if len(bars) >= 2 else None
     chg_pct = (
@@ -250,6 +250,7 @@ def _bars_to_voo_payload(bars: list[dict], source_label: str) -> dict:
     return {
         "symbol": "VOO",
         "source": source_label,
+        "hasFreshData": has_fresh,
         "asOfDate": last_b["date"],
         "barCount": len(bars),
         "has200Dma": has_200,
@@ -270,6 +271,7 @@ def fetch_voo_daily() -> dict:
     empty_voo = {
         "symbol": "VOO",
         "source": "Finnhub VOO",
+        "hasFreshData": False,
         "asOfDate": None,
         "barCount": 0,
         "has200Dma": False,
@@ -397,8 +399,9 @@ def fetch_voo_daily() -> dict:
         except Exception as exc:
             print(f"[VOO YAHOO WARN] {exc}")
 
+    has_fresh = bool(fresh_bars)
     merged_bars = merge_voo_bars(cached_bars, fresh_bars)
-    if fresh_bars:
+    if has_fresh:
         save_voo_cache(merged_bars)
     elif cached_bars:
         source_label = "VOO 缓存兜底"
@@ -406,7 +409,7 @@ def fetch_voo_daily() -> dict:
     if not merged_bars:
         return empty_voo
 
-    return _bars_to_voo_payload(merged_bars, source_label)
+    return _bars_to_voo_payload(merged_bars, source_label, has_fresh)
 
 
 def resolve_weights(raw_weights: dict | None) -> tuple[dict[str, float], bool]:
@@ -672,12 +675,11 @@ def main() -> None:
     gdp_latest = gdp_series[-1][1] if gdp_series else None
     gdp_date = gdp_series[-1][0] if gdp_series else None
 
-    # 1. 巴菲特指标：优先手动覆盖，否则用 FRED SP500 + GDP 比例估算
+    # 1. 巴菲特指标
     if isinstance(overrides.get("buffettRatio"), (int, float)):
         buffett_val = round(float(overrides["buffettRatio"]), 1)
         buffett_state = "手动覆盖"
     elif sp500_latest is not None and gdp_latest is not None and gdp_latest > 0:
-        # 基准参考：SP500 ~ 5500, GDP ~ 29T 对应约 ~200%
         r = (sp500_latest / 5500.0) * (29000.0 / gdp_latest) * 200.0
         if voo.get("changePct") is not None:
             r += voo["changePct"] * 0.20
@@ -687,7 +689,7 @@ def main() -> None:
         buffett_val = None
         buffett_state = "缺失"
 
-    # 2. 席勒市盈率 CAPE：优先手动覆盖，其次自动抓 CSV，再其次沿用已存值，无则缺失
+    # 2. 席勒市盈率 CAPE
     if isinstance(overrides.get("shillerCape"), (int, float)):
         cape_val = round(float(overrides["shillerCape"]), 1)
         cape_state = "手动覆盖"
@@ -775,7 +777,16 @@ def main() -> None:
 
     now_bj = datetime.now(timezone.utc).astimezone(BJ_TZ)
     updated_at = now_bj.strftime("%Y-%m-%d %H:%M 北京时间")
-    market_date = voo.get("asOfDate") or now_bj.strftime("%Y-%m-%d")
+    latest_macro_date = max(
+        [d for d in (hy_date, t10y2y_date, vix_date) if d],
+        default=now_bj.strftime("%Y-%m-%d"),
+    )
+    # 仅在抓到新数据或缓存日期较近时采用 VOO 日期，避免旧缓存日期带偏整张面板
+    voo_dt = voo.get("asOfDate")
+    if voo_dt and (voo.get("hasFreshData") or voo_dt >= "2026-01-01"):
+        market_date = voo_dt
+    else:
+        market_date = latest_macro_date
 
     history = prev.get("history", []) if isinstance(prev.get("history"), list) else []
     new_rec = {
@@ -802,6 +813,7 @@ def main() -> None:
             break
     if not replaced:
         history.append(new_rec)
+    history.sort(key=lambda x: str(x.get("marketDate") or ""))
     history = history[-60:]
 
     factors_list = [
