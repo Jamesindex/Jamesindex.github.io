@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 15:03 北京时间",
+  "updatedAt": "2026-12-10 15:05 北京时间",
   "compositeScore": 69,
   "riskLevel": "警戒积聚",
   "badgeClass": "text-amber-400 bg-amber-500/15 border-amber-500/30",
@@ -20,7 +20,7 @@
       "value": "204.5%",
       "score": 89,
       "status": "历史高位区间",
-      "note": "FRED 基准 (2026-07-01) · 历史均值约 115%",
+      "note": "FRED 基准 (季度) · 历史均值约 115%",
       "tvSymbol": "FOREXCOM:SPXUSD"
     },
     {
@@ -40,7 +40,7 @@
       "value": "+0.14%",
       "score": 65,
       "status": "倒挂/解除倒挂观察期",
-      "note": "FRED T10Y2Y (2026-12-09) · 解除倒挂后常伴波动",
+      "note": "FRED T10Y2Y (最新) · 解除倒挂后常伴波动",
       "tvSymbol": "TVC:US10Y-TVC:US02Y"
     },
     {
@@ -50,7 +50,7 @@
       "value": "21.8 / 3.60%",
       "score": 39,
       "status": "信用压力升温",
-      "note": "VIX (2026-12-08) · ICE BofA HY (2026-12-08)",
+      "note": "VIX (最新) · ICE BofA HY (最新)",
       "tvSymbol": "TVC:VIX"
     }
   ],
