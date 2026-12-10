@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-10 18:35 北京时间",
+  "updatedAt": "2026-12-10 18:57 北京时间",
   "marketDate": "2026-12-09",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
   "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
   "allZeroWeightFallback": false,
-  "compositeScore": 78,
-  "linearScore": 78,
+  "compositeScore": 63,
+  "linearScore": 63,
   "nonlinearAdj": 0,
-  "weightCoverage": 84.0,
-  "riskLevel": "高脆弱度",
-  "badgeClass": "text-rose-400 bg-rose-500/15 border-rose-500/30",
-  "color": "#ef4444",
+  "weightCoverage": 34.0,
+  "riskLevel": "警戒积聚",
+  "badgeClass": "text-amber-400 bg-amber-500/15 border-amber-500/30",
+  "color": "#f59e0b",
   "normalizedWeights": {
     "buffett": 0.2,
     "cape": 0.18,
@@ -22,62 +22,123 @@
   },
   "weightsOverride": {},
   "overrides": {},
-  "alerts": [
-    "多因子共振：3 个有效因子风险分 ≥ 70",
-    "估值双高共振：巴菲特指标与席勒 CAPE 同处高位"
-  ],
-  "adjustmentsDetail": [
-    "极端估值红线托底（≥72）"
-  ],
+  "alerts": [],
+  "adjustmentsDetail": [],
   "raw": {
-    "buffettRatio": 231.7,
+    "buffettRatio": null,
     "shillerCape": 38.3,
-    "hyOas": 3.6,
-    "creditMidrankPct": 94.6,
-    "creditSampleN": 785,
-    "t10y2y": 0.14,
-    "vooDev200Pct": null,
-    "vix": 21.83
+    "hyOas": null,
+    "creditMidrankPct": null,
+    "creditSampleN": 0,
+    "t10y2y": null,
+    "vooDev200Pct": -1.47,
+    "vix": null
   },
   "voo": {
     "symbol": "VOO",
-    "source": "VOO 缓存兜底",
-    "hasFreshData": false,
-    "asOfDate": "2025-05-02",
-    "barCount": 2,
-    "has200Dma": false,
-    "close": 486.1,
-    "changePct": 0.78,
-    "ma50": null,
-    "ma200": null,
-    "dev200Pct": null,
-    "volume": 4891200,
-    "vol20Avg": 5007300,
-    "volRatio": 0.98,
+    "source": "Nasdaq VOO",
+    "hasFreshData": true,
+    "asOfDate": "2026-12-09",
+    "barCount": 450,
+    "has200Dma": true,
+    "close": 666.08,
+    "changePct": 0.03,
+    "ma50": 690.61,
+    "ma200": 676.01,
+    "dev200Pct": -1.47,
+    "volume": 11946780,
+    "vol20Avg": 11344956,
+    "volRatio": 1.05,
     "series15d": [
       {
-        "date": "05-01",
-        "close": 482.35,
-        "volume": 5123400
+        "date": "11-18",
+        "close": 671.31,
+        "volume": 9939413
       },
       {
-        "date": "05-02",
-        "close": 486.1,
-        "volume": 4891200
+        "date": "11-19",
+        "close": 658.01,
+        "volume": 12789160
+      },
+      {
+        "date": "11-20",
+        "close": 635.54,
+        "volume": 31735630
+      },
+      {
+        "date": "11-23",
+        "close": 663.91,
+        "volume": 16835190
+      },
+      {
+        "date": "11-24",
+        "close": 660.71,
+        "volume": 15184280
+      },
+      {
+        "date": "11-25",
+        "close": 658.87,
+        "volume": 14595850
+      },
+      {
+        "date": "11-27",
+        "close": 669.79,
+        "volume": 5002414
+      },
+      {
+        "date": "11-30",
+        "close": 672.84,
+        "volume": 9554581
+      },
+      {
+        "date": "12-01",
+        "close": 679.33,
+        "volume": 14150040
+      },
+      {
+        "date": "12-02",
+        "close": 679.17,
+        "volume": 18074230
+      },
+      {
+        "date": "12-03",
+        "close": 679.48,
+        "volume": 6071105
+      },
+      {
+        "date": "12-04",
+        "close": 669.37,
+        "volume": 7005106
+      },
+      {
+        "date": "12-07",
+        "close": 662.89,
+        "volume": 11317560
+      },
+      {
+        "date": "12-08",
+        "close": 665.88,
+        "volume": 9262454
+      },
+      {
+        "date": "12-09",
+        "close": 666.08,
+        "volume": 11946780
       }
-    ]
+    ],
+    "staleDays": 1
   },
   "factors": [
     {
       "id": "buffett",
       "title": "巴菲特指标",
       "subTitle": "SP500 / GDP 映射估值",
-      "value": "231.7%",
-      "score": 100,
+      "value": "缺失",
+      "score": null,
       "weight": 0.2,
-      "effectiveWeight": 0.2381,
-      "contribution": 23.8,
-      "dataState": "SP500/GDP(2026-07-01)",
+      "effectiveWeight": 0.0,
+      "contribution": null,
+      "dataState": "缺失",
       "zeroWeightExcluded": false,
       "note": "FRED SP500 / GDP",
       "tvSymbol": "FOREXCOM:SPXUSD"
@@ -89,8 +150,8 @@
       "value": "38.3x",
       "score": 83,
       "weight": 0.18,
-      "effectiveWeight": 0.2143,
-      "contribution": 17.8,
+      "effectiveWeight": 0.5294,
+      "contribution": 43.9,
       "dataState": "CSV(2026-12-01)",
       "zeroWeightExcluded": false,
       "note": "历史中位数 ~16x",
@@ -100,26 +161,26 @@
       "id": "credit",
       "title": "信用利差",
       "subTitle": "高收益债 OAS · Midrank 分位",
-      "value": "3.60%",
-      "score": 76,
+      "value": "缺失",
+      "score": null,
       "weight": 0.16,
-      "effectiveWeight": 0.1905,
-      "contribution": 14.5,
-      "dataState": "最新(2026-12-08)",
+      "effectiveWeight": 0.0,
+      "contribution": null,
+      "dataState": "缺失",
       "zeroWeightExcluded": false,
-      "note": "Midrank 94.6% (N=785)",
+      "note": "样本 N=0",
       "tvSymbol": "AMEX:HYG"
     },
     {
       "id": "curve",
       "title": "美债利差",
       "subTitle": "10Y–2Y 期限利差",
-      "value": "+0.14%",
-      "score": 66,
+      "value": "缺失",
+      "score": null,
       "weight": 0.14,
-      "effectiveWeight": 0.1667,
-      "contribution": 11.0,
-      "dataState": "最新(2026-12-09)",
+      "effectiveWeight": 0.0,
+      "contribution": null,
+      "dataState": "缺失",
       "zeroWeightExcluded": false,
       "note": "FRED T10Y2Y",
       "tvSymbol": "TVC:US10Y-TVC:US02Y"
@@ -128,26 +189,26 @@
       "id": "ma_dev",
       "title": "均线乖离",
       "subTitle": "VOO 相对 200 日均线偏离",
-      "value": "缺失",
-      "score": null,
+      "value": "-1.47%",
+      "score": 41,
       "weight": 0.16,
-      "effectiveWeight": 0.0,
-      "contribution": null,
-      "dataState": "缺失(不足200日线)",
+      "effectiveWeight": 0.4706,
+      "contribution": 19.3,
+      "dataState": "最新(2026-12-09)",
       "zeroWeightExcluded": false,
-      "note": "有效日线 2/200",
+      "note": "200-DMA $676.01 (450日)",
       "tvSymbol": "AMEX:VOO"
     },
     {
       "id": "fg",
       "title": "恐慌贪婪",
       "subTitle": "VIX 波动率映射情绪",
-      "value": "VIX 21.8",
-      "score": 56,
+      "value": "缺失",
+      "score": null,
       "weight": 0.16,
-      "effectiveWeight": 0.1905,
-      "contribution": 10.7,
-      "dataState": "最新(2026-12-08)",
+      "effectiveWeight": 0.0,
+      "contribution": null,
+      "dataState": "缺失",
       "zeroWeightExcluded": false,
       "note": "FRED VIXCLS",
       "tvSymbol": "TVC:VIX"
@@ -199,7 +260,7 @@
     },
     {
       "marketDate": "2026-12-09",
-      "recordedAt": "12/10 18:35",
+      "recordedAt": "12/10 18:57",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
@@ -211,8 +272,8 @@
         "ma_dev": 0.16,
         "fg": 0.16
       },
-      "score": 78,
-      "linearScore": 78,
+      "score": 63,
+      "linearScore": 63,
       "nonlinearAdj": 0
     },
     {

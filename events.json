@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 18:34 北京时间",
+  "updatedAt": "2026-12-10 18:56 北京时间",
   "baseDate": "2026-12-10",
   "macros": [
     {
@@ -106,6 +106,27 @@
   ],
   "wires": [
     {
+      "id": "wire-8d2cab",
+      "source": "InvestmentNews",
+      "title": "Nvidia's Jensen Huang pay slashed to $1 amid SEC investigation",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOYnBzbERmTHJGQ3lfSmJZaVd2SU9mSFA0TWNTd2Rhbk1EQjBMVS0zYVd6TmtkRjl1WEZvRDhyU0dNc0g3c2JtRWd4ZkQyUTRZN1paVVdGN0U5cW9PeWFCYkJoTmlUbXd4Rk9RS0FtM0FCbTdZRHRNa1A3LXZqN1NFOUdpRFlseEZZYWhLOU9ta245YjZ0dWJCZ21tbk1QTkxwRk1yM21Sc096cjQ?oc=5",
+      "displayTime": "12/10 18:50"
+    },
+    {
+      "id": "wire-6e98f3",
+      "source": "Al Jazeera",
+      "title": "Nvidia cuts Jensen Huang’s salary to $1: How will he get by?",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRkthZURpWnoxdzgtX0YyLWwtS29nQlFHYzlZdDczajloQk5ac3Awa1JJck9ZUURqb1YwUG9lMUZzbHJUUGFPeHVSSDJ0TWNYRXNPRno3aEZiRWJ2QU9ZZl9qNFVIaEJ4LXB6M2pCNWZjNmJJekY2ZjZlUVNsR3lGU3lDRGJhSXJXS0xrTE12aDRwbmc4SDhYcW1hdGpla3PSAaQBQVVfeXFMTnNxdGg4T1BkSW81N3BneFlEY19yemVTNjN4ZXRJajlEaFNLbEk5eTNETjZzbzJPaHV1SDRtek1lNk94eWJDRHFtSWJVRTlKRHFMVGVDaDZvMHF2UHNpcHRwMzMyN3plN3AzaUF5d2d2bDV0M2RycU5zTkdwV2k4NWJhQXpHUlRhOXpINWE3cmoxcHUxc0hUTkxQdkNWQkQ3Mk9oaFc?oc=5",
+      "displayTime": "12/10 18:41"
+    },
+    {
+      "id": "wire-5b78c6",
+      "source": "Fortune",
+      "title": "Nvidia discloses subpoena over Megaspeed and warns chip smuggling scandal may include 'one customer' in Taiwan",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOWThrMWQtT19YUFgtelpnR3BFWmxsZVJGYjJ4VlEwaWdoMUNzX2xJR0xtbWZlNzlrTDhvQjBxa3BPRG1qMjg4UzhuLXJ3Qm5sUUVYeVNRTDR1a2RvT1VUQzA2Z0YxYzh6S0NENXJUVWJhemhacHpUTlo3RzZpWWxtQkpWVQ?oc=5",
+      "displayTime": "12/10 18:35"
+    },
+    {
       "id": "wire-6ee92d",
       "source": "Reuters",
       "title": "Chinese executive charged in US Nvidia chip case says company operating normally",
@@ -120,32 +141,11 @@
       "displayTime": "12/10 18:03"
     },
     {
-      "id": "wire-66a71e",
-      "source": "Yahoo Finance",
-      "title": "US Stock Futures Fall as Nvidia Warns of Potential Fines and Investors Await Inflation Data Following Fed Rate Hike: Dow Jones, S&P, Nasdaq, Wall Street",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUWVfTkYzMnlKTXJDYTFzZDV4dVFpcnVpNUJBelcwVDhtWlpYb0M5dFVXOXpwVFdkLWR0R013b1NPVHBjcTczaXp4b01KUmFLZ29zeXBFbk1kczNJYnNNM0dOVjM0S0JsT1BnVnUySmcxNEFCVDV2YU1STDFoZHZaNmdqX3BvYUc4ZEk5WHlQQjA1TnkwR1hBSg?oc=5",
-      "displayTime": "12/10 17:57"
-    },
-    {
-      "id": "wire-47d103",
-      "source": "Investing.com",
-      "title": "Nvidia shares muted after delayed 10-Q filing warns of \"material\" fines",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQOFBYei1qUzgxNV8yck9PTWxEUHdfZnpGWWQ4TF9ZLXJfV3RHeEp6X3hYWGlxSk5jQ3M1cmZ3Vk9DU2xZbUF0R1BnR0xZT09GbWlRbm92YjBMMnRSY3F2UmFNT0tPU2xyREZmY1pfOEtJb0x1UmhXaGhpMUN3eXlMMHZwVlQ3S3BqU3VFQXZkVXRCQURVblEtUTVsRHp5bjVRc29udnNNTm44Qlp4WVRTczJ2NWpHUk92RWFqVU9JbjJVUQ?oc=5",
-      "displayTime": "12/10 17:56"
-    },
-    {
-      "id": "wire-8926f5",
-      "source": "NPR",
-      "title": "Nvidia’s CEO Jensen Huang returns to the Hill for another congressional hearing",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOcnFIVk41elFjOXR2QWFKNWs3dmI4YlZ5NzNJMHlsa0lYT25nUnpnWWxqSWZBSktqbC1yNjM0Z0s1cWVKaVNPOV9NcU83b2JXMVlhdGhBd0JJQjBHWllFdlkydUpQWXRzUGlYQXVoZS1DajhGOFBWZExUV1o5RlRaVzhpMHpTcE9rcGNMTVFuOWhZRnhnREFFaXBwMUZ0TENld0tQTDBvX0R2aVp6SVNSZjlIYlZZRGlUVWpNNEEwUGM?oc=5",
-      "displayTime": "12/10 17:46"
-    },
-    {
-      "id": "wire-ecad51",
-      "source": "Bloomberg.com",
-      "title": "US Stock Futures Rise After Fed Hike, Nvidia Gains: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONWQwZnRLUEM4RmN1UGtCN19Vc3EtLWlzVzVReXQ4VEhsRXZxUmZjX2dXMUxQZ0d4bklsSmRzUUxQY0tVRy1wT1RvS3MwNDlTT2FIRXBpNHpyRXp0V2JMMk9reEk4SEtPaVEtbzc2NzNZTmJad3hRVG5Kb3VjNF9nN09SUjBpaWcxaGtqR2xfcDlsS1J3?oc=5",
-      "displayTime": "12/10 17:36"
+      "id": "wire-488f2d",
+      "source": "Southwest Times Record",
+      "title": "SEC Men's Basketball Power Rankings | How high is Will Wade's LSU?",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNT1RWZzBlX2FTemFQdUtELTlwT3o1M3pFTUxTRklKV21lNURNS1Ezc2lsMkpXbllJWWI0TVBqcVVHeDc4bksyWHpqRHZVcW1uaVF3ZEdmNU1xMlJTRXhCUGF2cXZfOHk2WGREeHBlS1BFWklrQkQydFhiZDBSZUFtZ1BtS0U5RmN6Y190dU1neHhsc25HZnVvY0FKbFpDRWZzZDZjTlNLek9HQUZBdHpyV3B2Z0c2Rnh1NHBmZURlYWNCYVE?oc=5",
+      "displayTime": "12/10 18:01"
     }
   ]
 }
