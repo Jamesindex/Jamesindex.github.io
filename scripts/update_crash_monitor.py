@@ -19,13 +19,11 @@ BJ_TZ = timezone(timedelta(hours=8))
 MODEL_VERSION = "v1.4-voo-aligned"
 SCORING_口径 = "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离"
 
-# FRED API Key（支持环境变量 FRED_API_KEY 覆盖）
-DEFAULT_FRED_API_KEY = "8eb426e3007aba4da6902b33ccdc0af5"
-FRED_API_KEY = (os.getenv("FRED_API_KEY") or DEFAULT_FRED_API_KEY).strip()
-
-# Finnhub API Key（支持环境变量 FINNHUB_API_KEY 覆盖）
-DEFAULT_FINNHUB_API_KEY = "dcab80hr01qjh5orfjtgdcab80hr01qjh5orfju0"
-FINNHUB_API_KEY = (os.getenv("FINNHUB_API_KEY") or DEFAULT_FINNHUB_API_KEY).strip()
+# API keys come from the environment only (GitHub Actions Secrets).
+# Never hardcode keys here: this repository is public, and keys that
+# were committed before must be rotated, not just deleted.
+FRED_API_KEY = os.environ.get("FRED_API_KEY", "").strip()
+FINNHUB_API_KEY = os.environ.get("FINNHUB_API_KEY", "").strip()
 
 DEFAULT_WEIGHTS = {
     "buffett": 0.20,
@@ -49,17 +47,17 @@ VOO_STOOQ_URL = "https://stooq.com/q/d/l/?s=voo.us&i=d"
 VOO_YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/VOO?range=2y&interval=1d"
 
 
-def http_get_text(url: str, timeout: int = 15) -> str:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-            ),
-            "Accept": "text/csv,application/json,text/plain,*/*",
-        },
-    )
+def http_get_text(url: str, timeout: int = 15, headers: dict | None = None) -> str:
+    base_headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/csv,application/json,text/plain,*/*",
+    }
+    if headers:
+        base_headers.update(headers)
+    req = urllib.request.Request(url, headers=base_headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
@@ -188,10 +186,18 @@ def load_voo_cache() -> list[dict]:
 def save_voo_cache(bars: list[dict]) -> None:
     try:
         VOO_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        clean_bars = [
+            {
+                "date": b["date"],
+                "close": round(float(b["close"]), 2),
+                "volume": int(round(b["volume"])) if b.get("volume") is not None else None,
+            }
+            for b in bars[-450:]
+        ]
         payload = {
             "symbol": "VOO",
             "updatedAt": datetime.now(timezone.utc).astimezone(BJ_TZ).strftime("%Y-%m-%d %H:%M 北京时间"),
-            "bars": bars[-450:],
+            "bars": clean_bars,
         }
         fd, tmp_path = tempfile.mkstemp(prefix=".voo_cache_", suffix=".tmp", dir=str(VOO_CACHE_FILE.parent))
         with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -231,7 +237,9 @@ def _bars_to_voo_payload(bars: list[dict], source_label: str, has_fresh: bool) -
     )
 
     vols_20 = [b["volume"] for b in bars[-20:] if b["volume"] is not None and b["volume"] > 0]
-    avg_vol20 = (sum(vols_20) / len(vols_20)) if vols_20 else None
+    # Require a full 20 sessions; averaging 2 bars and calling it a
+    # 20-day average produced a misleading ratio when history was short.
+    avg_vol20 = (sum(vols_20) / len(vols_20)) if len(vols_20) >= 20 else None
     vol_ratio = (
         round(last_b["volume"] / avg_vol20, 2)
         if (last_b["volume"] is not None and avg_vol20 and avg_vol20 > 0)
@@ -266,11 +274,139 @@ def _bars_to_voo_payload(bars: list[dict], source_label: str, has_fresh: bool) -
     }
 
 
+def _clean_bars(raw_bars: list[dict]) -> list[dict]:
+    by_date: dict[str, dict] = {}
+    for b in raw_bars:
+        dt = str(b.get("date") or "").strip()[:10]
+        if len(dt) != 10:
+            continue
+        try:
+            c_val = float(str(b.get("close")).replace(",", "").replace("$", ""))
+        except (TypeError, ValueError):
+            continue
+        if c_val <= 0 or math.isnan(c_val) or math.isinf(c_val):
+            continue
+        v_val = None
+        if b.get("volume") is not None:
+            try:
+                v_p = float(str(b.get("volume")).replace(",", ""))
+                if v_p >= 0 and not math.isnan(v_p) and not math.isinf(v_p):
+                    v_val = v_p
+            except (TypeError, ValueError):
+                v_val = None
+        by_date[dt] = {"date": dt, "close": c_val, "volume": v_val}
+    return [by_date[k] for k in sorted(by_date.keys())][-450:]
+
+
+def _fetch_voo_nasdaq() -> list[dict]:
+    """Nasdaq official historical API: no key, includes volume."""
+    from_date = (datetime.now(timezone.utc) - timedelta(days=800)).strftime("%Y-%m-%d")
+    url = (
+        "https://api.nasdaq.com/api/quote/VOO/historical"
+        f"?assetclass=etf&fromdate={from_date}&limit=9999"
+    )
+    raw = json.loads(
+        http_get_text(
+            url,
+            timeout=25,
+            headers={"Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"},
+        )
+    )
+    rows = (((raw or {}).get("data") or {}).get("tradesTable") or {}).get("rows") or []
+    bars = []
+    for r in rows:
+        try:
+            dt = datetime.strptime(str(r.get("date", "")).strip(), "%m/%d/%Y").strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+        bars.append({"date": dt, "close": r.get("close"), "volume": r.get("volume")})
+    return _clean_bars(bars)
+
+
+def _fetch_voo_yahoo() -> list[dict]:
+    last_exc = None
+    for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
+        try:
+            raw = json.loads(
+                http_get_text(f"https://{host}/v8/finance/chart/VOO?range=2y&interval=1d", timeout=25)
+            )
+            res = (((raw or {}).get("chart") or {}).get("result") or [None])[0]
+            if not res:
+                continue
+            ts_list = res.get("timestamp") or []
+            quote = (((res.get("indicators") or {}).get("quote") or [None])[0]) or {}
+            closes = quote.get("close") or []
+            vols = quote.get("volume") or []
+            bars = []
+            for idx, ts in enumerate(ts_list):
+                if idx >= len(closes) or closes[idx] is None:
+                    continue
+                bars.append(
+                    {
+                        "date": datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime("%Y-%m-%d"),
+                        "close": closes[idx],
+                        "volume": vols[idx] if idx < len(vols) else None,
+                    }
+                )
+            clean = _clean_bars(bars)
+            if clean:
+                return clean
+        except Exception as exc:  # Yahoo often 429s datacenter IPs
+            last_exc = exc
+            print(f"[VOO YAHOO WARN] {host}: {exc}")
+    if last_exc is not None:
+        raise last_exc
+    return []
+
+
+def _fetch_voo_stooq() -> list[dict]:
+    text = http_get_text(VOO_STOOQ_URL, timeout=40)
+    rows = list(csv.DictReader(io.StringIO(text)))
+    return _clean_bars(
+        [
+            {
+                "date": (r.get("Date") or "").strip(),
+                "close": (r.get("Close") or "").strip(),
+                "volume": (r.get("Volume") or "").strip(),
+            }
+            for r in rows
+        ]
+    )
+
+
+def _fetch_voo_finnhub_quote_bar() -> list[dict]:
+    """Latest bar only, via Finnhub /quote.
+
+    /stock/candle returns HTTP 403 on the free plan, so it must not be
+    the history source. /quote works, but has no volume, so the merged
+    bar keeps volume=None and the volume ratio stays missing that day
+    instead of being fabricated.
+    """
+    if not FINNHUB_API_KEY:
+        return []
+    url = "https://finnhub.io/api/v1/quote?symbol=VOO&token=" + urllib.parse.quote(FINNHUB_API_KEY)
+    raw = json.loads(http_get_text(url, timeout=20))
+    close = raw.get("c") if isinstance(raw, dict) else None
+    ts = raw.get("t") if isinstance(raw, dict) else None
+    if not close or not ts:
+        keys = sorted(raw.keys()) if isinstance(raw, dict) else type(raw).__name__
+        print(f"[VOO FINNHUB WARN] unexpected quote response: {keys}")
+        return []
+    dt = datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime("%Y-%m-%d")
+    return _clean_bars([{"date": dt, "close": close, "volume": None}])
+
+
 def fetch_voo_daily() -> dict:
-    """Finnhub -> Stooq -> Yahoo 抓取 VOO 日线，并与本地 data/voo_history.json 增量合并"""
+    """Nasdaq -> Yahoo -> Stooq history, Finnhub quote as last-bar fallback.
+
+    Fresh bars are merged into data/voo_history.json. If every source
+    fails but the cache already has >= 200 bars, the panel still shows
+    MA/deviation from cache (hasFreshData=False, staleDays set) rather
+    than going blank.
+    """
     empty_voo = {
         "symbol": "VOO",
-        "source": "Finnhub VOO",
+        "source": "VOO 数据缺失",
         "hasFreshData": False,
         "asOfDate": None,
         "barCount": 0,
@@ -284,120 +420,32 @@ def fetch_voo_daily() -> dict:
         "vol20Avg": None,
         "volRatio": None,
         "series15d": [],
+        "staleDays": None,
     }
 
     cached_bars = load_voo_cache()
     fresh_bars: list[dict] = []
     source_label = "VOO 缓存"
 
-    # 1. Finnhub /stock/candle
-    if FINNHUB_API_KEY:
+    for label, fetcher in (
+        ("Nasdaq VOO", _fetch_voo_nasdaq),
+        ("Yahoo VOO", _fetch_voo_yahoo),
+        ("Stooq VOO", _fetch_voo_stooq),
+        ("Finnhub VOO quote", _fetch_voo_finnhub_quote_bar),
+    ):
+        if fresh_bars:
+            break
         try:
-            to_ts = int(time.time())
-            from_ts = to_ts - 420 * 86400
-            fh_url = (
-                f"https://finnhub.io/api/v1/stock/candle"
-                f"?symbol=VOO&resolution=D&from={from_ts}&to={to_ts}"
-                f"&token={urllib.parse.quote(FINNHUB_API_KEY)}"
-            )
-            raw = json.loads(http_get_text(fh_url))
-            if isinstance(raw, dict) and raw.get("s") == "ok":
-                ts_list = raw.get("t") or []
-                closes = raw.get("c") or []
-                vols = raw.get("v") or []
-                tmp = []
-                for idx, ts in enumerate(ts_list):
-                    if idx >= len(closes) or closes[idx] is None:
-                        continue
-                    c_val = float(closes[idx])
-                    if c_val <= 0 or math.isnan(c_val) or math.isinf(c_val):
-                        continue
-                    v_val = None
-                    if idx < len(vols) and vols[idx] is not None:
-                        v_p = float(vols[idx])
-                        if v_p >= 0 and not math.isnan(v_p):
-                            v_val = v_p
-                    dt_str = datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime("%Y-%m-%d")
-                    tmp.append({"date": dt_str, "close": c_val, "volume": v_val})
-                if tmp:
-                    fresh_bars = tmp
-                    source_label = "Finnhub VOO"
-                    print(f"[VOO FINNHUB OK] {len(fresh_bars)} bars")
-            else:
-                print(f"[VOO FINNHUB WARN] {raw}")
+            bars = fetcher()
+            # A single quote bar is only useful merged into a real cache.
+            if bars and (len(bars) >= 50 or len(cached_bars) >= 200):
+                fresh_bars = bars
+                source_label = label
+                print(f"[VOO OK] {label}: {len(fresh_bars)} bars")
+            elif bars:
+                print(f"[VOO WARN] {label}: only {len(bars)} bars and cache too short, skipping")
         except Exception as exc:
-            print(f"[VOO FINNHUB WARN] {exc}")
-
-    # 2. Stooq 兜底
-    if not fresh_bars:
-        try:
-            text = http_get_text(VOO_STOOQ_URL)
-            rows = list(csv.DictReader(io.StringIO(text)))
-            tmp = []
-            for r in rows:
-                dt = (r.get("Date") or "").strip()
-                c_s = (r.get("Close") or "").strip()
-                v_s = (r.get("Volume") or "").strip()
-                if not dt or c_s in ("", "N/D", "null", "NA"):
-                    continue
-                try:
-                    c_val = float(c_s)
-                    if c_val <= 0 or math.isnan(c_val) or math.isinf(c_val):
-                        continue
-                    v_val = None
-                    if v_s and v_s not in ("N/D", "null", "NA"):
-                        try:
-                            v_p = float(v_s)
-                            if v_p >= 0 and not math.isnan(v_p):
-                                v_val = v_p
-                        except ValueError:
-                            v_val = None
-                    tmp.append({"date": dt, "close": c_val, "volume": v_val})
-                except ValueError:
-                    continue
-            if tmp:
-                fresh_bars = tmp
-                source_label = "Stooq VOO"
-                print(f"[VOO STOOQ OK] {len(fresh_bars)} bars")
-        except Exception as exc:
-            print(f"[VOO STOOQ WARN] {exc}")
-
-    # 3. Yahoo Chart 兜底
-    if not fresh_bars:
-        try:
-            raw = json.loads(http_get_text(VOO_YAHOO_URL))
-            res = (((raw or {}).get("chart") or {}).get("result") or [None])[0]
-            if res:
-                ts_list = res.get("timestamp") or []
-                quote = (((res.get("indicators") or {}).get("quote") or [None])[0]) or {}
-                closes = quote.get("close") or []
-                vols = quote.get("volume") or []
-                tmp = []
-                for idx, ts in enumerate(ts_list):
-                    if idx >= len(closes) or closes[idx] is None:
-                        continue
-                    try:
-                        c_val = float(closes[idx])
-                        if c_val <= 0 or math.isnan(c_val) or math.isinf(c_val):
-                            continue
-                        v_val = None
-                        if idx < len(vols) and vols[idx] is not None:
-                            try:
-                                v_p = float(vols[idx])
-                                if v_p >= 0 and not math.isnan(v_p):
-                                    v_val = v_p
-                            except ValueError:
-                                v_val = None
-                        dt_str = datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime("%Y-%m-%d")
-                        tmp.append({"date": dt_str, "close": c_val, "volume": v_val})
-                    except Exception:
-                        continue
-                if tmp:
-                    fresh_bars = tmp
-                    source_label = "Yahoo VOO"
-                    print(f"[VOO YAHOO OK] {len(fresh_bars)} bars")
-        except Exception as exc:
-            print(f"[VOO YAHOO WARN] {exc}")
+            print(f"[VOO WARN] {label}: {exc}")
 
     has_fresh = bool(fresh_bars)
     merged_bars = merge_voo_bars(cached_bars, fresh_bars)
@@ -405,11 +453,18 @@ def fetch_voo_daily() -> dict:
         save_voo_cache(merged_bars)
     elif cached_bars:
         source_label = "VOO 缓存兜底"
+        print(f"::warning::VOO 本次无新数据，使用缓存 {len(cached_bars)} 根，最新 {cached_bars[-1]['date']}")
 
     if not merged_bars:
         return empty_voo
 
-    return _bars_to_voo_payload(merged_bars, source_label, has_fresh)
+    payload = _bars_to_voo_payload(merged_bars, source_label, has_fresh)
+    try:
+        latest = datetime.strptime(payload["asOfDate"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        payload["staleDays"] = max(0, (datetime.now(timezone.utc) - latest).days)
+    except Exception:
+        payload["staleDays"] = None
+    return payload
 
 
 def resolve_weights(raw_weights: dict | None) -> tuple[dict[str, float], bool]:
