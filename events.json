@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 21:55 北京时间",
+  "updatedAt": "2026-12-10 23:31 北京时间",
   "baseDate": "2026-12-10",
   "macros": [
     {
@@ -50,6 +50,42 @@
   ],
   "news": [
     {
+      "id": "news-482927",
+      "channel": "CNBC 科技",
+      "title": "Amazon taps Eric Schmidt’s Relativity Space to launch next-gen internet satellites",
+      "summary": "Amazon has looked to diversify its rocket partners as it races to spin up its Starlink competitor amid an indust...",
+      "link": "https://www.cnbc.com/2026/12/10/amazon-relativity-space-leo-launches.html",
+      "displayTime": "12/10 23:00",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-7d846e",
+      "channel": "Yahoo 聚合",
+      "title": "Chip stocks mixed as market digests AI financing concerns, hawkish Fed signals",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTkozOURUVEpfMkRoMEVkYzgtVmlqZGFTYWphVmVrcXdXMXhaUkNHLURqZDhWNzdXWXZlQWVMeUxNR3FxR3pNSGh6SXF3WV8xSnNMWE1oQTB5NG16RzlQRDBROGlZQjJNbVZtNlJCTTRBX3ZHN2k4eTA1RXBwMXVKVlBDQWFQbkdrMkMxTnVxYjNVUFpraXplYWpBMjc0TFVMbTRKOW11dzZEZw?oc=5",
+      "displayTime": "12/10 21:31",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-2600f9",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia, AMD, and now Broadcom show how much demand there is just to run AI",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYXFld3ZrRlY5VUcwbE1EU3k1Mk12S2ktWE9Hc0lmLXpBa2FCTWhpaGh0MTlDS0s2MmU0dWFZVDZ4cTUwRzJ1dGNOR0o0U1gwOUwtU2c0aW5Fdk1PY1N3Q1AtWjNqSFB4SGsweFlrYUd5SlpObjEzTW10ZmlKdnVfWndlY2g3a25EZ2p3Q2xWVlc1WXRDaTJTOEU3WHFpOHkyQzVJajNvTUkybDVtTFVwQzJDVXA1dW5pOXJSZUljX3BlUTBBVUZXWkFBNWo?oc=5",
+      "displayTime": "12/10 22:45",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-34c45a",
+      "channel": "Yahoo 聚合",
+      "title": "November CPI rises 3.7% year over year, in line with expectations after the Fed hike",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNeENpcmF1Z2VrNnFVdlVMYUxad096Y2dNWjhPMExJdVFFalBBb1pXdi1ab2lMaHRrSnkta05ab1RqM0lSRGN2S1BwQ01YOXppb09IY0V3UDRrWTZhLXZldEUwTFNFbEtkMDZoT0tQVGNPalRBaDVMTkZxdUVzNlVIRVRSWWJ6WDI3Qnh4TFoxLXhyRExRbVlUY2NQelBsS1dHOVQwS1A4Z0xpNy1QeXc?oc=5",
+      "displayTime": "12/10 22:04",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-355723",
       "channel": "CNBC 科技",
       "title": "Scared of getting fired by AI? In Europe, it could soon be banned",
@@ -59,93 +95,57 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-d2aa73",
-      "channel": "Yahoo 聚合",
-      "title": "US futures fall after hawkish Fed as inflation test looms",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPalROcnR2dU9wS2RPblZoY0t5M3AyWDdrR0NLTno1a0hrU2ktdGlVdE91NWUzal9LMjJmbThqMnJpaHZRMGlaSmpvZVNoOHJwcjFCSlVuMkFjMEs1UVoxcG80NU5iaS1YcmhTQW5VYkQxOW1qMGJLOFN0UHAzT1VkWW9qTko5QUZkNUhiem4tbndMdUxSQm5tRjlpZXdIV1hEMmM2T1RR?oc=5",
-      "displayTime": "12/10 21:08",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-fb6f57",
-      "channel": "Yahoo 聚合",
-      "title": "November CPI report: Gas got cheaper but prices are still broadly rising",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOSVJLZmZsSEhLYmttWmFBeGlQQnJnclhFTUhvMWMxQl9GbnVBVmppd0JWM3JFdzd6Q2I4aUttdkRJNVJUeURydUc5UXdmQ2RZSGxvcmcyNlVCTFRXdURucWN2SGxfZG1qRE1ac0VmSWpBU0R6Nzlra0hKMlotTWVZMEtKV2U5THhFWVBWZjZILTVfS2hDc0JxZnp1bFZmb2d3YW9mZE1jTVN0OFExcF9nUExaU0ZQa2hMNDZ4aG5hMnB6d09xWmJN?oc=5",
-      "displayTime": "12/10 21:35",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-cf38b3",
-      "channel": "CNBC 科技",
-      "title": "Mamdani-backed Amazon delivery bill faces vote next week, targeting tech giant’s NYC network",
-      "summary": "Amazon said NYC customers may be hit with a $5 surcharge, or it may move its operations out of the city if the Z...",
-      "link": "https://www.cnbc.com/2026/12/10/amazon-nyc-delivery-protection-act-vote.html",
-      "displayTime": "12/10 21:26",
-      "tagClass": "text-sky-300"
-    },
-    {
       "id": "news-a856d9",
       "channel": "CNBC 市场",
       "title": "U.S. consumer prices dip in November, but annual rate still 3.7%",
-      "summary": "The consumer price index was expected to show an annual inflation rate in November of 3.7% on a monthly decrease...",
+      "summary": "The CPI was expected to show an annual inflation rate in November of 3.7% on a monthly decrease of 0.1%, accordi...",
       "link": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html",
-      "displayTime": "12/10 21:42",
+      "displayTime": "12/10 22:38",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-69a149",
-      "channel": "Yahoo 聚合",
-      "title": "303 million Anthropic shares are about to hit the market. Investors should be nervous.",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxORjJJQXVnN1J5dksya2tjalVsOUFnT1RGcEEya0lDOGtIWE1oN1o4X2Z3dFhaemtZNVhCa2Y1ajZVclV2Ti16SW9ucDBGeXNYRnNSaV9zcmY3dFJsM2Mtc2dTb3ZpUklRMlJ2RnpyLTBobTBEbXUxUHU0clpHNWxYSk9FWUFWc1NrOHJXR05vVEdPTEhMZ3hpcmNXRHlqb0F5UVBKcmhMZWtVa3djQldNVXpfWlBuS1JvNVczUENvLVEwRzRBSHlTWGZIQ3pSU2NoQ29mMUd0MC14NW85M19QNV9R?oc=5",
-      "displayTime": "12/10 21:14",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-61597a",
-      "source": "The New York Times",
-      "title": "Nvidia Saga Is a ‘Game Changer’ for Europe’s Ties to the U.S. and China",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1iTVB5ZUFDSFFJQ3cxcllQY2NWVDZvakZmazlBUU5zVzN5QXBZSVRHeW9GUWVOclJGcHJCSzFtclc4REp6ekRNVHpuTkVwbnlFOW85OEhvZUlrbndGZWgyVmRSdXlZcmI2ZWtZd0dGeGo4RFRwU0trWjRR?oc=5",
-      "displayTime": "12/10 21:38"
-    },
-    {
-      "id": "wire-949f15",
-      "source": "NBC News",
-      "title": "Timeline: How and when Trump’s investment accounts traded millions in Nvidia stocks",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZEJfUGxIcHBHR1VPQ0xLMzlSVDQtRmVoOU5vSmRCRWZhanN3NXI2Z0luNU9fRURNSVplNFJvT29oSTJ3bFU4SVNUNHpDdzFfeEwtVG8zb19LeXk3UDdoMENtWDlSWjhzQzlHLWRWN3F5WE1hdEZKeU9oYUNoX1NsSVd1ck53elFZMWlaMnFhdEdoZWVHZEVBTWxNdFZKM01GeFZOQURhLU9RM0RWS1I5S19NeGs?oc=5",
-      "displayTime": "12/10 21:31"
-    },
-    {
-      "id": "wire-ad84cf",
-      "source": "CNBC",
-      "title": "Here are Thursday's biggest analyst calls: Anthropic, SpaceX, Nvidia, Target, Five Below, Pfizer & more",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQM1dNLXRkYWY2TGszbkpxYTBBRDRGeTUyMzhqd2I1cllGS3hBWTdaWGhVUE5ITl9xbmhuOVFVdVZTNzVpeTFzX2c5SVhjRlpCWnRSLXl1SlZYQW5aUkN0RXlCdGt0RGp5Y2ROcWtHNzlxT0FSU0RBYU9maGkzSVpUZG5abTJ3NjAxYVM3X1NR?oc=5",
-      "displayTime": "12/10 21:09"
-    },
-    {
-      "id": "wire-81a6b0",
-      "source": "Reuters",
-      "title": "Nvidia-backed Nscale halts work on Anthropic data center over funding crunch",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMFdwQ1hZNjZFSll1OGNwYk90MmV5YnRPX25YMkJjTG5EWXdQSjdqekJocWQwS2ZYbXJVUHN5bXdla1dlbkdBOVdmd0tfSWU2a2tHeEJvMHdPQUM0bHVmajJEQXB6NjlaVUpJb1BoaGh1RF9TU3Y5MkxJazhpcTlNVThxSXV1eUc5LUVnSWQyZ1NkWXJfZmFOWWR5WlhqWVg4R2pxU01KNWctZ2JaYnAxMmppTmZTVFhDN2ZNNw?oc=5",
-      "displayTime": "12/10 21:06"
-    },
-    {
-      "id": "wire-d128f9",
+      "id": "wire-594403",
       "source": "Bloomberg.com",
-      "title": "Watch Nvidia Warns of ‘Material’ Fines, Nscale Highlights AI Funding Strain",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNGdnUHExbmMtY2hETUdGRVFIV0UwOU5DZ2NGcGZwYktTcGVFMkhMdFlhc3o3NENncGVTSTRpbXZCdUFRQjF5VDZ5dFRIck80RlNDU193VmZwNl9hY2gzTWdKaS1mVkMzMzl1U2Fzb0NaTzJMRGZNdmdscE9LRUxlQTlqaGJIRlNCem1N?oc=5",
-      "displayTime": "12/10 20:49"
+      "title": "Dutch Treasury Warns Hedge Funds Pose Financial Stability Risks",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPa3lQY19MbFAzNlVTczFYaENNZ0RJUnlGcGR6WGgyckNEUUwzeXJnUTF4Q2I3aDdvdHcxMnF4bGx2RGRpUWJfQlFkN0tLeUFWSnIySDhZa2x5ZEpOcndPSXhpOXo2TXFwWjNibEJBakxFY3FwNmxiRV82NVZUaldLc0RHTzBEQkd2MW9UQnptcGdnYjZKZTlYT3BCRk9mOGF2elhRUzNKdkt0N2M5X09qdHFyX2l6MWVyTVhER05BSW1IQzl3Mk1N?oc=5",
+      "displayTime": "12/10 23:09"
     },
     {
-      "id": "wire-08e37b",
+      "id": "wire-60a03a",
       "source": "Barron's",
-      "title": "Nvidia Is at the Heart of the AI Trade’s Next Big Threat Too",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMlNDcW1FYWs5MzJRYVRicEoyNHJmTl9tUzZjUTZ2QWh2U1NQVF9HSEhEc05FcDU0RmMtTzBDcUdUMDdFVXRsb3ZEQTlfSEwtWWdyS0NmQ1lUSXBtRFlnSFF1Tkx3djRZNTRXZlllc2Z3MHJpa0hqZHpBeFRmNGZFRQ?oc=5",
-      "displayTime": "12/10 20:47"
+      "title": "Nvidia, Broadcom, Anthropic, Micron, CoreWeave, Ciena, and More Stocks That Explain Today’s Market",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBUOVI4eFk4SzN2MGFGQlF1TzdYSExSTVFaWjg1UVUwSjJENWN1b2QyM2ttTUdUVXdYRS1SaG45V3dLaTVRZ25mbmlNRXJTZTl1dXcyZTY2dlBzbS1hcUFKalRDVDA?oc=5",
+      "displayTime": "12/10 22:58"
+    },
+    {
+      "id": "wire-443a25",
+      "source": "CNBC",
+      "title": "Callanish Capital: Nvidia turning into a 'political football'",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQjhzUlIwd1E3cWNVSFNQaGZfTFEwWm95VHppeGJLZ0RXVVY1dmpGai1WMWFHLU9qZEFIbHkwbmRRaTIycTUyRFJ3ZnV4VURYanZFRm92Q0FOb08xaWJON3RMTERUU1JYb09Rcks1bXVLN01nSlQ3Q3hfTGR0OHh0SFBCUTBDdzNWN0MtYXdsejlqckhRdXJQa3I5UVF4N18tMTRV?oc=5",
+      "displayTime": "12/10 22:53"
+    },
+    {
+      "id": "wire-982e12",
+      "source": "Stanford Law School",
+      "title": "When the White House Steps Into Nvidia’s Boardroom",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQWhiSVpFalAwZkJjWGFxb1I0Um5zVnBNcndxUXZSVlFLaFJtMjBNUVExSUcteklQZkllTnlEYjJrYTJsUi1GZi1uZXBON3JZNnpjeGNLa25rUEFiNjNCeHpEWkpOSDFxT19MX29pZGxpYzZhcEJCRGVQSG53LVVtX05aeUFKZzlET2NsUzRsWXphWk96?oc=5",
+      "displayTime": "12/10 22:38"
+    },
+    {
+      "id": "wire-9ed927",
+      "source": "WSJ",
+      "title": "Treasury, Eurozone Bond Yields Move in Opposite Directions After Fed’s Hawkish Shift, CPI Data",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQN0w2Zmg5RlE0Q2lzZlZVaFJ0XzNmVFFZWnM2aFA3dE5nU1pSanpLS1hURGExMGNtbEVRT1oweGlzN3NZVWN3bUlYMFBvZFVpSzZncDRnWW5JZk1SU2RSc3laVTZ6QTZTVHREMnJ5Rl9zU3NiYjhNdXRnaE9aQ0tQYzVMOTVlLVBCZ3U1a19TS1V1Y3pJa2tvelJOVERVMGhpdC1FVkgwZkpLM0FNQlhTWXE4c1VZUVVtYmp3UFYwVmQ?oc=5",
+      "displayTime": "12/10 22:36"
+    },
+    {
+      "id": "wire-d91003",
+      "source": "Better Markets",
+      "title": "NVIDIA’s Disclosures Prove Quarterly Reports Are Essential for Investor Protection and the Economy",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNSU53SG5GbkV6cE1oTHR6NW5CT0YyMjNXREZ3N0xSdkxFUGg3R21aQW1McXQ1VU1aOXlrbFdBUHJtdXBmUFVGS0J0NWszdUoxTFBuNi1qUEpIVGczMEhZenMxNWpsZzRpajNpdlpWXzNkLW1UUDZWQmIxX2VFUnh0aExhU1dyS3pVSjk5NzJFRXF6SXVMQ1p4REM0X2pZazAtQXlQWXNVQTJzQlRKTTRLSTB6NW9lRDZPSnJwQ0FlbExCT2ZXbVdkcS1qd0REUQ?oc=5",
+      "displayTime": "12/10 22:17"
     }
   ]
 }
