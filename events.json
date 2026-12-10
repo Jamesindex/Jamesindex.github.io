@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 15:04 北京时间",
+  "updatedAt": "2026-12-10 15:12 北京时间",
   "baseDate": "2026-12-10",
   "macros": [
     {
@@ -106,6 +106,27 @@
   ],
   "wires": [
     {
+      "id": "wire-965c91",
+      "source": "Bloomberg",
+      "title": "Watch Nvidia Warns of 'Material' Fines Over Taiwan Deliveries",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQSHBvRmpkWFhONkMzSkEyV3lNMHFlY3ZDVWVNZUI3TW9Hb29nR09DeFNVMjh5V0VTel9Hc0R5QS0wVzRWdUpscFJOb05qZHduTVZWaTZlUEVkWTVuVDhKTVI0dHk4M1hIUDlIdXFzNFJRUnh0VkJfRTRwR2lvN29CSnRxZlZrOEE?oc=5",
+      "displayTime": "12/10 15:09"
+    },
+    {
+      "id": "wire-bae690",
+      "source": "mycbs4.com",
+      "title": "Poll finds Trump 'out of step' with public on Nvidia CEO's return",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONHdvODJnUy1KblhHYm0yVllGd1pfaWlBMGhUTTVFNUdDeC02Z09RTkdFQ1JzY2dDOC1lRDg1RVBEeFVnenY0OGNHVnV0T0VQSktpakFaS3NEWUhCcERDVHA4aTNFZmVNMm5HTUVmNF9CNzhqZnVMS2pKY3V0bEtUTVVBSkFKZzFKZzFXZ1lSWDF4WVhibVdiOWd2TG0teXZnNnhWYTVjam1rWlJBSHhiU0E1OUlYWUx1NTJaNXFR?oc=5",
+      "displayTime": "12/10 15:02"
+    },
+    {
+      "id": "wire-ecad51",
+      "source": "Bloomberg",
+      "title": "US Stock Futures Rise After Fed Hike, Nvidia Gains: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONWQwZnRLUEM4RmN1UGtCN19Vc3EtLWlzVzVReXQ4VEhsRXZxUmZjX2dXMUxQZ0d4bklsSmRzUUxQY0tVRy1wT1RvS3MwNDlTT2FIRXBpNHpyRXp0V2JMMk9reEk4SEtPaVEtbzc2NzNZTmJad3hRVG5Kb3VjNF9nN09SUjBpaWcxaGtqR2xfcDlsS1J3?oc=5",
+      "displayTime": "12/10 14:59"
+    },
+    {
       "id": "wire-cee481",
       "source": "i24NEWS",
       "title": "Nvidia Cuts Jensen Huang’s Salary To $1 After His Return As CEO",
@@ -120,32 +141,11 @@
       "displayTime": "12/10 14:52"
     },
     {
-      "id": "wire-9106a3",
-      "source": "DW.com",
-      "title": "Nvidia chief Jensen Huang's salary slashed to nominal $1",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPODZWSGhsQmZQMVVDWVNENVRBWDQ4VXlFWmhrOVgxRFJIUHAyZWtqNWlnSVFEd2NhLWMzM0dGRDJQNGUwM1NwVTBmdVVKY3VOWUltNzNDS3dsNTNIemlVRW90MjNyWEJhcFExRi10YW1lWGM2Y05Va3pzS1BONGNGSC0teVJiQdIBhgFBVV95cUxNU1duaVcwRnZkMUVFVzZMS3B4WURNNXpGSDVuR1dzRklPQURzaXdZMm9jLXFQYU8yNkxlcnNEaVE5VDA3QWN0djdOMHJIam0tdGJyc0NkVzlmOXlLbnpWTmo4WlNvV0FSdXh0eGRIb3lhODBnWF9ESzFHX1k0bnZzbFlWMExOUQ?oc=5",
-      "displayTime": "12/10 14:45"
-    },
-    {
-      "id": "wire-48fcf0",
-      "source": "Forbes",
-      "title": "Nvidia Warns Of Risks To Classified U.S. Government Contracts As It Reviews Security Clearance Compliance",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOVFBKbHdWZFFlNjFqY2prbXFlTm5oWVNTY2Q4NTA4RVZfRUdmdGVLRlY3Smh4TzFMMG9RSkZqZWV3WlhGTDV4STA5ZlI4ZF9Mek5rZWs0Wk52a2hoVXpzSUxOdzJmOFJ2TTEzVXZnQ3NPVW1oR2JIZ3lpSzJlMENUTno0aTIwNGhPMDgwRHZYMzdwNEVrQnpxTW1pLThDa3dGOTZMZ3VfNmdLU2RJWldWSEkxNGQybXo2SGh5MEtpTDhjeDc3czJRLVg1dmNSdlhoVnBNQVpRdUQ?oc=5",
-      "displayTime": "12/10 14:41"
-    },
-    {
-      "id": "wire-5439fe",
-      "source": "Rural Radio Network",
-      "title": "Nvidia CEO Jensen Huang returning to House for classified hearing",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNaGJZbzFsT0Z3T1ZkTWVyMWo2UTQ5b3lLa0RVQmJRVWRadFgxLTZuQjFSbDJNRXVDbEo5Sm5GT1ZmcXJnNVhSUU81VERwQTFOSHdkYk1lUGd0TUtNSVF1ekJJWVJsRFRzZFpTOWotYUtvYUt3SHBYVllpeDNhUjN5dlJMOEtuejYtR2k2bF83Rm93bkV4TXdhYkZBZEhmVTZGTEE5elBXelZJUGxXcHNmbGtaVmJaWDlQdWo0R0dmeHk?oc=5",
-      "displayTime": "12/10 14:36"
-    },
-    {
-      "id": "wire-efc062",
-      "source": "Rural Radio Network",
-      "title": "Why Nvidia delayed release of its latest quarterly report",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQ2NmeUplS1JCcWpBSVMxV0FPRUoxdXIyamJIUVdtMUFIQ1FybW1TcmpXMXNscUF5enpHd3ByM3ZyYmtzZ0IzTHZBQ3RFYV9PVkNyNFNBeGQxM0dsLVNKU0h1S0NJNGYtcGo5YVo2Z1hNQkFNaTEwZ3FTZmJ1emVoVHRpay1xdGNBV2UyM2R3S3dOVl94d0dtaUJFeF9HdHYzUmZURlgyX0Fvbl9hc0h6bGRYMGt1UQ?oc=5",
-      "displayTime": "12/10 14:35"
+      "id": "wire-7694d4",
+      "source": "CNBC",
+      "title": "Former Supermicro sales director sues, alleging he was fired after flagging a China deal involving Nvidia chips",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5zTkh6NUNuOHhrdERhOWQtczZScnRrOGx2Q2ZIcmhQWXREdTNmbV8wUDcwamNUQkotdUtaX210RlVvTXpLdTREME9RaVc0UEE5QnBkYU5XMFBYNGlobW1WTC0ycDU5MHVFZUJTRU9ZbE56VUI0OXZiVXhzZGQ1Z9IBgwFBVV95cUxNOWRfQTRILXVCb0xlSHBubkd5VFljTkhaN0dTbFZfTmN0YlBYYzMtUFVobnZZc2pzaUQ4eXNoMzhsWGRBT00yMEZNOElfWGJ1RTNVd05qX0cxVk1XWFMwU3NGZmp0OXQxSmljZXlrSG5tQm9uR04tY0ZpMGR6RGFjZGV1MA?oc=5",
+      "displayTime": "12/10 14:46"
     }
   ]
 }
