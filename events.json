@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 16:15 北京时间",
+  "updatedAt": "2026-12-10 16:47 北京时间",
   "baseDate": "2026-12-10",
   "macros": [
     {
@@ -68,6 +68,15 @@
       "tagClass": "text-sky-300"
     },
     {
+      "id": "news-23febe",
+      "channel": "Yahoo 聚合",
+      "title": "Asian stocks lifted by Fed rate optimism after latest hike - Yahoo Finance Singapore",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTXEzdm9zV2hrOEpWa1c2aXd4T1FKM2R5Y1Bsb090N1hVVlVwMEFfY2hhN093dWwtdjNMOG5WbFNQaF9WNzQxclNYMXRvb2cxbWJZWnVxMFNsUmxoRkRpRWxzOGNESFFFTU80VC11OVI1Nm4xaDBtbTlWcEhpZXpyS01PRQ?oc=5",
+      "displayTime": "12/10 16:31",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-e47f3a",
       "channel": "CNBC 科技",
       "title": "TSMC’s November sales jump as AI chip demand stays strong",
@@ -93,59 +102,50 @@
       "link": "https://www.cnbc.com/2026/12/10/amazon-nyc-delivery-protection-act-vote.html",
       "displayTime": "12/10 13:47",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-6ae3be",
-      "channel": "Yahoo 聚合",
-      "title": "Neocloud stocks fall after-hours as Nscale delays $45 bln Anthropic project",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNR25tX05aeHkxYnVTVE1mcEtEWWk4Y01WR2R1V09TX1cyNWR5bHdCWTFQYWlDLWdfc3FfeVJYdkRQbzlfNlduT0J1MEtoYzVncjZ4VEJJQk5tSkdaZ1I1T2ZkRldHa3NELWRMX2p4SndyUEQtT1Rvazh0WmpPeVE2NEVyUDJEOGg5cWZlNzFSR2JmNzlxNkwtTlVWVDlCYk0?oc=5",
-      "displayTime": "12/10 14:05",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-5240d0",
-      "source": "Mashable",
-      "title": "Nvidia cuts CEO Jensen Huang's pay to $1",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1STk5LV0V0RW4tZ0FDRDZ2dDRkRjVfbV9hbGpfNGF4RzdwZzRxZEFWeEo5aC1wVFpPbUlMSzh3S1o1VTlFY0tLZ3dHN0VIdzdTdXkyQVk3S0I5TjdLZ1U2SFN3Vjh1bHF0MUJpeGxDZw?oc=5",
-      "displayTime": "12/10 16:05"
-    },
-    {
-      "id": "wire-47719a",
-      "source": "BBC",
-      "title": "What Jensen Huang's $1 Nvidia salary actually means",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAtelhtZUhOc3M3SGRkU1RjaXBILXdSNFBJWHFPU2QwRF9qVmFEaVBqVzBNdlUxbXl4bjJWREdnWkVWTkZ5U3RvSmFpejVKSE84NFNRaXZOV2s?oc=5",
-      "displayTime": "12/10 15:44"
-    },
-    {
-      "id": "wire-6e0e85",
-      "source": "Fox Business",
-      "title": "Nvidia slashes embattled CEO Jensen Huang's salary to $1 following reinstatement",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOa01WR2o1MVRJbE1BVWhhY2tMRmxFNktNdzh6QVloc3F2V1pvLWZTYnBxUEdvOFNwTEpmZEdnM0xMa3pXQTJpVTlrOFBQeG5jVEVjZ3REVDR6VHpleUpJWkdtdUdtU0QxQUdQajhicFNvZF9OYnVud3FFeGowTUR5QTlmbUQ0bzBMTHVNU3BkWDV4R2tSbHo5eWdYcXNvZDBDLW91SmZtVC05TWJEVFg3S1E4MkNINnEzS3RqStIBwgFBVV95cUxNLU9VelhwX3lPazlJcllGTnl4ZU54WUY3SFNsR1VHUUlCdWxSQ3RuZHV6YXRnZEMyaU42OUZBNHNNTUdWbjNjM3dWd2tnTkc3TzF1czk2WDBmSlhDZWlmZTFTYWdoc0xvMEdNVVhhb0JCQ1VqNTJnX1dwRFpIUy1rNGpTM25CMjRHUWh6V2tVbWRvdmxjRnNrS2NnNVYtS3Q2dTI1cjdCZUkwRlNWRmMtNGMyR2tjVWRoOEVqV2tEN2tyQQ?oc=5",
-      "displayTime": "12/10 15:37"
-    },
-    {
-      "id": "wire-da1c81",
-      "source": "Euronews.com",
-      "title": "Nvidia cuts Huang's salary to $1 after return to company",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNOVVXa19NN2RGdWR5NzlyUEF5VFhJamR5MGxsLWl6ZE01b3hDYTI5SDl0NzdubUU2d3hYY1RRUUk4alJpZE90eURRc2I2V3hDSWNMQzdDaVBiLWhDdzMydVZMZ3c5M0dDTWltRUc3eWJoQURRa1B5eWR2Q3FZNXg0RExvRzNzRlFNWGlIdVl5Y3BXaXpC?oc=5",
-      "displayTime": "12/10 15:34"
-    },
-    {
-      "id": "wire-cde8eb",
-      "source": "Westlaw Today",
-      "title": "Nvidia says most data posted by hacking group came from third-party supplier | Business Information & News | FE",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQSWtLSTEwblRRdnNNVXNfckRHSWJVTTBQZk0zOTl6RWNHYlB4dTR4bHd1MEtmN1Z4TDEzREFoQXg4Z1JtZDl5c292UTkwMWlmbzdOcWY3TTVuRWxvZnZodk9zQ1MySVJDRXd2cng0Wjk2VTFnWFZVc3lqWTBsREtpU0plaEFRZzlWdnBOUHlKanJ5VUJzTTlIc1V3a3k5QjNsY053VS1tMkw3RnZMVFhIeTU2aEtlQWM0T0dhaXBTUkVneWtJNGJiSjZtVFFBbWFjRlE5Ukp6alZ0Smcy?oc=5",
-      "displayTime": "12/10 15:29"
-    },
-    {
-      "id": "wire-d52764",
+      "id": "wire-15e95e",
       "source": "Bloomberg.com",
-      "title": "Nvidia Reveals Possible Violations of US Export Controls in 10-Q Filings",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRXdrQVhJdFVlZ1REU1ZkQkFYT1YtZ3pSR25VbXlOVWNrVlcweGN0UVNYVkhMZTk4SEhDT3lSSjhZd2tfZEV4WGMzdTZ0c2ZhRWhCRGFldVBVTUphcFU5THJPSUNpUmpMMGxBNFRSNFlBbWx5VnJWd1FwUDQ2aE10a0ktMm0wOU11NmRlanZtUFpQWGlOdEFlOUljNlZnN000WVRxanVMOHVIQkhTM1I2ZWU1ZnVPclpmb0ZVNUlBaF9ocXhX?oc=5",
-      "displayTime": "12/10 15:29"
+      "title": "Watch Nvidia Faces China Curbs, Goldman Sees 30% Upside for China Stocks",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOWptcEFIZWREUWtuTXhyd1c4OUtiZVNWNEh3c1cwUzVGUDhab05TTWRobUlXcGJ5c1Y3eGZWbHJuMElyaXlXSkNqUWZnNmJ2dXBiRERQdkhZNUVqZDV0QlVCT3hlOXpvN1dMUkpGelllbUdRR1p3NlhYRS01MU9hTXVLN2lkcVZqbWlXWm94UXA5bHFNVklV?oc=5",
+      "displayTime": "12/10 16:43"
+    },
+    {
+      "id": "wire-ecad51",
+      "source": "Bloomberg.com",
+      "title": "US Stock Futures Rise After Fed Hike, Nvidia Gains: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONWQwZnRLUEM4RmN1UGtCN19Vc3EtLWlzVzVReXQ4VEhsRXZxUmZjX2dXMUxQZ0d4bklsSmRzUUxQY0tVRy1wT1RvS3MwNDlTT2FIRXBpNHpyRXp0V2JMMk9reEk4SEtPaVEtbzc2NzNZTmJad3hRVG5Kb3VjNF9nN09SUjBpaWcxaGtqR2xfcDlsS1J3?oc=5",
+      "displayTime": "12/10 16:37"
+    },
+    {
+      "id": "wire-1835d7",
+      "source": "Bloomberg.com",
+      "title": "Watch Nvidia Warns of 'Material' Fines, Cuts Jensen Huang’s Salary to $1",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeVhZcDdxOXREMVNRV2RfVndzWXozWGdoUXZVczVVYm0xNGNCRjZtN0MxS1NET1lTTVBHTU5KVHgweEcwZWVHSW0wLTl4bWlEWlpDV0V4UlpkMTNodExkbU52U3U1UjFwXzYxSkZ0YVZzTUF4WEgtRzFCdWM4dEMxRTAxT2U3UHZk?oc=5",
+      "displayTime": "12/10 16:33"
+    },
+    {
+      "id": "wire-4c6023",
+      "source": "The Arkansas Democrat-Gazette",
+      "title": "AP All-SEC: QB Gunner Stockton and coach Kirby Smart land top honors for No. 1 Georgia",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVzNncThvTnJKQjFNMWR3OVFnSXB4Nk9xc2Z0OW1ONVluOVMycUk5ZVp6cjVpWHNIeFp4cTV6QUpRNW9VTVpxYTlYN0FoN1VXbURaUUFZM3VwSEVZcEYzcVJ2WVpkaTVCYzBBOHFpcXR3RWNOMWJJYUdwblBSM19OX1ZTdEk2dlZ3Y0JiQkVCT2VURWk4bXdWeEVn?oc=5",
+      "displayTime": "12/10 16:26"
+    },
+    {
+      "id": "wire-bb2486",
+      "source": "Boston Herald",
+      "title": "Lucas: Chipping away at the Nvidia scandal",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPN0ZpS3o3VmNicWZRbFJNTWRHVXdISVdRTVE5cEI0MHRaZlJpdWZsNE1CeHJIbjRCVzBGd2JtZlJwSmg1ekZqNG40SDB4Z043OU0yN0lpVS1uOV8wN1h0dEZFV1JOM1RvQllQQS0wQVFiMkZvTFVwSmtzRWxtVmpfcUhqRHBwU0o0QXc?oc=5",
+      "displayTime": "12/10 16:24"
+    },
+    {
+      "id": "wire-416404",
+      "source": "Forbes",
+      "title": "Jensen Huang’s Scandal Costs Him Up To $189 Million In Nvidia Stock Awards—And Cuts His Salary To $1",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPVjI3S0lmQ2RBcVNyckRlMU1xSzJvRzA1QTgxeTdZTmdmY0xFb1dSdTZwY295aktydlI5YXNwNy1PQjBaemwwWnFaUXdJSWx5MVNmYjNlWHpUQk9RRm1FYmRkVklOZDZQM2hrODhoM2I5dXdyZTcydnp3M0ZSc2pTMzh1OURmaUxWVTEyOHNZTnlyNUNHSVk3SndoZ1ZWY2tsUkFWN2pLTnAtTDh6NmNpSmdQV3BUcnd0WHB3QlM4OVl0dGMtdmdWUGczd1RFTHpVOG83aXZ2anhzNjhIbkRfSjNCMzVWZw?oc=5",
+      "displayTime": "12/10 16:22"
     }
   ]
 }
