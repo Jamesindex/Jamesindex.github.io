@@ -5,6 +5,7 @@ import json
 import math
 import os
 import tempfile
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -12,13 +13,19 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUT_FILE = ROOT_DIR / "crash_monitor.json"
+VOO_CACHE_FILE = ROOT_DIR / "data" / "voo_history.json"
 BJ_TZ = timezone(timedelta(hours=8))
 
 MODEL_VERSION = "v1.4-voo-aligned"
 SCORING_口径 = "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离"
 
+# FRED API Key（支持环境变量 FRED_API_KEY 覆盖）
 DEFAULT_FRED_API_KEY = "8eb426e3007aba4da6902b33ccdc0af5"
 FRED_API_KEY = (os.getenv("FRED_API_KEY") or DEFAULT_FRED_API_KEY).strip()
+
+# Finnhub API Key（支持环境变量 FINNHUB_API_KEY 覆盖）
+DEFAULT_FINNHUB_API_KEY = "dcab80hr01qjh5orfjtgdcab80hr01qjh5orfju0"
+FINNHUB_API_KEY = (os.getenv("FINNHUB_API_KEY") or DEFAULT_FINNHUB_API_KEY).strip()
 
 DEFAULT_WEIGHTS = {
     "buffett": 0.20,
@@ -32,11 +39,12 @@ DEFAULT_WEIGHTS = {
 FRED_URLS = {
     "hy_oas": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
     "t10y2y": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y",
-    "wilshire": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WILL5000IND",
+    "sp500": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
     "gdp": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
     "vix": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
 }
 
+CAPE_CSV_URL = "https://eco3min.fr/dataset/sp500-cape-ratio.csv"
 VOO_STOOQ_URL = "https://stooq.com/q/d/l/?s=voo.us&i=d"
 VOO_YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/VOO?range=2y&interval=1d"
 
@@ -111,6 +119,38 @@ def fetch_fred_series(url: str) -> list[tuple[str, float]]:
     return out
 
 
+def fetch_latest_cape_csv() -> tuple[float | None, str | None]:
+    """尝试从公开 CAPE CSV 拉取最新 cape_ratio；失败返回 (None, None)"""
+    try:
+        text = http_get_text(CAPE_CSV_URL, timeout=12)
+        if not text.strip() or "<html" in text[:200].lower():
+            return None, None
+        reader = csv.DictReader(io.StringIO(text))
+        latest_dt = None
+        latest_val = None
+        for row in reader:
+            norm_row = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
+            dt = norm_row.get("date") or ""
+            val_s = norm_row.get("cape_ratio") or norm_row.get("cape") or ""
+            if not val_s or val_s.lower() in ("na", "nan", "null", "none", ""):
+                continue
+            try:
+                val = float(val_s)
+                if math.isnan(val) or math.isinf(val) or val <= 0:
+                    continue
+                if latest_dt is None or dt >= latest_dt:
+                    latest_dt = dt
+                    latest_val = round(val, 1)
+            except ValueError:
+                continue
+        if latest_val is not None:
+            print(f"[CAPE CSV OK] {latest_dt} -> {latest_val}")
+            return latest_val, latest_dt or None
+    except Exception as exc:
+        print(f"[CAPE CSV WARN] {exc}")
+    return None, None
+
+
 def midrank_percentile(series_vals: list[float], target: float | None) -> tuple[float | None, int]:
     """并列中位秩（Midrank）历史分位数：((count(<x) + 0.5 * count(==x)) / N) * 100"""
     n = len(series_vals)
@@ -120,6 +160,56 @@ def midrank_percentile(series_vals: list[float], target: float | None) -> tuple[
     equal_cnt = sum(1 for v in series_vals if v == target)
     pct = ((strictly_less + 0.5 * equal_cnt) / n) * 100.0
     return round(pct, 1), n
+
+
+def load_voo_cache() -> list[dict]:
+    if not VOO_CACHE_FILE.exists():
+        return []
+    try:
+        data = json.loads(VOO_CACHE_FILE.read_text(encoding="utf-8"))
+        bars = data.get("bars") if isinstance(data, dict) else data
+        if not isinstance(bars, list):
+            return []
+        clean = []
+        for b in bars:
+            if isinstance(b, dict) and b.get("date") and isinstance(b.get("close"), (int, float)) and b["close"] > 0:
+                clean.append({
+                    "date": str(b["date"])[:10],
+                    "close": float(b["close"]),
+                    "volume": float(b["volume"]) if isinstance(b.get("volume"), (int, float)) and b["volume"] >= 0 else None,
+                })
+        clean.sort(key=lambda x: x["date"])
+        return clean[-450:]
+    except Exception as exc:
+        print(f"[VOO CACHE WARN] {exc}")
+        return []
+
+
+def save_voo_cache(bars: list[dict]) -> None:
+    try:
+        VOO_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "symbol": "VOO",
+            "updatedAt": datetime.now(timezone.utc).astimezone(BJ_TZ).strftime("%Y-%m-%d %H:%M 北京时间"),
+            "bars": bars[-450:],
+        }
+        fd, tmp_path = tempfile.mkstemp(prefix=".voo_cache_", suffix=".tmp", dir=str(VOO_CACHE_FILE.parent))
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        os.replace(tmp_path, VOO_CACHE_FILE)
+    except Exception as exc:
+        print(f"[VOO CACHE SAVE WARN] {exc}")
+
+
+def merge_voo_bars(cached_bars: list[dict], fresh_bars: list[dict]) -> list[dict]:
+    by_date: dict[str, dict] = {}
+    for b in cached_bars:
+        by_date[b["date"]] = b
+    for b in fresh_bars:
+        by_date[b["date"]] = b
+    merged = [by_date[k] for k in sorted(by_date.keys())]
+    return merged[-450:]
 
 
 def _bars_to_voo_payload(bars: list[dict], source_label: str) -> dict:
@@ -176,10 +266,10 @@ def _bars_to_voo_payload(bars: list[dict], source_label: str) -> dict:
 
 
 def fetch_voo_daily() -> dict:
-    """仅拉取 VOO 日线（先 Stooq，失败/空则回退 Yahoo Chart）；不足 200 根有效日线时不输出 ma200 / dev200Pct"""
+    """Finnhub -> Stooq -> Yahoo 抓取 VOO 日线，并与本地 data/voo_history.json 增量合并"""
     empty_voo = {
         "symbol": "VOO",
-        "source": "VOO 日线",
+        "source": "Finnhub VOO",
         "asOfDate": None,
         "barCount": 0,
         "has200Dma": False,
@@ -194,76 +284,129 @@ def fetch_voo_daily() -> dict:
         "series15d": [],
     }
 
-    # 1. Stooq VOO 日线
-    try:
-        text = http_get_text(VOO_STOOQ_URL)
-        rows = list(csv.DictReader(io.StringIO(text)))
-        bars = []
-        for r in rows:
-            dt = (r.get("Date") or "").strip()
-            c_s = (r.get("Close") or "").strip()
-            v_s = (r.get("Volume") or "").strip()
-            if not dt or c_s in ("", "N/D", "null", "NA"):
-                continue
-            try:
-                c_val = float(c_s)
-                if c_val <= 0 or math.isnan(c_val) or math.isinf(c_val):
-                    continue
-                v_val = None
-                if v_s and v_s not in ("N/D", "null", "NA"):
-                    try:
-                        v_p = float(v_s)
-                        if v_p >= 0 and not math.isnan(v_p):
-                            v_val = v_p
-                    except ValueError:
-                        v_val = None
-                bars.append({"date": dt, "close": c_val, "volume": v_val})
-            except ValueError:
-                continue
-        if len(bars) >= 50:
-            return _bars_to_voo_payload(bars, "Stooq VOO")
-    except Exception as exc:
-        print(f"[VOO STOOQ WARN] {exc}")
+    cached_bars = load_voo_cache()
+    fresh_bars: list[dict] = []
+    source_label = "VOO 缓存"
 
-    # 2. Yahoo Finance Chart VOO 日线兜底
-    try:
-        raw = json.loads(http_get_text(VOO_YAHOO_URL))
-        res = (((raw or {}).get("chart") or {}).get("result") or [None])[0]
-        if res:
-            ts_list = res.get("timestamp") or []
-            quote = (((res.get("indicators") or {}).get("quote") or [None])[0]) or {}
-            closes = quote.get("close") or []
-            vols = quote.get("volume") or []
-            bars = []
-            for idx, ts in enumerate(ts_list):
-                if idx >= len(closes):
-                    continue
-                c_raw = closes[idx]
-                if c_raw is None:
-                    continue
-                try:
-                    c_val = float(c_raw)
+    # 1. Finnhub /stock/candle
+    if FINNHUB_API_KEY:
+        try:
+            to_ts = int(time.time())
+            from_ts = to_ts - 420 * 86400
+            fh_url = (
+                f"https://finnhub.io/api/v1/stock/candle"
+                f"?symbol=VOO&resolution=D&from={from_ts}&to={to_ts}"
+                f"&token={urllib.parse.quote(FINNHUB_API_KEY)}"
+            )
+            raw = json.loads(http_get_text(fh_url))
+            if isinstance(raw, dict) and raw.get("s") == "ok":
+                ts_list = raw.get("t") or []
+                closes = raw.get("c") or []
+                vols = raw.get("v") or []
+                tmp = []
+                for idx, ts in enumerate(ts_list):
+                    if idx >= len(closes) or closes[idx] is None:
+                        continue
+                    c_val = float(closes[idx])
                     if c_val <= 0 or math.isnan(c_val) or math.isinf(c_val):
                         continue
                     v_val = None
                     if idx < len(vols) and vols[idx] is not None:
+                        v_p = float(vols[idx])
+                        if v_p >= 0 and not math.isnan(v_p):
+                            v_val = v_p
+                    dt_str = datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime("%Y-%m-%d")
+                    tmp.append({"date": dt_str, "close": c_val, "volume": v_val})
+                if tmp:
+                    fresh_bars = tmp
+                    source_label = "Finnhub VOO"
+                    print(f"[VOO FINNHUB OK] {len(fresh_bars)} bars")
+            else:
+                print(f"[VOO FINNHUB WARN] {raw}")
+        except Exception as exc:
+            print(f"[VOO FINNHUB WARN] {exc}")
+
+    # 2. Stooq 兜底
+    if not fresh_bars:
+        try:
+            text = http_get_text(VOO_STOOQ_URL)
+            rows = list(csv.DictReader(io.StringIO(text)))
+            tmp = []
+            for r in rows:
+                dt = (r.get("Date") or "").strip()
+                c_s = (r.get("Close") or "").strip()
+                v_s = (r.get("Volume") or "").strip()
+                if not dt or c_s in ("", "N/D", "null", "NA"):
+                    continue
+                try:
+                    c_val = float(c_s)
+                    if c_val <= 0 or math.isnan(c_val) or math.isinf(c_val):
+                        continue
+                    v_val = None
+                    if v_s and v_s not in ("N/D", "null", "NA"):
                         try:
-                            v_p = float(vols[idx])
+                            v_p = float(v_s)
                             if v_p >= 0 and not math.isnan(v_p):
                                 v_val = v_p
                         except ValueError:
                             v_val = None
-                    dt_str = datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime("%Y-%m-%d")
-                    bars.append({"date": dt_str, "close": c_val, "volume": v_val})
-                except Exception:
+                    tmp.append({"date": dt, "close": c_val, "volume": v_val})
+                except ValueError:
                     continue
-            if bars:
-                print(f"[VOO YAHOO OK] {len(bars)} bars")
-                return _bars_to_voo_payload(bars, "Yahoo VOO")
-    except Exception as exc:
-        print(f"[VOO YAHOO WARN] {exc}")
+            if tmp:
+                fresh_bars = tmp
+                source_label = "Stooq VOO"
+                print(f"[VOO STOOQ OK] {len(fresh_bars)} bars")
+        except Exception as exc:
+            print(f"[VOO STOOQ WARN] {exc}")
 
-    return empty_voo
+    # 3. Yahoo Chart 兜底
+    if not fresh_bars:
+        try:
+            raw = json.loads(http_get_text(VOO_YAHOO_URL))
+            res = (((raw or {}).get("chart") or {}).get("result") or [None])[0]
+            if res:
+                ts_list = res.get("timestamp") or []
+                quote = (((res.get("indicators") or {}).get("quote") or [None])[0]) or {}
+                closes = quote.get("close") or []
+                vols = quote.get("volume") or []
+                tmp = []
+                for idx, ts in enumerate(ts_list):
+                    if idx >= len(closes) or closes[idx] is None:
+                        continue
+                    try:
+                        c_val = float(closes[idx])
+                        if c_val <= 0 or math.isnan(c_val) or math.isinf(c_val):
+                            continue
+                        v_val = None
+                        if idx < len(vols) and vols[idx] is not None:
+                            try:
+                                v_p = float(vols[idx])
+                                if v_p >= 0 and not math.isnan(v_p):
+                                    v_val = v_p
+                            except ValueError:
+                                v_val = None
+                        dt_str = datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime("%Y-%m-%d")
+                        tmp.append({"date": dt_str, "close": c_val, "volume": v_val})
+                    except Exception:
+                        continue
+                if tmp:
+                    fresh_bars = tmp
+                    source_label = "Yahoo VOO"
+                    print(f"[VOO YAHOO OK] {len(fresh_bars)} bars")
+        except Exception as exc:
+            print(f"[VOO YAHOO WARN] {exc}")
+
+    merged_bars = merge_voo_bars(cached_bars, fresh_bars)
+    if fresh_bars:
+        save_voo_cache(merged_bars)
+    elif cached_bars:
+        source_label = "VOO 缓存兜底"
+
+    if not merged_bars:
+        return empty_voo
+
+    return _bars_to_voo_payload(merged_bars, source_label)
 
 
 def resolve_weights(raw_weights: dict | None) -> tuple[dict[str, float], bool]:
@@ -509,9 +652,10 @@ def main() -> None:
 
     hy_series = fetch_fred_series(FRED_URLS["hy_oas"])
     curve_series = fetch_fred_series(FRED_URLS["t10y2y"])
-    wil_series = fetch_fred_series(FRED_URLS["wilshire"])
+    sp500_series = fetch_fred_series(FRED_URLS["sp500"])
     gdp_series = fetch_fred_series(FRED_URLS["gdp"])
     vix_series = fetch_fred_series(FRED_URLS["vix"])
+    cape_csv_val, cape_csv_date = fetch_latest_cape_csv()
     voo = fetch_voo_daily()
 
     hy_latest = hy_series[-1][1] if hy_series else None
@@ -524,28 +668,32 @@ def main() -> None:
     vix_latest = vix_series[-1][1] if vix_series else None
     vix_date = vix_series[-1][0] if vix_series else None
 
-    wil_latest = wil_series[-1][1] if wil_series else None
+    sp500_latest = sp500_series[-1][1] if sp500_series else None
     gdp_latest = gdp_series[-1][1] if gdp_series else None
     gdp_date = gdp_series[-1][0] if gdp_series else None
 
-    # 1. 巴菲特指标
+    # 1. 巴菲特指标：优先手动覆盖，否则用 FRED SP500 + GDP 比例估算
     if isinstance(overrides.get("buffettRatio"), (int, float)):
         buffett_val = round(float(overrides["buffettRatio"]), 1)
         buffett_state = "手动覆盖"
-    elif wil_latest is not None and gdp_latest is not None and gdp_latest > 0:
-        r = (wil_latest / gdp_latest) * 102.0
+    elif sp500_latest is not None and gdp_latest is not None and gdp_latest > 0:
+        # 基准参考：SP500 ~ 5500, GDP ~ 29T 对应约 ~200%
+        r = (sp500_latest / 5500.0) * (29000.0 / gdp_latest) * 200.0
         if voo.get("changePct") is not None:
-            r += voo["changePct"] * 0.25
+            r += voo["changePct"] * 0.20
         buffett_val = round(r, 1)
-        buffett_state = f"最新({gdp_date})"
+        buffett_state = f"SP500/GDP({gdp_date})"
     else:
         buffett_val = None
         buffett_state = "缺失"
 
-    # 2. 席勒市盈率 CAPE
+    # 2. 席勒市盈率 CAPE：优先手动覆盖，其次自动抓 CSV，再其次沿用已存值，无则缺失
     if isinstance(overrides.get("shillerCape"), (int, float)):
         cape_val = round(float(overrides["shillerCape"]), 1)
         cape_state = "手动覆盖"
+    elif cape_csv_val is not None:
+        cape_val = cape_csv_val
+        cape_state = f"CSV({cape_csv_date})" if cape_csv_date else "CSV自动"
     elif isinstance(prev_raw.get("shillerCape"), (int, float)):
         cape_val = round(float(prev_raw["shillerCape"]), 1)
         cape_state = "参考/已存"
@@ -660,7 +808,7 @@ def main() -> None:
         {
             "id": "buffett",
             "title": "巴菲特指标",
-            "subTitle": "全市场总市值 / GDP",
+            "subTitle": "SP500 / GDP 映射估值",
             "value": f"{buffett_val:.1f}%" if buffett_val is not None else "缺失",
             "score": factor_scores["buffett"],
             "weight": norm_weights["buffett"],
@@ -668,7 +816,7 @@ def main() -> None:
             "contribution": eval_res["contributions"]["buffett"],
             "dataState": buffett_state,
             "zeroWeightExcluded": norm_weights["buffett"] <= 0,
-            "note": "历史均值 ~115%",
+            "note": "FRED SP500 / GDP",
             "tvSymbol": "FOREXCOM:SPXUSD",
         },
         {
