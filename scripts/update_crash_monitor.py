@@ -5,6 +5,7 @@ import json
 import math
 import os
 import tempfile
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -15,6 +16,10 @@ BJ_TZ = timezone(timedelta(hours=8))
 
 MODEL_VERSION = "v1.4-voo-aligned"
 SCORING_口径 = "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离"
+
+# 优先读取环境变量 FRED_API_KEY，未配置时使用内置默认 Key
+DEFAULT_FRED_API_KEY = "8eb426e3007aba4da6902b33ccdc0af5"
+FRED_API_KEY = (os.getenv("FRED_API_KEY") or DEFAULT_FRED_API_KEY).strip()
 
 DEFAULT_WEIGHTS = {
     "buffett": 0.20,
@@ -46,6 +51,7 @@ def http_get_text(url: str, timeout: int = 15) -> str:
 
 
 def fetch_fred_series(url: str) -> list[tuple[str, float]]:
+    """优先拉取 FRED 公开 CSV；若为空/失败，则自动使用 FRED_API_KEY 走官方 observations API"""
     out: list[tuple[str, float]] = []
     try:
         text = http_get_text(url)
@@ -60,7 +66,40 @@ def fetch_fred_series(url: str) -> list[tuple[str, float]]:
                     except ValueError:
                         continue
     except Exception as exc:
-        print(f"[FRED WARN] {url} -> {exc}")
+        print(f"[FRED CSV WARN] {url} -> {exc}")
+
+    if out or not FRED_API_KEY:
+        return out
+
+    parsed = urllib.parse.urlparse(url)
+    series_id = (urllib.parse.parse_qs(parsed.query).get("id") or [""])[0].strip()
+    if not series_id:
+        return out
+
+    api_url = (
+        f"https://api.stlouisfed.org/fred/series/observations"
+        f"?series_id={urllib.parse.quote(series_id)}"
+        f"&api_key={urllib.parse.quote(FRED_API_KEY)}"
+        f"&file_type=json&sort_order=desc&limit=1500"
+    )
+    try:
+        raw_json = json.loads(http_get_text(api_url))
+        obs = raw_json.get("observations") or []
+        for item in reversed(obs):
+            dt = (item.get("date") or "").strip()
+            val_s = str(item.get("value") or "").strip()
+            if dt and val_s not in ("", ".", "NA", "None", "null"):
+                try:
+                    val = float(val_s)
+                    if not math.isnan(val) and not math.isinf(val):
+                        out.append((dt, val))
+                except ValueError:
+                    continue
+        if out:
+            print(f"[FRED API OK] {series_id} -> {len(out)} rows")
+    except Exception as exc:
+        print(f"[FRED API WARN] {series_id} -> {exc}")
+
     return out
 
 
