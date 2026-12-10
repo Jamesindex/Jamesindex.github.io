@@ -1,0 +1,64 @@
+{
+  "updatedAt": "2026-12-10 13:50 北京时间",
+  "compositeScore": 76,
+  "riskLevel": "高度脆弱",
+  "badgeClass": "text-rose-400 bg-rose-500/15 border-rose-500/30",
+  "color": "#ef4444",
+  "summary": "综合估值泡沫度（巴菲特指标、席勒CAPE）、美债期限利差与信用/波动率压力加权测算；分数越高代表长期赔率越低、市场脆弱度越高。",
+  "raw": {
+    "buffett_ratio": 204.5,
+    "shiller_cape": 37.8,
+    "t10y2y": 0.28,
+    "vix": 18.4,
+    "hy_spread": 3.15
+  },
+  "factors": [
+    {
+      "id": "buffett",
+      "title": "巴菲特指标",
+      "subTitle": "美股总市值 / GDP",
+      "value": "204.5%",
+      "score": 88,
+      "status": "历史高位区间",
+      "note": "FRED 基准 · 历史均值约 115%",
+      "tvSymbol": "FOREXCOM:SPXUSD"
+    },
+    {
+      "id": "cape",
+      "title": "席勒 CAPE",
+      "subTitle": "10年周期调整市盈率",
+      "value": "37.8x",
+      "score": 80,
+      "status": "估值显著偏贵",
+      "note": "历史中位数约 16x · 反映长期隐含回报率",
+      "tvSymbol": "NASDAQ:NDX"
+    },
+    {
+      "id": "curve",
+      "title": "10Y–2Y 期限利差",
+      "subTitle": "美债衰退与再陡峭信号",
+      "value": "+0.28%",
+      "score": 61,
+      "status": "倒挂/解除倒挂观察期",
+      "note": "FRED T10Y2Y · 解除倒挂后常伴波动",
+      "tvSymbol": "TVC:US10Y-TVC:US02Y"
+    },
+    {
+      "id": "stress",
+      "title": "VIX & 高收益利差",
+      "subTitle": "波动率与信用压力",
+      "value": "18.4 / 3.15%",
+      "score": 41,
+      "status": "信用利差偏紧/低波自满",
+      "note": "VIX · ICE BofA HY 利差",
+      "tvSymbol": "TVC:VIX"
+    }
+  ],
+  "history": [
+    { "date": "12/06", "score": 74 },
+    { "date": "12/07", "score": 75 },
+    { "date": "12/08", "score": 75 },
+    { "date": "12/09", "score": 76 },
+    { "date": "12/10", "score": 76 }
+  ]
+}
