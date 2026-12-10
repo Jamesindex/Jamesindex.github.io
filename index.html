@@ -176,13 +176,13 @@
       </div>
     </section>
 
-    <!-- ==================== 3.5 专业版独立模块：美股崩盘风险监测仪（VOO / QQQ 五维模型） ==================== -->
+    <!-- ==================== 3.5 对齐 US_Stock_Crash_Monitor 规则的独立模块 ==================== -->
     <section id="sec-crash-monitor" class="space-y-4">
       <div onclick="toggleSection('sec-crash-monitor')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2 flex-wrap">
-          <h2 class="text-lg sm:text-xl font-bold text-white">美股崩盘风险监测仪（VOO / QQQ）</h2>
-          <span id="crashRiskBadge" class="text-[11px] font-mono-num px-2 py-0.5 rounded-full border text-rose-400 bg-rose-500/15 border-rose-500/30">74 · 风险积聚</span>
-          <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.04] text-slate-400 border border-white/[0.07]">5维加权 · 200-DMA</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">美股崩盘风险监测仪（VOO 对齐版）</h2>
+          <span id="crashRiskBadge" class="text-[11px] font-mono-num px-2 py-0.5 rounded-full border text-slate-300 bg-white/[0.05] border-white/[0.1]">--</span>
+          <span id="crashModelVersionBadge" class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.04] text-slate-400 border border-white/[0.07]">--</span>
           <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
@@ -190,42 +190,106 @@
         <span id="crashUpdatedLabel" class="text-xs text-slate-500 font-mono-num">crash_monitor.json</span>
       </div>
 
-      <div class="section-body rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5 space-y-4">
+      <div class="section-body rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5 space-y-5">
+        <!-- 顶部：可解释总分 + VOO 行情/均线/成交量 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          <!-- 左列：综合风险总分 + 策略立场 + 风险分走势图 -->
+          <!-- 左：综合风险分、权重覆盖率、共振警报与非线性调整 -->
           <div class="lg:col-span-5 p-4 rounded-xl bg-black/30 border border-white/[0.06] flex flex-col justify-between space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-slate-200">综合崩盘风险分（0–100）</span>
-              <span class="text-[10px] font-mono-num text-slate-500">0=低险 · 100=高脆弱</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-200">综合风险评分</span>
+              <span id="crashCoverageTag" class="text-[10px] font-mono-num text-sky-300">有效权重覆盖 --</span>
             </div>
 
             <div class="flex flex-col items-center">
               <div id="crashGaugeWrap" class="w-full"></div>
               <div class="-mt-8 text-center">
-                <div id="crashScoreNum" class="text-3xl font-extrabold font-mono-num text-rose-400">74</div>
+                <div id="crashScoreNum" class="text-3xl font-extrabold font-mono-num text-slate-200">--</div>
+                <div id="crashLinearAdjSub" class="text-[10px] font-mono-num text-slate-400 mt-0.5">线性分 -- · 非线性调整 --</div>
               </div>
             </div>
 
-            <div class="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06] space-y-1">
-              <div class="text-[10px] font-mono-num text-amber-300">VOO / QQQ 战术提示</div>
-              <p id="crashStanceText" class="text-[11px] text-slate-300 leading-relaxed">
-                综合估值、利差、200日均线乖离与波动率评估当前市场脆弱度。
-              </p>
-            </div>
-
-            <div class="space-y-1.5 pt-1">
-              <div class="flex items-center justify-between text-[10px] font-mono-num text-slate-400">
-                <span>近期风险分演变</span>
-                <span>动态序列</span>
+            <div class="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06] space-y-1 text-[11px]">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-num text-[10px] text-amber-300">共振警报与规则调整</span>
+                <span id="crashMarketDateTag" class="font-mono-num text-[10px] text-slate-500">行情日 --</span>
               </div>
-              <div class="h-[135px] w-full">
-                <canvas id="crashHistoryChart"></canvas>
-              </div>
+              <div id="crashAlertsContent" class="text-slate-300 leading-relaxed">等待加载...</div>
             </div>
           </div>
 
-          <!-- 右列：5 维核心因子明细 -->
-          <div id="crashFactorsGrid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start"></div>
+          <!-- 右：VOO 行情、50/200日均线、乖离与成交量 -->
+          <div class="lg:col-span-7 p-4 rounded-xl bg-black/30 border border-white/[0.06] flex flex-col justify-between space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-emerald-300">VOO 日线与均线成交量</span>
+                <span id="vooSourceBadge" class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.05] text-slate-400">--</span>
+              </div>
+              <div id="vooHeadlinePrice" class="text-sm font-bold font-mono-num text-white">--</div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-black/35 border border-white/[0.05]">
+                <div class="text-[10px] text-slate-400">200日均线 (200-DMA)</div>
+                <div id="vooMa200Val" class="text-sm font-bold font-mono-num text-slate-100 mt-0.5">--</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-black/35 border border-white/[0.05]">
+                <div class="text-[10px] text-slate-400">200日均线乖离</div>
+                <div id="vooDev200Val" class="text-sm font-bold font-mono-num text-slate-100 mt-0.5">--</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-black/35 border border-white/[0.05]">
+                <div class="text-[10px] text-slate-400">50日均线 (50-DMA)</div>
+                <div id="vooMa50Val" class="text-sm font-bold font-mono-num text-slate-100 mt-0.5">--</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-black/35 border border-white/[0.05]">
+                <div class="text-[10px] text-slate-400">成交量 / 20日均量</div>
+                <div id="vooVolRatioVal" class="text-sm font-bold font-mono-num text-slate-100 mt-0.5">--</div>
+              </div>
+            </div>
+
+            <div class="h-[155px] w-full">
+              <canvas id="vooPriceVolChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 六因子卡片 -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-200">六因子监测明细（缺失保持缺失 · 零权重剔除 · 状态显式标注）</span>
+            <span class="text-[10px] font-mono-num text-slate-500">点击卡片联动下方行情终端</span>
+          </div>
+          <div id="crashFactorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- 底部：贡献图 + 同口径历史趋势 + 历史情景对比 -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-2 border-t border-white/[0.06]">
+          <div class="p-3.5 rounded-xl bg-black/25 border border-white/[0.06] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-200">因子风险贡献图</span>
+              <span class="text-[10px] font-mono-num text-slate-500">有效权重贡献</span>
+            </div>
+            <div class="h-[185px] w-full">
+              <canvas id="crashContribChart"></canvas>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-black/25 border border-white/[0.06] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-200">同口径历史趋势</span>
+              <span id="crashHistoryFilterMeta" class="text-[10px] font-mono-num text-slate-500">--</span>
+            </div>
+            <div class="h-[185px] w-full">
+              <canvas id="crashHistoryChart"></canvas>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-black/25 border border-white/[0.06] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-200">历史情景对比（当前权重）</span>
+              <span class="text-[10px] font-mono-num text-slate-500">压力推演</span>
+            </div>
+            <div id="crashScenariosList" class="space-y-2 text-xs"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -671,6 +735,8 @@
     let currentChartSymbol = APP_CONFIG.defaultChart.tvSymbol;
     let macroTrendInstance = null;
     let macroCompareInstance = null;
+    let vooChartInstance = null;
+    let crashContribInstance = null;
     let crashHistoryInstance = null;
 
     async function loadEventsFromJSON() {
@@ -858,6 +924,15 @@
       }
     }
 
+    function fmtVol(v) {
+      if (v === null || v === undefined || isNaN(v)) return '缺失';
+      const n = Number(v);
+      if (n >= 1e9) return `${(n / 1e9).toFixed(2)}B`;
+      if (n >= 1e6) return `${(n / 1e6).toFixed(2)}M`;
+      if (n >= 1e3) return `${(n / 1e3).toFixed(1)}K`;
+      return `${n}`;
+    }
+
     async function loadCrashMonitorFromJSON() {
       let data = null;
       try {
@@ -866,35 +941,54 @@
       } catch (e) {}
       if (!data) return;
 
-      const score = Number(data.compositeScore) || 0;
-      const color = data.color || '#f59e0b';
+      const hasScore = typeof data.compositeScore === 'number' && !isNaN(data.compositeScore);
+      const score = hasScore ? Number(data.compositeScore) : null;
+      const color = data.color || '#94a3b8';
 
       const badge = document.getElementById('crashRiskBadge');
       if (badge) {
-        badge.textContent = `${score} · ${data.riskLevel || ''}`;
-        badge.className = `text-[11px] font-mono-num px-2 py-0.5 rounded-full border ${data.badgeClass || 'text-amber-400 bg-amber-500/15 border-amber-500/30'}`;
+        badge.textContent = hasScore ? `${score} · ${data.riskLevel || ''}` : (data.riskLevel || '数据缺失');
+        badge.className = `text-[11px] font-mono-num px-2 py-0.5 rounded-full border ${data.badgeClass || 'text-slate-300 bg-white/[0.05] border-white/[0.1]'}`;
       }
+      const verBadge = document.getElementById('crashModelVersionBadge');
+      if (verBadge && data.modelVersion) verBadge.textContent = data.modelVersion;
+
       const upd = document.getElementById('crashUpdatedLabel');
       if (upd) upd.textContent = `crash_monitor.json · ${data.updatedAt || ''}`;
 
+      const covTag = document.getElementById('crashCoverageTag');
+      if (covTag) {
+        const cov = typeof data.weightCoverage === 'number' ? `${data.weightCoverage.toFixed(1)}%` : '缺失';
+        covTag.textContent = `有效权重覆盖 ${cov}`;
+      }
+
+      const mDateTag = document.getElementById('crashMarketDateTag');
+      if (mDateTag) mDateTag.textContent = `行情日 ${data.marketDate || '缺失'}`;
+
       const scoreEl = document.getElementById('crashScoreNum');
       if (scoreEl) {
-        scoreEl.textContent = score;
+        scoreEl.textContent = hasScore ? `${score}` : '缺失';
         scoreEl.style.color = color;
       }
-      const stanceEl = document.getElementById('crashStanceText');
-      if (stanceEl && data.stance) stanceEl.textContent = data.stance;
+
+      const linAdjEl = document.getElementById('crashLinearAdjSub');
+      if (linAdjEl) {
+        const linTxt = typeof data.linearScore === 'number' ? `${data.linearScore}` : '缺失';
+        const adjNum = typeof data.nonlinearAdj === 'number' ? data.nonlinearAdj : 0;
+        const adjTxt = `${adjNum >= 0 ? '+' : ''}${adjNum}`;
+        linAdjEl.textContent = `线性分 ${linTxt} · 非线性调整 ${adjTxt}`;
+      }
 
       const gaugeWrap = document.getElementById('crashGaugeWrap');
       if (gaugeWrap) {
-        const clamped = Math.max(0, Math.min(100, score));
+        const clamped = hasScore ? Math.max(0, Math.min(100, score)) : 0;
         const angleRad = Math.PI * (1 - clamped / 100);
         const dotX = (100 + 74 * Math.cos(angleRad)).toFixed(2);
         const dotY = (92 - 74 * Math.sin(angleRad)).toFixed(2);
         gaugeWrap.innerHTML = `
           <svg viewBox="0 0 200 110" class="w-full max-w-[190px] mx-auto overflow-visible">
             <defs>
-              <linearGradient id="grad-crash-main" x1="0%" y1="0%" x2="100%" y2="0%">
+              <linearGradient id="grad-crash-voo" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#10b981" />
                 <stop offset="40%" stop-color="#eab308" />
                 <stop offset="70%" stop-color="#f97316" />
@@ -902,28 +996,243 @@
               </linearGradient>
             </defs>
             <path d="M 26 92 A 74 74 0 0 1 174 92" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" stroke-linecap="round" />
-            <path d="M 26 92 A 74 74 0 0 1 174 92" fill="none" stroke="url(#grad-crash-main)" stroke-width="10" stroke-linecap="round" />
+            <path d="M 26 92 A 74 74 0 0 1 174 92" fill="none" stroke="url(#grad-crash-voo)" stroke-width="10" stroke-linecap="round" />
             <text x="14" y="96" fill="#64748b" font-size="9" font-family="JetBrains Mono">0</text>
             <text x="178" y="96" fill="#64748b" font-size="9" font-family="JetBrains Mono">100</text>
-            <circle cx="${dotX}" cy="${dotY}" r="7" fill="#ffffff" stroke="${color}" stroke-width="3" />
+            ${hasScore ? `<circle cx="${dotX}" cy="${dotY}" r="7" fill="#ffffff" stroke="${color}" stroke-width="3" />` : ''}
           </svg>
         `;
       }
 
+      const alertsEl = document.getElementById('crashAlertsContent');
+      if (alertsEl) {
+        const alerts = Array.isArray(data.alerts) ? data.alerts : [];
+        const adjs = Array.isArray(data.adjustmentsDetail) ? data.adjustmentsDetail : [];
+        const parts = [];
+        if (data.allZeroWeightFallback) {
+          parts.push(`<div class="text-sky-300">权重全零，已自动回退默认权重</div>`);
+        }
+        parts.push(
+          alerts.length > 0
+            ? `<div class="text-rose-300 font-medium">共振警报：${alerts.join('；')}</div>`
+            : `<div class="text-slate-400">当前无共振警报</div>`
+        );
+        parts.push(
+          adjs.length > 0
+            ? `<div class="text-amber-300">非线性调整：${adjs.join('；')}</div>`
+            : `<div class="text-slate-500">无红线托底/上限封顶调整</div>`
+        );
+        alertsEl.innerHTML = parts.join('');
+      }
+
+      // VOO 行情、均线与成交量
+      const voo = data.voo || {};
+      const vooSrc = document.getElementById('vooSourceBadge');
+      const vooHead = document.getElementById('vooHeadlinePrice');
+      const vooMa200 = document.getElementById('vooMa200Val');
+      const vooDev200 = document.getElementById('vooDev200Val');
+      const vooMa50 = document.getElementById('vooMa50Val');
+      const vooVol = document.getElementById('vooVolRatioVal');
+
+      if (vooSrc) {
+        vooSrc.textContent = `${voo.source || 'VOO'} · ${voo.asOfDate || '缺失'} · ${voo.barCount ?? 0}日线`;
+      }
+
+      if (typeof voo.close === 'number') {
+        const chg = typeof voo.changePct === 'number' ? voo.changePct : null;
+        const chgHtml = chg !== null
+          ? `<span class="${chg >= 0 ? 'text-emerald-400' : 'text-rose-400'} text-xs">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`
+          : '';
+        if (vooHead) vooHead.innerHTML = `$${voo.close.toFixed(2)} ${chgHtml}`;
+      } else if (vooHead) {
+        vooHead.textContent = '缺失';
+      }
+
+      if (vooMa200) {
+        vooMa200.textContent = (voo.has200Dma && typeof voo.ma200 === 'number') ? `$${voo.ma200.toFixed(2)}` : '缺失';
+      }
+      if (vooDev200) {
+        if (voo.has200Dma && typeof voo.dev200Pct === 'number') {
+          vooDev200.textContent = `${voo.dev200Pct >= 0 ? '+' : ''}${voo.dev200Pct.toFixed(2)}%`;
+          vooDev200.className = `text-sm font-bold font-mono-num mt-0.5 ${voo.dev200Pct >= 0 ? 'text-amber-300' : 'text-sky-300'}`;
+        } else {
+          vooDev200.textContent = '缺失';
+          vooDev200.className = 'text-sm font-bold font-mono-num text-slate-400 mt-0.5';
+        }
+      }
+      if (vooMa50) {
+        vooMa50.textContent = typeof voo.ma50 === 'number' ? `$${voo.ma50.toFixed(2)}` : '缺失';
+      }
+      if (vooVol) {
+        const ratioTxt = typeof voo.volRatio === 'number' ? ` (${voo.volRatio.toFixed(2)}x)` : '';
+        vooVol.textContent = `${fmtVol(voo.volume)}${ratioTxt}`;
+      }
+
+      const vooCtx = document.getElementById('vooPriceVolChart');
+      if (vooCtx && typeof Chart !== 'undefined' && Array.isArray(voo.series15d) && voo.series15d.length > 0) {
+        if (vooChartInstance) vooChartInstance.destroy();
+        const labels15 = voo.series15d.map(s => s.date);
+        const closes15 = voo.series15d.map(s => s.close);
+        const vols15 = voo.series15d.map(s => (typeof s.volume === 'number' ? s.volume : 0));
+        const ma200Line = (voo.has200Dma && typeof voo.ma200 === 'number')
+          ? voo.series15d.map(() => voo.ma200)
+          : [];
+
+        vooChartInstance = new Chart(vooCtx, {
+          data: {
+            labels: labels15,
+            datasets: [
+              {
+                type: 'line',
+                label: 'VOO 日线收盘',
+                data: closes15,
+                borderColor: '#34d399',
+                borderWidth: 2,
+                pointRadius: 2,
+                tension: 0.2,
+                yAxisID: 'yP'
+              },
+              ...(ma200Line.length ? [{
+                type: 'line',
+                label: '200-DMA',
+                data: ma200Line,
+                borderColor: '#f59e0b',
+                borderWidth: 1.5,
+                borderDash: [4, 3],
+                pointRadius: 0,
+                yAxisID: 'yP'
+              }] : []),
+              {
+                type: 'bar',
+                label: '成交量',
+                data: vols15,
+                backgroundColor: 'rgba(148,163,184,0.22)',
+                yAxisID: 'yV'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } },
+            scales: {
+              x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 9 } } },
+              yP: { type: 'linear', position: 'left', grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 9 } } },
+              yV: { type: 'linear', position: 'right', display: false, beginAtZero: true }
+            }
+          }
+        });
+      }
+
+      // 六因子卡片
+      const factors = Array.isArray(data.factors) ? data.factors : [];
+      const fGrid = document.getElementById('crashFactorsGrid');
+      if (fGrid) {
+        fGrid.innerHTML = factors.map(f => {
+          const isZeroW = Boolean(f.zeroWeightExcluded);
+          const hasS = !isZeroW && typeof f.score === 'number' && !isNaN(f.score);
+          const sNum = hasS ? Number(f.score) : 0;
+          const barCls = isZeroW
+            ? 'bg-slate-600'
+            : (!hasS ? 'bg-slate-600' : (sNum >= 75 ? 'bg-rose-500' : (sNum >= 55 ? 'bg-amber-400' : 'bg-emerald-400')));
+
+          const wPct = typeof f.weight === 'number' ? `${(f.weight * 100).toFixed(1)}%` : '--';
+          const effPct = typeof f.effectiveWeight === 'number' ? `${(f.effectiveWeight * 100).toFixed(1)}%` : '--';
+          const contribTxt = isZeroW
+            ? '权0剔除'
+            : (typeof f.contribution === 'number' ? `+${f.contribution.toFixed(1)}` : '缺失');
+
+          const stText = f.dataState || '缺失';
+          const stCls = stText === '手动覆盖'
+            ? 'text-purple-300 bg-purple-500/15 border-purple-500/30'
+            : (stText.startsWith('缺失')
+              ? 'text-rose-300 bg-rose-500/15 border-rose-500/30'
+              : (stText.includes('参考')
+                ? 'text-amber-300 bg-amber-500/15 border-amber-500/30'
+                : 'text-emerald-300 bg-emerald-500/10 border-emerald-500/25'));
+
+          return `
+            <div onclick="openSymbolChart('${f.tvSymbol || 'AMEX:VOO'}', '${f.title}')"
+              class="p-3.5 rounded-xl bg-black/30 hover:bg-white/[0.04] border border-white/[0.06] hover:border-sky-500/35 cursor-pointer transition space-y-2 ${isZeroW ? 'opacity-70' : ''}">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-bold text-white truncate">${f.title}</span>
+                    <span class="text-[10px] font-mono-num px-1.5 py-0.2 rounded border ${stCls}">${stText}</span>
+                  </div>
+                  <div class="text-[10px] text-slate-400 truncate mt-0.5">${f.subTitle || ''}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-sm font-extrabold font-mono-num text-slate-100">${f.value || '缺失'}</div>
+                  <div class="text-[10px] font-mono-num text-slate-400">权 ${wPct}(效${effPct}) · 贡 ${contribTxt}</div>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-white/[0.07] overflow-hidden">
+                <div class="h-full ${barCls} rounded-full" style="width: ${hasS ? Math.max(4, Math.min(100, sNum)) : 0}%"></div>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400">
+                <span class="font-mono-num">${isZeroW ? '权重为0不计分' : (hasS ? `因子分 ${sNum}/100` : '因子分 缺失')}</span>
+                <span class="truncate max-w-[60%] text-slate-500">${f.note || ''}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 因子贡献图
+      const contribCtx = document.getElementById('crashContribChart');
+      if (contribCtx && typeof Chart !== 'undefined' && factors.length > 0) {
+        if (crashContribInstance) crashContribInstance.destroy();
+        crashContribInstance = new Chart(contribCtx, {
+          type: 'bar',
+          data: {
+            labels: factors.map(f => f.title),
+            datasets: [{
+              label: '贡献分',
+              data: factors.map(f => (typeof f.contribution === 'number' ? f.contribution : 0)),
+              backgroundColor: 'rgba(56,189,248,0.65)',
+              borderColor: '#38bdf8',
+              borderWidth: 1.2,
+              borderRadius: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: '#cbd5e1', font: { size: 9 } } },
+              y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 9 } } }
+            }
+          }
+        });
+      }
+
+      // 同口径历史趋势（仅保留当前 modelVersion + profileKey）
+      const allHist = Array.isArray(data.history) ? data.history : [];
+      const sameProfileHist = allHist.filter(
+        h => h.modelVersion === data.modelVersion && (!data.profileKey || h.profileKey === data.profileKey)
+      );
+      const histFilterMeta = document.getElementById('crashHistoryFilterMeta');
+      if (histFilterMeta) {
+        histFilterMeta.textContent = `同口径 ${sameProfileHist.length}/${allHist.length}条`;
+      }
+
       const histCtx = document.getElementById('crashHistoryChart');
-      if (histCtx && typeof Chart !== 'undefined' && Array.isArray(data.history) && data.history.length > 0) {
+      if (histCtx && typeof Chart !== 'undefined' && sameProfileHist.length > 0) {
         if (crashHistoryInstance) crashHistoryInstance.destroy();
         crashHistoryInstance = new Chart(histCtx, {
           type: 'line',
           data: {
-            labels: data.history.map(h => h.date || h.day || ''),
+            labels: sameProfileHist.map(h => h.marketDate || h.recordedAt || ''),
             datasets: [{
-              label: '崩盘风险分',
-              data: data.history.map(h => Number(h.score) || 0),
+              label: '同口径风险分',
+              data: sameProfileHist.map(h => (typeof h.score === 'number' ? h.score : null)),
               borderColor: color,
               backgroundColor: `${color}22`,
               borderWidth: 2,
-              fill: true,
+              spanGaps: false,
               tension: 0.25,
               pointRadius: 2.5
             }]
@@ -940,36 +1249,21 @@
         });
       }
 
-      const grid = document.getElementById('crashFactorsGrid');
-      if (grid && Array.isArray(data.factors)) {
-        grid.innerHTML = data.factors.map(f => {
-          const barColor = f.score >= 75 ? 'bg-rose-500' : (f.score >= 55 ? 'bg-amber-400' : 'bg-emerald-400');
-          return `
-            <div onclick="openSymbolChart('${f.tvSymbol || 'FOREXCOM:SPXUSD'}', '${f.title}')"
-              class="p-3.5 rounded-xl bg-black/30 hover:bg-white/[0.04] border border-white/[0.06] hover:border-sky-500/35 cursor-pointer transition space-y-2">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-xs font-bold text-white truncate">${f.title}</span>
-                    <span class="text-[10px] font-mono-num px-1.5 py-0.2 rounded bg-white/[0.06] text-slate-300 shrink-0">${f.weight || ''}</span>
-                  </div>
-                  <div class="text-[10px] text-slate-400 truncate">${f.subTitle || ''}</div>
-                </div>
-                <div class="text-right shrink-0">
-                  <div class="text-sm font-extrabold font-mono-num text-slate-100">${f.value}</div>
-                  <div class="text-[10px] font-mono-num text-slate-400">风险 ${f.score}/100</div>
-                </div>
+      // 历史情景对比
+      const scenEl = document.getElementById('crashScenariosList');
+      const scens = Array.isArray(data.scenarios) ? data.scenarios : [];
+      if (scenEl) {
+        scenEl.innerHTML = scens.length === 0
+          ? `<div class="text-slate-500">暂无情景数据</div>`
+          : scens.map(s => `
+            <div class="p-2.5 rounded-lg bg-black/35 border border-white/[0.05] space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-slate-200 truncate">${s.name}</span>
+                <span class="font-mono-num font-bold text-amber-300 shrink-0">${s.projectedScore ?? '缺失'} 分</span>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-white/[0.07] overflow-hidden">
-                <div class="h-full ${barColor} rounded-full" style="width: ${Math.max(5, Math.min(100, f.score))}%"></div>
-              </div>
-              <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400">
-                <span class="truncate">${f.status || ''}</span>
-                <span class="font-mono-num text-slate-500 truncate max-w-[55%]">${f.note || ''}</span>
-              </div>
+              <p class="text-[10px] text-slate-400 leading-snug">${s.desc || ''}</p>
             </div>
-          `;
-        }).join('');
+          `).join('');
       }
     }
 
