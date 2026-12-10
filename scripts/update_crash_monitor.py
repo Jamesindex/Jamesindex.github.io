@@ -9,7 +9,6 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 OUT_FILE = ROOT_DIR / "crash_monitor.json"
 BJ_TZ = timezone(timedelta(hours=8))
 
-# FRED 公开免 Key CSV 序列
 FRED_SERIES = {
     "t10y2y": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y",
     "vix": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
@@ -18,36 +17,102 @@ FRED_SERIES = {
     "gdp": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
 }
 
+STOOQ_DAILY_URLS = {
+    "spy": "https://stooq.com/q/d/l/?s=spy.us&i=d",
+    "qqq": "https://stooq.com/q/d/l/?s=qqq.us&i=d",
+}
 
-def fetch_fred_latest(url: str) -> tuple[float | None, str]:
+
+def http_get_text(url: str, timeout: int = 15) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; MacroMonitor/1.0)"},
+        headers={"User-Agent": "Mozilla/5.0 (compatible; CrashMonitorPro/2.0)"},
     )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
+
+
+def fetch_fred_latest(url: str) -> tuple[float | None, str]:
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            text = resp.read().decode("utf-8", errors="ignore")
+        text = http_get_text(url)
         rows = list(csv.reader(io.StringIO(text)))
         for row in reversed(rows[1:]):
-            if len(row) >= 2 and row[1] not in ("", ".", "NA"):
+            if len(row) >= 2 and row[1] not in ("", ".", "NA", "None"):
                 return float(row[1]), row[0].strip()
     except Exception as exc:
         print(f"[FRED WARN] {url} -> {exc}")
     return None, ""
 
 
+def fetch_200dma_stats(url: str, label: str) -> dict | None:
+    """拉取日线历史 CSV，计算最新收盘价、200日均线及乖离率 (%)"""
+    try:
+        text = http_get_text(url)
+        rows = list(csv.DictReader(io.StringIO(text)))
+        closes = []
+        last_date = ""
+        for r in rows:
+            c_raw = (r.get("Close") or "").strip()
+            if c_raw and c_raw not in ("N/D", "null"):
+                try:
+                    val = float(c_raw)
+                    if val > 0:
+                        closes.append(val)
+                        last_date = (r.get("Date") or "").strip()
+                except ValueError:
+                    continue
+
+        if len(closes) >= 200:
+            last_px = closes[-1]
+            prev_px = closes[-2]
+            dma200 = sum(closes[-200:]) / 200.0
+            ext_pct = ((last_px - dma200) / dma200) * 100.0
+            day_ret_pct = ((last_px - prev_px) / prev_px) * 100.0 if prev_px > 0 else 0.0
+            return {
+                "symbol": label,
+                "date": last_date,
+                "close": round(last_px, 2),
+                "dma200": round(dma200, 2),
+                "extPct": round(ext_pct, 2),
+                "dayRetPct": round(day_ret_pct, 2),
+            }
+    except Exception as exc:
+        print(f"[200DMA WARN] {label} -> {exc}")
+    return None
+
+
 def clamp_score(val: float) -> int:
     return max(0, min(100, int(round(val))))
 
 
-def classify_risk(score: int) -> dict:
-    if score <= 30:
-        return {"level": "低风险区", "badgeClass": "text-emerald-400 bg-emerald-500/15 border-emerald-500/30", "color": "#10b981"}
-    if score <= 55:
-        return {"level": "常态温和", "badgeClass": "text-sky-400 bg-sky-500/15 border-sky-500/30", "color": "#38bdf8"}
-    if score <= 75:
-        return {"level": "警戒积聚", "badgeClass": "text-amber-400 bg-amber-500/15 border-amber-500/30", "color": "#f59e0b"}
-    return {"level": "高度脆弱", "badgeClass": "text-rose-400 bg-rose-500/15 border-rose-500/30", "color": "#ef4444"}
+def classify_regime(score: int) -> dict:
+    if score < 35:
+        return {
+            "level": "低脆弱度 · 进攻窗口",
+            "stance": "VOO / QQQ 估值与趋势偏健康，回撤风险可控，可按计划配置核心仓位。",
+            "badgeClass": "text-emerald-400 bg-emerald-500/15 border-emerald-500/30",
+            "color": "#10b981",
+        }
+    if score < 55:
+        return {
+            "level": "常态波动 · 结构分化",
+            "stance": "宏观与估值处于拉锯期，VOO/QQQ 倾向区间震荡，重个股基本面与仓位纪律。",
+            "badgeClass": "text-sky-400 bg-sky-500/15 border-sky-500/30",
+            "color": "#38bdf8",
+        }
+    if score < 75:
+        return {
+            "level": "风险积聚 · 警惕回撤",
+            "stance": "估值/利差/均线乖离之一已偏紧，控制杠杆与追高仓位，留足现金或对冲缓冲。",
+            "badgeClass": "text-amber-400 bg-amber-500/15 border-amber-500/30",
+            "color": "#f59e0b",
+        }
+    return {
+        "level": "高脆弱度 · 防御优先",
+        "stance": "多项长周期估值与脆弱度指标处高位，VOO/QQQ 波动放大概率上升，严禁盲目加杠杆。",
+        "badgeClass": "text-rose-400 bg-rose-500/15 border-rose-500/30",
+        "color": "#ef4444",
+    }
 
 
 def load_previous() -> dict:
@@ -63,121 +128,158 @@ def main() -> None:
     prev = load_previous()
     prev_raw = prev.get("raw", {})
 
-    t10y2y_val, t10y2y_dt = fetch_fred_latest(FRED_SERIES["t10y2y"])
-    vix_val, vix_dt = fetch_fred_latest(FRED_SERIES["vix"])
-    hy_val, hy_dt = fetch_fred_latest(FRED_SERIES["hy_spread"])
-    wil_val, _ = fetch_fred_latest(FRED_SERIES["wilshire"])
-    gdp_val, gdp_dt = fetch_fred_latest(FRED_SERIES["gdp"])
+    t10y2y_raw, t10y2y_dt = fetch_fred_latest(FRED_SERIES["t10y2y"])
+    vix_raw, vix_dt = fetch_fred_latest(FRED_SERIES["vix"])
+    hy_raw, hy_dt = fetch_fred_latest(FRED_SERIES["hy_spread"])
+    wil_raw, wil_dt = fetch_fred_latest(FRED_SERIES["wilshire"])
+    gdp_raw, gdp_dt = fetch_fred_latest(FRED_SERIES["gdp"])
 
-    # 单个序列偶发网络超时时回退上次有效值
-    t10y2y = t10y2y_val if t10y2y_val is not None else float(prev_raw.get("t10y2y", 0.28))
-    vix = vix_val if vix_val is not None else float(prev_raw.get("vix", 18.4))
-    hy_spread = hy_val if hy_val is not None else float(prev_raw.get("hy_spread", 3.15))
+    spy_stats = fetch_200dma_stats(STOOQ_DAILY_URLS["spy"], "SPY/VOO")
+    qqq_stats = fetch_200dma_stats(STOOQ_DAILY_URLS["qqq"], "QQQ")
 
-    # 巴菲特指标近似映射（基于 Wilshire 5000 全市场指数与美国名义 GDP 比值）
-    if wil_val is not None and gdp_val is not None and gdp_val > 0:
-        # 经验换算系数使 2026 基准区间对齐 ~195%-210%
-        buffett_ratio = round((wil_val / gdp_val) * 102.0, 1)
-    else:
-        buffett_ratio = float(prev_raw.get("buffett_ratio", 204.5))
+    t10y2y = t10y2y_raw if t10y2y_raw is not None else float(prev_raw.get("t10y2y", 0.35))
+    vix = vix_raw if vix_raw is not None else float(prev_raw.get("vix", 18.2))
+    hy_spread = hy_raw if hy_raw is not None else float(prev_raw.get("hy_spread", 3.10))
 
-    # 席勒 CAPE（月度慢变量，支持在 crash_monitor.json 手动微调或沿用基准）
-    shiller_cape = float(prev_raw.get("shiller_cape", 37.8))
+    # 1. 巴菲特指标（权重 25%）：FRED 基准 + 盘面日度联动微调
+    base_buffett = float(prev_raw.get("buffett_base", 202.0))
+    if wil_raw is not None and gdp_raw is not None and gdp_raw > 0:
+        base_buffett = round((wil_raw / gdp_raw) * 102.0, 1)
 
-    # 1. 巴菲特指标风险分（100% -> 20分, 210% -> 92分）
-    s_buffett = clamp_score((buffett_ratio - 85.0) / 1.35)
-    # 2. 席勒 CAPE 风险分（16 -> 20分, 40 -> 92分）
-    s_cape = clamp_score((shiller_cape - 12.0) * 3.1)
-    # 3. 10Y-2Y 期限结构风险分（倒挂深或刚结束倒挂陡峭化前夕风险高）
+    mkt_adj = 0.0
+    if spy_stats and isinstance(spy_stats.get("dayRetPct"), (int, float)):
+        mkt_adj = spy_stats["dayRetPct"] * 0.35
+    buffett_ratio = round(max(60.0, base_buffett + mkt_adj), 1)
+    s_buffett = clamp_score((buffett_ratio - 85.0) / 1.30)
+
+    # 2. 席勒 CAPE（权重 20%）
+    shiller_cape = float(prev_raw.get("shiller_cape", 37.5))
+    s_cape = clamp_score((shiller_cape - 12.0) * 3.15)
+
+    # 3. 美债收益率曲线 10Y-2Y（权重 15%）
     if t10y2y < 0:
-        s_curve = clamp_score(72 + abs(t10y2y) * 25)
+        s_curve = clamp_score(74 + abs(t10y2y) * 24)
     elif t10y2y < 0.50:
-        s_curve = clamp_score(68 - t10y2y * 24)
+        s_curve = clamp_score(70 - t10y2y * 26)
     else:
-        s_curve = clamp_score(max(25, 55 - (t10y2y - 0.5) * 20))
-    # 4. VIX 与信用利差压力分（过低代表极度自满、过高代表流动性恐慌）
-    if vix < 14:
-        s_vol = 64  # 极度低波自满风险
-    elif vix <= 22:
-        s_vol = clamp_score(35 + (vix - 14) * 2.5)
-    else:
-        s_vol = clamp_score(55 + (vix - 22) * 2.2)
+        s_curve = clamp_score(max(22, 56 - (t10y2y - 0.50) * 22))
 
-    s_credit = clamp_score((hy_spread - 2.5) * 18.0)
+    # 4. 200 日均线乖离率（权重 20%）：综合 SPY/VOO 与 QQQ 相对 200-DMA 偏离
+    spy_ext = spy_stats["extPct"] if spy_stats else float(prev_raw.get("spy_200dma_ext", 8.5))
+    qqq_ext = qqq_stats["extPct"] if qqq_stats else float(prev_raw.get("qqq_200dma_ext", 11.2))
+    avg_ext = round((spy_ext + qqq_ext) / 2.0, 2)
+    # 乖离 0% -> ~38分，+15% -> ~76分，+25% -> ~96分，跌破200日均线(-8%) -> ~52分(趋势破位风险)
+    if avg_ext >= 0:
+        s_dma200 = clamp_score(38 + avg_ext * 2.4)
+    else:
+        s_dma200 = clamp_score(38 + abs(avg_ext) * 2.0)
+
+    # 5. VIX 与信用利差情绪压力（权重 20%）
+    if vix < 13.5:
+        s_vol = 66  # 低波自满
+    elif vix <= 22.0:
+        s_vol = clamp_score(34 + (vix - 13.5) * 2.6)
+    else:
+        s_vol = clamp_score(56 + (vix - 22.0) * 2.4)
+
+    s_credit = clamp_score((hy_spread - 2.4) * 19.0)
     s_stress = clamp_score(s_vol * 0.55 + s_credit * 0.45)
 
-    # 加权综合系统性风险分（对标 US_Stock_Crash_Monitor 多因子权重）
+    # 加权综合得分（25 + 20 + 15 + 20 + 20 = 100%）
     composite_score = clamp_score(
-        s_buffett * 0.30
-        + s_cape * 0.25
-        + s_curve * 0.20
-        + s_stress * 0.25
+        s_buffett * 0.25
+        + s_cape * 0.20
+        + s_curve * 0.15
+        + s_dma200 * 0.20
+        + s_stress * 0.20
     )
 
-    risk_meta = classify_risk(composite_score)
-    now_bj = datetime.now(timezone.utc).astimezone(BJ_TZ).strftime("%Y-%m-%d %H:%M 北京时间")
+    regime = classify_regime(composite_score)
+    now_bj_dt = datetime.now(timezone.utc).astimezone(BJ_TZ)
+    now_bj_str = now_bj_dt.strftime("%Y-%m-%d %H:%M 北京时间")
 
     history = prev.get("history", [])
-    today_label = datetime.now(timezone.utc).astimezone(BJ_TZ).strftime("%m/%d")
-    if history and history[-1].get("date") == today_label:
+    stamp_label = now_bj_dt.strftime("%m/%d %H:%M")
+    day_label = now_bj_dt.strftime("%m/%d")
+    if history and history[-1].get("day") == day_label:
+        history[-1]["date"] = stamp_label
         history[-1]["score"] = composite_score
     else:
-        history.append({"date": today_label, "score": composite_score})
+        history.append({"day": day_label, "date": stamp_label, "score": composite_score})
     history = history[-10:]
 
     payload = {
-        "updatedAt": now_bj,
+        "updatedAt": now_bj_str,
         "compositeScore": composite_score,
-        "riskLevel": risk_meta["level"],
-        "badgeClass": risk_meta["badgeClass"],
-        "color": risk_meta["color"],
-        "summary": "综合估值泡沫度（巴菲特指标、席勒CAPE）、美债期限利差与信用/波动率压力加权测算；分数越高代表长期赔率越低、市场脆弱度越高。",
+        "riskLevel": regime["level"],
+        "stance": regime["stance"],
+        "badgeClass": regime["badgeClass"],
+        "color": regime["color"],
+        "summary": "对齐 US_Stock_Crash_Monitor 五维框架（估值、CAPE、美债利差、200日均线乖离、波动/信用），面向 VOO / QQQ 监测系统性脆弱度。",
         "raw": {
+            "buffett_base": base_buffett,
             "buffett_ratio": buffett_ratio,
             "shiller_cape": shiller_cape,
             "t10y2y": round(t10y2y, 2),
+            "spy_200dma_ext": spy_ext,
+            "qqq_200dma_ext": qqq_ext,
             "vix": round(vix, 2),
             "hy_spread": round(hy_spread, 2),
         },
         "factors": [
             {
                 "id": "buffett",
+                "weight": "25%",
                 "title": "巴菲特指标",
-                "subTitle": "美股总市值 / GDP",
+                "subTitle": "Wilshire 5000 / GDP",
                 "value": f"{buffett_ratio:.1f}%",
                 "score": s_buffett,
-                "status": "历史高位区间" if buffett_ratio >= 180 else "温和区间",
-                "note": f"FRED 基准 ({gdp_dt or '季度'}) · 历史均值约 115%",
+                "status": "估值显著偏高" if buffett_ratio >= 180 else "估值适中",
+                "note": f"GDP {gdp_dt or '季报'} · 历史均值 ~115%",
                 "tvSymbol": "FOREXCOM:SPXUSD",
             },
             {
                 "id": "cape",
+                "weight": "20%",
                 "title": "席勒 CAPE",
                 "subTitle": "10年周期调整市盈率",
                 "value": f"{shiller_cape:.1f}x",
                 "score": s_cape,
-                "status": "估值显著偏贵" if shiller_cape >= 32 else "估值中性",
-                "note": "历史中位数约 16x · 反映长期隐含回报率",
+                "status": "长期赔率偏低" if shiller_cape >= 32 else "估值中性",
+                "note": "历史中位数 ~16x · 锚定 VOO/QQQ 远期回报",
                 "tvSymbol": "NASDAQ:NDX",
             },
             {
                 "id": "curve",
+                "weight": "15%",
                 "title": "10Y–2Y 期限利差",
-                "subTitle": "美债衰退与再陡峭信号",
+                "subTitle": "美债曲线形态",
                 "value": f"{t10y2y:+.2f}%",
                 "score": s_curve,
-                "status": "倒挂/解除倒挂观察期" if t10y2y < 0.5 else "曲线正常陡峭",
-                "note": f"FRED T10Y2Y ({t10y2y_dt or '最新'}) · 解除倒挂后常伴波动",
+                "status": "曲线偏平/再陡峭敏感区" if t10y2y < 0.5 else "曲线正常陡峭",
+                "note": f"FRED T10Y2Y ({t10y2y_dt or '最新'})",
                 "tvSymbol": "TVC:US10Y-TVC:US02Y",
             },
             {
+                "id": "dma200",
+                "weight": "20%",
+                "title": "200日均线乖离",
+                "subTitle": f"SPY {spy_ext:+.1f}% · QQQ {qqq_ext:+.1f}%",
+                "value": f"{avg_ext:+.1f}%",
+                "score": s_dma200,
+                "status": "均线乖离偏大" if abs(avg_ext) >= 10 else "贴近200日均线",
+                "note": f"日线锚 {spy_stats['date'] if spy_stats else '最新'} · 监控趋势拉伸",
+                "tvSymbol": "NASDAQ:QQQ",
+            },
+            {
                 "id": "stress",
+                "weight": "20%",
                 "title": "VIX & 高收益利差",
-                "subTitle": "波动率与信用压力",
+                "subTitle": "波动率与信用利差",
                 "value": f"{vix:.1f} / {hy_spread:.2f}%",
                 "score": s_stress,
-                "status": "信用利差偏紧/低波自满" if hy_spread < 3.5 else "信用压力升温",
-                "note": f"VIX ({vix_dt or '最新'}) · ICE BofA HY ({hy_dt or '最新'})",
+                "status": "信用利差偏紧" if hy_spread < 3.5 else "信用利差走阔",
+                "note": f"VIX ({vix_dt or '最新'}) · HY ({hy_dt or '最新'})",
                 "tvSymbol": "TVC:VIX",
             },
         ],
@@ -188,7 +290,7 @@ def main() -> None:
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Done: crash_monitor score={composite_score} ({risk_meta['level']})")
+    print(f"Done: Crash Monitor Pro score={composite_score} ({regime['level']})")
 
 
 if __name__ == "__main__":
