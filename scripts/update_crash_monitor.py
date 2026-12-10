@@ -1,6 +1,9 @@
 import csv
 import io
 import json
+import math
+import os
+import tempfile
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -9,113 +12,316 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 OUT_FILE = ROOT_DIR / "crash_monitor.json"
 BJ_TZ = timezone(timedelta(hours=8))
 
-FRED_SERIES = {
-    "t10y2y": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y",
-    "vix": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
-    "hy_spread": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
-    "wilshire": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WILL5000IND",
-    "gdp": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
+MODEL_VERSION = "v2.4-6f-explainer"
+SCORING_口径 = "0-100脆弱度(高=险)·权重归一化+红线托底"
+
+# 原始配置权重（支持在 crash_monitor.json 的 weightsOverride 中自定义，自动归一化）
+DEFAULT_WEIGHTS = {
+    "buffett": 0.20,
+    "cape": 0.18,
+    "credit": 0.16,
+    "curve": 0.14,
+    "ma_dev": 0.16,
+    "fg": 0.16,
 }
 
-STOOQ_DAILY_URLS = {
-    "spy": "https://stooq.com/q/d/l/?s=spy.us&i=d",
-    "qqq": "https://stooq.com/q/d/l/?s=qqq.us&i=d",
+FRED_URLS = {
+    "hy_oas": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+    "t10y2y": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y",
+    "wilshire": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WILL5000IND",
+    "gdp": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
+    "vix": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
 }
+
+VOO_DAILY_URLS = [
+    "https://stooq.com/q/d/l/?s=voo.us&i=d",
+    "https://stooq.com/q/d/l/?s=spy.us&i=d",
+]
 
 
 def http_get_text(url: str, timeout: int = 15) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; CrashMonitorPro/2.0)"},
+        headers={"User-Agent": "Mozilla/5.0 (compatible; USCrashMonitor/2.4)"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
 
-def fetch_fred_latest(url: str) -> tuple[float | None, str]:
+def fetch_fred_series(url: str) -> list[tuple[str, float]]:
+    out: list[tuple[str, float]] = []
     try:
         text = http_get_text(url)
-        rows = list(csv.reader(io.StringIO(text)))
-        for row in reversed(rows[1:]):
-            if len(row) >= 2 and row[1] not in ("", ".", "NA", "None"):
-                return float(row[1]), row[0].strip()
+        for row in csv.reader(io.StringIO(text)):
+            if len(row) >= 2:
+                dt, val_s = row[0].strip(), row[1].strip()
+                if val_s not in ("", ".", "NA", "None", "null"):
+                    try:
+                        out.append((dt, float(val_s)))
+                    except ValueError:
+                        continue
     except Exception as exc:
         print(f"[FRED WARN] {url} -> {exc}")
-    return None, ""
+    return out
 
 
-def fetch_200dma_stats(url: str, label: str) -> dict | None:
-    """拉取日线历史 CSV，计算最新收盘价、200日均线及乖离率 (%)"""
-    try:
-        text = http_get_text(url)
-        rows = list(csv.DictReader(io.StringIO(text)))
-        closes = []
-        last_date = ""
-        for r in rows:
-            c_raw = (r.get("Close") or "").strip()
-            if c_raw and c_raw not in ("N/D", "null"):
+def percentile_rank(series_vals: list[float], target: float) -> float | None:
+    if not series_vals or target is None or math.isnan(target):
+        return None
+    below_or_eq = sum(1 for x in series_vals if x <= target)
+    return round((below_or_eq / len(series_vals)) * 100.0, 1)
+
+
+def fetch_voo_ohlcv() -> dict | None:
+    """获取 VOO（若 VOO 序列不可用则回退 SPY 日线结构）日线、200日均线、均线乖离与近期成交量"""
+    for idx, url in enumerate(VOO_DAILY_URLS):
+        src_tag = "Stooq VOO" if idx == 0 else "Stooq SPY代理"
+        try:
+            text = http_get_text(url)
+            rows = list(csv.DictReader(io.StringIO(text)))
+            bars = []
+            for r in rows:
+                dt = (r.get("Date") or "").strip()
+                c_s = (r.get("Close") or "").strip()
+                v_s = (r.get("Volume") or "").strip()
+                if not dt or c_s in ("", "N/D", "null"):
+                    continue
                 try:
-                    val = float(c_raw)
-                    if val > 0:
-                        closes.append(val)
-                        last_date = (r.get("Date") or "").strip()
+                    c_val = float(c_s)
+                    if c_val <= 0:
+                        continue
+                    v_val = None
+                    if v_s and v_s not in ("N/D", "null"):
+                        try:
+                            v_val = float(v_s)
+                        except ValueError:
+                            v_val = None
+                    bars.append({"date": dt, "close": c_val, "volume": v_val})
                 except ValueError:
                     continue
 
-        if len(closes) >= 200:
-            last_px = closes[-1]
-            prev_px = closes[-2]
-            dma200 = sum(closes[-200:]) / 200.0
-            ext_pct = ((last_px - dma200) / dma200) * 100.0
-            day_ret_pct = ((last_px - prev_px) / prev_px) * 100.0 if prev_px > 0 else 0.0
-            return {
-                "symbol": label,
-                "date": last_date,
-                "close": round(last_px, 2),
-                "dma200": round(dma200, 2),
-                "extPct": round(ext_pct, 2),
-                "dayRetPct": round(day_ret_pct, 2),
-            }
-    except Exception as exc:
-        print(f"[200DMA WARN] {label} -> {exc}")
+            if len(bars) >= 200:
+                last_b = bars[-1]
+                prev_b = bars[-2]
+                closes_200 = [b["close"] for b in bars[-200:]]
+                dma200 = sum(closes_200) / 200.0
+                ma50 = sum(b["close"] for b in bars[-50:]) / 50.0
+                dev200_pct = ((last_b["close"] - dma200) / dma200) * 100.0
+                chg_pct = ((last_b["close"] - prev_b["close"]) / prev_b["close"]) * 100.0
+
+                vols_20 = [b["volume"] for b in bars[-20:] if b["volume"] is not None and b["volume"] > 0]
+                avg_vol20 = (sum(vols_20) / len(vols_20)) if vols_20 else None
+                vol_ratio = (
+                    round(last_b["volume"] / avg_vol20, 2)
+                    if (last_b["volume"] is not None and avg_vol20 and avg_vol20 > 0)
+                    else None
+                )
+
+                recent_series = [
+                    {
+                        "date": b["date"][5:],
+                        "close": round(b["close"], 2),
+                        "volume": int(b["volume"]) if b["volume"] is not None else None,
+                    }
+                    for b in bars[-15:]
+                ]
+
+                return {
+                    "symbol": "VOO",
+                    "source": src_tag,
+                    "asOfDate": last_b["date"],
+                    "close": round(last_b["close"], 2),
+                    "changePct": round(chg_pct, 2),
+                    "ma50": round(ma50, 2),
+                    "ma200": round(dma200, 2),
+                    "dev200Pct": round(dev200_pct, 2),
+                    "volume": int(last_b["volume"]) if last_b["volume"] is not None else None,
+                    "vol20Avg": int(round(avg_vol20)) if avg_vol20 else None,
+                    "volRatio": vol_ratio,
+                    "series15d": recent_series,
+                }
+        except Exception as exc:
+            print(f"[VOO WARN] {src_tag} -> {exc}")
     return None
 
 
-def clamp_score(val: float) -> int:
-    return max(0, min(100, int(round(val))))
+def normalize_weights(raw_weights: dict | None) -> dict[str, float]:
+    merged = dict(DEFAULT_WEIGHTS)
+    if isinstance(raw_weights, dict):
+        for k in DEFAULT_WEIGHTS:
+            if k in raw_weights and isinstance(raw_weights[k], (int, float)) and raw_weights[k] >= 0:
+                merged[k] = float(raw_weights[k])
+    total = sum(merged.values())
+    if total <= 0:
+        return dict(DEFAULT_WEIGHTS)
+    return {k: round(v / total, 4) for k, v in merged.items()}
 
 
-def classify_regime(score: int) -> dict:
-    if score < 35:
-        return {
-            "level": "低脆弱度 · 进攻窗口",
-            "stance": "VOO / QQQ 估值与趋势偏健康，回撤风险可控，可按计划配置核心仓位。",
-            "badgeClass": "text-emerald-400 bg-emerald-500/15 border-emerald-500/30",
-            "color": "#10b981",
-        }
-    if score < 55:
-        return {
-            "level": "常态波动 · 结构分化",
-            "stance": "宏观与估值处于拉锯期，VOO/QQQ 倾向区间震荡，重个股基本面与仓位纪律。",
-            "badgeClass": "text-sky-400 bg-sky-500/15 border-sky-500/30",
-            "color": "#38bdf8",
-        }
-    if score < 75:
-        return {
-            "level": "风险积聚 · 警惕回撤",
-            "stance": "估值/利差/均线乖离之一已偏紧，控制杠杆与追高仓位，留足现金或对冲缓冲。",
-            "badgeClass": "text-amber-400 bg-amber-500/15 border-amber-500/30",
-            "color": "#f59e0b",
-        }
-    return {
-        "level": "高脆弱度 · 防御优先",
-        "stance": "多项长周期估值与脆弱度指标处高位，VOO/QQQ 波动放大概率上升，严禁盲目加杠杆。",
-        "badgeClass": "text-rose-400 bg-rose-500/15 border-rose-500/30",
-        "color": "#ef4444",
-    }
+def clamp_0_100(x: float | None) -> int | None:
+    if x is None or math.isnan(x) or math.isinf(x):
+        return None
+    return max(0, min(100, int(round(x))))
 
 
-def load_previous() -> dict:
+def score_buffett(ratio: float | None) -> int | None:
+    if ratio is None:
+        return None
+    return clamp_0_100((ratio - 85.0) / 1.30)
+
+
+def score_cape(cape: float | None) -> int | None:
+    if cape is None:
+        return None
+    return clamp_0_100((cape - 12.0) * 3.15)
+
+
+def score_credit(hy_oas: float | None, credit_pctile: float | None) -> int | None:
+    if hy_oas is None and credit_pctile is None:
+        return None
+    # 利差极低（<2.6%）存在信用定价自满风险；利差显著走阔（>5.0%）存在违约/流动性恶化风险
+    by_oas = None
+    if hy_oas is not None:
+        if hy_oas < 2.6:
+            by_oas = 58.0 + (2.6 - hy_oas) * 15.0
+        else:
+            by_oas = 35.0 + (hy_oas - 2.6) * 22.0
+    by_pct = credit_pctile if credit_pctile is not None else by_oas
+    if by_oas is not None and by_pct is not None:
+        return clamp_0_100(by_oas * 0.5 + by_pct * 0.5)
+    return clamp_0_100(by_oas if by_oas is not None else by_pct)
+
+
+def score_curve(t10y2y: float | None) -> int | None:
+    if t10y2y is None:
+        return None
+    if t10y2y < 0:
+        return clamp_0_100(74.0 + abs(t10y2y) * 24.0)
+    if t10y2y < 0.50:
+        return clamp_0_100(70.0 - t10y2y * 26.0)
+    return clamp_0_100(max(22.0, 56.0 - (t10y2y - 0.50) * 22.0))
+
+
+def score_ma_dev(dev_pct: float | None) -> int | None:
+    if dev_pct is None:
+        return None
+    if dev_pct >= 0:
+        return clamp_0_100(38.0 + dev_pct * 2.4)
+    return clamp_0_100(38.0 + abs(dev_pct) * 2.2)
+
+
+def score_fg(vix: float | None) -> int | None:
+    if vix is None:
+        return None
+    # VIX 极低（<13.5）偏贪婪自满；14-22 中性；>22 恐慌波动放大
+    if vix < 13.5:
+        return clamp_0_100(68.0 + (13.5 - vix) * 3.0)
+    if vix <= 22.0:
+        return clamp_0_100(35.0 + (vix - 13.5) * 2.5)
+    return clamp_0_100(56.0 + (vix - 22.0) * 2.5)
+
+
+def compute_composite_with_rules(
+    factor_scores: dict[str, int | None],
+    norm_weights: dict[str, float],
+    overrides: dict,
+) -> tuple[int | None, dict[str, float | None], list[str], list[str]]:
+    """权重归一化加权 + 共振警报 + 红线托底"""
+    active_keys = [k for k, v in factor_scores.items() if v is not None]
+    if not active_keys:
+        return None, {k: None for k in norm_weights}, [], []
+
+    w_sum = sum(norm_weights[k] for k in active_keys)
+    eff_weights = {k: (norm_weights[k] / w_sum if w_sum > 0 else 0.0) for k in active_keys}
+
+    weighted_sum = sum(factor_scores[k] * eff_weights[k] for k in active_keys)
+    contributions: dict[str, float | None] = {}
+    for k in norm_weights:
+        if factor_scores[k] is None:
+            contributions[k] = None
+        elif k in eff_weights:
+            contributions[k] = round(factor_scores[k] * eff_weights[k], 1)
+        else:
+            contributions[k] = 0.0
+
+    alerts: list[str] = []
+    high_count = sum(1 for k in active_keys if (factor_scores[k] or 0) >= 70)
+    if high_count >= 3:
+        alerts.append(f"多因子高位共振：{high_count} 项因子风险分 ≥ 70")
+    if (factor_scores.get("buffett") or 0) >= 80 and (factor_scores.get("cape") or 0) >= 75:
+        alerts.append("估值双高共振：巴菲特指标与席勒 CAPE 均处高位")
+    if (factor_scores.get("curve") or 0) >= 65 and (factor_scores.get("ma_dev") or 0) >= 65:
+        alerts.append("期限结构 + 均线乖离共振：警惕利率扰动下的均值回归")
+
+    raw_score = int(round(weighted_sum))
+    floor_rules: list[str] = []
+
+    # 红线托底规则
+    floor_val = 0
+    if (factor_scores.get("buffett") or 0) >= 88 and (factor_scores.get("cape") or 0) >= 80:
+        floor_val = max(floor_val, 72)
+        floor_rules.append("极端长周期估值红线托底（≥72）")
+    if (factor_scores.get("credit") or 0) >= 85 and (factor_scores.get("fg") or 0) >= 80:
+        floor_val = max(floor_val, 78)
+        floor_rules.append("信用与恐慌共振红线托底（≥78）")
+
+    if isinstance(overrides.get("minScoreFloor"), (int, float)):
+        custom_floor = max(0, min(100, int(overrides["minScoreFloor"])))
+        if custom_floor > floor_val:
+            floor_val = custom_floor
+            floor_rules.append(f"手动红线托底（≥{custom_floor}）")
+
+    final_score = max(0, min(100, max(raw_score, floor_val)))
+    return final_score, contributions, alerts, floor_rules
+
+
+def build_scenarios(norm_weights: dict[str, float]) -> list[dict]:
+    """使用当前归一化权重，推演近似历史压力情景下的理论风险分"""
+    presets = [
+        {
+            "name": "2000 互联网泡沫顶点（参考情景）",
+            "desc": "极高估值与 CAPE 拉伸，信用利差尚算温和、波动率逐步抬升",
+            "scores": {"buffett": 96, "cape": 98, "credit": 52, "curve": 68, "ma_dev": 88, "fg": 64},
+        },
+        {
+            "name": "2008 金融危机急剧恶化（参考情景）",
+            "desc": "估值回落但信用利差飙升、美债曲线剧烈再陡峭与恐慌放大",
+            "scores": {"buffett": 58, "cape": 55, "credit": 96, "curve": 82, "ma_dev": 76, "fg": 95},
+        },
+        {
+            "name": "2022 加息紧缩估值压缩（参考情景）",
+            "desc": "利率上行与收益率曲线倒挂压制高估值成长与均线结构",
+            "scores": {"buffett": 74, "cape": 72, "credit": 66, "curve": 86, "ma_dev": 74, "fg": 72},
+        },
+    ]
+    result = []
+    for p in presets:
+        sc, _, _, _ = compute_composite_with_rules(p["scores"], norm_weights, {})
+        result.append({
+            "name": p["name"],
+            "desc": p["desc"],
+            "projectedScore": sc,
+        })
+    return result
+
+
+def atomic_write_json(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".crash_", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        os.replace(tmp_name, path)
+    except Exception:
+        if os.path.exists(tmp_name):
+            try:
+                os.remove(tmp_name)
+            except OSError:
+                pass
+        raise
+
+
+def load_existing() -> dict:
     if OUT_FILE.exists():
         try:
             return json.loads(OUT_FILE.read_text(encoding="utf-8"))
@@ -125,172 +331,252 @@ def load_previous() -> dict:
 
 
 def main() -> None:
-    prev = load_previous()
-    prev_raw = prev.get("raw", {})
+    prev = load_existing()
+    prev_raw = prev.get("raw", {}) if isinstance(prev.get("raw"), dict) else {}
+    overrides = prev.get("overrides", {}) if isinstance(prev.get("overrides"), dict) else {}
+    weights_cfg = prev.get("weightsOverride") if isinstance(prev.get("weightsOverride"), dict) else None
+    norm_weights = normalize_weights(weights_cfg)
 
-    t10y2y_raw, t10y2y_dt = fetch_fred_latest(FRED_SERIES["t10y2y"])
-    vix_raw, vix_dt = fetch_fred_latest(FRED_SERIES["vix"])
-    hy_raw, hy_dt = fetch_fred_latest(FRED_SERIES["hy_spread"])
-    wil_raw, wil_dt = fetch_fred_latest(FRED_SERIES["wilshire"])
-    gdp_raw, gdp_dt = fetch_fred_latest(FRED_SERIES["gdp"])
+    hy_series = fetch_fred_series(FRED_URLS["hy_oas"])
+    curve_series = fetch_fred_series(FRED_URLS["t10y2y"])
+    wil_series = fetch_fred_series(FRED_URLS["wilshire"])
+    gdp_series = fetch_fred_series(FRED_URLS["gdp"])
+    vix_series = fetch_fred_series(FRED_URLS["vix"])
+    voo_data = fetch_voo_ohlcv()
 
-    spy_stats = fetch_200dma_stats(STOOQ_DAILY_URLS["spy"], "SPY/VOO")
-    qqq_stats = fetch_200dma_stats(STOOQ_DAILY_URLS["qqq"], "QQQ")
+    # 原始数值提取（缺失保持 None，不编造）
+    hy_latest = hy_series[-1][1] if hy_series else None
+    hy_date = hy_series[-1][0] if hy_series else None
+    hy_hist_vals = [x[1] for x in hy_series[-1260:]] if hy_series else []
+    credit_pctile = percentile_rank(hy_hist_vals, hy_latest) if (hy_latest is not None and hy_hist_vals) else None
 
-    t10y2y = t10y2y_raw if t10y2y_raw is not None else float(prev_raw.get("t10y2y", 0.35))
-    vix = vix_raw if vix_raw is not None else float(prev_raw.get("vix", 18.2))
-    hy_spread = hy_raw if hy_raw is not None else float(prev_raw.get("hy_spread", 3.10))
+    t10y2y_latest = curve_series[-1][1] if curve_series else None
+    t10y2y_date = curve_series[-1][0] if curve_series else None
 
-    # 1. 巴菲特指标（权重 25%）：FRED 基准 + 盘面日度联动微调
-    base_buffett = float(prev_raw.get("buffett_base", 202.0))
-    if wil_raw is not None and gdp_raw is not None and gdp_raw > 0:
-        base_buffett = round((wil_raw / gdp_raw) * 102.0, 1)
+    vix_latest = vix_series[-1][1] if vix_series else None
+    vix_date = vix_series[-1][0] if vix_series else None
 
-    mkt_adj = 0.0
-    if spy_stats and isinstance(spy_stats.get("dayRetPct"), (int, float)):
-        mkt_adj = spy_stats["dayRetPct"] * 0.35
-    buffett_ratio = round(max(60.0, base_buffett + mkt_adj), 1)
-    s_buffett = clamp_score((buffett_ratio - 85.0) / 1.30)
+    wil_latest = wil_series[-1][1] if wil_series else None
+    gdp_latest = gdp_series[-1][1] if gdp_series else None
+    gdp_date = gdp_series[-1][0] if gdp_series else None
 
-    # 2. 席勒 CAPE（权重 20%）
-    shiller_cape = float(prev_raw.get("shiller_cape", 37.5))
-    s_cape = clamp_score((shiller_cape - 12.0) * 3.15)
+    buffett_val: float | None = None
+    buffett_status = "缺失"
+    if isinstance(overrides.get("buffettRatio"), (int, float)):
+        buffett_val = round(float(overrides["buffettRatio"]), 1)
+        buffett_status = "手动覆盖"
+    elif wil_latest is not None and gdp_latest is not None and gdp_latest > 0:
+        base_r = (wil_latest / gdp_latest) * 102.0
+        if voo_data and isinstance(voo_data.get("changePct"), (int, float)):
+            base_r += voo_data["changePct"] * 0.30
+        buffett_val = round(base_r, 1)
+        buffett_status = f"最新({gdp_date})"
+    elif isinstance(prev_raw.get("buffettRatio"), (int, float)):
+        buffett_val = round(float(prev_raw["buffettRatio"]), 1)
+        buffett_status = "参考/缓存"
 
-    # 3. 美债收益率曲线 10Y-2Y（权重 15%）
-    if t10y2y < 0:
-        s_curve = clamp_score(74 + abs(t10y2y) * 24)
-    elif t10y2y < 0.50:
-        s_curve = clamp_score(70 - t10y2y * 26)
-    else:
-        s_curve = clamp_score(max(22, 56 - (t10y2y - 0.50) * 22))
+    cape_val: float | None = None
+    cape_status = "缺失"
+    if isinstance(overrides.get("shillerCape"), (int, float)):
+        cape_val = round(float(overrides["shillerCape"]), 1)
+        cape_status = "手动覆盖"
+    elif isinstance(prev_raw.get("shillerCape"), (int, float)):
+        cape_val = round(float(prev_raw["shillerCape"]), 1)
+        cape_status = "参考/缓存"
 
-    # 4. 200 日均线乖离率（权重 20%）：综合 SPY/VOO 与 QQQ 相对 200-DMA 偏离
-    spy_ext = spy_stats["extPct"] if spy_stats else float(prev_raw.get("spy_200dma_ext", 8.5))
-    qqq_ext = qqq_stats["extPct"] if qqq_stats else float(prev_raw.get("qqq_200dma_ext", 11.2))
-    avg_ext = round((spy_ext + qqq_ext) / 2.0, 2)
-    # 乖离 0% -> ~38分，+15% -> ~76分，+25% -> ~96分，跌破200日均线(-8%) -> ~52分(趋势破位风险)
-    if avg_ext >= 0:
-        s_dma200 = clamp_score(38 + avg_ext * 2.4)
-    else:
-        s_dma200 = clamp_score(38 + abs(avg_ext) * 2.0)
+    credit_status = "缺失"
+    if isinstance(overrides.get("hyOas"), (int, float)):
+        hy_latest = round(float(overrides["hyOas"]), 2)
+        credit_pctile = percentile_rank(hy_hist_vals, hy_latest) if hy_hist_vals else credit_pctile
+        credit_status = "手动覆盖"
+    elif hy_latest is not None:
+        credit_status = f"最新({hy_date})"
+    elif isinstance(prev_raw.get("hyOas"), (int, float)):
+        hy_latest = round(float(prev_raw["hyOas"]), 2)
+        credit_status = "参考/缓存"
 
-    # 5. VIX 与信用利差情绪压力（权重 20%）
-    if vix < 13.5:
-        s_vol = 66  # 低波自满
-    elif vix <= 22.0:
-        s_vol = clamp_score(34 + (vix - 13.5) * 2.6)
-    else:
-        s_vol = clamp_score(56 + (vix - 22.0) * 2.4)
+    curve_status = "缺失"
+    if isinstance(overrides.get("t10y2y"), (int, float)):
+        t10y2y_latest = round(float(overrides["t10y2y"]), 2)
+        curve_status = "手动覆盖"
+    elif t10y2y_latest is not None:
+        curve_status = f"最新({t10y2y_date})"
+    elif isinstance(prev_raw.get("t10y2y"), (int, float)):
+        t10y2y_latest = round(float(prev_raw["t10y2y"]), 2)
+        curve_status = "参考/缓存"
 
-    s_credit = clamp_score((hy_spread - 2.4) * 19.0)
-    s_stress = clamp_score(s_vol * 0.55 + s_credit * 0.45)
+    dev200_val: float | None = voo_data["dev200Pct"] if (voo_data and voo_data.get("dev200Pct") is not None) else None
+    ma_status = "缺失"
+    if isinstance(overrides.get("vooDev200Pct"), (int, float)):
+        dev200_val = round(float(overrides["vooDev200Pct"]), 2)
+        ma_status = "手动覆盖"
+    elif dev200_val is not None:
+        ma_status = f"最新({voo_data['asOfDate']})"
+    elif isinstance(prev_raw.get("vooDev200Pct"), (int, float)):
+        dev200_val = round(float(prev_raw["vooDev200Pct"]), 2)
+        ma_status = "参考/缓存"
 
-    # 加权综合得分（25 + 20 + 15 + 20 + 20 = 100%）
-    composite_score = clamp_score(
-        s_buffett * 0.25
-        + s_cape * 0.20
-        + s_curve * 0.15
-        + s_dma200 * 0.20
-        + s_stress * 0.20
-    )
+    fg_status = "缺失"
+    if isinstance(overrides.get("vix"), (int, float)):
+        vix_latest = round(float(overrides["vix"]), 2)
+        fg_status = "手动覆盖"
+    elif vix_latest is not None:
+        fg_status = f"最新({vix_date})"
+    elif isinstance(prev_raw.get("vix"), (int, float)):
+        vix_latest = round(float(prev_raw["vix"]), 2)
+        fg_status = "参考/缓存"
 
-    regime = classify_regime(composite_score)
-    now_bj_dt = datetime.now(timezone.utc).astimezone(BJ_TZ)
-    now_bj_str = now_bj_dt.strftime("%Y-%m-%d %H:%M 北京时间")
-
-    history = prev.get("history", [])
-    stamp_label = now_bj_dt.strftime("%m/%d %H:%M")
-    day_label = now_bj_dt.strftime("%m/%d")
-    if history and history[-1].get("day") == day_label:
-        history[-1]["date"] = stamp_label
-        history[-1]["score"] = composite_score
-    else:
-        history.append({"day": day_label, "date": stamp_label, "score": composite_score})
-    history = history[-10:]
-
-    payload = {
-        "updatedAt": now_bj_str,
-        "compositeScore": composite_score,
-        "riskLevel": regime["level"],
-        "stance": regime["stance"],
-        "badgeClass": regime["badgeClass"],
-        "color": regime["color"],
-        "summary": "对齐 US_Stock_Crash_Monitor 五维框架（估值、CAPE、美债利差、200日均线乖离、波动/信用），面向 VOO / QQQ 监测系统性脆弱度。",
-        "raw": {
-            "buffett_base": base_buffett,
-            "buffett_ratio": buffett_ratio,
-            "shiller_cape": shiller_cape,
-            "t10y2y": round(t10y2y, 2),
-            "spy_200dma_ext": spy_ext,
-            "qqq_200dma_ext": qqq_ext,
-            "vix": round(vix, 2),
-            "hy_spread": round(hy_spread, 2),
-        },
-        "factors": [
-            {
-                "id": "buffett",
-                "weight": "25%",
-                "title": "巴菲特指标",
-                "subTitle": "Wilshire 5000 / GDP",
-                "value": f"{buffett_ratio:.1f}%",
-                "score": s_buffett,
-                "status": "估值显著偏高" if buffett_ratio >= 180 else "估值适中",
-                "note": f"GDP {gdp_dt or '季报'} · 历史均值 ~115%",
-                "tvSymbol": "FOREXCOM:SPXUSD",
-            },
-            {
-                "id": "cape",
-                "weight": "20%",
-                "title": "席勒 CAPE",
-                "subTitle": "10年周期调整市盈率",
-                "value": f"{shiller_cape:.1f}x",
-                "score": s_cape,
-                "status": "长期赔率偏低" if shiller_cape >= 32 else "估值中性",
-                "note": "历史中位数 ~16x · 锚定 VOO/QQQ 远期回报",
-                "tvSymbol": "NASDAQ:NDX",
-            },
-            {
-                "id": "curve",
-                "weight": "15%",
-                "title": "10Y–2Y 期限利差",
-                "subTitle": "美债曲线形态",
-                "value": f"{t10y2y:+.2f}%",
-                "score": s_curve,
-                "status": "曲线偏平/再陡峭敏感区" if t10y2y < 0.5 else "曲线正常陡峭",
-                "note": f"FRED T10Y2Y ({t10y2y_dt or '最新'})",
-                "tvSymbol": "TVC:US10Y-TVC:US02Y",
-            },
-            {
-                "id": "dma200",
-                "weight": "20%",
-                "title": "200日均线乖离",
-                "subTitle": f"SPY {spy_ext:+.1f}% · QQQ {qqq_ext:+.1f}%",
-                "value": f"{avg_ext:+.1f}%",
-                "score": s_dma200,
-                "status": "均线乖离偏大" if abs(avg_ext) >= 10 else "贴近200日均线",
-                "note": f"日线锚 {spy_stats['date'] if spy_stats else '最新'} · 监控趋势拉伸",
-                "tvSymbol": "NASDAQ:QQQ",
-            },
-            {
-                "id": "stress",
-                "weight": "20%",
-                "title": "VIX & 高收益利差",
-                "subTitle": "波动率与信用利差",
-                "value": f"{vix:.1f} / {hy_spread:.2f}%",
-                "score": s_stress,
-                "status": "信用利差偏紧" if hy_spread < 3.5 else "信用利差走阔",
-                "note": f"VIX ({vix_dt or '最新'}) · HY ({hy_dt or '最新'})",
-                "tvSymbol": "TVC:VIX",
-            },
-        ],
-        "history": history,
+    factor_scores = {
+        "buffett": score_buffett(buffett_val),
+        "cape": score_cape(cape_val),
+        "credit": score_credit(hy_latest, credit_pctile),
+        "curve": score_curve(t10y2y_latest),
+        "ma_dev": score_ma_dev(dev200_val),
+        "fg": score_fg(vix_latest),
     }
 
-    OUT_FILE.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+    composite_score, contributions, alerts, floor_rules = compute_composite_with_rules(
+        factor_scores, norm_weights, overrides
     )
-    print(f"Done: Crash Monitor Pro score={composite_score} ({regime['level']})")
+
+    if composite_score is None:
+        level, color, badge_class = "数据缺失 · 待补全", "#94a3b8", "text-slate-300 bg-slate-500/15 border-slate-500/30"
+    elif composite_score < 35:
+        level, color, badge_class = "低脆弱度", "#10b981", "text-emerald-400 bg-emerald-500/15 border-emerald-500/30"
+    elif composite_score < 55:
+        level, color, badge_class = "常态波动", "#38bdf8", "text-sky-400 bg-sky-500/15 border-sky-500/30"
+    elif composite_score < 75:
+        level, color, badge_class = "警戒积聚", "#f59e0b", "text-amber-400 bg-amber-500/15 border-amber-500/30"
+    else:
+        level, color, badge_class = "高脆弱度", "#ef4444", "text-rose-400 bg-rose-500/15 border-rose-500/30"
+
+    now_bj = datetime.now(timezone.utc).astimezone(BJ_TZ)
+    updated_str = now_bj.strftime("%Y-%m-%d %H:%M 北京时间")
+    market_date = voo_data["asOfDate"] if (voo_data and voo_data.get("asOfDate")) else now_bj.strftime("%Y-%m-%d")
+
+    history = prev.get("history", []) if isinstance(prev.get("history"), list) else []
+    history_entry = {
+        "marketDate": market_date,
+        "recordedAt": now_bj.strftime("%m/%d %H:%M"),
+        "modelVersion": MODEL_VERSION,
+        "口径": SCORING_口径,
+        "weights": norm_weights,
+        "score": composite_score,
+        "alertsCount": len(alerts),
+        "floorTriggered": len(floor_rules) > 0,
+    }
+    if history and history[-1].get("marketDate") == market_date and history[-1].get("modelVersion") == MODEL_VERSION:
+        history[-1] = history_entry
+    else:
+        history.append(history_entry)
+    history = history[-20:]
+
+    factors_detail = [
+        {
+            "id": "buffett",
+            "title": "巴菲特指标",
+            "subTitle": "全市场总市值 / GDP",
+            "value": f"{buffett_val:.1f}%" if buffett_val is not None else "缺失",
+            "score": factor_scores["buffett"],
+            "weight": norm_weights["buffett"],
+            "contribution": contributions["buffett"],
+            "dataState": buffett_status,
+            "detailNote": "历史均值 ~115% · 衡量广义权益估值水位",
+            "tvSymbol": "FOREXCOM:SPXUSD",
+        },
+        {
+            "id": "cape",
+            "title": "席勒市盈率 (CAPE)",
+            "subTitle": "10年周期调整市盈率",
+            "value": f"{cape_val:.1f}x" if cape_val is not None else "缺失",
+            "score": factor_scores["cape"],
+            "weight": norm_weights["cape"],
+            "contribution": contributions["cape"],
+            "dataState": cape_status,
+            "detailNote": "历史中位数 ~16x · 反映长期隐含回报率",
+            "tvSymbol": "NASDAQ:NDX",
+        },
+        {
+            "id": "credit",
+            "title": "信用利差",
+            "subTitle": "高收益债 OAS & 历史分位",
+            "value": f"{hy_latest:.2f}%" if hy_latest is not None else "缺失",
+            "score": factor_scores["credit"],
+            "weight": norm_weights["credit"],
+            "contribution": contributions["credit"],
+            "dataState": credit_status,
+            "detailNote": f"历史分位 {credit_pctile:.1f}%" if credit_pctile is not None else "历史分位 缺失",
+            "tvSymbol": "AMEX:HYG",
+        },
+        {
+            "id": "curve",
+            "title": "美债利差",
+            "subTitle": "10Y–2Y 期限利差 (FRED)",
+            "value": f"{t10y2y_latest:+.2f}%" if t10y2y_latest is not None else "缺失",
+            "score": factor_scores["curve"],
+            "weight": norm_weights["curve"],
+            "contribution": contributions["curve"],
+            "dataState": curve_status,
+            "detailNote": "关注倒挂/解除倒挂再陡峭化阶段的波动传导",
+            "tvSymbol": "TVC:US10Y-TVC:US02Y",
+        },
+        {
+            "id": "ma_dev",
+            "title": "均线乖离",
+            "subTitle": "VOO 相对 200 日均线偏离",
+            "value": f"{dev200_val:+.2f}%" if dev200_val is not None else "缺失",
+            "score": factor_scores["ma_dev"],
+            "weight": norm_weights["ma_dev"],
+            "contribution": contributions["ma_dev"],
+            "dataState": ma_status,
+            "detailNote": f"200-DMA ${voo_data['ma200']:.2f}" if (voo_data and voo_data.get("ma200")) else "200-DMA 缺失",
+            "tvSymbol": "AMEX:VOO",
+        },
+        {
+            "id": "fg",
+            "title": "恐慌贪婪",
+            "subTitle": "VIX 波动率映射情绪",
+            "value": f"VIX {vix_latest:.1f}" if vix_latest is not None else "缺失",
+            "score": factor_scores["fg"],
+            "weight": norm_weights["fg"],
+            "contribution": contributions["fg"],
+            "dataState": fg_status,
+            "detailNote": "兼顾极度低波自满与波动率飙升恐慌双侧风险",
+            "tvSymbol": "TVC:VIX",
+        },
+    ]
+
+    payload = {
+        "updatedAt": updated_str,
+        "marketDate": market_date,
+        "modelVersion": MODEL_VERSION,
+        "scoring口径": SCORING_口径,
+        "compositeScore": composite_score,
+        "riskLevel": level,
+        "badgeClass": badge_class,
+        "color": color,
+        "normalizedWeights": norm_weights,
+        "weightsOverride": weights_cfg or {},
+        "overrides": overrides,
+        "alerts": alerts,
+        "floorRules": floor_rules,
+        "raw": {
+            "buffettRatio": buffett_val,
+            "shillerCape": cape_val,
+            "hyOas": round(hy_latest, 2) if hy_latest is not None else None,
+            "creditPercentile": credit_pctile,
+            "t10y2y": round(t10y2y_latest, 2) if t10y2y_latest is not None else None,
+            "vooDev200Pct": dev200_val,
+            "vix": round(vix_latest, 2) if vix_latest is not None else None,
+        },
+        "voo": voo_data,
+        "factors": factors_detail,
+        "history": history,
+        "scenarios": build_scenarios(norm_weights),
+    }
+
+    atomic_write_json(OUT_FILE, payload)
+    print(f"Atomic write OK: score={composite_score} version={MODEL_VERSION} alerts={len(alerts)}")
 
 
 if __name__ == "__main__":
