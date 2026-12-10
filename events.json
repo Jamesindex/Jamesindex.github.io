@@ -1,16 +1,7 @@
 {
-  "updatedAt": "2026-12-10 07:56 北京时间",
-  "baseDate": "2026-12-09",
+  "updatedAt": "2026-12-10 09:16 北京时间",
+  "baseDate": "2026-12-10",
   "macros": [
-    {
-      "id": "fomc-2026-12",
-      "title": "FOMC 议息与点阵图",
-      "startDate": "2026-12-08",
-      "endDate": "2026-12-09",
-      "displayTime": "12/08–12/09",
-      "tagClass": "text-sky-300",
-      "summary": "看利率决议声明、SEP 点阵图路径与发布会措辞；影响美债长短端、美元及纳指估值。"
-    },
     {
       "id": "cpi-2026-11",
       "title": "美国 11 月 CPI 发布",
@@ -77,6 +68,24 @@
       "tagClass": "text-sky-300"
     },
     {
+      "id": "news-2a60c7",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia boss Jensen Huang agrees to $1 salary, forfeits $189 million in stock",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPN3N6bEZoUzY0LUNVeWxIa00xSTZTN1BWUzNtQUg4c1hFekJrcEhpYkdfNVQ5YWJxOHVFQzNmNzItNjZab3poUnltTzlCclU4RVZXTmQwMUt5cnFaX1lTU1hsV3VhUF9YVDZKNkRsdHFZYUZyWDVtT0FyWlNmek5KNzdwc3ZDNTJrQlE5Ynl4Sk5MTkp2UU9jX1ItS1k?oc=5",
+      "displayTime": "12/10 08:14",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-b00a72",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia cuts Jensen Huang’s salary to $1 while acknowledging more probes and fines possible",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSmtlTTdwVEFTTFNGbFlsWU8zLWd2N0FOZnhpaFQzVnExdWJWS0ZUZ0dvR01iSFJ0dkNNcVctdEk0U0NBdGhzWllRUXFJMDBNMmFWRjVVbXJ6eUVUNVk0NXVzZ2hhN2FLdnpsVkpjUmtOQnNtTV9XYnBwQU16WXY3VEU4NjhxX1BIMGMzTVI0YTNDMjdYRTBV?oc=5",
+      "displayTime": "12/10 07:50",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-f51e55",
       "channel": "Yahoo 聚合",
       "title": "Fed unanimously raises rates; Treasury yields pull back",
@@ -86,75 +95,57 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-f90411",
+      "id": "news-83f8cf",
       "channel": "Yahoo 聚合",
-      "title": "Deirdre Bosa on what the Fed's 25 bps hike means for AI stocks",
+      "title": "How Nvidia's chips move across the world",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVkR1TzBkbG4weEJITllabXRxYkxhT0pNaGJIaU9jSklQMWRqck5peFJUY1l6TWNiYUcwUFlkLS1GdHRXNWlLZUZ1bllNZDBLWGxTN3Rsb1N3MTJaMzZaRGp1ZjRrLU5zTUNncGVXZkhuZmNuSzRfUE1jMEFoSEhhdm1hVTZwVkEzNk9CTG5HZlZQalBEUFFfaGtRZGFPbFBsa0RkNkVBWi1aN1Y1?oc=5",
-      "displayTime": "12/10 05:24",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWjE4M2N3NmpzN0lzdjRYMlZFTV80TWF6UEhuNFVjdXJhTWI2T0Z6dlpDNms3RzItb3Y4R1RkTWl6TFlGYk14TlNEcTJ6a2IwNGJKZ2c1TlNfQ3YxX21rWjBiMzRnREhHRURJQWpCb1AwdUJxdElabGZHSkY1QWZEWjdrYVNfQ1UwOFVkaGdfUFdLalpVMnoteGl3LWhtM3RM?oc=5",
+      "displayTime": "12/10 05:29",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-e9ad5c",
-      "channel": "Yahoo 聚合",
-      "title": "Broadcom surges as AI chip growth drives stronger-than-expected outlook",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeTh3OHc0MjJ1ZWpVTEJkNUEwaHNUQ3QtSzdRenJ1U0tVWTdPN2x4amVXYjN4THJ0Y1JOT29jOUtxV1l0VUdOejBkOGpOYmgwRDFzZkkzVlVMWHJTdjJhc3lRbDY3VkN2amxMalpianVPRVZicWJhRC1CdXI2R3gwMV92a2pXX1dJVGVKRGx3NERnZzFmYWF5RFFB?oc=5",
-      "displayTime": "12/10 05:52",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-4aeaba",
-      "channel": "CNBC 财经",
-      "title": "Here are the five key takeaways from the Fed rate decision and Warsh's press conference",
-      "summary": "The Federal Reserve on Wednesday delivered on a quarter-percentage-point rate increase",
-      "link": "https://www.cnbc.com/2026/12/09/fed-rate-decision-warshs-press-conference-takeaways.html",
-      "displayTime": "12/10 06:10",
-      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
-    {
-      "id": "wire-4b4a2d",
-      "source": "Politico",
-      "title": "Nvidia outlines sweeping federal, state probes in new filing",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPLWdfMGRjTUtWOGNtQXUxZXowU0lOZ2JjS2cwTHRCRGVwY3ZDc0ZOcTJIMUVfZFZtNG5QN3F5aUk4dFFwU2lwLWlObXV4cldlS19zZ2FtOUlsWjV0OE9paGdiZmZlaWtJRFJSSzlYZHpnWEpabnlZN3VKa2JBZzNHZjFHTDJSeU9nb3JMLXY3TXVPek9NcVl4OUJB?oc=5",
-      "displayTime": "12/10 07:50"
-    },
-    {
-      "id": "wire-0cb9a6",
-      "source": "NPR",
-      "title": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE44dnVLMG9IS2k0a2J4X1dTM0tNc1lybXhsZ0xwSmo1OVJGYlNlMWF3bDBOcWpIMjNvS3FwWTVleGtOR3hfdnRLeFdCVDl1MVRpVWZ5ME1qczQwTXljTmhZR3JlZXFrNXlnWE1HX3I0bEQxeWhhTi1Ub1MyMA?oc=5",
-      "displayTime": "12/10 07:47"
-    },
     {
       "id": "wire-5061ea",
       "source": "The Washington Post",
       "title": "Nvidia says it may owe large fines as it reviews chip shipments in Taiwan",
       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNNlVoNy1hbVdZU2NELTRhTG4zeGFVSGdWeUdhWEtOVi1OdHRtZXlfSWV0S3VKN3puSVJjQ293MVBjRldoYzYwQVZVRkNzcUNlazkxdnh6RWtwcy1yQmJRbkcxTG56TV9LbEdwX3Z6OHEzZXVfREhnRTc5U0dST0h1b3hiX1JJX2NnV2NQMl9RZmZTN0NNb1BBblJRdWlabGhRdHhELTh3b0MyOVY1Y2VjVmxIZk84b2lNSXZzX3l3?oc=5",
-      "displayTime": "12/10 07:45"
+      "displayTime": "12/10 09:15"
     },
     {
-      "id": "wire-7d7ff5",
-      "source": "Florida Gators",
-      "title": "Jadan Baugh and Jayden Woods Named to AP All-SEC First Team",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPV0kwMG91b2tuU2tBWHFTZjBmZ2FxTU5Zbm9JVjR4dU5EMkloU3BTZWNLbTU5aUtDem5QMVlEQzlCcTVoVnBHTk4zZGo1dkI1MjkwVVdabjRxT2dBQlRmMmdBa2xpV2wtVU1jVFlrNmVIUlNCTlRFcjRxa0lFaVZCZnlSWXVEaUFITG8tNGo5NTJMb1k1VTdqSjhKcFhIaFZnQVhJNVBFX0pUMHBzSVE?oc=5",
-      "displayTime": "12/10 07:41"
+      "id": "wire-5d002a",
+      "source": "Bloomberg",
+      "title": "Nvidia’s Delayed 10-Q Filing Bares How Much Needs to Be Resolved",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdFZidWc5cjdQU3kzMlR6WEVjSG5BV1ZFUU1yb3Rib3F2ZU1VQUtnOXIzZDBpZ2NaSm1pSFltNzdIYkQzcjZNazZPZDFYOGhvVDNZSTBaU2prNDloQmMzRWNBQW5MUXE2Vks1bHk1MDk5UEdKMERPd09SdlZiUW1ERmptN0pkajgta3hfb2RpNUgxYWE2UGZiOHg2MlVyM0RhNElfNVF6c24tRllfRHN1YW5McExUWTZoelE?oc=5",
+      "displayTime": "12/10 09:12"
     },
     {
-      "id": "wire-e527eb",
-      "source": "The Washington Post",
-      "title": "Megaspeed denies it directed man to smuggle Nvidia chips to China",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbnZ5M1k4TzZYYUo5bndobUxoelFEWXF6YnBrS0RNQU9BcFVDeVhxVHRYSGpTZUhXc0loSm0xamRPUUNBQ3FWam9kRmcyOXNhTUFmWGx5SUVLdEFYRk1OY2tNS2NXZDRRMXlOckFJelRfNXZIYjF0aHBORFNoYlJoZ21hUTMtbFdqSjZ5a2NCOWl1TjVIeGVXVmhQOFhtVnZvNlBVQ2lJeklDdkFlZVdST0ppOA?oc=5",
-      "displayTime": "12/10 07:40"
+      "id": "wire-f34d08",
+      "source": "The Mercury News",
+      "title": "Nvidia gives scandal-ridden CEO Jensen Huang a lump of coal for Christmas",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQWF5SlozWFB5SzdEeUU0NFJwdlk2U3B3eHRlVkVuNkMwd1BkTDVBUG9Nc1FYSExPemNDeVdqRE56Y3JXVnVyZEVGVjVpSjFpZFR3VGNUdElIYVBQS1ZUMF9fRjgzRmVXS1psOW83eFRvZVBqOFNqV2ZjSWk5QVFXWXNSenB5dS1XSnJjQ0F3a19pY21pbkE?oc=5",
+      "displayTime": "12/10 08:59"
     },
     {
-      "id": "wire-9bb420",
-      "source": "MUFG Research",
-      "title": "December 2026 FOMC Recap",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ZZlZaWEJfT0VBVDBjTzBqREVMNm1lSnhxWDBtMWszX2ktc2lnSENPenJDRE1abF9vRmVkdGhBdjV2RXFaZjdHcWRKbHBILVF4REQ1XzAzSDhiNHU2Q25sY3ZhUmVTOUxxTTI4OQ?oc=5",
-      "displayTime": "12/10 07:39"
+      "id": "wire-e1850b",
+      "source": "Reuters",
+      "title": "Nvidia slashes Huang's salary to $1 as chipmaker details mounting legal woes",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUDZCY2lJcjQ2ckh0RWRMaS1LZU1xSG5lX2JwQjk4VE1XWjk3WFNkNFREc2VTWHlrOXNNOW4zS3lMdG1IQmtTcEQtUTllX09CZHZLaHZJdHV4YlpaaHpSWHN6ZnBWd1VhZFloS25EVy1YVThfS09FbDFiMEJsSjU1bDFlRkhCUGZrSk5lZkRUZk5xeUFsVFhQRWNwcVo3bGJjWGM3emhlU0N0N3ktQlVnS0FXSWo5OFluMi1sc2EycUI?oc=5",
+      "displayTime": "12/10 08:55"
+    },
+    {
+      "id": "wire-3bfc39",
+      "source": "Reuters",
+      "title": "Takeaways from Nvidia's delayed quarterly filing and CEO pay cut",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZ3pDeXFxM09md2dYWTlIeXdoS2VZVFF2cWFHOXo3STRMTC1wb3kzVk5OUmVEd3pEVV9IY2ItclcyYjh6VGFnRjJtbXljZDVlTUtvdmpFaGJrY2pLNGNZTDNJRkRuZWJFbDJMWFZxNmo5N0doM0I2aTJSNFMyeTVaa0F3WmFQRUxDd1hMR2JuMzBlRkVpTmpaVW1oN0s0MUhUa1RYbHBHdkJLU0U?oc=5",
+      "displayTime": "12/10 08:48"
+    },
+    {
+      "id": "wire-897dc2",
+      "source": "Bloomberg",
+      "title": "China Executive Charged by US Sold Underwear Before Nvidia Chips",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPY3RUTkp1bHdfMXVFdWJHTFI1UHAwMmt5MmpzWmdxQkY1WmtPYk05dUdfZUh4RFlWX3JneUlzSUVrSmFMQ2dLaTVST2NndVVUdHg5ajJaVTlCVWZjb1BZVENXbnR6Ykp6VjBGRlhQLXBRRHVXZGRHbWdPNmc4aU9RM3ZoekQ3b3A3UzI2bnNTR1hBRkJTM0dFUHVQMWU0RTg5bi01Q0JPQzRWX2NWQmpXOFduRjdxUQ?oc=5",
+      "displayTime": "12/10 08:44"
     }
   ]
 }
