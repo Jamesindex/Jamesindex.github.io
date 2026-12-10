@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-10 17:46 北京时间",
-  "marketDate": "2025-05-02",
+  "updatedAt": "2026-12-10 18:02 北京时间",
+  "marketDate": "2026-12-09",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
   "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
@@ -42,6 +42,7 @@
   "voo": {
     "symbol": "VOO",
     "source": "VOO 缓存兜底",
+    "hasFreshData": false,
     "asOfDate": "2025-05-02",
     "barCount": 2,
     "has200Dma": false,
@@ -179,24 +180,6 @@
       "score": 69
     },
     {
-      "marketDate": "2026-12-10",
-      "recordedAt": "12/10 16:52",
-      "modelVersion": "v1.4-voo-aligned",
-      "profileKey": "e2a466809d",
-      "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
-      "weights": {
-        "buffett": 0.2,
-        "cape": 0.18,
-        "credit": 0.16,
-        "curve": 0.14,
-        "ma_dev": 0.16,
-        "fg": 0.16
-      },
-      "score": 66,
-      "linearScore": 66,
-      "nonlinearAdj": 0
-    },
-    {
       "marketDate": "2025-05-02",
       "recordedAt": "12/10 17:46",
       "modelVersion": "v1.4-voo-aligned",
@@ -212,6 +195,42 @@
       },
       "score": 78,
       "linearScore": 78,
+      "nonlinearAdj": 0
+    },
+    {
+      "marketDate": "2026-12-09",
+      "recordedAt": "12/10 18:02",
+      "modelVersion": "v1.4-voo-aligned",
+      "profileKey": "e2a466809d",
+      "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
+      "weights": {
+        "buffett": 0.2,
+        "cape": 0.18,
+        "credit": 0.16,
+        "curve": 0.14,
+        "ma_dev": 0.16,
+        "fg": 0.16
+      },
+      "score": 78,
+      "linearScore": 78,
+      "nonlinearAdj": 0
+    },
+    {
+      "marketDate": "2026-12-10",
+      "recordedAt": "12/10 16:52",
+      "modelVersion": "v1.4-voo-aligned",
+      "profileKey": "e2a466809d",
+      "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
+      "weights": {
+        "buffett": 0.2,
+        "cape": 0.18,
+        "credit": 0.16,
+        "curve": 0.14,
+        "ma_dev": 0.16,
+        "fg": 0.16
+      },
+      "score": 66,
+      "linearScore": 66,
       "nonlinearAdj": 0
     }
   ],
