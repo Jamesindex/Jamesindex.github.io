@@ -62,58 +62,130 @@ def http_get_text(url: str, timeout: int = 15, headers: dict | None = None) -> s
         return resp.read().decode("utf-8", errors="ignore")
 
 
-def fetch_fred_series(url: str) -> list[tuple[str, float]]:
-    """优先拉取 FRED 公开 CSV；若为空/失败，则自动使用 FRED_API_KEY 走官方 observations API"""
-    out: list[tuple[str, float]] = []
+FRED_CACHE_FILE = ROOT_DIR / "data" / "fred_cache.json"
+_fred_cache: dict | None = None
+
+
+def _load_fred_cache() -> dict:
+    global _fred_cache
+    if _fred_cache is None:
+        try:
+            data = json.loads(FRED_CACHE_FILE.read_text(encoding="utf-8"))
+            _fred_cache = data if isinstance(data, dict) else {}
+        except Exception:
+            _fred_cache = {}
+    return _fred_cache
+
+
+def _save_fred_cache() -> None:
     try:
-        text = http_get_text(url)
-        if text.lstrip().startswith("{") or "<html" in text[:200].lower():
-            raise ValueError("Non-CSV response received from FRED")
-        for row in csv.reader(io.StringIO(text)):
-            if len(row) >= 2:
-                dt, val_s = row[0].strip(), row[1].strip()
-                if val_s not in ("", ".", "NA", "None", "null", "N/D"):
-                    try:
-                        val = float(val_s)
-                        if not math.isnan(val) and not math.isinf(val):
-                            out.append((dt, val))
-                    except ValueError:
-                        continue
+        FRED_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        FRED_CACHE_FILE.write_text(
+            json.dumps(_load_fred_cache(), ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
     except Exception as exc:
-        print(f"[FRED CSV WARN] {url} -> {exc}")
+        print(f"[FRED CACHE SAVE WARN] {exc}")
 
-    if out or not FRED_API_KEY:
-        return out
 
-    parsed = urllib.parse.urlparse(url)
-    series_id = (urllib.parse.parse_qs(parsed.query).get("id") or [""])[0].strip()
-    if not series_id:
-        return out
-
-    api_url = (
-        f"https://api.stlouisfed.org/fred/series/observations"
-        f"?series_id={urllib.parse.quote(series_id)}"
-        f"&api_key={urllib.parse.quote(FRED_API_KEY)}"
-        f"&file_type=json&sort_order=desc&limit=1500"
-    )
-    try:
-        raw_json = json.loads(http_get_text(api_url))
-        obs = raw_json.get("observations") or []
-        for item in reversed(obs):
-            dt = (item.get("date") or "").strip()
-            val_s = str(item.get("value") or "").strip()
-            if dt and val_s not in ("", ".", "NA", "None", "null"):
+def _parse_fred_csv(text: str) -> list[tuple[str, float]]:
+    if text.lstrip().startswith("{") or "<html" in text[:200].lower():
+        raise ValueError("Non-CSV response received from FRED")
+    out: list[tuple[str, float]] = []
+    for row in csv.reader(io.StringIO(text)):
+        if len(row) >= 2:
+            dt, val_s = row[0].strip(), row[1].strip()
+            if val_s not in ("", ".", "NA", "None", "null", "N/D"):
                 try:
                     val = float(val_s)
                     if not math.isnan(val) and not math.isinf(val):
                         out.append((dt, val))
                 except ValueError:
                     continue
-        if out:
-            print(f"[FRED API OK] {series_id} -> {len(out)} rows")
-    except Exception as exc:
-        print(f"[FRED API WARN] {series_id} -> {exc}")
+    return out
 
+
+def fetch_fred_series(url: str) -> list[tuple[str, float]]:
+    """FRED series with API-first, CSV fallback, and last-good cache.
+
+    Why: fredgraph.csv frequently times out from datacenter IPs
+    (15s timeout, every series). Previously the hardcoded API key
+    rescued those runs; with the key removed from code, a missing
+    FRED_API_KEY secret makes Buffett/credit/curve/VIX all go missing.
+    So: use the official API first when a key is configured, fall back
+    to a date-limited CSV, and finally to data/fred_cache.json (the
+    last successful series) instead of publishing blank factors.
+    """
+    parsed = urllib.parse.urlparse(url)
+    series_id = (urllib.parse.parse_qs(parsed.query).get("id") or [""])[0].strip()
+    out: list[tuple[str, float]] = []
+
+    # 1) Official API (fast, reliable) when a key is configured.
+    if FRED_API_KEY and series_id:
+        api_url = (
+            "https://api.stlouisfed.org/fred/series/observations"
+            f"?series_id={urllib.parse.quote(series_id)}"
+            f"&api_key={urllib.parse.quote(FRED_API_KEY)}"
+            "&file_type=json&sort_order=desc&limit=1500"
+        )
+        try:
+            raw_json = json.loads(http_get_text(api_url, timeout=30))
+            obs = raw_json.get("observations") or []
+            for item in reversed(obs):
+                dt = (item.get("date") or "").strip()
+                val_s = str(item.get("value") or "").strip()
+                if dt and val_s not in ("", ".", "NA", "None", "null"):
+                    try:
+                        val = float(val_s)
+                        if not math.isnan(val) and not math.isinf(val):
+                            out.append((dt, val))
+                    except ValueError:
+                        continue
+            if out:
+                print(f"[FRED API OK] {series_id} -> {len(out)} rows, latest {out[-1][0]}")
+        except Exception as exc:
+            print(f"[FRED API WARN] {series_id} -> {exc}")
+
+    # 2) Public CSV, date-limited so the payload stays small.
+    if not out:
+        csv_url = url + "&cosd=2022-01-01"
+        for attempt in range(2):
+            try:
+                out = _parse_fred_csv(http_get_text(csv_url, timeout=45))
+                if out:
+                    print(f"[FRED CSV OK] {series_id} -> {len(out)} rows, latest {out[-1][0]}")
+                    break
+            except Exception as exc:
+                print(f"[FRED CSV WARN] {series_id} attempt {attempt + 1} -> {exc}")
+                if attempt == 0:
+                    time.sleep(3)
+
+    # 3) Cache: save on success, reuse last good series on failure.
+    cache = _load_fred_cache()
+    if out and series_id:
+        cache[series_id] = {
+            "updatedAt": datetime.now(timezone.utc).astimezone(BJ_TZ).strftime("%Y-%m-%d %H:%M 北京时间"),
+            "observations": [[dt, val] for dt, val in out[-1500:]],
+        }
+        _save_fred_cache()
+        return out
+
+    cached = (cache.get(series_id) or {}).get("observations") or []
+    cached_out = [(str(dt), float(val)) for dt, val in cached if dt and val is not None]
+    if cached_out:
+        print(
+            f"::warning::FRED {series_id} 本次拉取失败，使用缓存 "
+            f"{len(cached_out)} 条，最新 {cached_out[-1][0]}"
+            + ("" if FRED_API_KEY else "。未配置 FRED_API_KEY secret，这是最可能的原因。")
+        )
+        return cached_out
+
+    if not FRED_API_KEY:
+        print(
+            f"::warning::FRED {series_id} 缺失且无缓存：未配置 FRED_API_KEY secret，"
+            "公开 CSV 又超时。请在仓库 Settings -> Secrets and variables -> Actions "
+            "添加 FRED_API_KEY 后重跑。"
+        )
     return out
 
 
