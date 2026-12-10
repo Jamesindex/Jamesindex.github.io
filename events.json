@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 12:53 北京时间",
+  "updatedAt": "2026-12-10 14:35 北京时间",
   "baseDate": "2026-12-10",
   "macros": [
     {
@@ -50,6 +50,42 @@
   ],
   "news": [
     {
+      "id": "news-e47f3a",
+      "channel": "CNBC 科技",
+      "title": "TSMC’s November sales jump as AI chip demand stays strong",
+      "summary": "TSMC's November sales jump as global demand for AI chips remains strong.",
+      "link": "https://www.cnbc.com/2026/12/10/tsmcs-trade-surge-november.html",
+      "displayTime": "12/10 13:56",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-ad30ba",
+      "channel": "CNBC 科技",
+      "title": "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks",
+      "summary": "\"Being able to defend at machine speed is extremely important,\" the FBI's Cyber Division's Assistant Director Ja...",
+      "link": "https://www.cnbc.com/2026/12/09/fbi-ai-cyberattacks-machine-speed.html",
+      "displayTime": "12/10 14:20",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-cf38b3",
+      "channel": "CNBC 科技",
+      "title": "Mamdani-backed Amazon delivery bill faces vote next week, targeting tech giant’s NYC network",
+      "summary": "Amazon said NYC customers may be hit with a $5 surcharge, or it may move its operations out of the city if the Z...",
+      "link": "https://www.cnbc.com/2026/12/10/amazon-nyc-delivery-protection-act-vote.html",
+      "displayTime": "12/10 13:47",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-db0b75",
+      "channel": "Yahoo 聚合",
+      "title": "Nasdaq, Dow, S&P 500 Futures Slip As Fed Delivers Rate Hike, CPI Looms — RIVN, ADBE, NOW, AVGO Stocks In Focus",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcEhVOTlqaVBnSEVtakZ5VldyNVBRLXVNdlRrYWZHb2dKb2lZRWh2SktsVDE4ZUVMWU5FTVFiNnZwYm5zN0xjeXFYVU1fSGlyMjFmcHZjYjQ1UjIwUFpCMnczVXZhQTB2MlRoenIwdXM1TjUzNk1JeWEzTkxnWkVBd1Y5cGV3MnFnMFY0TjZZN0VjR0U?oc=5",
+      "displayTime": "12/10 12:24",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-91361b",
       "channel": "CNBC 科技",
       "title": "Nvidia’s Jensen Huang forfeited up to $189 million when he resigned, will take $1 salary",
@@ -59,93 +95,57 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-a91c31",
+      "id": "news-83af5c",
       "channel": "Yahoo 聚合",
-      "title": "‘Absolutely Crushes It’: Analysts Laud Broadcom’s Beat And Raise Quarter, $50B Compute Lease Guarantees Draw Attention",
+      "title": "Here's What $5,000 Invested in Nvidia Could Be Worth by the End of 2027",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPOXVSQlhRQzhfSmg3M3M3VlR6dG1SRUoxaWs0ZmQ1WGMxRnZUZlJmUmlBcURxN09VWFdiVk11SFE5M25GY2pxVi11bzdoT3Jza0RCemxFQklvbWk4ZF9pcU1WRzc2R0ZUdlJrY3FLcDdSRUlTd05FbVAtNnV2eGhDVFdGbmRIRkc5M1FGZ2VuSTFrOHdKUE5pLXI3M214OUpneWJrZnZ2bXo5UQ?oc=5",
-      "displayTime": "12/10 10:38",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-f96aaa",
-      "channel": "CNBC 科技",
-      "title": "Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed and others",
-      "summary": "The Nvidia finance team was working overnight to meet the filing deadline, according to a person familiar with t...",
-      "link": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
-      "displayTime": "12/10 07:53",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-988423",
-      "channel": "CNBC 科技",
-      "title": "Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245%",
-      "summary": "Broadcom's earnings report lands as AI buildout concerns continue to spark an extended selloff.",
-      "link": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
-      "displayTime": "12/10 07:12",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-b058f2",
-      "channel": "Yahoo 聚合",
-      "title": "U.S. stock futures rise after Nvidia files delayed 10-Q, Fed hikes rates",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPaDk4OHN0R0dTZUpOSTgtRUpBcUdzT3Bjell4dmxHajUtcnF4eXI1bkVFVmxWOUl6VVd3djJfQkkzQnA0SlRkMi1aaWxINTFqcWkzNXIzZ1VRNFFqYkhWa0ExbnFtUTFzSHhWZDVWUnUyV1RUVVJMUmxDWXdjNWtyMFdfaEp2TnRGblBlZTVaZU9QZ1hjd2tV?oc=5",
-      "displayTime": "12/10 08:40",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-2a60c7",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia boss Jensen Huang agrees to $1 salary, forfeits $189 million in stock",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPN3N6bEZoUzY0LUNVeWxIa00xSTZTN1BWUzNtQUg4c1hFekJrcEhpYkdfNVQ5YWJxOHVFQzNmNzItNjZab3poUnltTzlCclU4RVZXTmQwMUt5cnFaX1lTU1hsV3VhUF9YVDZKNkRsdHFZYUZyWDVtT0FyWlNmek5KNzdwc3ZDNTJrQlE5Ynl4Sk5MTkp2UU9jX1ItS1k?oc=5",
-      "displayTime": "12/10 08:14",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOeERadU1WRzMzTGJCODl0bUhPR1JKa1RpS0VGNU9TUU1rQXljcEJONG1UeF9QLXppVDFkZTRLOVpBcGxob1NIZGNLbktreVAxXzRNMk1wODhCSnpQZGxISmRTQzkxT3RoeklGdGJDRl95UTlyODMzcndKN3N6d0xKLVZmZjhfb01FbURqZmxRTDEyVmc1Y0NR?oc=5",
+      "displayTime": "12/10 11:36",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-28e4bd",
-      "source": "Modern Diplomacy",
-      "title": "Asian Stocks Mixed After Fed Rate Hike as Nvidia Filing Raises AI Sector Concerns",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOSkV0UVNyVmo1ejRzQVFMbXlmaXlNcjJTZ1NYM01pekI5YlQ5ajA0VHJUck45enlSNEY2aTNVdy1wcjFGUmN1U0ZWTW5wSHdOSHVFR2FCOEtObGlTd1BvMTZfcDFTTlpDaWpDWkk3ZlNYQ2Y1OWRIS3pZekpDcEt2VHVHMVl5OTFIblV2U1NMNmhjWTlIbVpabEJXWEtUTWdaVEZTakJuUE5KN1dtTzNiRmx5bUlfTG9EZFhUNA?oc=5",
-      "displayTime": "12/10 12:48"
+      "id": "wire-7f121d",
+      "source": "Ticker News",
+      "title": "Jensen Huang returns as Nvidia CEO with $1 salary",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5LczZoYVhaemplT3N5em83enBlb0lwOHlXVFRPWXF5YXhwRTFOenFkdHpDcnVTczg3NFNXMnJaaFdjZHEzWFlUSVZsWTFwdnZSQXRra2w1MDlGNTNsWmpVTUVnTG8xTUhBcEEtV2NYbDJOWTVVRi1IYWhIYV84bHc?oc=5",
+      "displayTime": "12/10 14:33"
     },
     {
-      "id": "wire-a0a3da",
-      "source": "WLTX",
-      "title": "Could Oklahoma's Star Defensive Lineman David Stone Return? | AP Fixes SEC Coaches All-SEC Fail!",
-      "link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNanhlR1E4eHdRcE1aOHBVbndVdTUydXJBNFVsSDNueUJvQVVjb2FfVHQ0QmtTQV9rSHQzYndqbUhmQTNQcFlZc3VDRDViN1NkRFgyUGpVS3k3OHN1ejVJM3lDR2RnaFJPR05weWFvdk5Xd29OR0xIU0JjRmRyMUlsZDBPUFdtTEFfQWhXNVhHaUREaE8zZkFEVGhCdzVKbHlDS0hoX1RVM1NCRmxQVVZFRVdKdzNDSVhKSVhqS0hxUFFSRDJ2VXBKVVBCTDgzRmc3U1BVTXlFSnpkYUpCcjZuNGQ1eTdKbTVGcnJQU1hzc2RlNl9BMW10T3NvbktPWXZGVnJCRVpvdUFCMDdhT1cweGt0OEkyVWpETGlfX3I3SG1sa2V2eVF1QnNmU1hKVnAwRnJERA?oc=5",
-      "displayTime": "12/10 12:46"
+      "id": "wire-4ac3ff",
+      "source": "Lock Haven Express",
+      "title": "Stockton, Smart lead way on All-SEC football team",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMFBiZ3BLSVUycUhtNndtdkRwMk5GZWgzdWpXSktvMC1vY0pPVjUzU3FjMGlUWmJWQXk4NlpfTjhMcFRsN210cWh4UFBzYUpMZ1pOSEx6Rm42U1VjWFFuaFZGQ1VKM2tIckh4YkNCb1U5NF9aLUNDZGlPaXg3ZVlXdllRd0tZZV9DV3FlNjVwc0twUDBR?oc=5",
+      "displayTime": "12/10 14:22"
     },
     {
-      "id": "wire-3ef3e0",
-      "source": "Benzinga",
-      "title": "Trump May Have Jensen Huang’s Back, but Americans Sour on Nvidia CEO, AI: Poll",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMzE2XzlxWnVuZUxIOVczcjlRa1dFaWxzLW52aF9XYkhnemlwazNXNWw3Q3cyTVpOckgzRS0tbmktWlRDazMxTTlKbUdWRXZoZ1lrcjVQQTVfcnhUa1hSaTgxRzVEWXE4VERQZFNRRV9zWFhMZ203SXRNR055S0xza3R3?oc=5",
-      "displayTime": "12/10 12:45"
+      "id": "wire-c1d07b",
+      "source": "WSJ",
+      "title": "Nvidia-Backed Nscale Pauses Anthropic Data-Center Work Amid Financing Holdup",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZDhrMjhFVHZBWkVLNVBNQ1lfNUhNNjZlWUN3NjZrWFZqa0dnRHlQOVdQVEpxRl92ZjZnWER5Y2wwNmNrbFV0SlpfZWxTY1BqaVRaZUt1ME1zX2dSVzRfZjhqTG5SX191UmJOcXpCcXhudVFzUTF0cnA2TjhTOEVNcjhKY0UwRUJqVjJ2eGQ2WDVYZW5xQkhZVTdzOVRtS0lHUkdFeWZoMmdzeEQ5QmR5bjRQZw?oc=5",
+      "displayTime": "12/10 14:20"
     },
     {
-      "id": "wire-d57cb3",
-      "source": "CNBC",
-      "title": "Nvidia retains near-term edge as custom AI chips gain ground: Analyst",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdkQ5dlBzSlE4YzhlS25zQVZJRlF0eDNuOVc5YWh4QXZRMjF6UDBiUmJGTHMtUjJMaTFnRFYzcG1yZkFDY2xDaXdna0NXdTFqUUhVZzlPaVdGM0EyMnRMUGdidkM3cXVTSHE0eldpbXJoTDFlYXNCc0RELU1QcFQtNkppeDRDVFdBRG9uRFRUYzhsRUFuRU5hNXR6d2pHa2MzZjFZbUhVZTU3Snh4Q1R2TQ?oc=5",
-      "displayTime": "12/10 12:32"
+      "id": "wire-cc5501",
+      "source": "Bloomberg",
+      "title": "Watch Nvidia Files Delayed 10-Q Report, Cuts Huang’s Salary to $1",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPd19odWtIbnBKN3J6T2lWR29tdm5YdVp5bjcxX0huM1BTaGpyS2xjbU9vUG9PWEFTb0FvTXY0UUdLdDlGMGlPM21odUdNRS1uV28yTGRoeG5Td1l2RXdrVHRZWjdvNk1QT1Z1VVotT0M0ZG02cndNTDIxVjNQM0E0Y1hna0tHb1k?oc=5",
+      "displayTime": "12/10 14:07"
     },
     {
-      "id": "wire-5061ea",
-      "source": "The Washington Post",
-      "title": "Nvidia says it may owe large fines as it reviews chip shipments in Taiwan",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNNlVoNy1hbVdZU2NELTRhTG4zeGFVSGdWeUdhWEtOVi1OdHRtZXlfSWV0S3VKN3puSVJjQ293MVBjRldoYzYwQVZVRkNzcUNlazkxdnh6RWtwcy1yQmJRbkcxTG56TV9LbEdwX3Z6OHEzZXVfREhnRTc5U0dST0h1b3hiX1JJX2NnV2NQMl9RZmZTN0NNb1BBblJRdWlabGhRdHhELTh3b0MyOVY1Y2VjVmxIZk84b2lNSXZzX3l3?oc=5",
-      "displayTime": "12/10 12:27"
+      "id": "wire-83d70d",
+      "source": "Defense One",
+      "title": "Drone warfare belies Nvidia CEO’s claims that China’s military can’t use older chips",
+      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNZUhhZFNPQUN6aExzNC1TM3hKMXplUmp4aDNRYTZtc2V0RXRkX29DdmJoaFV6V1RWaV9jTklUX05JRVhVbDNPRTR0WEpTeXRkYy00aGI0dVpaUUhXcDFrU2IxSDJ1a3Ita29DaEFKUUdtN2VaVnhZUTQ5eXF6VEwwWklXNHVNUXlkaXNkdGJFRjBfQWVRX2U2WXg5Vnlod1pDQTc2M1B0V24zMFJqdGhMYk11el91bHl4a1FWbkNGQmVMaEJlR2RqV0tJelpEdmlTUlBGM1V0MFZtZF80aXZ1ZEtjb2t2eVVuYWh3OUU3SWJYSFNfcmc?oc=5",
+      "displayTime": "12/10 13:51"
     },
     {
-      "id": "wire-295264",
-      "source": "Yahoo Finance",
-      "title": "CPB 8-K & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9oT0pNcjlQNnhsUFJUeTRwTUJzRnFZRllMaU5pS0xKWXE2cS1YUTctNVFNa0ExU25uMXBMMVQ5M29lSFQtTi1PVWNmRWdPUER3eXBJeWZBdjgyWTA4MkpORENKa3JzcmVqRnFDQ1RmcUtzek5teHc?oc=5",
-      "displayTime": "12/10 12:19"
+      "id": "wire-074462",
+      "source": "Rural Radio Network",
+      "title": "KNEB-AM 960 AM – 100.3 FM - Why Nvidia delayed release of its latest quarterly report",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZkFlSjl3VGFxTThxbXRoRDBCV2dlZVJZUWptbjd3a01jV3hBSHprempvNW5VSWlyVFdTbGNSUlVKRXRmbENxUlktc0k4Um9adHRHVWRrSEtWTmI2a3UxQW9jYTZfTHN6N01EYnNXdHROV0V3a2RlVjZaZUVKYzNfZVhIRFYyV3pQallnXzZCQmtpLVJmQzJOZ2ZMNlBxdUprUXI2Y0JUUFh5djR2ajVMZFR3?oc=5",
+      "displayTime": "12/10 13:49"
     }
   ]
 }
