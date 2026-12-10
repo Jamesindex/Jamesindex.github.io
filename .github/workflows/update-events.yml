@@ -1,42 +1,34 @@
-name: Track FinancialJuice & Update Events
+name: Update Market Events & Crash Monitor
 
 on:
   schedule:
-    - cron: "*/5 * * * *"  
-  workflow_dispatch: # 支持在 GitHub Actions 页面随时手动触发
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update-events:
+  update:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
 
-      - name: Set up Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Fetch FinancialJuice & Update events.json
-        env:
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
-          LLM_MODEL: ${{ secrets.LLM_MODEL }}
-        run: python scripts/update_events.py
+      - name: Run events & crash monitor scripts
+        run: |
+          python scripts/update_events.py
+          python scripts/update_crash_monitor.py
 
-      - name: Commit and push if changed
+      - name: Commit and push updated JSONs
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet events.json; then
-            echo "events.json 无变化，跳过提交"
-          else
-            git add events.json
-            git commit -m "chore: 滚动更新 FinancialJuice 快讯与 events.json"
-            git push
-          fi
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add events.json crash_monitor.json
+          git diff --staged --quiet || git commit -m "chore: auto update events & crash monitor"
+          git push
