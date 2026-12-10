@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 09:16 北京时间",
+  "updatedAt": "2026-12-10 11:07 北京时间",
   "baseDate": "2026-12-10",
   "macros": [
     {
@@ -50,6 +50,15 @@
   ],
   "news": [
     {
+      "id": "news-fe239a",
+      "channel": "Yahoo 聚合",
+      "title": "Adobe stock sinks as 2027 revenue forecast disappoints",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOX2F6VkVlUmZ6dEpSVjhKd0NBNzFKUkpsTGxTckNEWXRERUZlWjFTTFpPRFUwanI2VkoyT1Y2Z21zS2dFRUFQN2pxQnVNeW5ORFI4WUNsVUpjV3hycDItSEpBVWRESS1xa1RYWGJuWW5HVEtZRWRfeFpaZGNkT0lrMHJmYS1iTTc0NXJRbVVlbWJJTHlnQlBjaXUxNjVZam9iMW1tOV9aYUU0T3JodWRzZDBoaHRiWFBsSHNmcHdwN3E4Ti1IRHV6WUZkZ3ZIelYxQnJFeDVkcUdRR2g4RGpyTA?oc=5",
+      "displayTime": "12/10 10:23",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-f96aaa",
       "channel": "CNBC 科技",
       "title": "Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed and others",
@@ -68,6 +77,15 @@
       "tagClass": "text-sky-300"
     },
     {
+      "id": "news-b058f2",
+      "channel": "Yahoo 聚合",
+      "title": "U.S. stock futures rise after Nvidia files delayed 10-Q, Fed hikes rates",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPaDk4OHN0R0dTZUpOSTgtRUpBcUdzT3Bjell4dmxHajUtcnF4eXI1bkVFVmxWOUl6VVd3djJfQkkzQnA0SlRkMi1aaWxINTFqcWkzNXIzZ1VRNFFqYkhWa0ExbnFtUTFzSHhWZDVWUnUyV1RUVVJMUmxDWXdjNWtyMFdfaEp2TnRGblBlZTVaZU9QZ1hjd2tV?oc=5",
+      "displayTime": "12/10 08:40",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-2a60c7",
       "channel": "Yahoo 聚合",
       "title": "Nvidia boss Jensen Huang agrees to $1 salary, forfeits $189 million in stock",
@@ -77,75 +95,57 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-b00a72",
+      "id": "news-7d3028",
       "channel": "Yahoo 聚合",
-      "title": "Nvidia cuts Jensen Huang’s salary to $1 while acknowledging more probes and fines possible",
+      "title": "Microsoft Says Large Copilot Deployments Rose Eightfold as Companies Embrace AI",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSmtlTTdwVEFTTFNGbFlsWU8zLWd2N0FOZnhpaFQzVnExdWJWS0ZUZ0dvR01iSFJ0dkNNcVctdEk0U0NBdGhzWllRUXFJMDBNMmFWRjVVbXJ6eUVUNVk0NXVzZ2hhN2FLdnpsVkpjUmtOQnNtTV9XYnBwQU16WXY3VEU4NjhxX1BIMGMzTVI0YTNDMjdYRTBV?oc=5",
-      "displayTime": "12/10 07:50",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-f51e55",
-      "channel": "Yahoo 聚合",
-      "title": "Fed unanimously raises rates; Treasury yields pull back",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYXV0enZIZDVXUW92REREdWRhVXJJSXh1OEtFZ1hlMG1OUUpFUVF1aEhZWHQ1bUQ2WUozWndrM0hLendReTZjLTFyQlpDdHRweGVXOTd4Rk1xVlYzajd0MFdndk9RbFpWZDZFNnVNMlhmQkZkbFJTN3FYOEQ2NE1oZkFEQlhrWnJadzhWZjcyX2l6cFhvOTNEWlpDWEZKSzVpWnc?oc=5",
-      "displayTime": "12/10 05:07",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-83f8cf",
-      "channel": "Yahoo 聚合",
-      "title": "How Nvidia's chips move across the world",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWjE4M2N3NmpzN0lzdjRYMlZFTV80TWF6UEhuNFVjdXJhTWI2T0Z6dlpDNms3RzItb3Y4R1RkTWl6TFlGYk14TlNEcTJ6a2IwNGJKZ2c1TlNfQ3YxX21rWjBiMzRnREhHRURJQWpCb1AwdUJxdElabGZHSkY1QWZEWjdrYVNfQ1UwOFVkaGdfUFdLalpVMnoteGl3LWhtM3RM?oc=5",
-      "displayTime": "12/10 05:29",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRVlGd1RBWjVOQ1lPUURhZURvbUc3cmlkTVNkQUt6bTRKamluQ1Nydk0xa0k5WWVjaF9vVnZVcTg5cmJ2ckVVdG9sRTd6MWs2ay1WdFA5RF91TWZLRU5HcjcxNGlrc3JCNU1Td0xwWWZ1SFFlWEhwamhSM09MRGFBakJkbkZsM29HVE44YkktTmZLMEZMUmdNMDlhUnczZ0ZZblZRc2tjdw?oc=5",
+      "displayTime": "12/10 08:13",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
+      "id": "wire-662432",
+      "source": "WSJ",
+      "title": "Chinese Tech Is Trying to Access Nvidia Chips in America to Skirt Export Controls",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeHFRd0dpazhWbFViNHkyTlBtUFh4ZXp2UTJvMTltNG8wNTdhRU5Gd1BHcDVrSXFfd1FNS2hYMjQ4SWh4c3ctYTNOcmN4UU9PTDhpSnphQ3V4NXBvdjNSVlduLVYwaVdnbkg0NDlKeHE5TElBaVUtVkhjcGF5MjNYTGVFX1d5RTV3ZkxvQ0ZqZ0hSbWQxSm1tRUtQVmVTUlFCRE5lUWJXbm9IVnBkNWc4UENnS19pZw?oc=5",
+      "displayTime": "12/10 11:00"
+    },
+    {
+      "id": "wire-e83bd2",
+      "source": "Newsweek",
+      "title": "Nvidia Quietly Rewrites China Warnings as Chip Smuggling Draws Scrutiny",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcW1LeUZyU2ZScUUxZ0hzU3B1emVaUjFfRFllbVVMZ2lPcnhDdnhCZ0pGWUZaWnh0YTZIYUVranM0MVJIc0dCUEJCREEtNXByMkYwWXFPSUR4U0F3djFWUnR3dWhzckNPMnNmRG5aWElCZWVIRHE0WThHVkt2aFNNMG85eVRkY1RqWFVaSUwwTnAwbTNveFRmLXVKWXN6TkljbjR4TVU3Wm4?oc=5",
+      "displayTime": "12/10 10:51"
+    },
+    {
+      "id": "wire-be8696",
+      "source": "WBRC",
+      "title": "Auburn QB named SEC co-Newcomer of the Year",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1xS2VITnp0MGFBbWR0WFN3a3A5T1ZqVXpZLWp0LUZ2aTJIb1Vtci1MQlVNeFVhcGdlbk50OFRvWlhqTjlmbTZib0xQV1pCZmJ0Yzg4TFpuZkxUdjYzVnlLRHdBZjNubUgtUE5ocmFtczlFaWZMNmtncw?oc=5",
+      "displayTime": "12/10 10:49"
+    },
+    {
       "id": "wire-5061ea",
       "source": "The Washington Post",
       "title": "Nvidia says it may owe large fines as it reviews chip shipments in Taiwan",
       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNNlVoNy1hbVdZU2NELTRhTG4zeGFVSGdWeUdhWEtOVi1OdHRtZXlfSWV0S3VKN3puSVJjQ293MVBjRldoYzYwQVZVRkNzcUNlazkxdnh6RWtwcy1yQmJRbkcxTG56TV9LbEdwX3Z6OHEzZXVfREhnRTc5U0dST0h1b3hiX1JJX2NnV2NQMl9RZmZTN0NNb1BBblJRdWlabGhRdHhELTh3b0MyOVY1Y2VjVmxIZk84b2lNSXZzX3l3?oc=5",
-      "displayTime": "12/10 09:15"
+      "displayTime": "12/10 10:45"
     },
     {
-      "id": "wire-5d002a",
-      "source": "Bloomberg",
-      "title": "Nvidia’s Delayed 10-Q Filing Bares How Much Needs to Be Resolved",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdFZidWc5cjdQU3kzMlR6WEVjSG5BV1ZFUU1yb3Rib3F2ZU1VQUtnOXIzZDBpZ2NaSm1pSFltNzdIYkQzcjZNazZPZDFYOGhvVDNZSTBaU2prNDloQmMzRWNBQW5MUXE2Vks1bHk1MDk5UEdKMERPd09SdlZiUW1ERmptN0pkajgta3hfb2RpNUgxYWE2UGZiOHg2MlVyM0RhNElfNVF6c24tRllfRHN1YW5McExUWTZoelE?oc=5",
-      "displayTime": "12/10 09:12"
+      "id": "wire-0a9749",
+      "source": "Morningstar",
+      "title": "Nvidia: 10-Q Filing Overcomes One of Many Steps Needed to Resolve the Company's Turmoil",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTnNia2J0cHh3R2pqWHJKOC1kU0F1VzZfcm9SbTFmazdVR0tLa0dRYXpmc3l5THlfQi1SbjVxLWxiV1REcGFNNm9hbGRTcGp0amFpZDlwY21yaWQwZzY4RHo3Zi00aXp5LVl5RFQ2Z0JaUlBkalBGdjVnTHJ3ZFpoWFdnRXFFaU5pLUlUUEp1dTJxY0VxT3NaRHZZbnJuZWRSYUs5YWNETFNtUkJUTEhMTWFJWHQ4dHdZQmFR?oc=5",
+      "displayTime": "12/10 10:32"
     },
     {
-      "id": "wire-f34d08",
-      "source": "The Mercury News",
-      "title": "Nvidia gives scandal-ridden CEO Jensen Huang a lump of coal for Christmas",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQWF5SlozWFB5SzdEeUU0NFJwdlk2U3B3eHRlVkVuNkMwd1BkTDVBUG9Nc1FYSExPemNDeVdqRE56Y3JXVnVyZEVGVjVpSjFpZFR3VGNUdElIYVBQS1ZUMF9fRjgzRmVXS1psOW83eFRvZVBqOFNqV2ZjSWk5QVFXWXNSenB5dS1XSnJjQ0F3a19pY21pbkE?oc=5",
-      "displayTime": "12/10 08:59"
-    },
-    {
-      "id": "wire-e1850b",
-      "source": "Reuters",
-      "title": "Nvidia slashes Huang's salary to $1 as chipmaker details mounting legal woes",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUDZCY2lJcjQ2ckh0RWRMaS1LZU1xSG5lX2JwQjk4VE1XWjk3WFNkNFREc2VTWHlrOXNNOW4zS3lMdG1IQmtTcEQtUTllX09CZHZLaHZJdHV4YlpaaHpSWHN6ZnBWd1VhZFloS25EVy1YVThfS09FbDFiMEJsSjU1bDFlRkhCUGZrSk5lZkRUZk5xeUFsVFhQRWNwcVo3bGJjWGM3emhlU0N0N3ktQlVnS0FXSWo5OFluMi1sc2EycUI?oc=5",
-      "displayTime": "12/10 08:55"
-    },
-    {
-      "id": "wire-3bfc39",
-      "source": "Reuters",
-      "title": "Takeaways from Nvidia's delayed quarterly filing and CEO pay cut",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZ3pDeXFxM09md2dYWTlIeXdoS2VZVFF2cWFHOXo3STRMTC1wb3kzVk5OUmVEd3pEVV9IY2ItclcyYjh6VGFnRjJtbXljZDVlTUtvdmpFaGJrY2pLNGNZTDNJRkRuZWJFbDJMWFZxNmo5N0doM0I2aTJSNFMyeTVaa0F3WmFQRUxDd1hMR2JuMzBlRkVpTmpaVW1oN0s0MUhUa1RYbHBHdkJLU0U?oc=5",
-      "displayTime": "12/10 08:48"
-    },
-    {
-      "id": "wire-897dc2",
-      "source": "Bloomberg",
-      "title": "China Executive Charged by US Sold Underwear Before Nvidia Chips",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPY3RUTkp1bHdfMXVFdWJHTFI1UHAwMmt5MmpzWmdxQkY1WmtPYk05dUdfZUh4RFlWX3JneUlzSUVrSmFMQ2dLaTVST2NndVVUdHg5ajJaVTlCVWZjb1BZVENXbnR6Ykp6VjBGRlhQLXBRRHVXZGRHbWdPNmc4aU9RM3ZoekQ3b3A3UzI2bnNTR1hBRkJTM0dFUHVQMWU0RTg5bi01Q0JPQzRWX2NWQmpXOFduRjdxUQ?oc=5",
-      "displayTime": "12/10 08:44"
+      "id": "wire-6b1e40",
+      "source": "Al Jazeera",
+      "title": "Nvidia cuts Jensen Huang’s pay to $1, warns of ‘material’ penalties risk",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMkNVVGU3UVNjX1owaTVnV2E2X2oyNFRpZkR1M0xRbEd3Qk9hSV9rRk9MLXZMbnpLRlMwTUFHZlNzTEM4QVJpUVFqbUlLT3JMM3dlaGtOSHZuR3VhVV9RQXItb0JmT0lpdDgtbnZCVmJnODU1NVFab2o2bG85TGJJRjlTajIxblQwdi0tOEZ1Z0kxNTREdy0tVjF3VnJjN0NKZUUzWk94STdoMXVHXzB3SDJn0gG3AUFVX3lxTE85U3JncWk4RDFRWGI4a2ZuM3BKdGYwM0xLTnBBUWI4TG52ZlRENnQxMkVRREtyZDFaVnpkcFRjQXJFYjFtb2NNME5xdUp4dktlRUlGbm4wbEVaeUoyVkxGQXBQdVlJNWlROGwzTlU0Vk1rb1ZXMzdfcy1xSGc0R2xJZ3BGWHcySjlRWkZzTG9ab291YkJWaHY1U3lEMUlqd1ZYX0E5X2ZodUlNOXpyZWQtZGx5THhFZw?oc=5",
+      "displayTime": "12/10 10:25"
     }
   ]
 }
