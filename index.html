@@ -176,6 +176,41 @@
       </div>
     </section>
 
+    <!-- ==================== 3.5 独立模块：美股系统性风险监测（US Crash Monitor） ==================== -->
+    <section id="sec-crash-monitor" class="space-y-4">
+      <div onclick="toggleSection('sec-crash-monitor')" class="flex items-center justify-between cursor-pointer select-none">
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">美股系统性风险监测仪</h2>
+          <span id="crashRiskBadge" class="text-[11px] font-mono-num px-2 py-0.5 rounded-full border text-rose-400 bg-rose-500/15 border-rose-500/30">76 · 高度脆弱</span>
+          <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+        <span id="crashUpdatedLabel" class="text-xs text-slate-500 font-mono-num">crash_monitor.json</span>
+      </div>
+
+      <div class="section-body rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- 左侧：综合风险总分仪表盘 -->
+          <div class="lg:col-span-4 p-4 rounded-xl bg-black/30 border border-white/[0.06] flex flex-col items-center text-center space-y-2">
+            <div class="text-xs font-semibold text-slate-300">系统性风险积聚总分（0–100）</div>
+            <div id="crashGaugeWrap" class="w-full"></div>
+            <div class="-mt-8">
+              <div id="crashScoreNum" class="text-3xl font-extrabold font-mono-num text-rose-400">76</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">低分安全 · 高分高估脆弱</div>
+            </div>
+            <p id="crashSummaryText" class="text-[11px] text-slate-400 leading-relaxed pt-1">
+              综合估值泡沫度、美债期限利差与信用波动率加权测算。
+            </p>
+          </div>
+
+          <!-- 右侧：4 大核心风险因子卡片 -->
+          <div id="crashFactorsGrid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+    
+
     <!-- ==================== 4. AAII 散户资产配置 + 固定宏观日程 + 滚动资讯 + 高频突发快讯 ==================== -->
     <section id="sec-aaii" class="space-y-4">
       <div onclick="toggleSection('sec-aaii')" class="flex items-center justify-between cursor-pointer select-none">
