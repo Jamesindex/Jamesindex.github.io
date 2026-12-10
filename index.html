@@ -176,7 +176,7 @@
       </div>
     </section>
 
-    <!-- ==================== 3.5 独立模块：美股系统性风险监测（US Crash Monitor） ==================== -->
+    <!-- ==================== 3.5 独立模块：美股系统性风险监测仪（US Crash Monitor） ==================== -->
     <section id="sec-crash-monitor" class="space-y-4">
       <div onclick="toggleSection('sec-crash-monitor')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
@@ -191,7 +191,6 @@
 
       <div class="section-body rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5 space-y-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-          <!-- 左侧：综合风险总分仪表盘 -->
           <div class="lg:col-span-4 p-4 rounded-xl bg-black/30 border border-white/[0.06] flex flex-col items-center text-center space-y-2">
             <div class="text-xs font-semibold text-slate-300">系统性风险积聚总分（0–100）</div>
             <div id="crashGaugeWrap" class="w-full"></div>
@@ -204,12 +203,10 @@
             </p>
           </div>
 
-          <!-- 右侧：4 大核心风险因子卡片 -->
           <div id="crashFactorsGrid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
       </div>
     </section>
-    
 
     <!-- ==================== 4. AAII 散户资产配置 + 固定宏观日程 + 滚动资讯 + 高频突发快讯 ==================== -->
     <section id="sec-aaii" class="space-y-4">
@@ -243,7 +240,6 @@
           <canvas id="aaiiTrendChart"></canvas>
         </div>
 
-        <!-- 1. 原有固定宏观日程锚点 -->
         <div class="pt-4 border-t border-white/[0.06] space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-200">近期重点宏观事件锚点（自动过滤已过期节点）</span>
@@ -252,7 +248,6 @@
           <div id="macrosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
         </div>
 
-        <!-- 2. 财经实时滚动资讯 -->
         <div class="pt-4 border-t border-white/[0.06] space-y-2.5">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
@@ -264,7 +259,6 @@
           <div id="yahooNewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
         </div>
 
-        <!-- 3. 高频突发快讯栏 -->
         <div class="pt-4 border-t border-white/[0.06] space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -418,7 +412,6 @@
   <script>
     const DEFAULT_FINNHUB_KEY = "dcab80hr01qjh5orfjtgdcab80hr01qjh5orfju0";
 
-    // 基础默认配置（可被根目录 ./config.json 覆盖，日常改配置无需动这里）
     let APP_CONFIG = {
       refreshIntervalSec: 300,
       defaultChart: { tvSymbol: "NASDAQ:NVDA", title: "英伟达" },
@@ -463,6 +456,8 @@
       { tvSymbol: "TVC:US10Y", ticker: "US10Y", finnhubSym: null, label: "10Y 美债" },
       { tvSymbol: "BINANCE:BTCUSDT", ticker: "BTCUSDT", finnhubSym: null, label: "BTC" }
     ];
+
+    let secondsLeft = 300;
 
     async function loadAppConfig() {
       try {
@@ -654,7 +649,6 @@
     let currentChartSymbol = APP_CONFIG.defaultChart.tvSymbol;
     let macroTrendInstance = null;
     let macroCompareInstance = null;
-    let secondsLeft = 300;
 
     async function loadEventsFromJSON() {
       let macros = FALLBACK_EVENTS;
@@ -838,6 +832,87 @@
             }
           }
         });
+      }
+    }
+
+    async function loadCrashMonitorFromJSON() {
+      let data = null;
+      try {
+        const res = await fetch('./crash_monitor.json', { cache: 'no-store' });
+        if (res.ok) data = await res.json();
+      } catch (e) {}
+      if (!data) return;
+
+      const score = Number(data.compositeScore) || 0;
+      const color = data.color || '#f59e0b';
+      const badge = document.getElementById('crashRiskBadge');
+      if (badge) {
+        badge.textContent = `${score} · ${data.riskLevel || ''}`;
+        badge.className = `text-[11px] font-mono-num px-2 py-0.5 rounded-full border ${data.badgeClass || 'text-amber-400 bg-amber-500/15 border-amber-500/30'}`;
+      }
+      const upd = document.getElementById('crashUpdatedLabel');
+      if (upd) upd.textContent = `crash_monitor.json · ${data.updatedAt || ''}`;
+
+      const scoreEl = document.getElementById('crashScoreNum');
+      if (scoreEl) {
+        scoreEl.textContent = score;
+        scoreEl.style.color = color;
+      }
+      const sumEl = document.getElementById('crashSummaryText');
+      if (sumEl && data.summary) sumEl.textContent = data.summary;
+
+      const gaugeWrap = document.getElementById('crashGaugeWrap');
+      if (gaugeWrap) {
+        const clamped = Math.max(0, Math.min(100, score));
+        const angleRad = Math.PI * (1 - clamped / 100);
+        const dotX = (100 + 74 * Math.cos(angleRad)).toFixed(2);
+        const dotY = (92 - 74 * Math.sin(angleRad)).toFixed(2);
+        gaugeWrap.innerHTML = `
+          <svg viewBox="0 0 200 110" class="w-full max-w-[190px] mx-auto overflow-visible">
+            <defs>
+              <linearGradient id="grad-crash-main" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="40%" stop-color="#eab308" />
+                <stop offset="70%" stop-color="#f97316" />
+                <stop offset="100%" stop-color="#ef4444" />
+              </linearGradient>
+            </defs>
+            <path d="M 26 92 A 74 74 0 0 1 174 92" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" stroke-linecap="round" />
+            <path d="M 26 92 A 74 74 0 0 1 174 92" fill="none" stroke="url(#grad-crash-main)" stroke-width="10" stroke-linecap="round" />
+            <text x="14" y="96" fill="#64748b" font-size="9" font-family="JetBrains Mono">0</text>
+            <text x="178" y="96" fill="#64748b" font-size="9" font-family="JetBrains Mono">100</text>
+            <circle cx="${dotX}" cy="${dotY}" r="7" fill="#ffffff" stroke="${color}" stroke-width="3" />
+          </svg>
+        `;
+      }
+
+      const grid = document.getElementById('crashFactorsGrid');
+      if (grid && Array.isArray(data.factors)) {
+        grid.innerHTML = data.factors.map(f => {
+          const barColor = f.score >= 75 ? 'bg-rose-500' : (f.score >= 55 ? 'bg-amber-400' : 'bg-emerald-400');
+          return `
+            <div onclick="openSymbolChart('${f.tvSymbol || 'FOREXCOM:SPXUSD'}', '${f.title}')"
+              class="p-3.5 rounded-xl bg-black/30 hover:bg-white/[0.04] border border-white/[0.06] hover:border-sky-500/35 cursor-pointer transition space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-white">${f.title}</div>
+                  <div class="text-[10px] text-slate-400">${f.subTitle || ''}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-extrabold font-mono-num text-slate-100">${f.value}</div>
+                  <div class="text-[10px] font-mono-num text-slate-400">风险分 ${f.score}/100</div>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-white/[0.07] overflow-hidden">
+                <div class="h-full ${barColor} rounded-full" style="width: ${Math.max(5, Math.min(100, f.score))}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-slate-400">
+                <span>${f.status || ''}</span>
+                <span class="font-mono-num text-slate-500 truncate max-w-[55%]">${f.note || ''}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
       }
     }
 
@@ -1172,7 +1247,12 @@
     async function refreshAllData(manual = false) {
       const spinner = document.getElementById('refreshSpinner');
       spinner?.classList.add('animate-spin');
-      await Promise.all([fetchFinnhubControlled(), fetchLiveCrypto(), loadEventsFromJSON()]);
+      await Promise.all([
+        fetchFinnhubControlled(),
+        fetchLiveCrypto(),
+        loadEventsFromJSON(),
+        loadCrashMonitorFromJSON()
+      ]);
       renderAllGrids();
       secondsLeft = Number(APP_CONFIG.refreshIntervalSec) || 300;
       setTimeout(() => spinner?.classList.remove('animate-spin'), 500);
@@ -1194,7 +1274,7 @@
       currentChartSymbol = APP_CONFIG.defaultChart.tvSymbol || 'NASDAQ:NVDA';
       document.getElementById('activeChartLabel').textContent = `${APP_CONFIG.defaultChart.title} (${currentChartSymbol})`;
       updateExternalBrokerLinks(currentChartSymbol);
-      await Promise.all([loadMacroFromJSON(), loadWatchlistFromJSON()]);
+      await Promise.all([loadMacroFromJSON(), loadWatchlistFromJSON(), loadCrashMonitorFromJSON()]);
       renderAAIIChart();
       await refreshAllData(false);
       loadTradingViewWidget(currentChartSymbol);
