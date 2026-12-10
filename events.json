@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 15:12 北京时间",
+  "updatedAt": "2026-12-10 16:15 北京时间",
   "baseDate": "2026-12-10",
   "macros": [
     {
@@ -50,6 +50,24 @@
   ],
   "news": [
     {
+      "id": "news-7694d4",
+      "channel": "CNBC 科技",
+      "title": "Former Supermicro sales director sues, alleging he was fired after flagging a China deal involving Nvidia chips",
+      "summary": "A former sales director sued Supermicro and CEO Charles Liang, alleging he was fired after flagging a possible e...",
+      "link": "https://www.cnbc.com/2026/12/10/supermicro-china-nvidia-chip-lawsuit.html",
+      "displayTime": "12/10 15:18",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-93388d",
+      "channel": "CNBC 财经",
+      "title": "Chinese AI models lose ground as U.S. rivals dominate on performance, overcome cost gap",
+      "summary": "As of Thursday, no Chinese AI model made the top 10 list on rankings from Artificial Analysis, which runs an ind...",
+      "link": "https://www.cnbc.com/2026/12/10/china-us-ai-race-costs.html",
+      "displayTime": "12/10 15:24",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-e47f3a",
       "channel": "CNBC 科技",
       "title": "TSMC’s November sales jump as AI chip demand stays strong",
@@ -77,75 +95,57 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-db0b75",
+      "id": "news-6ae3be",
       "channel": "Yahoo 聚合",
-      "title": "Nasdaq, Dow, S&P 500 Futures Slip As Fed Delivers Rate Hike, CPI Looms — RIVN, ADBE, NOW, AVGO Stocks In Focus",
+      "title": "Neocloud stocks fall after-hours as Nscale delays $45 bln Anthropic project",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcEhVOTlqaVBnSEVtakZ5VldyNVBRLXVNdlRrYWZHb2dKb2lZRWh2SktsVDE4ZUVMWU5FTVFiNnZwYm5zN0xjeXFYVU1fSGlyMjFmcHZjYjQ1UjIwUFpCMnczVXZhQTB2MlRoenIwdXM1TjUzNk1JeWEzTkxnWkVBd1Y5cGV3MnFnMFY0TjZZN0VjR0U?oc=5",
-      "displayTime": "12/10 12:24",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-91361b",
-      "channel": "CNBC 科技",
-      "title": "Nvidia’s Jensen Huang forfeited up to $189 million when he resigned, will take $1 salary",
-      "summary": "Nvidia CEO Jensen Huang forfeited up to $189 million in unvested stock awards when he resigned. He agreed to a $...",
-      "link": "https://www.cnbc.com/2026/12/10/nvidia-huang-pay-cut.html",
-      "displayTime": "12/10 11:13",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-83af5c",
-      "channel": "Yahoo 聚合",
-      "title": "Here's What $5,000 Invested in Nvidia Could Be Worth by the End of 2027",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOeERadU1WRzMzTGJCODl0bUhPR1JKa1RpS0VGNU9TUU1rQXljcEJONG1UeF9QLXppVDFkZTRLOVpBcGxob1NIZGNLbktreVAxXzRNMk1wODhCSnpQZGxISmRTQzkxT3RoeklGdGJDRl95UTlyODMzcndKN3N6d0xKLVZmZjhfb01FbURqZmxRTDEyVmc1Y0NR?oc=5",
-      "displayTime": "12/10 11:36",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNR25tX05aeHkxYnVTVE1mcEtEWWk4Y01WR2R1V09TX1cyNWR5bHdCWTFQYWlDLWdfc3FfeVJYdkRQbzlfNlduT0J1MEtoYzVncjZ4VEJJQk5tSkdaZ1I1T2ZkRldHa3NELWRMX2p4SndyUEQtT1Rvazh0WmpPeVE2NEVyUDJEOGg5cWZlNzFSR2JmNzlxNkwtTlVWVDlCYk0?oc=5",
+      "displayTime": "12/10 14:05",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-965c91",
-      "source": "Bloomberg",
-      "title": "Watch Nvidia Warns of 'Material' Fines Over Taiwan Deliveries",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQSHBvRmpkWFhONkMzSkEyV3lNMHFlY3ZDVWVNZUI3TW9Hb29nR09DeFNVMjh5V0VTel9Hc0R5QS0wVzRWdUpscFJOb05qZHduTVZWaTZlUEVkWTVuVDhKTVI0dHk4M1hIUDlIdXFzNFJRUnh0VkJfRTRwR2lvN29CSnRxZlZrOEE?oc=5",
-      "displayTime": "12/10 15:09"
+      "id": "wire-5240d0",
+      "source": "Mashable",
+      "title": "Nvidia cuts CEO Jensen Huang's pay to $1",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1STk5LV0V0RW4tZ0FDRDZ2dDRkRjVfbV9hbGpfNGF4RzdwZzRxZEFWeEo5aC1wVFpPbUlMSzh3S1o1VTlFY0tLZ3dHN0VIdzdTdXkyQVk3S0I5TjdLZ1U2SFN3Vjh1bHF0MUJpeGxDZw?oc=5",
+      "displayTime": "12/10 16:05"
     },
     {
-      "id": "wire-bae690",
-      "source": "mycbs4.com",
-      "title": "Poll finds Trump 'out of step' with public on Nvidia CEO's return",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONHdvODJnUy1KblhHYm0yVllGd1pfaWlBMGhUTTVFNUdDeC02Z09RTkdFQ1JzY2dDOC1lRDg1RVBEeFVnenY0OGNHVnV0T0VQSktpakFaS3NEWUhCcERDVHA4aTNFZmVNMm5HTUVmNF9CNzhqZnVMS2pKY3V0bEtUTVVBSkFKZzFKZzFXZ1lSWDF4WVhibVdiOWd2TG0teXZnNnhWYTVjam1rWlJBSHhiU0E1OUlYWUx1NTJaNXFR?oc=5",
-      "displayTime": "12/10 15:02"
+      "id": "wire-47719a",
+      "source": "BBC",
+      "title": "What Jensen Huang's $1 Nvidia salary actually means",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAtelhtZUhOc3M3SGRkU1RjaXBILXdSNFBJWHFPU2QwRF9qVmFEaVBqVzBNdlUxbXl4bjJWREdnWkVWTkZ5U3RvSmFpejVKSE84NFNRaXZOV2s?oc=5",
+      "displayTime": "12/10 15:44"
     },
     {
-      "id": "wire-ecad51",
-      "source": "Bloomberg",
-      "title": "US Stock Futures Rise After Fed Hike, Nvidia Gains: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONWQwZnRLUEM4RmN1UGtCN19Vc3EtLWlzVzVReXQ4VEhsRXZxUmZjX2dXMUxQZ0d4bklsSmRzUUxQY0tVRy1wT1RvS3MwNDlTT2FIRXBpNHpyRXp0V2JMMk9reEk4SEtPaVEtbzc2NzNZTmJad3hRVG5Kb3VjNF9nN09SUjBpaWcxaGtqR2xfcDlsS1J3?oc=5",
-      "displayTime": "12/10 14:59"
+      "id": "wire-6e0e85",
+      "source": "Fox Business",
+      "title": "Nvidia slashes embattled CEO Jensen Huang's salary to $1 following reinstatement",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOa01WR2o1MVRJbE1BVWhhY2tMRmxFNktNdzh6QVloc3F2V1pvLWZTYnBxUEdvOFNwTEpmZEdnM0xMa3pXQTJpVTlrOFBQeG5jVEVjZ3REVDR6VHpleUpJWkdtdUdtU0QxQUdQajhicFNvZF9OYnVud3FFeGowTUR5QTlmbUQ0bzBMTHVNU3BkWDV4R2tSbHo5eWdYcXNvZDBDLW91SmZtVC05TWJEVFg3S1E4MkNINnEzS3RqStIBwgFBVV95cUxNLU9VelhwX3lPazlJcllGTnl4ZU54WUY3SFNsR1VHUUlCdWxSQ3RuZHV6YXRnZEMyaU42OUZBNHNNTUdWbjNjM3dWd2tnTkc3TzF1czk2WDBmSlhDZWlmZTFTYWdoc0xvMEdNVVhhb0JCQ1VqNTJnX1dwRFpIUy1rNGpTM25CMjRHUWh6V2tVbWRvdmxjRnNrS2NnNVYtS3Q2dTI1cjdCZUkwRlNWRmMtNGMyR2tjVWRoOEVqV2tEN2tyQQ?oc=5",
+      "displayTime": "12/10 15:37"
     },
     {
-      "id": "wire-cee481",
-      "source": "i24NEWS",
-      "title": "Nvidia Cuts Jensen Huang’s Salary To $1 After His Return As CEO",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZ1JMelFxYVFiQ0IxdVZPeHU2MXo0cnNOanp0MHdNY2JNMmNDaThTOHNhWF83Q1B6Z0RDRUtXN3RQQmJ3TmExOGZKaFNudVFFN195bmcyUFVvTDl4cnU3eXp6VGZqeWhETnZIaTJ3MDg2M3paVFJ3SVhlMkd4NWlFZndZeWhrNFRESnZqNkVmTVl4dTk2cDFTTEhTYWhNNk5nZUFHVkp6eWVEWi00NUNTRURyNHpXR3U3azhLbEt3?oc=5",
-      "displayTime": "12/10 14:55"
+      "id": "wire-da1c81",
+      "source": "Euronews.com",
+      "title": "Nvidia cuts Huang's salary to $1 after return to company",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNOVVXa19NN2RGdWR5NzlyUEF5VFhJamR5MGxsLWl6ZE01b3hDYTI5SDl0NzdubUU2d3hYY1RRUUk4alJpZE90eURRc2I2V3hDSWNMQzdDaVBiLWhDdzMydVZMZ3c5M0dDTWltRUc3eWJoQURRa1B5eWR2Q3FZNXg0RExvRzNzRlFNWGlIdVl5Y3BXaXpC?oc=5",
+      "displayTime": "12/10 15:34"
     },
     {
-      "id": "wire-1e25e2",
-      "source": "VitalLaw.com",
-      "title": "SEC NEWS AND SPEECHES—26...",
-      "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPZjVfZjJOX1FWOU4xdThGTlM2LS00LXRjWTZBeFo2YlFGUDBVVC02NktrYjZQNVFQSHVrVGRnWVRIc0lzWGNEa01ETFBlUXRyM3Y1eTV4alhHY3hXLWZUYjEyU0ZxekUzSFNwclFGM2FBSkpNVGZNenJuRHlVQ1NreW90Um1jNl9SZnJEYWdwcFdtWmZrMmw2dWcyM3A1RFVnNS04Q1ZvVWljdWFwSTF1V1RkREtRRHZnTndZc0VyT2lEWm1pbWtfcWRJRWNIbFF6MWVVNmpRVXFRNDdhamZRYVhmVmlCbENEX0VIYlQzdEc1cUpKQ3ZfcFhCZlpqdG1QT1Q5d0NMUmZxLVJl?oc=5",
-      "displayTime": "12/10 14:52"
+      "id": "wire-cde8eb",
+      "source": "Westlaw Today",
+      "title": "Nvidia says most data posted by hacking group came from third-party supplier | Business Information & News | FE",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQSWtLSTEwblRRdnNNVXNfckRHSWJVTTBQZk0zOTl6RWNHYlB4dTR4bHd1MEtmN1Z4TDEzREFoQXg4Z1JtZDl5c292UTkwMWlmbzdOcWY3TTVuRWxvZnZodk9zQ1MySVJDRXd2cng0Wjk2VTFnWFZVc3lqWTBsREtpU0plaEFRZzlWdnBOUHlKanJ5VUJzTTlIc1V3a3k5QjNsY053VS1tMkw3RnZMVFhIeTU2aEtlQWM0T0dhaXBTUkVneWtJNGJiSjZtVFFBbWFjRlE5Ukp6alZ0Smcy?oc=5",
+      "displayTime": "12/10 15:29"
     },
     {
-      "id": "wire-7694d4",
-      "source": "CNBC",
-      "title": "Former Supermicro sales director sues, alleging he was fired after flagging a China deal involving Nvidia chips",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5zTkh6NUNuOHhrdERhOWQtczZScnRrOGx2Q2ZIcmhQWXREdTNmbV8wUDcwamNUQkotdUtaX210RlVvTXpLdTREME9RaVc0UEE5QnBkYU5XMFBYNGlobW1WTC0ycDU5MHVFZUJTRU9ZbE56VUI0OXZiVXhzZGQ1Z9IBgwFBVV95cUxNOWRfQTRILXVCb0xlSHBubkd5VFljTkhaN0dTbFZfTmN0YlBYYzMtUFVobnZZc2pzaUQ4eXNoMzhsWGRBT00yMEZNOElfWGJ1RTNVd05qX0cxVk1XWFMwU3NGZmp0OXQxSmljZXlrSG5tQm9uR04tY0ZpMGR6RGFjZGV1MA?oc=5",
-      "displayTime": "12/10 14:46"
+      "id": "wire-d52764",
+      "source": "Bloomberg.com",
+      "title": "Nvidia Reveals Possible Violations of US Export Controls in 10-Q Filings",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRXdrQVhJdFVlZ1REU1ZkQkFYT1YtZ3pSR25VbXlOVWNrVlcweGN0UVNYVkhMZTk4SEhDT3lSSjhZd2tfZEV4WGMzdTZ0c2ZhRWhCRGFldVBVTUphcFU5THJPSUNpUmpMMGxBNFRSNFlBbWx5VnJWd1FwUDQ2aE10a0ktMm0wOU11NmRlanZtUFpQWGlOdEFlOUljNlZnN000WVRxanVMOHVIQkhTM1I2ZWU1ZnVPclpmb0ZVNUlBaF9ocXhX?oc=5",
+      "displayTime": "12/10 15:29"
     }
   ]
 }
