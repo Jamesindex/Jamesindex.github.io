@@ -17,7 +17,6 @@ BJ_TZ = timezone(timedelta(hours=8))
 MODEL_VERSION = "v1.4-voo-aligned"
 SCORING_口径 = "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离"
 
-# 优先读取环境变量 FRED_API_KEY，未配置时使用内置默认 Key
 DEFAULT_FRED_API_KEY = "8eb426e3007aba4da6902b33ccdc0af5"
 FRED_API_KEY = (os.getenv("FRED_API_KEY") or DEFAULT_FRED_API_KEY).strip()
 
@@ -38,13 +37,20 @@ FRED_URLS = {
     "vix": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
 }
 
-VOO_DAILY_URL = "https://stooq.com/q/d/l/?s=voo.us&i=d"
+VOO_STOOQ_URL = "https://stooq.com/q/d/l/?s=voo.us&i=d"
+VOO_YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/VOO?range=2y&interval=1d"
 
 
 def http_get_text(url: str, timeout: int = 15) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; USCrashMonitorVOO/1.4)"},
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+            ),
+            "Accept": "text/csv,application/json,text/plain,*/*",
+        },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
@@ -55,6 +61,8 @@ def fetch_fred_series(url: str) -> list[tuple[str, float]]:
     out: list[tuple[str, float]] = []
     try:
         text = http_get_text(url)
+        if text.lstrip().startswith("{") or "<html" in text[:200].lower():
+            raise ValueError("Non-CSV response received from FRED")
         for row in csv.reader(io.StringIO(text)):
             if len(row) >= 2:
                 dt, val_s = row[0].strip(), row[1].strip()
@@ -114,11 +122,64 @@ def midrank_percentile(series_vals: list[float], target: float | None) -> tuple[
     return round(pct, 1), n
 
 
+def _bars_to_voo_payload(bars: list[dict], source_label: str) -> dict:
+    last_b = bars[-1]
+    prev_b = bars[-2] if len(bars) >= 2 else None
+    chg_pct = (
+        round(((last_b["close"] - prev_b["close"]) / prev_b["close"]) * 100.0, 2)
+        if (prev_b and prev_b["close"] > 0)
+        else None
+    )
+
+    ma50 = round(sum(b["close"] for b in bars[-50:]) / 50.0, 2) if len(bars) >= 50 else None
+    has_200 = len(bars) >= 200
+    ma200 = round(sum(b["close"] for b in bars[-200:]) / 200.0, 2) if has_200 else None
+    dev200 = (
+        round(((last_b["close"] - ma200) / ma200) * 100.0, 2)
+        if (has_200 and ma200 and ma200 > 0)
+        else None
+    )
+
+    vols_20 = [b["volume"] for b in bars[-20:] if b["volume"] is not None and b["volume"] > 0]
+    avg_vol20 = (sum(vols_20) / len(vols_20)) if vols_20 else None
+    vol_ratio = (
+        round(last_b["volume"] / avg_vol20, 2)
+        if (last_b["volume"] is not None and avg_vol20 and avg_vol20 > 0)
+        else None
+    )
+
+    series_15d = [
+        {
+            "date": b["date"][5:],
+            "close": round(b["close"], 2),
+            "volume": int(b["volume"]) if b["volume"] is not None else None,
+        }
+        for b in bars[-15:]
+    ]
+
+    return {
+        "symbol": "VOO",
+        "source": source_label,
+        "asOfDate": last_b["date"],
+        "barCount": len(bars),
+        "has200Dma": has_200,
+        "close": round(last_b["close"], 2),
+        "changePct": chg_pct,
+        "ma50": ma50,
+        "ma200": ma200,
+        "dev200Pct": dev200,
+        "volume": int(last_b["volume"]) if last_b["volume"] is not None else None,
+        "vol20Avg": int(round(avg_vol20)) if avg_vol20 else None,
+        "volRatio": vol_ratio,
+        "series15d": series_15d,
+    }
+
+
 def fetch_voo_daily() -> dict:
-    """仅拉取 VOO 日线；不足 200 根有效日线时不输出 ma200 / dev200Pct"""
+    """仅拉取 VOO 日线（先 Stooq，失败/空则回退 Yahoo Chart）；不足 200 根有效日线时不输出 ma200 / dev200Pct"""
     empty_voo = {
         "symbol": "VOO",
-        "source": "Stooq VOO",
+        "source": "VOO 日线",
         "asOfDate": None,
         "barCount": 0,
         "has200Dma": False,
@@ -132,8 +193,10 @@ def fetch_voo_daily() -> dict:
         "volRatio": None,
         "series15d": [],
     }
+
+    # 1. Stooq VOO 日线
     try:
-        text = http_get_text(VOO_DAILY_URL)
+        text = http_get_text(VOO_STOOQ_URL)
         rows = list(csv.DictReader(io.StringIO(text)))
         bars = []
         for r in rows:
@@ -149,71 +212,58 @@ def fetch_voo_daily() -> dict:
                 v_val = None
                 if v_s and v_s not in ("N/D", "null", "NA"):
                     try:
-                        v_parsed = float(v_s)
-                        if v_parsed >= 0 and not math.isnan(v_parsed):
-                            v_val = v_parsed
+                        v_p = float(v_s)
+                        if v_p >= 0 and not math.isnan(v_p):
+                            v_val = v_p
                     except ValueError:
                         v_val = None
                 bars.append({"date": dt, "close": c_val, "volume": v_val})
             except ValueError:
                 continue
-
-        if not bars:
-            return empty_voo
-
-        last_b = bars[-1]
-        prev_b = bars[-2] if len(bars) >= 2 else None
-        chg_pct = (
-            round(((last_b["close"] - prev_b["close"]) / prev_b["close"]) * 100.0, 2)
-            if (prev_b and prev_b["close"] > 0)
-            else None
-        )
-
-        ma50 = round(sum(b["close"] for b in bars[-50:]) / 50.0, 2) if len(bars) >= 50 else None
-        has_200 = len(bars) >= 200
-        ma200 = round(sum(b["close"] for b in bars[-200:]) / 200.0, 2) if has_200 else None
-        dev200 = (
-            round(((last_b["close"] - ma200) / ma200) * 100.0, 2)
-            if (has_200 and ma200 and ma200 > 0)
-            else None
-        )
-
-        vols_20 = [b["volume"] for b in bars[-20:] if b["volume"] is not None and b["volume"] > 0]
-        avg_vol20 = (sum(vols_20) / len(vols_20)) if vols_20 else None
-        vol_ratio = (
-            round(last_b["volume"] / avg_vol20, 2)
-            if (last_b["volume"] is not None and avg_vol20 and avg_vol20 > 0)
-            else None
-        )
-
-        series_15d = [
-            {
-                "date": b["date"][5:],
-                "close": round(b["close"], 2),
-                "volume": int(b["volume"]) if b["volume"] is not None else None,
-            }
-            for b in bars[-15:]
-        ]
-
-        return {
-            "symbol": "VOO",
-            "source": "Stooq VOO",
-            "asOfDate": last_b["date"],
-            "barCount": len(bars),
-            "has200Dma": has_200,
-            "close": round(last_b["close"], 2),
-            "changePct": chg_pct,
-            "ma50": ma50,
-            "ma200": ma200,
-            "dev200Pct": dev200,
-            "volume": int(last_b["volume"]) if last_b["volume"] is not None else None,
-            "vol20Avg": int(round(avg_vol20)) if avg_vol20 else None,
-            "volRatio": vol_ratio,
-            "series15d": series_15d,
-        }
+        if len(bars) >= 50:
+            return _bars_to_voo_payload(bars, "Stooq VOO")
     except Exception as exc:
-        print(f"[VOO WARN] {exc}")
-        return empty_voo
+        print(f"[VOO STOOQ WARN] {exc}")
+
+    # 2. Yahoo Finance Chart VOO 日线兜底
+    try:
+        raw = json.loads(http_get_text(VOO_YAHOO_URL))
+        res = (((raw or {}).get("chart") or {}).get("result") or [None])[0]
+        if res:
+            ts_list = res.get("timestamp") or []
+            quote = (((res.get("indicators") or {}).get("quote") or [None])[0]) or {}
+            closes = quote.get("close") or []
+            vols = quote.get("volume") or []
+            bars = []
+            for idx, ts in enumerate(ts_list):
+                if idx >= len(closes):
+                    continue
+                c_raw = closes[idx]
+                if c_raw is None:
+                    continue
+                try:
+                    c_val = float(c_raw)
+                    if c_val <= 0 or math.isnan(c_val) or math.isinf(c_val):
+                        continue
+                    v_val = None
+                    if idx < len(vols) and vols[idx] is not None:
+                        try:
+                            v_p = float(vols[idx])
+                            if v_p >= 0 and not math.isnan(v_p):
+                                v_val = v_p
+                        except ValueError:
+                            v_val = None
+                    dt_str = datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime("%Y-%m-%d")
+                    bars.append({"date": dt_str, "close": c_val, "volume": v_val})
+                except Exception:
+                    continue
+            if bars:
+                print(f"[VOO YAHOO OK] {len(bars)} bars")
+                return _bars_to_voo_payload(bars, "Yahoo VOO")
+    except Exception as exc:
+        print(f"[VOO YAHOO WARN] {exc}")
+
+    return empty_voo
 
 
 def resolve_weights(raw_weights: dict | None) -> tuple[dict[str, float], bool]:
@@ -333,7 +383,6 @@ def evaluate_model(
 
     linear_score = int(round(sum(factor_scores[k] * eff_weights[k] for k in active_keys)))
 
-    # 共振警报（仅看有效非零权重且非缺失因子）
     alerts: list[str] = []
     high_factors = [k for k in active_keys if (factor_scores[k] or 0) >= 70]
     if len(high_factors) >= 3:
@@ -345,7 +394,6 @@ def evaluate_model(
         if (factor_scores["curve"] or 0) >= 65 and (factor_scores["ma_dev"] or 0) >= 65:
             alerts.append("美债曲线与 VOO 均线乖离共振")
 
-    # 非线性调整：红线托底 + 上限封顶（Cap）
     adjusted = float(linear_score)
     adjustments_detail: list[str] = []
 
@@ -466,7 +514,6 @@ def main() -> None:
     vix_series = fetch_fred_series(FRED_URLS["vix"])
     voo = fetch_voo_daily()
 
-    # 缺失保持 None，不编造
     hy_latest = hy_series[-1][1] if hy_series else None
     hy_date = hy_series[-1][0] if hy_series else None
     hy_hist_vals = [x[1] for x in hy_series[-1260:]] if hy_series else []
@@ -495,7 +542,7 @@ def main() -> None:
         buffett_val = None
         buffett_state = "缺失"
 
-    # 2. 席勒市盈率 CAPE（支持手动覆盖或沿用上次已记录值；无则保持缺失）
+    # 2. 席勒市盈率 CAPE
     if isinstance(overrides.get("shillerCape"), (int, float)):
         cape_val = round(float(overrides["shillerCape"]), 1)
         cape_state = "手动覆盖"
@@ -530,7 +577,7 @@ def main() -> None:
         curve_val = None
         curve_state = "缺失"
 
-    # 5. VOO 均线乖离（严格要求 VOO 拥有 >=200 根有效日线）
+    # 5. VOO 均线乖离
     if isinstance(overrides.get("vooDev200Pct"), (int, float)):
         ma_dev_val = round(float(overrides["vooDev200Pct"]), 2)
         ma_dev_state = "手动覆盖"
@@ -544,7 +591,7 @@ def main() -> None:
         ma_dev_state = "缺失(不足200日线)" if voo.get("barCount", 0) > 0 else "缺失"
         ma_dev_score = None
 
-    # 6. 恐慌贪婪（VIX 映射）
+    # 6. 恐慌贪婪
     if isinstance(overrides.get("vix"), (int, float)):
         vix_val = round(float(overrides["vix"]), 2)
         fg_state = "手动覆盖"
@@ -582,7 +629,6 @@ def main() -> None:
     updated_at = now_bj.strftime("%Y-%m-%d %H:%M 北京时间")
     market_date = voo.get("asOfDate") or now_bj.strftime("%Y-%m-%d")
 
-    # 历史记录按 marketDate + modelVersion + profileKey 隔离保存
     history = prev.get("history", []) if isinstance(prev.get("history"), list) else []
     new_rec = {
         "marketDate": market_date,
