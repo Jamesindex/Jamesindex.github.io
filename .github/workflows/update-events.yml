@@ -8,9 +8,21 @@ on:
 permissions:
   contents: write
 
+# Runs every 5 minutes; queue instead of overlapping so two runs
+# never push at the same time and reject each other.
+concurrency:
+  group: update-market-data
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Set these in Settings -> Secrets and variables -> Actions.
+      # Never hardcode API keys in the scripts: this repo is public.
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -19,10 +31,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          
-      - name: Backfill VOO history (best effort)
-        run: python3 scripts/backfill_voo_history.py || true
-          
+
+      # No `|| true` here: if VOO history cannot reach 200 bars the
+      # run must fail visibly instead of publishing missing MA data.
+      # If the cache already has >= 200 bars, the script exits 0 and
+      # prints a ::warning:: when fresh sources fail.
+      - name: Backfill VOO history
+        run: python3 scripts/backfill_voo_history.py
 
       - name: Run events & crash monitor scripts
         run: |
@@ -33,7 +48,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add crash_monitor.json data/voo_history.json
-          git add events.json crash_monitor.json
-          git diff --staged --quiet || git commit -m "chore: auto update events & crash monitor"
+          git add crash_monitor.json events.json data/voo_history.json data/fred_cache.json
+          if git diff --staged --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: auto update events & crash monitor"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
