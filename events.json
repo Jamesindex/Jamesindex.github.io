@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11 13:47 北京时间",
+  "updatedAt": "2026-12-11 15:19 北京时间",
   "baseDate": "2026-12-11",
   "macros": [
     {
@@ -41,6 +41,24 @@
   ],
   "news": [
     {
+      "id": "news-642da5",
+      "channel": "CNBC 科技",
+      "title": "Forward-deployed engineers: The six-figure AI job companies can’t fill",
+      "summary": "Source: CNBC 科技 · Click card to open full article.",
+      "link": "https://www.cnbc.com/2026/12/11/forward-deployed-engineer-ai-jobs.html",
+      "displayTime": "12/11 14:00",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-cc30d0",
+      "channel": "CNBC 科技",
+      "title": "Quantumania: How quantum computers work and why they could threaten digital security",
+      "summary": "Here's how quantum computers could break some of today's encryption and why AI discoveries are prompting compani...",
+      "link": "https://www.cnbc.com/2026/12/11/quantum-computing-digital-security-threat.html",
+      "displayTime": "12/11 14:02",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-2e1012",
       "channel": "Yahoo 聚合",
       "title": "Stocks dive on AI financing worries, lifting bonds and dollar",
@@ -75,68 +93,50 @@
       "link": "https://www.cnbc.com/2026/12/10/china-us-ai-race-costs.html",
       "displayTime": "12/11 09:35",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-86835e",
-      "channel": "Yahoo 聚合",
-      "title": "U.S. stock futures dip as AI, rate jitters persist",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSDF5SkVjUHpEYi1HSTBhcHJtT2hpc1JhRmpXcV90RlFPcmVpQmNnb2l6V2xTbk9hNEVubVM0aWYwb1VUbnNZYWpFcDV4MDFxaURwU2hXWHgwZ21jaXQ4V09zYWx3VlZFcC1tcjJoR000d083a05pUGlFM3dDLVotYmdiSWx3dnBNQl96ZEtYRGg?oc=5",
-      "displayTime": "12/11 09:36",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-79840b",
-      "channel": "Yahoo 聚合",
-      "title": "S&P 500, Nasdaq Futures Dip As Risks Around AI Funding Emerge Amid Bets For More Rate Hikes — NVDA, AFRM, HIMS, CAT In Focus",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQMVRjQVFuSDN5U0Zvb1hpbUN5MjJYR2QwS181TzRpbV9XR21XZVNsbURVekE2WFhpYXR2UTAxdTAtOVI4R1JPQk1ma0VaSTdIcGN0dEU0Q1lqbklnUVFFaV9jZnc5WGFtbXY0ZHhrbjhRNU81VHkzVml5UzhfYXg0eGhCd05kM09aTW9WTFdnTktXZms?oc=5",
-      "displayTime": "12/11 08:12",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-2ccee1",
-      "source": "Bloomberg.com",
-      "title": "Nvidia Scandal Hangs Over Trump-Xi G20 Talks Despite Truce",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQUEttVVNJWUxjWENKdVFrQjg5ZVdhQ0hmOTNBUFAwVW5QTHdTakY0ZVRoejFXZktHNzlTMGdiSGoyQXNpLUZ1eVIyLUpWS1hycGVTVlhpVmZXVjl2MS0zWkExenYtVzZxY1BXaTA1b0huZGlvbVYwTXM5TWVRWkdOcTZVOFl3RF83T2NZY0tfeHhXYjUxc1FkQnlQc2NuYndvOUp3eDQtdVZjSDJPTmt4TXBlZTJ0dWpFeTJtWC1wNGFUM3FhaWVZbzBOa2xJaUE?oc=5",
-      "displayTime": "12/11 13:44"
+      "id": "wire-182ea7",
+      "source": "The Motley Fool",
+      "title": "Nvidia Stock Is Down 47% From Its High. History Suggests a $5,000 Investment Now Will Be Worth This Much by 2028.",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPQkFBOW90TmhrLUhTRDJ2VXB2N1JGWGlnUTRfVVM1VXBMazkwNU5NRjlDd2dSNlN1cjNVcUxRVHotd1ZMY3J4QWgtZHBiRnNvVE8zSkNWLTU5R3RzVTRpRnduamp6RFdoNXgxcHhBR1dYWFpXRU1vV3QzUjQ0OHRsVlRkeERyWEZZeFY2bUh4WWNuR2NqSUtIYl9LTC1ZOHRSX0NjemdTeWZyT3VqMFpSV1lQNmFMQkV6ckU0WXlaOTRaMWhYbjFyYU5lb0k3VlItQ3h6N3Y5TlY4TFpUYl9jbWJxYzFCZw?oc=5",
+      "displayTime": "12/11 15:11"
     },
     {
-      "id": "wire-aa8d9d",
-      "source": "CoinDesk",
-      "title": "Japan's SBI faces $100 million paper loss on XRP treasury firm Evernorth",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZ2hOQ0dNdFZoV0dEdVdvOWlyYzhBRXpFcEgzUlEzdGx4Y1RvOXUxVEFsZXFxWHZfZHhPVXlWamR6bnFqYjZXZDA1ZkxJT3VsWklzdk5uS0QyenlQN01EN3RMUzV4NzgzS3BKUmFQbXFzRlVRS3hubXg1T0tsbXVkeTZRcklxdENqLWJSVTBTbVB3cDhGdGF5eXJuaW9sVklMTmtXc3JMdUw3Qm84WjdvTkU1TFJIVmNoeFE?oc=5",
-      "displayTime": "12/11 13:31"
+      "id": "wire-d069ae",
+      "source": "www.trendingtopics.eu",
+      "title": "Nvidia Has Lost Nearly $1 Trillion in Value Since Huang’s Comeback",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE10NDFHUWNScWNZZmFXT2wySlVmaVoxQjJOa1RuUU81STZVUVRlcWNDeUZSZDFEVU80Z1p0SHR3Mnk4TEhjamd1V3JMQ0hWSnJBYUlLNUszSEZlMnVGU0dCT09zT0szNEJFdVlyYUFDS1I?oc=5",
+      "displayTime": "12/11 15:06"
     },
     {
-      "id": "wire-5fdf65",
-      "source": "South China Morning Post",
-      "title": "Nvidia to lease, not sell, Vera Rubin AI systems to curb chip diversion to China",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeV93WVBZYUhycVZWNnFDcllPUl8yZ0hSSkFzS3VOV2ZIX3gtdVgzY21YejItNlhxSVFhdjRYY21hamJlY3lrXzU0akZRZWVRcVpIbTltWllZZXEwMGNiaGNmQVp6OTJvb3JSTmwtVFYxeHQ3NWc2TGpXVzVUWVo5MWtXUkNPcFNiOWU4SVdSbDhZeHh1SC1idDZRWmc2WnMzcVpJV1JjUjdwZG0zM1hHWmFIT0VKaUNrMkI4UdIBvAFBVV95cUxPNlRWX0E2YXI2V1Y0eXJnSHd0bW8tc1NuSjJrdHFNWmFxejcwOFhaYlN0Y3RJVDU4cUVJZXdnVV9mdU9JMWhlYVl2cXpmTEdNekdHQlZwcXpjcHpyWF9DZUo3QXhNLTJIQzRGZzZUZmZ6eDJnbDRMeW0tcTZZTW45eDQ3cVV5UU1pXzdUR21kaUxXY1VJOHVmRFVqRy1mbVQtSS1kM3FxVmFqaFhjbnVQUnJTNk1MaEtZcVRvQw?oc=5",
-      "displayTime": "12/11 13:10"
+      "id": "wire-948bf8",
+      "source": "Ricoh",
+      "title": "Announcement Regarding Retirement of Treasury Shares Completion",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE42Q1JmNmpnNlFyMTRyZ3ZlbEpxZl9sdHlSbXdsSkdiM1BjWGd3WURIemgtQ2FoQ1Nlcko2bWVWWVFlYzM3YWhWdFJhcGZCTXhZWS1j?oc=5",
+      "displayTime": "12/11 14:36"
     },
     {
-      "id": "wire-f9b348",
-      "source": "Yahoo Sports",
-      "title": "SEC Basketball Takes Center Stage This Weekend: Complete Schedule, Ranked Matchups And How To Watch",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPS1p0cWMycjdLNUlvZUlXazIwM2l5LW8welpPQ2FkUkdXRk9ya1AwakQ3bkhhZU9nemJ1TUFmWVhmODVqZHpFUm9Pck55blBsWk5VU2MtdUozdHVqOVVuRGFWaUJPQ1RtY1dkLXUwQlFFUkE0X3VHd0lxRVRoVE94ODRMU3pMN1Y4M2M4UE1zdmh2a3U4azlNWFR5TFRGc1MyQ1c3Z1NNQ1pkdw?oc=5",
-      "displayTime": "12/11 13:00"
+      "id": "wire-286938",
+      "source": "The Motley Fool",
+      "title": "Could Investing $10,000 in Nvidia Stock in December Make You $100,000 Over the Next Decade?",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPTDhhTGhOcS1oWG9DMHVsWmwwNm5jSHR3eWo5eThNUnBBRExnNE1kd2pEUDJ2ZmRwako2R21Kd0JqR21BNVNiNEQ5MmlDOXJiUHVXclBKclJYYTE3c0ZOQ3NjM1NSdXFwejlkbU5ucEt2bktJXzhfUVlENEUtVWhWd3lrNDZtOHlmZEtZSHp2Z0J5dXhvaktVQm91VjNoaUlUMkpGeUl6LTFBMks1ZjV5VFYwN2hUeEg4cWtmVFE1WWZDNGZuTmxYc0JFcw?oc=5",
+      "displayTime": "12/11 14:07"
     },
     {
-      "id": "wire-074fcd",
-      "source": "WSJ",
-      "title": "How Nvidia CEO Jensen Huang and His Top Lawyer Differed in Their Testimony",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOYnQwQ0pYNng2RkNMNkVCZ3YxbnV4TUpMaWhyeENsbnIwd092Qm1zLUt6RFlVUkYwdXpULWF3b2dYdHhUV3ZjRVlXQXk3cUJ4LWFlWnBfM09HQXlUZTQyVWFJUUp5M3ZxUVRjNWpzSkdlVEY2akdmTUtrM2xnbXp0RXRQSk9iNkdNU0tUY21oQ0pGX2FON2ZaNGtndzJienlMQXlLLWIwMnQ3enRO?oc=5",
-      "displayTime": "12/11 12:56"
+      "id": "wire-da7cb8",
+      "source": "VitalLaw.com",
+      "title": "FORMS AND FILINGS—SEC proposes to...",
+      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQR20wd0hLUkVNelZsbkM2eEpOWUlRdVV4dS1ILWhqRUpZZ2RIbzl2b3VvYUt0dUZEY2gtYWF3V0lwRUttdGRFekhKcUYtTFhYaTE4OWpuT3A4RlhLbjZSMTJLSlN5LVVncTFadE1yYUI0bVpMSlcyMks0ZV9MNG5LUGtBWmFRNEhZZWtZa0pMZFVqZS1YWlhUQmlscF9FTDJFbHU5RjFiM2hIaGlZcFQ2WEcyU2t4UFAxQjJUd3RMUm81Z3p3UUZ1aVd5M3BmanpWb0EwVEVMcXlkU1Z4T0VQTWFjSmpUemRWZnBZVnRSdVJ0eHVvTktVZkNrbVUtdkoyS3ZKWXlmTlFacFVhVmc?oc=5",
+      "displayTime": "12/11 14:00"
     },
     {
-      "id": "wire-461187",
-      "source": "CNBC",
-      "title": "Nvidia's bull case is 'kind of muted at the moment,' says Ray Wang",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSnE3QWpIeHdDWmd0YlBtUWZEdHJzMm1yamQxZGF2UWNUSXhKMG9GUG5ZdW5sVDl0RkxRMEtfcVlpRUgzc0FhQWQ1aFdYVndxZ3VnRGlEOU9uQ3VpajVUaUg4Y01jc1ZrVTk5cEFrM1RFeFJ4LTVaNGxJSUNaWDFfaGJ4eFBJaWR4YmZrTkJIcDNPWWF2US1iSXNVd0piNDhNUXFhTDZpU2Y?oc=5",
-      "displayTime": "12/11 12:54"
+      "id": "wire-66b809",
+      "source": "C-SPAN",
+      "title": "Commerce Secy. Lutnick Testifies on Nvidia CEO Jensen Huang & Chip Exports",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNSWllbDBYR2VpNGZNb2dmbENDRFVtMVFaXzV2TTdUdnBhUndmd2Y4aFl1UFMyMWh1emhtUWQ0RDBVWmgtbXZtaXdLTXJfamRISTdhMFg4c09DM2w3X0JXcU00RFdxUUhEMlZaNTI1VTAtSTR6NlBQY203WGwxeUUwN0k0bHQ4eDVXUVJ0RzE3V1YxOHN2U2pCZG5HSUFsWWxGU0tGSWlFZVZZUEp2NFl3WHJ6Zk91YzU4eVhscmpuOWVYRTRxZ2Fr?oc=5",
+      "displayTime": "12/11 13:58"
     }
   ]
 }
