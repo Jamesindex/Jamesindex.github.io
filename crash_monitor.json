@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-11 21:57 北京时间",
+  "updatedAt": "2026-12-11 23:27 北京时间",
   "marketDate": "2026-12-10",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
   "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
   "allZeroWeightFallback": false,
-  "compositeScore": 73,
-  "linearScore": 73,
+  "compositeScore": 75,
+  "linearScore": 75,
   "nonlinearAdj": 0,
   "weightCoverage": 100.0,
-  "riskLevel": "警戒积聚",
-  "badgeClass": "text-amber-400 bg-amber-500/15 border-amber-500/30",
-  "color": "#f59e0b",
+  "riskLevel": "高脆弱度",
+  "badgeClass": "text-rose-400 bg-rose-500/15 border-rose-500/30",
+  "color": "#ef4444",
   "normalizedWeights": {
     "buffett": 0.2,
     "cape": 0.18,
@@ -30,14 +30,14 @@
     "极端估值红线托底（≥72）"
   ],
   "raw": {
-    "buffettRatio": 231.0,
+    "buffettRatio": 224.2,
     "shillerCape": 38.3,
-    "hyOas": 3.65,
-    "creditMidrankPct": 95.4,
+    "hyOas": 3.76,
+    "creditMidrankPct": 97.4,
     "creditSampleN": 786,
     "t10y2y": 0.15,
     "vooDev200Pct": -4.34,
-    "vix": 20.73
+    "vix": 26.23
   },
   "voo": {
     "symbol": "VOO",
@@ -138,7 +138,7 @@
       "id": "buffett",
       "title": "巴菲特指标",
       "subTitle": "SP500 / GDP 映射估值",
-      "value": "231.0%",
+      "value": "224.2%",
       "score": 100,
       "weight": 0.2,
       "effectiveWeight": 0.2,
@@ -166,14 +166,14 @@
       "id": "credit",
       "title": "信用利差",
       "subTitle": "高收益债 OAS · Midrank 分位",
-      "value": "3.65%",
-      "score": 77,
+      "value": "3.76%",
+      "score": 79,
       "weight": 0.16,
       "effectiveWeight": 0.16,
-      "contribution": 12.3,
-      "dataState": "最新(2026-12-09)",
+      "contribution": 12.6,
+      "dataState": "最新(2026-12-10)",
       "zeroWeightExcluded": false,
-      "note": "Midrank 95.4% (N=786)",
+      "note": "Midrank 97.4% (N=786)",
       "tvSymbol": "AMEX:HYG"
     },
     {
@@ -208,12 +208,12 @@
       "id": "fg",
       "title": "恐慌贪婪",
       "subTitle": "VIX 波动率映射情绪",
-      "value": "VIX 20.7",
-      "score": 53,
+      "value": "VIX 26.2",
+      "score": 67,
       "weight": 0.16,
       "effectiveWeight": 0.16,
-      "contribution": 8.5,
-      "dataState": "最新(2026-12-09)",
+      "contribution": 10.7,
+      "dataState": "最新(2026-12-10)",
       "zeroWeightExcluded": false,
       "note": "FRED VIXCLS",
       "tvSymbol": "TVC:VIX"
@@ -283,7 +283,7 @@
     },
     {
       "marketDate": "2026-12-10",
-      "recordedAt": "12/11 21:57",
+      "recordedAt": "12/11 23:27",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
@@ -295,8 +295,8 @@
         "ma_dev": 0.16,
         "fg": 0.16
       },
-      "score": 73,
-      "linearScore": 73,
+      "score": 75,
+      "linearScore": 75,
       "nonlinearAdj": 0
     }
   ],
