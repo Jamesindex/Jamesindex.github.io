@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11 07:44 北京时间",
+  "updatedAt": "2026-12-11 08:48 北京时间",
   "marketDate": "2026-12-09",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
@@ -131,7 +131,7 @@
         "volume": 11946780
       }
     ],
-    "staleDays": 1
+    "staleDays": 2
   },
   "factors": [
     {
@@ -265,7 +265,7 @@
     },
     {
       "marketDate": "2026-12-09",
-      "recordedAt": "12/11 07:44",
+      "recordedAt": "12/11 08:48",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",

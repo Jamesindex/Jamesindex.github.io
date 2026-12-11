@@ -1,16 +1,7 @@
 {
-  "updatedAt": "2026-12-11 07:44 北京时间",
-  "baseDate": "2026-12-10",
+  "updatedAt": "2026-12-11 08:47 北京时间",
+  "baseDate": "2026-12-11",
   "macros": [
-    {
-      "id": "cpi-2026-11",
-      "title": "美国 11 月 CPI 发布",
-      "startDate": "2026-12-10",
-      "endDate": "2026-12-10",
-      "displayTime": "12/10 08:30 ET",
-      "tagClass": "text-amber-300",
-      "summary": "紧跟 FOMC 次日落地，重点看核心商品与服务通胀粘性；影响降息定价与盘前波动率。"
-    },
     {
       "id": "pce-2026-11",
       "title": "美国 PCE 物价指数",
@@ -50,6 +41,24 @@
   ],
   "news": [
     {
+      "id": "news-752cfe",
+      "channel": "Yahoo 聚合",
+      "title": "Palantir CEO Alex Karp warns one AI model to rule them all would be 'disastrous' for the US",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPZlktZzB1ZEI0elV3Qlg2WHpUSXZQcmpMMTVYVGhxeTF4aFNNWU5pLUxRT3dISnBsZWJCWHVmZmFBNDVJM2E0d1VnaXZHTnlsRTRFQmlKdXdzTWF4clFTUWVUVkJEV0hSdzgyMzBVYUdURVpzb0YyYlNjbFJGamczSXI4bTRLWF82ZFdiZ21VQk9FNnhqeVBUR0JncFc5bVRTbGRZY1l4RjRUZ3NPSVprUHF3cWgxekF0NXp4d3J1S0poU1RJcWlVVHJQOEl1RmFUdXpfcVJNUG40dVo0ZFFpMEE4aw?oc=5",
+      "displayTime": "12/11 07:03",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-173467",
+      "channel": "CNBC 科技",
+      "title": "Jim Cramer explains what drove Thursday’s sell-off — and why he sees a buying opportunity",
+      "summary": "CNBC's Jim Cramer identifies the forces driving the market lower and how investors should respond.",
+      "link": "https://www.cnbc.com/2026/12/10/cramer-what-drove-thursdays-sell-off-and-why-he-sees-an-opportunity.html",
+      "displayTime": "12/11 07:43",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-6afde0",
       "channel": "CNBC 科技",
       "title": "Chip export control bills in peril as House fails to advance defense authorization measure",
@@ -68,24 +77,6 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-768b14",
-      "channel": "Yahoo 聚合",
-      "title": "Palantir's Alex Karp praises Nvidia CEO Jensen Huang as a 'titan' of AI industry",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPLTBISHdUVkVVMmpjdDdfaFpRWDRxTlV5U243eWhHTWw1Vkk1b0EzcGhvUGllNWxVOUQ3V1hPT0ZFN0E0RE1JdzljQWlFSWFZcmlpQ3FKaXdnb3M5N1p2cFdkZEE4QWNkWDJvOW0xVXJsZG1tYU8ya0oyZmRoSlEtVUhJMlJZM3g4OG5MMndXdHZmRFJ5em5TaXlfT3lWYTRzRW9OR2lWY1YxMjBUYktpWXRUckZ4ZTJBR3RtcHJnRmpSQQ?oc=5",
-      "displayTime": "12/11 06:09",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-812a9b",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia Slides as AI Data Center Financing Fears Spark Broad Market Selloff | Closing Bell",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOQXlIdlY0QXk0dVNWMnpEeGRocXZTVzlKMHNmQmxpWkNtQ3NuaHZKT2xERnRUdWxMeEdZX0o3QWZhV1NsRmVMNGdESFBKcFFxeXlZMTlGWVBNbGFvMHJRRFNBZDVNd2JXdFF3S01mVmIwSmNibnlKNU90b3dIZVlJeg?oc=5",
-      "displayTime": "12/11 05:34",
-      "tagClass": "text-emerald-300"
-    },
-    {
       "id": "news-a856d9",
       "channel": "CNBC 市场",
       "title": "U.S. consumer prices dip in November, but annual rate still 3.7%",
@@ -95,57 +86,57 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-835fb9",
+      "id": "news-cdbd99",
       "channel": "Yahoo 聚合",
-      "title": "Nvidia CEO Huang lays out sweeping export controls in statement to House Intelligence Committee",
+      "title": "Trump blames Fed for steep stock market sell-off, calls Fed interest rate policy 'insane'",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQbEJoS0hrODZ3WVg2YW15bVBJZmpCTmEyeUdLMFJFdDBXQTc3RUtqcExHQTRSb2lyNkZJajZwdmROdnUxYVNwSmpOazE0QU8zenVXMDV1dGJjNmo0X0lrOU1MX3lpWFU3TXlsaDNXR193RHNuTGVCZEFJZS1PdVE0OF9WRHNYOFJJYkVTOFRUazVsNloxdk1pTGJnNVc4LVFIMGVocnB1RmZDUF9lQzlzUWxtM1hudXdYM2F2QUJOTG41WWp2ZklTTWh0VmJnRUdQcDFIRFo0dERuU3R1Q21uXzNyVU8ycU5qbVE4?oc=5",
-      "displayTime": "12/11 05:19",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQbjJ1bTliMkNhTktGaFdRaHE5eU45eEsxUGc4RWxfd05KRGpKNUZ3WHNQdldheXFRU3Uxbkp0UGkwbHlkUkprUk1JbzhoNG1JSVhfMDFuUUhSR3kyQUhwanRBd0FPWU1XQ0ZhQmxPaVQydndFT0pKTGtncXFDNDNNYzhFOXFwX2d2N0xadUtZeERoN2ExUU5lNkNHWFhaZElXOEE3T3ppa1FFQ2R5NUVqTVNoWEMxOXk0eTJJbUp5dl9xMmxQODg3d0hoR2hHWGFlZGlwNTI0UmVaU2c?oc=5",
+      "displayTime": "12/11 06:12",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
+      "id": "wire-49e306",
+      "source": "WIRE",
+      "title": "DeSean Bishop Finishes 10th In 2026 Heisman Trophy Voting, Second-Highest SEC Vote-Getter - University of Tennessee Athletics",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOS2xfOHVOYlhWbXpZaUVUcldTTXNHRXlPWDVaZThsLS1oeGNhUndta2dDNUdtT2l0ZXNXOUVqeUctcU1NemtGQWs3TFhzU3hzam5nbDQ3T1A2MmJoc212Vk5tRlRUNmJhLXdWWDVXTzVUU2FfN2hTYzJiNmFmeVZZaDJ0NlBjbWY5UGZRRGMwLVBIUXZmdUVHRWdRVGI3SWNIMDdqcmhLYzFaM1FFeGFKdVBuNDluejJBNko5bzJaS2JuSTVlbER0eEJ1WXVIWTg?oc=5",
+      "displayTime": "12/11 08:36"
+    },
+    {
+      "id": "wire-16023e",
+      "source": "WIRE",
+      "title": "Jensen Huang tells lawmakers Nvidia will overhaul chip sales outside the U.S. - NCPR: North Country Public Radio",
+      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNekF5RXBJenR6WXZlVHo4TTZNNXE3dnBodDMyQi1XTVJGTEhJNWxKRnpnZUpSdk9ZU3c2Q0V5bXlmSjFPdTlSNkxVaGxnd2ZDZWZXeUlQZUlrVzgyazdUZ2dZYUtseXB4d2hjSUg1MVR0b2QwMGJ4dHc0R0s5WlhCbGhKZjJoakRVUTMwZldUQXlBWndwMm5EWlJhQ082TjI0QXVMUFdmLXhoYXVtc1RNRlh0dS1fU3pxYlRPLV9NTzY1OXVERXBhSXctckZSbmJPOEhZQVRsZw?oc=5",
+      "displayTime": "12/11 08:08"
+    },
+    {
+      "id": "wire-871df1",
+      "source": "Prairie Public News",
+      "title": "Lawmakers call Nvidia scandal 'a counterintelligence catastrophe' after hearing",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPRzlJZjVTd3ZnY0RPMEEzTnJZVmdYRDBLaVhESU1WZXhvVFhENHUzdnRUMHpNS2x6QTVxUTNpOVIyNmlhQnRvNHFSaW1GY2IxQ2xMdExVdFliOE5qdERwQUZHdmJpTTkySURaR242c25jV0JtVUJYblY4YlRSWGpSc3ZZeTk4bldUWXlHVFJhMjBtanJrV2tselZMeGNTenF2NktxNTVXWUw2LU8zZ3NUYTVneWQwb3FhVm9lR3RlOFFjekFobUJHMTZBSkVNdw?oc=5",
+      "displayTime": "12/11 08:01"
+    },
+    {
+      "id": "wire-3d066a",
+      "source": "NBC News",
+      "title": "Nvidia CEO Jensen Huang grilled by lawmakers",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxON1Q1LWVpYl94Wl9qY0liMVFSeENkSFFUdVBHWnpWOXRWQU4wT2NfQTM0OU5ZYUNFcHBFbXZsbGZWT1h3ZTlaUmR4LVVNbmI2NWRncGU5MWxraVNrVTdKSjg0cEdQQ202UW5zcHYtTjNadXBvQXdOTXc0SU9RNzFRRXNNaXhIenRoajk4WXdmdHppMHlkdkRkUkFPVlhTTDR0bHc?oc=5",
+      "displayTime": "12/11 07:56"
+    },
+    {
+      "id": "wire-18e64d",
+      "source": "WTOP News",
+      "title": "Nvidia CEO Jensen Huang’s apology does little to calm roiling anger on Capitol Hill",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPOUVKVHBweUJNZW80YlNJWTZnRU5ORjY2X0NpU1V2YTlLLXFQbDYtYWFBNFR6Sm0zR2E4d1F3Y082MExNc2FLcVI1ZUROY1gtNEk1STcwRkw4eW5hNGN5U0E0aURscy0xRDktaFpqS0M1aGhnRTdfcHhsNlRXV3NiZGtMR0NOaXFvM0pEX0Ezb0hhekFiOW9wMzE4Q2N1VU9QcmhSRmxtLTM0Q2tGSkZIYTk4OHZxU2FvVl9lcjNSVHQ?oc=5",
+      "displayTime": "12/11 07:44"
+    },
+    {
       "id": "wire-e9403f",
       "source": "Courthouse News",
       "title": "‘Counterintelligence catastrophe’: House lawmakers say Nvidia CEO testimony unsatisfactory",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdkU4bllPQlN6QldyR1NQeEw1YlRzOS1iTTZmWFBSdVFkZ1BzT19VYXpzcGIycGRFOGx6WDBHbnVpQ3IxQ2daa1AzcXVZOVlJYUVud201V3EyX280eUdOTDJjUGhid2hVaVJraC16bmg5ZVVaVmlBQTV0bVJkS0x6NkhsSFQ1TWR1TzlaSDhBblMxRnR2dmpjWmxGZTJObmtYb1ZfNUNmNHBrWlUtOFRreHVTbEZHb1d5VUdz?oc=5",
-      "displayTime": "12/11 07:34"
-    },
-    {
-      "id": "wire-b0b5b5",
-      "source": "Econbrowser",
-      "title": "Treasury Spreads (Again!) through December 10",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNbFZCbS1FUUctcDNzMk9lNnRZTjZqMzJPMEZ3RWh5NzROSl9XQlgtR05IaDlDSzJpQU83N3R3akFBUWd0VVFEX0xaLUJJT1RpRVRoU3RuMXJHeG9ZRFJKSFpCd0Nkbjg1ajNNRGgxRDZvWTAwZjljb084YlAzV0p2eHUxc1BPUVRVeEJF?oc=5",
-      "displayTime": "12/11 07:11"
-    },
-    {
-      "id": "wire-cdcc2b",
-      "source": "CNBC",
-      "title": "Chart Master: S&P 500 and Nvidia charts point to more downside ahead",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNFNoQ3BJT040SmlnNGNlcmJhcnByLVUwVUlJOUl1aTE2cjhzV2V1eEpTcFpRYVJBUkhQLWcwUVI5RzdjZktGUzhua1REdWpfOVkyN0c4cy15SjY4ME5VcTUxVkRwWFZjbng5SnFTUmhwMW50cGJlRlh2VTNGa0pzc1p3OFV4R2xybUxaOUF4Zi1LUTZhR3VURFZ1aWJ5V09RWmtoSDJqQkRGNFAzcVE?oc=5",
-      "displayTime": "12/11 07:03"
-    },
-    {
-      "id": "wire-99de46",
-      "source": "The New York Times",
-      "title": "Jensen Huang Pledges to Remake Nvidia’s Chip Business to Prevent Smuggling",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQN0lMSFRXWHBQNk8tZ0dfM0JCeDM3dXh6bTJGTUFvYldkenc3N19VZ2gxM1VGWXRpMmJLbFdIenY0cFB5N3hSRU9DZzFEUmNVeEdJYmhBb1J0RkpPTVM2dV9IcTZWcENCMHphTlJsN2tZRXZKNDJ0NDVVYVRSUnBCT0h4bXFLR1NVMWc?oc=5",
-      "displayTime": "12/11 07:03"
-    },
-    {
-      "id": "wire-3ed440",
-      "source": "The Motley Fool",
-      "title": "The Road Ahead for CEO Jensen Huang Will Likely Be a \"Roller-Coaster Ride.\" Here's What a $7,000 Investment in Nvidia Stock Could Be Worth in 1 Year, According to Wall Street.",
-      "link": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxNVTc0SUNqVWg0UEFnWkg1a3dPSkRDeTFNYTRpMlBfZ1hMM3M2dnFvdUNZUlE2UEFtZ0ctMkhwRnNuS3ZFV3ZxaDN3Y0lldS1hN1JiNkNEYXN5eHdiUFZlZnBhdERUMC1zNGRua1VqR05pSDhUamhDM2xDenZKWVVHeS1XTUQ2OWhqUzFRODhNdGVHMng5dnYwNDc4UWlFdlplT0VfX1dvRjhnOUdseFhDYlg4VVVxbWEtUFVRYWc3cHc4YWdwbGQ3WUhQTG5naFVmU0hkZWt4OEl0TlpWNlZmeXFSUERZeHRsZHVjOGpNemRNT0VqY2o4RFI0Z3VNdmthVXpzMHRwamx3eVp0cHNHWVNLZ1pSVTJ2VzAtRjE3alR4bmxnX0ZORHZHNVhGU1NhemNvV3dIN2dPZlE?oc=5",
-      "displayTime": "12/11 07:00"
-    },
-    {
-      "id": "wire-be90cf",
-      "source": "GV Wire",
-      "title": "Closed-Door Nvidia CEO Hearing Exposes 'Counterintelligence Catastrophe'",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOUjROWnFlbElDdVpvR2VLb2tWM0UycFpRY0gyV3djTjNVaUszTi0yZElKcGFQNjdwLUtybGlDY0pnOG5jc2R2c3k3bVZwSC1wUkFpZ3laai1ubzlEUENVWDk4dWxnb1JYcGtndnphNjV2TXY4VzJGQ1BjcUJYWnpka1hBSGFqYmQ1Q1BRV19YMFUzTkpfREwzNHlzOVhtYnFhRVJV?oc=5",
-      "displayTime": "12/11 06:58"
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOWpjb1JMN2kyeEFxcG9WcUM5RE1yWlBuMUFtOVBtZ1lBZHJxZzBOZXRPN05ZUTRUQkNuTzZVblJidWltTUE3cDhjZmdOYVlFX3BxSVAzMTFzLVRmUjZTWnhsLVZLM2UzR1pad3JVempwWW1tTjFyN0JOS2ZBZzdiOF9Jd2ZzOE9fbG1tOHJ5cTdkSFZKZG9ZTkdtTEJEdC1nbFh0bV9mWjlZQ1JQMHFiRkh6TFFTczBtZ2c?oc=5",
+      "displayTime": "12/11 07:42"
     }
   ]
 }
