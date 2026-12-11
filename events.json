@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11 23:27 北京时间",
+  "updatedAt": "2026-12-12 00:59 北京时间",
   "baseDate": "2026-12-11",
   "macros": [
     {
@@ -41,40 +41,31 @@
   ],
   "news": [
     {
-      "id": "news-8baf87",
-      "channel": "CNBC 科技",
-      "title": "Nvidia CEO 'Jensen Huang was focused on one thing: cash over country,' Rep. Gottheimer says",
-      "summary": "House Intelligence Committee member Rep. Josh Gottheimer said he was concerned about Nvidia's chips being in com...",
-      "link": "https://www.cnbc.com/2026/12/11/nvidia-jensen-huang-house-intelligence-gotteheimer-chips.html",
-      "displayTime": "12/11 22:46",
+      "id": "news-83252a",
+      "channel": "Yahoo 聚合",
+      "title": "Fed tightening is the market's biggest concern, Costco sees panic buying, AI stocks hammered",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNa0NzVzBERzFqZy1zRm5GSkV3TXRuZ19KU05RVGRtX0s3YThsVndRbDg2YnF5eWJCaW00bE9vbjlFa19aTWl4cGJ5d080Z0ljZjFkS3hpNW9LQ21qNW5SRTVmdElDRlhOUF84ZzF5Wm43eWlJVXFNM2YyYU1acVl6MmhXSnY3YjVBeVJtOE9LNmhhTGllZVRQZmp0VGZMbzNPQmxWNUl3SE5wT185dHJ3SWpfczFKUkRPYVo3NGR2MkRMamR6VEFNV1VnUkRka2ZNRXc?oc=5",
+      "displayTime": "12/11 23:12",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-be108f",
+      "channel": "Yahoo 聚合",
+      "title": "Anthropic CEO Takes Aim at Nvidia CEO With Stark AI Warning",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbDVFLWpmdmxWSzQtTkVFSHpQNEZXa1JHRHB0M3NraG56aTh3angwOWIyVjRSOGk1V0xKamNscFQ1LTQzMVRsR1NOTndHajlWWkhjbERnUEZheXUwTEJBRWxBdzBiNVVWcVpCTVVuTXVUd2hyWjc1aXl3UzJWV2FZbEoyVlNHT0xXVF9MSGd3dDJQR0RUdllaMWln?oc=5",
+      "displayTime": "12/11 23:18",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-384b4c",
+      "channel": "CNBC 财经",
+      "title": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+      "summary": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying ar...",
+      "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+      "displayTime": "12/12 00:23",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-64cb9f",
-      "channel": "Yahoo 聚合",
-      "title": "Broadcom's mystery AI chip customer could be SpaceX, analysts say",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQlZRTU8yTTVLbjFxbU83VjNUSlhOVzJ6S3g1LUlTdjVmalNtTkxfZzdqel9qRkIxbzJfdFM1UHlmand3Z2tTU2VBYnVXcGJ2Nkh5bVlxY01xaUt6Q1lkUVFjdG05alVQM0dpRmVNMnYwSEF3ODNCQnJUTUVfMzN4bE4tUURkbkRURE1OYkFjX0R0akpMWkJ2bGZrQS00OVRKaXhGdlBPdXJ2ZXVFLWFCX25iY1FuVVYxQnNmM0lkcV8?oc=5",
-      "displayTime": "12/11 21:47",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-d0f98f",
-      "channel": "Yahoo 聚合",
-      "title": "Dell falls as Nvidia changes AI server sales model",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUHBqZ1FWV3Q5M0JQMnV2TlBnTE9hTFNEX1R1YU55OTZfMGtQd2h1NEdfMHc1b3FJZnJLeHRLYzlKcldNYmlzZW8xdDBtY0Z5dFZRNjU2UG5iX0VTZEdlakVqeTNseGF6ZkdHQnZyblc3RDZmUUlibGg2UmhhWkhsUDNrTU03MjJXOE1oYnRUNUdOU1VLZTJR?oc=5",
-      "displayTime": "12/11 21:22",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-fbf0fd",
-      "channel": "Yahoo 聚合",
-      "title": "Dan Ives Says Bears ‘Will Rule’ In Nvidia-Led ‘Category 5 Hurricane’ Of AI Trade, Flags MSFT, AMZN, META, GOOGL Stock As Winners",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOb3NldW0wcFZGSG9jY05VeFJOVm9SMG9CcVFkYlJ3LTV4cW43Wk9QdklidEhfajVOV2VZcnNvbjllRkFGaFQwcWdEOVFzZ0g3SGJ3SGhaQm9PSF9aVlNqRjlYMjFBWkREM25VdFBCTlFzTFRXNUJ1VEpLQWJGVXhRbTJTcjVQQlVYdkloVHlRSTZTZw?oc=5",
-      "displayTime": "12/11 21:54",
-      "tagClass": "text-emerald-300"
     },
     {
       "id": "news-591f41",
@@ -82,61 +73,70 @@
       "title": "Bill Gates says cyberattacks will be ‘happening every week’ as AI proliferates",
       "summary": "The warning from Microsoft's co-founder comes as more leaders in the tech industry propose AI regulation.",
       "link": "https://www.cnbc.com/2026/12/11/bill-gates-cyberattacks-warning.html",
-      "displayTime": "12/11 21:32",
+      "displayTime": "12/11 23:29",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-9bd4e9",
+      "id": "news-370f66",
       "channel": "Yahoo 聚合",
-      "title": "Could Jensen Huang Say No to Trump if He Demanded a Stake in Nvidia?",
+      "title": "Nvidia stock tests a 13-year floor at a valuation not seen since 2008",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOTVdSWS1jdWgzZjdhT2xZb3RHcHZVSXJiZVQwOHpqdlNneEVYMjNfSHNaM3RCSlloUHpGakN2eGtGWkJmaFQ3QVhlN0s5dllpRDVMR2g0cXpIRWJWb3RnY3MyQ0pTM0l5aHY4YmtuYklHUmJOeEExZnM5dEtvRzgtMnAteTR0NUYzYjByUUZhUUR0QQ?oc=5",
-      "displayTime": "12/11 21:00",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdWltTW9fV201REpzYzB0SmQwSDFtVmNoQTZjZjF3MFB4emdZSTV4dFVlVmhoLXlydl9ucExTLTZjRnFSRmQwQkE4cXpNZThfS24zNEUtSmtfRmI3aWxZaDVLblhZR1pVUXU3Zm93WE1MbVg5bjhlVDAxdXg2VHhUc21wVkIxbDFiV1FldjBReHZ6S0QxQW9hWVNnR1FERjlWNEtzejRwSGxydnJReUhqcFVQdUR6Q2xKbVNWNDhfdzBkZU04?oc=5",
+      "displayTime": "12/12 00:19",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-01d6ae",
+      "channel": "Yahoo 聚合",
+      "title": "2 key reasons AI stocks are getting hammered",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPMkR1X24zdmxpeFBGamRfLUpnV3p0RjhNemx3bDVWV01kQXI5d3Q1WVNady16ZWMyZjhKRloyRXhKUi1MNGhEMm5KQzZadkEtcWNZUUpUUUE2ZW04T0dXTkxPaFFOZjRpNXBHWHZvVjlOXzVWWkZpRHNTUGNiVk5rZnFHSjVGLW1rOGVteV9ZNEVDXzdzeUE?oc=5",
+      "displayTime": "12/11 23:24",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-819241",
-      "source": "WSJ",
-      "title": "Capitol Hill Now Has Trump Administration in Its Sights Over Nvidia",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaHZ6dDd4cWd5OVlVS3hMVS1jdVpyNHRRdXRfb3NOdUdSaHl2SU9RSXJKMVBpZm02dWk4U3hMNVFjd1FJeFlWV29yenlBcDhYakhPd2dGa3JSZkx3bG44eFhvM3JsNTVSaFZvUTVzN3ZKMFI4TzRPdUtUVThTTVRsTjlmdlp1YUg4RzR3WXpXcUdVeHBpc1pPd1NnUUlEUzZmc2JmNTF2VWZneUtXbm5hMmdySWRtendhSHFVS1JDWUY?oc=5",
-      "displayTime": "12/11 23:00"
+      "id": "wire-3e6c77",
+      "source": "Bloomberg Law News",
+      "title": "Most Board Members Say Nvidia Mishandled Scandal, Survey Shows",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUmxGT2JKYjNoaG00WDV6ZV9GTDI3eC1OeVZsamdLTm5kbzJDcjVydVRmQ0tBYTZLd19lUHhjVXQ5QkFoRWRpT2JkYmxJQVRDdmVsTTN2VVlHSUdzOWJXRTF5QkI2THZ1RTNndXF4enVsOXFrdjAwTVM3aWpyR0FfTmdNYVVvcjl3S1NKVUpOWHVmT3FCMkJ1TUY2VQ?oc=5",
+      "displayTime": "12/12 00:54"
     },
     {
-      "id": "wire-6269e0",
-      "source": "USA Today",
-      "title": "SEC chased playoff riches and killed its golden goose. Brilliant move | Opinion",
-      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNLTEyRmNmNjJ1WVN3djBUVDBJMFB5cHhKYmVOSGVfdFFSQUNnNmxVMTFkMFpiYkNuQVJLX0M2WUpvMi1fdjU4TmJ1VkxvMXA0WldsX3JaU3NOZE9CRW51Zkh5Y05YNS1KWkZGNzFuVy1pVzRIWFhpLXZubGhoVXhzRFRISkFMSEJnam9tS2Z0emwyVTJwLWZTeUxvb0IxekFVb3gxbGRDQXo3a08xNDVGVVZWelJDS25YTGpMTXMzaHMzb2YzcEdFelRjVFg1cFNtOHN2aGF3?oc=5",
-      "displayTime": "12/11 22:51"
-    },
-    {
-      "id": "wire-d6dd9d",
-      "source": "Yahoo Finance",
-      "title": "The Worst CEO Of 2026: Nvidia’s Jensen Huang",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbElfbkktNWVCcjEwZ3YzZ0Z4c1pvVVROTnFDRGZQbHZOVFJ2dzFjb1RZbV9VVEV0YmhVRnd2YjBTd1ItQndKaGs2OEI0dndNenUxbmk5ZVJDME9JTjV2TU9TSzRWWC1qUDl2YVRkb1RxZkJRSmdBcDNGRFN0MHQ1QlJtUEpXcWh2SllqUS1zb29wNS1fTnRrQg?oc=5",
-      "displayTime": "12/11 22:47"
-    },
-    {
-      "id": "wire-faaa5a",
+      "id": "wire-cc3fe2",
       "source": "The Motley Fool",
-      "title": "Nvidia vs. SK Hynix: Which AI Stock Is a Better Buy for 2027?",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNandoLW9NTmczdkt0b0RQZU9xQXRTQWduRWlqQWRIS010TmdyYXZNLTRJWWVDeDdFdEFXcEM3NE01R1Jtd0djbGhGUzJxOTJJNzF4b003SGRITElVOGtfc3FoQjJBM2VaTXd3VXlDdWZQN25OMVZ0Tlo5R3dHT2dxRUFHRWRpWTY1OVN0ZExpVE9NLTdpUjNvekpGTHYtbG1Jc1JUMTNhQ3BuR2ZIYW1MRg?oc=5",
-      "displayTime": "12/11 22:46"
+      "title": "Nvidia Hasn’t Been This Cheap in Over a Decade. Is It the Most Obvious Buy Heading Into 2027?",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQVGhZLUd0V3VSalhYU21rR3ZpaFhfa0hkeVdVeXg2T0JvZzgzTVRjWEZXaXEtXy0yRXNMS1pIVVBsT1hKN19uTlNTMmhqSHhFY2VJYjY3cncySlhDV1hSYWF6c2xPdDFOa0ZLODJQM1IyNGg1XzVNUDRLbjV2akhFcUkweUtXYlBkZS1CdTg1MDBIbEJlTl9EWFVVXzJSWldmWEJ1bFdxX24ta3RqVEZOU1VCdGFxeDdjc3BFcU14R2lwV2kxVU9DbDJTelJXYVU?oc=5",
+      "displayTime": "12/12 00:48"
     },
     {
-      "id": "wire-0fdffa",
-      "source": "The Motley Fool",
-      "title": "Nvidia Stock Is Down Near $130. Here's Why I'm Not Buying More Yet.",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNdmFySVpFdTRsSFU4czc0UVE1X3Q0UzM2ejJuTGtKTHExZWJwU3U1X0U2ZjdUYkw3Q0NGY3NNVWxhRXdNaVZsSk9qcmZsMVNCUG8yT205Si1Cc2l2RkQtakxkU0E0X2xRNGNiVHNoTnE2ZUtzeEdBbHk5bkJ3dThRSTBKdjlydk9aNFRUZjkxNl8zX0RKR085djF6ZHhKYnd3bFZWMjJXMWx3ODllWXgw?oc=5",
-      "displayTime": "12/11 22:45"
+      "id": "wire-5ad611",
+      "source": "CNBC",
+      "title": "Nvidia's Jensen Huang appears before House intelligence committee: Here's what to know",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQam5GNjhESG1VY25SeFNtdjRkY2N2ek4yT014RmhWVkJJcXlFaWU3ZVZybjhfZE9LMHkxNTVEN1RmQlFBQ2JiWW1iZXhHWGR6Q3ppNjRFU3JQTHp3MEt5TnczTmVtdV9NVjFsT1NvMnBaNXZIN2VHcGdnSlczZTJlcGZLck01aFlhSWlXZjN4dFRTSnhLaG8xQ1RXdG9kelE0bEVNMzVJSWM0WTc4YkFEV181b3l4d1dBVnF5bGdiSUtneGFT?oc=5",
+      "displayTime": "12/12 00:25"
     },
     {
-      "id": "wire-564012",
+      "id": "wire-34e695",
+      "source": "Cleveland.com",
+      "title": "Nvidia CEO’s 11-day replacement gets $20 million. Here’s why she could receive even more",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQ0FlcGhlMVZ6TXZpS1hxZUhxQkVnbUhhMlFQNWV5U2hwV2lCODJVc3FqdWVxUy16ZTM4MzJYRTlEaDlNMGh3T3NoMExfc1RYRWdpTERnelp2ZEVMSjlDSkRHbkpSdjV5TG5CUTlQRDc4M0xnSzg2aGZWUXVPYV8wTUNfT3BJQnlWbzhuSVBOT2RqLWx1Tlp3b2txd05EN3pPWDJfU25VaVIzSEs2b0hGVmJWSnpNQnp1N0Y0MmRMQlhibVpHbjdB0gHbAUFVX3lxTE5kUnlCQ093Qi1IN1VSMzg5TDktUUZWWmVOUlBncUNRRzFueEhVVS05bkVwem83TThYbFZQQVVzRnNhZWdHemJWSGVkT2M0MTdZb3hPR0NSOUJ4UzE0UWlveTBTNERQSnJtWVV6TVlBSTZfTVhqalZaNGhSQVFQWXIzcWdFbnh5Qi1ZSUcxOTljaFVVYUMyLWR4UGU3NHFQR2o3SmtLSDdHMmRrYnRpVXVObzM1V3BmT3pORmRCNGRya1ktWEJncDVzUXlWX0Jad1pWOHZaSVNDUU1DRQ?oc=5",
+      "displayTime": "12/12 00:21"
+    },
+    {
+      "id": "wire-5d3ade",
+      "source": "Nasdaq",
+      "title": "Oklo, Nvidia, and Los Alamos Are Teaming Up on Nuclear Fuel. Here's What It Means for Oklo Stock.",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUWFSX19odkIzMGNrQ2dBUHU0TzltSmNnMzRXRFJOdi1jeUFwUmZZLTU1U1pXQ1haTG1scWFrb05uU2UwaUF5eEVFME1LV1ZnRnJqUGFjTFdkQU5Hb1VUU1FIQ0pzWjRySjQ3RFFDcDhfdjJhdEhkZ3MwU3dib2gyWll4Snh6TXpjU3d0UkNmNE8yRHE1QlRCSGxBWUtNRDBjbHRvM3FsWFhZSTFReWlRaHV4OW8?oc=5",
+      "displayTime": "12/12 00:20"
+    },
+    {
+      "id": "wire-370f66",
       "source": "Yahoo Finance",
-      "title": "Nvidia stock slips as chip sector attempts to stabalize",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOWWs5MEkyVVBOdU1DUVJxU3J5NGl1ZE9zMXJYcndRQVloeXZwRzB4cWJkQXhDMmFBZGZfTDhlNXdoUm5kWVJuY3MyY2hwVl9NZVY1bHNXSHl6cTh1RWdLZVAzREtjcXozcTRFQlVQY0c4UzQ1UmhyRTlqT3o4MnZ3aHpRcnYwYmF0REpGampOb0NOMGkzMklIVDAyS2hReVE3aTNRMl9xdFc0SXRvRVVHajRn?oc=5",
-      "displayTime": "12/11 22:41"
+      "title": "Nvidia stock tests a 13-year floor at a valuation not seen since 2008",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdWltTW9fV201REpzYzB0SmQwSDFtVmNoQTZjZjF3MFB4emdZSTV4dFVlVmhoLXlydl9ucExTLTZjRnFSRmQwQkE4cXpNZThfS24zNEUtSmtfRmI3aWxZaDVLblhZR1pVUXU3Zm93WE1MbVg5bjhlVDAxdXg2VHhUc21wVkIxbDFiV1FldjBReHZ6S0QxQW9hWVNnR1FERjlWNEtzejRwSGxydnJReUhqcFVQdUR6Q2xKbVNWNDhfdzBkZU04?oc=5",
+      "displayTime": "12/12 00:19"
     }
   ]
 }
