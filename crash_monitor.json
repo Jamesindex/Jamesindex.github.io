@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 05:53 北京时间",
+  "updatedAt": "2026-12-12 06:13 北京时间",
   "marketDate": "2026-12-10",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
@@ -35,7 +35,7 @@
     "hyOas": 3.76,
     "creditMidrankPct": 97.4,
     "creditSampleN": 786,
-    "t10y2y": 0.15,
+    "t10y2y": 0.14,
     "vooDev200Pct": -4.34,
     "vix": 26.23
   },
@@ -131,6 +131,7 @@
         "volume": 13139400
       }
     ],
+    "provisional": false,
     "staleDays": 1
   },
   "factors": [
@@ -180,12 +181,12 @@
       "id": "curve",
       "title": "美债利差",
       "subTitle": "10Y–2Y 期限利差",
-      "value": "+0.15%",
+      "value": "+0.14%",
       "score": 66,
       "weight": 0.14,
       "effectiveWeight": 0.14,
       "contribution": 9.2,
-      "dataState": "最新(2026-12-10)",
+      "dataState": "最新(2026-12-11)",
       "zeroWeightExcluded": false,
       "note": "FRED T10Y2Y",
       "tvSymbol": "TVC:US10Y-TVC:US02Y"
@@ -283,7 +284,7 @@
     },
     {
       "marketDate": "2026-12-10",
-      "recordedAt": "12/12 05:53",
+      "recordedAt": "12/12 06:13",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",

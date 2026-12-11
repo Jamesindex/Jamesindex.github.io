@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 05:53 北京时间",
+  "updatedAt": "2026-12-12 06:12 北京时间",
   "baseDate": "2026-12-11",
   "macros": [
     {
@@ -41,6 +41,15 @@
   ],
   "news": [
     {
+      "id": "news-52d921",
+      "channel": "Yahoo 聚合",
+      "title": "Why the open-source AI world is worried about Congress's TRACE Act",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ2h6c3c5SzNQdG5VcTh4MWZ6Q016THZuYzJKNWV1ckQzM1cxQzRVLVJXOHE0OXBNQ2VRUUpEZmRLdGlVLVV2UlNXYl9hMGFiYWlLNzJjQlVmZHNWSW9tcHN1YzRRMHNyenRVV0RBd2RMRFRfdGVwNk50em50S0JwQ25FWmNOMGEtZzhFUGgtWmo1VUFuUzVCM2U0REd0Nk9PZHVOZVhGNk9iZ3lBSHhOMmtB?oc=5",
+      "displayTime": "12/12 05:59",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-82e73a",
       "channel": "Yahoo 聚合",
       "title": "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil",
@@ -77,25 +86,37 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-adcdca",
+      "id": "news-76cdaa",
       "channel": "Yahoo 聚合",
-      "title": "Nvidia Argues 1% of Sales Are at Risk, Gil Luria Says. He Says Up to “20% of Sales.” Who’s Right?",
+      "title": "Soaring prices of smartphones, laptops, and game consoles hit holiday shoppers' wallets thanks to AI",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPVUJTend3V1pGQWZ6Ync0OHd3MUdxUVZ1UzA5RmcwcHptS21jQWUzVEx3SDdjVDZRS0lnY3BlNXRibmJDUmwzNTgwUUJDdTVXc3IxX2pJWm5XU3FmZ0lwT2tuc2x6SHRsYjlMZDY1dU4yYkRkR1ZzeFlaVmZ0UGVfS1FYTUVVWXNqNjc3MzZzangxQ2t5SVE?oc=5",
-      "displayTime": "12/12 03:50",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPZFJnaU1NelhzUHg2dTkzVXBKUlFPeF9PU05IRjcyaXpnRFo5ci0xanhVbHlPdEh1aDFFU055b1NIcWt0Smx3U1dkN05ZZ0xqa0Rib2dNVDlMck9NeHJPdTJjOW5JVXZac1dydUJrVWVDRVpKMmhPRkFhWGozMmtIYXRnenBCS2s0dlRBaFVUZ3MtT1lNaGV1VlVsRU1OalllV19QQzBmZVBNYzFQUVVuaDlVNkVHY29RdkZGTVkzaGg0cWdfMi1kak91SFA3NVc1WjFWNnROeVZWazZtSkpkN244bDQtMEI3aTZzN1J3?oc=5",
+      "displayTime": "12/12 04:39",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-f9a60b",
-      "channel": "CNBC 市场",
-      "title": "Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey",
-      "summary": "Forty-eight percent of registered voters believe the most crucial issue for the incoming Congress should be a ba...",
-      "link": "https://www.cnbc.com/2026/12/11/government-stock-trading-ban-cnbc-survey.html",
-      "displayTime": "12/12 04:37",
-      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
+    {
+      "id": "wire-437dda",
+      "source": "Yahoo Sports",
+      "title": "Former SEC Stars Brock Bowers And Sophie Cunningham Address Viral Las Vegas Encounter",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTGtGd1VLbTM5T040eXhhWTRKczh4MUY5MVRWWlhOZmxGX0lCZ3RBa0xvamUyRGwwWXd6ZXYxXzZhQ0FDZVVhVEJ5X29TRXVqTnNaamp4TTJtQWNDdkRTRlVDSWVPdjNhc21wVUd3Wm1hYTc0ektaMlhUdkpKbk5KTFpqNnV2bXhrV0ktTHRaTV9Relp4RkVCOA?oc=5",
+      "displayTime": "12/12 06:00"
+    },
+    {
+      "id": "wire-c2537f",
+      "source": "The Motley Fool",
+      "title": "Could Nvidia Stock Fall Below $100 Before the End of 2026?",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOX3V3dXQ4T3BWazRzbWhseFNvWTRuSGJmR1V4NmNLMjJCdjZaaUcyU2dra3ljT1BjcXNqNU9lM3RDdzhmeWJzTUFObkY5blZLa1FVWTFjZkdCUEhpUG9pQ2d3aXdudkhZbFZXSHo0WlU4U1hINjBDR25JWlpITXd5SnlXdDZ2Tko5U2wzNW5fRjBlcXpSTURwa3p2NGJaVGZSV0E1NQ?oc=5",
+      "displayTime": "12/12 06:00"
+    },
+    {
+      "id": "wire-758367",
+      "source": "Bloomberg",
+      "title": "SEC Moves to Overhaul Short Seller, Securities Lending Reporting",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbmhRVTlHV2NMbXdCU3hSYkJhM29MenRTUVFpOTN4ZGhBZzhPbzhEU1gwM25OckpWalQ3NGl0ajZCY2wwWEhjcFBwekxXTklzOVJyWXFMeUNzNy04YjVrdnlUYldRS0JNTDhoaHVSNDdKNzR3dENlemdTUmJWS2FiU0V1MnVMTDdYT09fclZaX0xxMDYwMjA3b2F5RVBBQmJFRUROU0VjZTNlNmt2N0QzVnBseWY?oc=5",
+      "displayTime": "12/12 05:58"
+    },
     {
       "id": "wire-11c8c7",
       "source": "Boston Herald",
@@ -111,32 +132,11 @@
       "displayTime": "12/12 05:41"
     },
     {
-      "id": "wire-409c97",
-      "source": "Vox",
-      "title": "Here’s how bad the Nvidia scandal could get",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNa1ZkQjJjZ091bzJITjhjZGFKdzdkMy12VlozdEtySkQtWFF1V3V1RS1pLW56R0lHRjFJdDRvTC1ZMVNQWlJYbE9yeUtfcjFkRWppQmdVLUZQaFJiby1mdEc1NzN1aHhxZl9jamhyYkJnN21RZW1aRUh2U3VSZUUydTlHRzhRZw?oc=5",
-      "displayTime": "12/12 05:36"
-    },
-    {
-      "id": "wire-001af3",
-      "source": "Bloomberg",
-      "title": "Nvidia’s Woes Get Bipartisan Focus While Trump Seeks to Move On",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNMV81bVd5NzJiam1ZRjI5aTJ1WHQxT2JPXzJYUDV4SzU3cDhma3VjYVcxd0pXU2hwc2NMRGxkUFU5SkZ0SjVXWDlwaVd6aG9oaWZocjFiQkdVaXkyOWNTZW1FMWo2ekpweDE4ZmpTakdxTU0xa0NjaGlZWEowT2ozc0lkOXR4RDBsNmw4cUwyRWlVWTR6Y1VMbndJZHJRZWlCNkNFN1JVSk03bkNKYjBwQU9sdWNKb3RGaXN5N1VR?oc=5",
-      "displayTime": "12/12 05:31"
-    },
-    {
-      "id": "wire-b71673",
-      "source": "Briefs Finance",
-      "title": "US Export Rules Push Black-market Nvidia B300 Prices to $2.7 Million",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcXBtSWFteXd0MlZObklVZ0RVakd2N3J3TEV1dExLc1dtWU82Yk9hYUJhX3JJZnpLUTUzTVV3UER6OUE0NnlVM0diTElqeHZpQUl0dUdILTVtVHB1Vmp2VWV5RHVUd0RRYjNDRmNmLU9OdlNtUFlTek1sUEhzZExyVmVkNWNSWFFwaXFBYTJ1T0g?oc=5",
-      "displayTime": "12/12 05:31"
-    },
-    {
-      "id": "wire-695dbc",
-      "source": "Business Insider",
-      "title": "Nvidia is giving newer hires extra stock after its shares plunged",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOS3I5dlpNWnp0bDZwdW9SekxSQlVhY1ZnejJfNk9rSUZFSkxoNmxGYW56cFpJYVYwbVFWcVFSS3NnOVlGR0FJbFpyUEZoZENmVlZuWEh6VV9PUmw3QnF2ZndZbGZCVWdESHBuU0RUQ3FVbG5xY2FicUVpQTZDQmZqMlFkNnFRMUV6bnFaMmtvaHFXMFRVNi0yUk1WUQ?oc=5",
-      "displayTime": "12/12 05:29"
+      "id": "wire-3cf744",
+      "source": "Yahoo Sports",
+      "title": "Gunner Stockton earns major SEC recognition",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcXVCUnlQR0pkdnNYMlVNSWJLeUFjUmx4a2xSRldfUGtsREhrbUtNWnZjWEVjMm96c1c3dVg0VlJxaUtCOWs2MzZhbGRKUU9YV3pMUzVNbWFuX1E2dldCUExaX1dTaDBiYTljS1JIOWNSdjZmNDFja3BJN2hrdWxGUWt4LWJmYmVvbkQwRkdGanItQjZqZlk5cnFONkRlUQ?oc=5",
+      "displayTime": "12/12 05:38"
     }
   ]
 }
