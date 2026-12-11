@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 04:54 北京时间",
+  "updatedAt": "2026-12-12 05:53 北京时间",
   "baseDate": "2026-12-11",
   "macros": [
     {
@@ -41,6 +41,24 @@
   ],
   "news": [
     {
+      "id": "news-82e73a",
+      "channel": "Yahoo 聚合",
+      "title": "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQTdXLXlQbGl0dWY1YTNpVW93M0J0UDhmQjBjNEwwMV81ZU9JR1REd2tpYmxOY0dCQm56YV9lcWg5MnYyaGpHOVFqRFdhQ3ZUTFhzVnVLT3F1b3pOTGdCZ0RIQVBnOVZJeWxLVFZwRXV4dUcyU1FBRURmbGY4cDRjQkNMd2Ytb1U4dEU1ZmRrZXR5OHVXSDdj?oc=5",
+      "displayTime": "12/12 05:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-cf9945",
+      "channel": "Yahoo 聚合",
+      "title": "Five9 Announces Inducement Award Under Nasdaq Listing Rule 5635(c)(4) - Yahoo Finance Singapore",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdmRVdGhpUzhMWlFuRzAtYy1YMkQ5cWcyWHh2ZkQ0dDJJWXMzaDRuQi1VMVdSMk1yRFJ5Yzh5ZU5rdVNTQ1YtS28tZ0JnNnpJZ2N6LW9FYWpRRWZRNTBvZ3NONHRtRVdhaXdPOW15ZmxYM2tJQ0xBZVhVNmwtY0ZMSzZ5MjVyUDZfQV9wMWl0T0c?oc=5",
+      "displayTime": "12/12 05:15",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-6759f4",
       "channel": "CNBC 财经",
       "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
@@ -48,15 +66,6 @@
       "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
       "displayTime": "12/12 03:52",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-ad7622",
-      "channel": "Yahoo 聚合",
-      "title": "Fed's Cook says financial system resilient amid volatility",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMnVEcVVaMG1WM1p5QUJobEpGcmxsTHlrZHVWNzJNVmVkTUVDZ2NBUTA0dzFiY2RzdUdUVzZVWWI1ckV6VDN6Z1ZCUzZOVzVyVF9XdmhRdkltdU56QWw4ZWd2c3AyMWJ4cUo4V0hZTlVoeEUzdmRZTEdObjdjZlRYOTNOeFY4dVZkODQ4eGxRZUJHYW1oQmNXMzdjZ2Y?oc=5",
-      "displayTime": "12/12 03:17",
-      "tagClass": "text-emerald-300"
     },
     {
       "id": "news-4d34b7",
@@ -84,59 +93,50 @@
       "link": "https://www.cnbc.com/2026/12/11/government-stock-trading-ban-cnbc-survey.html",
       "displayTime": "12/12 04:37",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-5bd9be",
-      "channel": "Yahoo 聚合",
-      "title": "Why IREN Stock Is Falling Again",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdHhlWnNsNHFEaVJrRGFMd0VSR2ExamxjczBNQ1RBMUN0YldtZ3pSd0Vwdk9qU2tvLUhqbzZIdlpFRTZ5NjAxaUFpdnJaSUo4cVkwQWg2Sm9PcTNxdDZEMjVZTS1HR0NQbE9YcFNFME4wcFV3ZGtWZXhQbXRiQXFicGFqbTBRdnJPQVA2MXM2eV9TNkFsQUNLZA?oc=5",
-      "displayTime": "12/12 03:50",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-5168a5",
-      "source": "Nasdaq",
-      "title": "Nvidia Stock Is About 44% Below Its Record. Here's What a $1,000 Stake Could Be Worth in 10 Years.",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNXhvVUlibi1qamVmSXVPUTlkMXQ1LTY1SFFIenBTalFlNEFlS0x1WkVvV1BlOEY2VjFsVm5RRWRVZmh3MkNnLXNDQlVUdHR0ZkxHSzZhTjNOUEdQMGhEMEdMVk8tT1JZRnlfdE5USUtuTFJ0RHZueFFoT2psZ1FjbVhYakc5N2tuLXhjRmFRZkg5dHhyOXlQVDBtR2VVRXBRWmtzODBkS0pQckdibGQ3ZmEyNi1Dek0?oc=5",
-      "displayTime": "12/12 04:37"
+      "id": "wire-11c8c7",
+      "source": "Boston Herald",
+      "title": "Ticker: Nvidia stock boost from the return of Jensen Huang is short-lived and just about gone",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNZzlwVkdUenltczdDUHVkVzVPSVBEZHhEczNKdHdQODExd2FvMmIySWRZaDE5SlhVNmlVVFVCRWFrQ1phSHJUdFdVZmMxS2oxdnlBR1U2R2pZWUMtMUhDbmZtWDFqaVZTMXRQRnJHdUNyMHVuVkpISnU4Yks4dWd2eElzZVJIeWFTd0FGUUdlMm1JdFBZb2MydHAwcGUyNGcyMVp6bVQtZE9jMWt6bUl1ZVBkMzRrbVdGQ09CQ0ljS2p1c0lWdUpzRHF5UlZhQQ?oc=5",
+      "displayTime": "12/12 05:49"
     },
     {
-      "id": "wire-cfb136",
-      "source": "Yahoo Sports",
-      "title": "LSU’s Geralds win AP SEC Freshman of the Year",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNR0tqTkhtWWJyOGxLTF94UU01MnpNajBucjBYM3JEYU83Qk9zMENnQW80eWUydGl6X19mYTNpZGFST3ZGVzZvU3oxdjZtSGMwVjJ5dmVVd2xSZFktOW1wdmNYQnNSNUVCSno4eTFra3dPeVZzYXpCVjE3ekJ2Nm54Nktncm42anBlYmtqbVB4MG94dw?oc=5",
-      "displayTime": "12/12 04:34"
-    },
-    {
-      "id": "wire-6bb7a4",
+      "id": "wire-eab00b",
       "source": "MarketWatch",
-      "title": "Nvidia’s Jensen Huang frustrates Congress again. Is there a way Washington can oust him?",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPWldLeGxXQ18xMnkxcXVpS1hJRnFUYU5PbmVuUGtSUDBnN3p5a1hDdjhtQlBlRVlDVGVURUpLa1kyNDhLbVJFS3UyYVpxUnhGMld5M1RZTFZIek5DUjdQZ3hiVDVNWnFVMjVZLVBid1RjNF9JT1MtQk0wLVh4ajZ5NzJmdHpTRUpjaUtodzIyRG45TVF1SmhPc0RYUXVfaWE3eHM4ZE9rejR5aFktV0xjVmo5YlVueTEzOF9Yby1mSldua0U4NlM4?oc=5",
-      "displayTime": "12/12 04:31"
+      "title": "The 10-year Treasury yield is falling fast in December as investors flip between relief and fear",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNUUVlMllaSVFOcTJoLU83U2s5MFRmRkVQME9DY1J2djhucDZOSnhaUThXODh4N2pMV05PMnR6SHNQVzVMVTFDMXRMVVFBU1FjY0tKUUszRnpkcEtyQlNGX0o2cDZMUkNWZkZVa0Nvb2pPVDNJUFBIYVJRSTVoWmVxSmZGODl4RWdhcTlxTU5Kdl94RmtIaHFFZnhmaGlrYzFMLV9zSG4zZHlwZlVYQWQxTEV5ZE1CRlRXSXhzcEcwRFJPdTF4dmYxU2FJTDZnODhRXzZHbEtR?oc=5",
+      "displayTime": "12/12 05:41"
     },
     {
-      "id": "wire-edd331",
-      "source": "WSJ",
-      "title": "Treasury, Eurozone Bond Yields Bounce Back Up as Stocks Recover",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbFdFMEtCcXJTVGxWNFhTdVlRSGJpMzRRZGYwVVYzNVdUaFN5dzVQYVY3cWliZW53VTQ1VVFiYW5mQUJOSjFkMXE1NW9fVVJVUkNBQWRfc25SNmlaYkNpOUtXcTBHTndkTHBlREk0VVdFLTQxcWR3eTVoLXNkUHFfY2JJNXQ1R1FwN3Bubw?oc=5",
-      "displayTime": "12/12 04:19"
+      "id": "wire-409c97",
+      "source": "Vox",
+      "title": "Here’s how bad the Nvidia scandal could get",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNa1ZkQjJjZ091bzJITjhjZGFKdzdkMy12VlozdEtySkQtWFF1V3V1RS1pLW56R0lHRjFJdDRvTC1ZMVNQWlJYbE9yeUtfcjFkRWppQmdVLUZQaFJiby1mdEc1NzN1aHhxZl9jamhyYkJnN21RZW1aRUh2U3VSZUUydTlHRzhRZw?oc=5",
+      "displayTime": "12/12 05:36"
     },
     {
-      "id": "wire-d7c221",
-      "source": "Reuters",
-      "title": "Nvidia trades chip sales for rentals, taking on risks of aging hardware",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPcjlSZmNGa2F2eG5iY2NNUVBiNkh4R0pCV3hFbDloVlRfeTU5VktnazBnZi1WRnVhLWNGV2k4UDRGaWgzcG45RlZJTjdoQlZqOFJLN0hZVS1GeVNIWU5peEY2bGJwaXgweGpua2cwOE1OdjNMeHNvQ2hOeWh0NTJMbDlibl9TbExIM1pYRGFGX3I4bUJWWGViekJHelZabDB2VGFyN0xleDB3b2h5?oc=5",
-      "displayTime": "12/12 04:08"
+      "id": "wire-001af3",
+      "source": "Bloomberg",
+      "title": "Nvidia’s Woes Get Bipartisan Focus While Trump Seeks to Move On",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNMV81bVd5NzJiam1ZRjI5aTJ1WHQxT2JPXzJYUDV4SzU3cDhma3VjYVcxd0pXU2hwc2NMRGxkUFU5SkZ0SjVXWDlwaVd6aG9oaWZocjFiQkdVaXkyOWNTZW1FMWo2ekpweDE4ZmpTakdxTU0xa0NjaGlZWEowT2ozc0lkOXR4RDBsNmw4cUwyRWlVWTR6Y1VMbndJZHJRZWlCNkNFN1JVSk03bkNKYjBwQU9sdWNKb3RGaXN5N1VR?oc=5",
+      "displayTime": "12/12 05:31"
     },
     {
-      "id": "wire-ccad51",
-      "source": "Sports Illustrated",
-      "title": "Oklahoma Well Represented on AP’s All-SEC Teams",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaWNwaFhXYlNLZm1wOHh1RkVqX3FmV2sxb0RFd0ppS0hWZ01OUnMzcGpkR1RCUFVTSGQ0a0psMTN5NDB3Mm5UVEI5b3BaVnJUZml0ZEVJN1UyY1hXdC1nN0w3LVBrV2VfcmpLNTloMFg5SEhlSzRhOTh5bV9WU1JxbG5mUnV4Q0k0LWtGRGhsa0c5OGFwa0VSdnRYcFdsb0wwMXdTbWk5SW8?oc=5",
-      "displayTime": "12/12 04:02"
+      "id": "wire-b71673",
+      "source": "Briefs Finance",
+      "title": "US Export Rules Push Black-market Nvidia B300 Prices to $2.7 Million",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcXBtSWFteXd0MlZObklVZ0RVakd2N3J3TEV1dExLc1dtWU82Yk9hYUJhX3JJZnpLUTUzTVV3UER6OUE0NnlVM0diTElqeHZpQUl0dUdILTVtVHB1Vmp2VWV5RHVUd0RRYjNDRmNmLU9OdlNtUFlTek1sUEhzZExyVmVkNWNSWFFwaXFBYTJ1T0g?oc=5",
+      "displayTime": "12/12 05:31"
+    },
+    {
+      "id": "wire-695dbc",
+      "source": "Business Insider",
+      "title": "Nvidia is giving newer hires extra stock after its shares plunged",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOS3I5dlpNWnp0bDZwdW9SekxSQlVhY1ZnejJfNk9rSUZFSkxoNmxGYW56cFpJYVYwbVFWcVFSS3NnOVlGR0FJbFpyUEZoZENmVlZuWEh6VV9PUmw3QnF2ZndZbGZCVWdESHBuU0RUQ3FVbG5xY2FicUVpQTZDQmZqMlFkNnFRMUV6bnFaMmtvaHFXMFRVNi0yUk1WUQ?oc=5",
+      "displayTime": "12/12 05:29"
     }
   ]
 }
