@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11 10:32 北京时间",
+  "updatedAt": "2026-12-11 12:09 北京时间",
   "baseDate": "2026-12-11",
   "macros": [
     {
@@ -41,6 +41,24 @@
   ],
   "news": [
     {
+      "id": "news-2e1012",
+      "channel": "Yahoo 聚合",
+      "title": "Stocks dive on AI financing worries, lifting bonds and dollar",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSzM3WmRkTVFjZzhtNm5RVy1KQVpOS3k3TVB5eXdOczliSjBxZkE4OERtR2hSVkJROUZnT05TS3hBcmxWNURGYWRNcm9TcWNPN1hzb2dhLThleTFlWDdXV0hyanlxQWtPWWpyLXRJUDVIR3ZlYmhWUThMZDJxREdLMUxNd1IzUDdrbkJmWDZBYlkyUE9wRzZDVVViMzZVMkE?oc=5",
+      "displayTime": "12/11 11:17",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-7694d4",
+      "channel": "CNBC 科技",
+      "title": "Former Supermicro sales director sues, alleging he was fired after flagging a China deal involving Nvidia chips",
+      "summary": "A former sales director sued Supermicro and CEO Charles Liang, alleging he was fired after flagging a possible e...",
+      "link": "https://www.cnbc.com/2026/12/10/supermicro-china-nvidia-chip-lawsuit.html",
+      "displayTime": "12/11 10:39",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-93388d",
       "channel": "CNBC 财经",
       "title": "Chinese AI models lose ground as U.S. rivals dominate on performance, overcome cost gap",
@@ -48,6 +66,15 @@
       "link": "https://www.cnbc.com/2026/12/10/china-us-ai-race-costs.html",
       "displayTime": "12/11 09:35",
       "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-86835e",
+      "channel": "Yahoo 聚合",
+      "title": "U.S. stock futures dip as AI, rate jitters persist",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSDF5SkVjUHpEYi1HSTBhcHJtT2hpc1JhRmpXcV90RlFPcmVpQmNnb2l6V2xTbk9hNEVubVM0aWYwb1VUbnNZYWpFcDV4MDFxaURwU2hXWHgwZ21jaXQ4V09zYWx3VlZFcC1tcjJoR000d083a05pUGlFM3dDLVotYmdiSWx3dnBNQl96ZEtYRGg?oc=5",
+      "displayTime": "12/11 09:36",
+      "tagClass": "text-emerald-300"
     },
     {
       "id": "news-79840b",
@@ -66,77 +93,50 @@
       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPZlktZzB1ZEI0elV3Qlg2WHpUSXZQcmpMMTVYVGhxeTF4aFNNWU5pLUxRT3dISnBsZWJCWHVmZmFBNDVJM2E0d1VnaXZHTnlsRTRFQmlKdXdzTWF4clFTUWVUVkJEV0hSdzgyMzBVYUdURVpzb0YyYlNjbFJGamczSXI4bTRLWF82ZFdiZ21VQk9FNnhqeVBUR0JncFc5bVRTbGRZY1l4RjRUZ3NPSVprUHF3cWgxekF0NXp4d3J1S0poU1RJcWlVVHJQOEl1RmFUdXpfcVJNUG40dVo0ZFFpMEE4aw?oc=5",
       "displayTime": "12/11 07:03",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-3a73bb",
-      "channel": "Yahoo 聚合",
-      "title": "Dow Jones Suffers Worst Day in 5 Weeks as AI Funding Fears Meet Sticky Inflation",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOX2FEVEJ3M2ViZEY3TWwxNmJzNmtVS3lrNV85SFdQYkd0VjdHaDRNTHAtWEx5RTVCSFJiMzVEVDV1ZlNpSEtMdmZFVW5yT185VlI4bzdzanBfTzVFMkVUZ1JTYk5VMlNxWXdGZlJHM1dhUzBtTG1GU19OTEwySkdSb00yOVhDR3ZmTXRHSVFDU3M1cEcyejRj?oc=5",
-      "displayTime": "12/11 08:01",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-173467",
-      "channel": "CNBC 科技",
-      "title": "Jim Cramer explains what drove Thursday’s sell-off — and why he sees a buying opportunity",
-      "summary": "CNBC's Jim Cramer identifies the forces driving the market lower and how investors should respond.",
-      "link": "https://www.cnbc.com/2026/12/10/cramer-what-drove-thursdays-sell-off-and-why-he-sees-an-opportunity.html",
-      "displayTime": "12/11 07:43",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-6afde0",
-      "channel": "CNBC 科技",
-      "title": "Chip export control bills in peril as House fails to advance defense authorization measure",
-      "summary": "Bills to block AI chips from Nvidia and AMD being sold to China are stuck as Congress struggles to pass defense ...",
-      "link": "https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html",
-      "displayTime": "12/11 05:36",
-      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-b821d9",
-      "source": "Al Jazeera",
-      "title": "US lawmakers blast Nvidia CEO after classified hearing",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMTZRQ1l0eEczT3pxNzV0OFEwblhFWExyTDRPUG0waUxYdmdScFdVQ1pyRmxXaGxQZFlDTWVpX2J6UEpJT0lMTVYyTjhQSVVPTzJZTTd1eWRsUkg0M1dETElsWVRiY2lHaWxIS082cHFqZ3g0TjQwaFluOGxGMGI2MnZoR3p3WEd3N1JJbWY2S2tCZVJJbXU1cnhUWGtCYXVUbEJnQlUyRFBuUdIBrwFBVV95cUxNNHhlZHZSdkdVM0hxVHp0ZWwyLTNwRlRheXNpNWFjMDBuZ3NGSWpHZVp2elZJd2gyYVNLMXBLZTRsVkpzd0dUN040cGxQWjlZUG5ncjJMM2J1dkhodTBTeDhOWVBCZEJIUzdlSFI1NnlZNjJ6d29HeUVZSFp0MUZ6TXZNSDFUeTR3b1BkMUNpWmRtNVd5a3RHZGRLMUExYW9USHU0UTJSTWdzU3FVUFdn?oc=5",
-      "displayTime": "12/11 10:10"
+      "id": "wire-8bc5de",
+      "source": "WTVB",
+      "title": "Japan core inflation seen above BOJ price target for third month: Reuters poll",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdmloWnZiZVcxQ3QzX1pTR2FXWWV0aE5oY0FHR3BBTV9FT0NLLWUtNURucnBab0NQb1V4Wm5fTzFOZUtxWjh1dHdqdVhsOENDMVhLYWMzd0ZMcnZRdXhEMVJ3TTU1MnAzOE1ZTkVRV1Rwd0UwT2tKcGNaQ1pacWtDME9JUjRuSHdDWDBIS3djeTYwQm1rQlRTLVlrTXNEMGF3VU1GTXp3MkdHTDhx?oc=5",
+      "displayTime": "12/11 12:00"
     },
     {
-      "id": "wire-2b202a",
-      "source": "The Herald Journal",
-      "title": "Nvidia Congress",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPS290QklUUWFqSWx4WkxwTk9CQ0FSRWRHU3gwd1JVb01uaU8tZ3VUOVF3MWUyMzJyRFhMZzNnOWFyNzNvMGdrLV94bmlXUHlLZ3VPY2hBQWJXY2ZYSlZaa09ycFI0R3d2SHQwcl9Sa3REc1lCSHVlVTNWdzZMMGRRU1JHZkI5c2FycXFabFVZVHNNbG1FQzAxNkdZT2NCaEtISnc?oc=5",
-      "displayTime": "12/11 09:55"
+      "id": "wire-e24d2e",
+      "source": "The Register",
+      "title": "Nvidia won’t sell GPUs to ‘regional cloud providers’ - will ship entire systems it owns instead",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOQlh5RXRiTndLbjA5by1peWNLZ09IMEthWnVPSEd3cFVVTExpQTRNaFBYLVBiU2RKa3REREJiUEdnT1JaTXF2emlFOGVmUmc5d3BTYzc5ZDl5UGRsYngwQ0czXzkzN2ZLZG96RktGellqRGQ1UkdpS2F4OHRGSjF2MnVUQlFnTlQtM3NNS2xZc1N3TzRzeTJ1Ty1ScXVEVzlwN3h5Q1JIZnlJOWFsWmRPcGVvelNZZ1hjR0RUV1RXc2lpLUxOY3pvZEhlR0g1blhhT1hFeGZvb2tCNUtfR1E?oc=5",
+      "displayTime": "12/11 11:57"
     },
     {
-      "id": "wire-d7d1ba",
-      "source": "Bloomberg",
-      "title": "Australia Lowers Bond Issuance Plan as Yields Remain Elevated",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNWYya3BfWHNkNGNQUUpyako0ekFLRG51RVduVTM4aHZCWkw5YndmVlpPR0hDMExFQ0xqS1VvaHQzQllZbHo5aFNmb1QwdVhtV0k2cm52OXR1aDhGM1pnOUJHZHJZYm1Pd1J5QVhreVZqRlp4b0EzTkpJTFJWYURIU3V4WFZxTW5mU0t5VE1WQ3Y5UWNWQXV6NGJSV2gxZ2ZnMmluaklBVndJZ1h3a1Y4eC13?oc=5",
-      "displayTime": "12/11 09:54"
+      "id": "wire-57dd86",
+      "source": "Charleston Gazette-Mail",
+      "title": "SEC Championship Football",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQV3Jxb1JxMmh4SkhnN3ljZXBwQ1ViRktNTnlibXFQZkRVWXJzcFlmaDRuNzVPY3lHNHNtcHYySm1FRG9sTDZRZ2lQQ1ZfRlFLb29LTTJ6WnBvUm1tN0xRclhiNEFSMnEzU3lKSDhscjJaZ1U1cWhrbDBlMDg5cGhoWUNjaUt6YWJpWnRSUkNnU2kyUkgxZVNNcGFQTGtzZGhVcHN4ejRB?oc=5",
+      "displayTime": "12/11 11:44"
     },
     {
-      "id": "wire-9b432d",
-      "source": "The Washington Post",
-      "title": "Nvidia CEO Jensen Huang's apology does little to calm roiling anger on Capitol Hill",
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNRFBCd3F5YTZEQTFzaGswRzlVUHE1dmdkWjh2cjlEX05rSVpDOWN2dFNFVFZ0elNZRTd6M1NtQWctdTZFZXpJTUxGR0MxNnZVQ2QyWVpyRmdNNmhqenZSMmdwMDRnTk9kMDRzV3N0ak5SVk9qengwWHd3bE85aDJjSkNKemlRWWpFOW5fQTBvNFM0dWJfR2l1cHRoLTZXRGNPbnpYN1IwTy1nNnlYc1FnbUJYU1IzejgxNUdSd0d1MTRnWm1YeTJ6eG9QS04tUQ?oc=5",
-      "displayTime": "12/11 09:40"
+      "id": "wire-d0bfcf",
+      "source": "13WMAZ",
+      "title": "Nvidia CEO Jensen Huang continues to face tough questioning from lawmakers in congressional hearings",
+      "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNVVhZX200VWM0M0JjZGdLVjRiQ1E3WlpvZGlUV1lqb1dMY0o3eFE1T0FNeDAyLTY2LVhiRlEzejNqcnVyMm9KN2stcFJ5LWYtaXBkdjJ2aE51R1E2TXhra2F3bXUxU3dmaWxUQ0RPMEFqMFhwbVMxaVJlVU91VUV1MEdUUmxNckdGclRoU2t2TTFrbDN5Q3Z3RUR0NlYwLVRvb3NhZmFVUUZuREJ1RnRJYjV3U3h2NWFsd29nM09yUGhKZlVERGVCUm5iTkNlTVBzbFlnOFAxN3FkTXhFRkxGQjRiLXg4Qll5a1V5a05OaUpQQUFpUFZ4LTJzbm04NG11UzRZQk9wcWJFZU1mMU9Deg?oc=5",
+      "displayTime": "12/11 11:44"
     },
     {
-      "id": "wire-587e70",
-      "source": "New York Public Media",
-      "title": "Congressman criticizes Trump's oversight of Huang and Nvidia - THIRTEEN",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQTFp4NnA1cTk4ZDIxTFV1VmNkMWwyYnNzekNIQ3pSNEgxYk5KZWNvcGt6dGczRVVWbHBSbFRtUmtSaW5KRUlkX1liT1NpQ3lvWE9FTjNKdmRTaVhmcVZRMmdOdlcyV1FEbjdQQ2hCZjZ2ZG5zRTJzdkJDSkdOS0RSNA?oc=5",
-      "displayTime": "12/11 09:37"
+      "id": "wire-999bac",
+      "source": "Hypebeast",
+      "title": "Nvidia Cuts CEO Jensen Huang’s Salary to $1 USD and Warns of Potential Export Fines",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVXhlUW1VR2t1bUlwV2FEWEh4RzNhWjlMRzNVZ0QtSk1pMjR4ODRDQS1UamJkQUx2bXRydkhYQmNMX2Nra3NlVFJKSlk2MUswa2dGaVVuZ29BVHdLYWVvcDhJQkFVck1taU82TnV4eXNoTDNVbzRYTHcxU2FENGM5Yg?oc=5",
+      "displayTime": "12/11 11:35"
     },
     {
-      "id": "wire-66b301",
-      "source": "Al Jazeera",
-      "title": "Nvidia’s Huang announces new safeguards to prevent chip transfers to China",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZFhoMWRhSlZTdlBtRTg1RXdobDFtSmMzNG5lTk5Tb3owSjdfaDVrZ0EyYnN3czk3bWR5bjh4cXlPLXc2cWV2cXhLZDVfYVdOR1BFaFFWNUZ3eEtRZTVhZGxlYTZzSm9DclcyVkc2OGk1czl2R2VFN1ViVlFvbVNkanR4YXdPc2l3MkpJMHNmY0xJRTRyVENGUUFWa3h2R2ljbXExbnd3aHVPdVlpRHEtLTdiN0hDTUxHV0HSAb8BQVVfeXFMUE5zQXJWQnZySXUxQmtrQkpIejZsRV9wZ0lWUHozV0lzblVWLXZqRXJuNUROemo2X1JROG5iVHdKNzJwZ2FVWWhNQ1hDX2ZiTlp4ZU9kRTV2QTFRUmNRd0REdFFKdURyd3IwVWxVOW9lUThPcU4xZ2U3UEZGYjZCWUR4SHNnVG1YUnJxRWVwT3AtOFFSSW14WXNPa195anBPWElGSXdYV0NEMWx0T3dwNGtUQjlCTThoTWI4RlctM0E?oc=5",
-      "displayTime": "12/11 09:36"
+      "id": "wire-facccc",
+      "source": "WIRE",
+      "title": "NVIDIA Shifts to Leasing AI Chips Instead of Selling - 조선일보",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNOWZFb0lqQnpidkVqdFZzWVZaZEd3cEd2NDlVeFJVV1BraXo3cm1QMVNocDJ2cFI4ay1wRjNnbi1nSm02ZHRjbkJWcmtLTUVsZ3pvYlRfUF8xQWJfd0NwajVuc3NWUjRZVjladjBZc1R5bzd4emZOQVYxWGxFcEg2T3R6eDJGWEpY?oc=5",
+      "displayTime": "12/11 11:31"
     }
   ]
 }
