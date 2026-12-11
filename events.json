@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 06:12 北京时间",
+  "updatedAt": "2026-12-12 06:51 北京时间",
   "baseDate": "2026-12-11",
   "macros": [
     {
@@ -41,6 +41,15 @@
   ],
   "news": [
     {
+      "id": "news-59f8b2",
+      "channel": "CNBC 科技",
+      "title": "Trump’s role in Huang return draws increased scrutiny as Nvidia crisis deepens",
+      "summary": "Nvidia’s delayed quarterly filing has renewed scrutiny of President Donald Trump’s role in Jensen Huang’s return...",
+      "link": "https://www.cnbc.com/2026/12/11/nvidia-10-q-jensen-huang-reinstatement-trump-sec.html",
+      "displayTime": "12/12 06:29",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-52d921",
       "channel": "Yahoo 聚合",
       "title": "Why the open-source AI world is worried about Congress's TRACE Act",
@@ -77,66 +86,57 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-4d34b7",
+      "id": "news-ad7622",
       "channel": "Yahoo 聚合",
-      "title": "Nvidia Stock Hits a 2026 Low as Nearly $2.8 Trillion Vanishes Since October",
+      "title": "Fed's Cook says financial system resilient amid volatility",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxORjIteUVTMVVVQ0ZPNnlEdFFNVEdPZTJJZGU5RDRETE9Iemw1U25uMmdsdlZUa2FEcTQ0ZUxhUXhLcldHTkxVWUVDamE4YklOOXJFT2JnUzlBMm5oWlBEd0hnenNsS1VoeDJJU3ZwVExsM3dXMk1pR0dCUGVLbFNFeUgwNmZqSDFwM3RzX3Z2MUJYMVVjdEE?oc=5",
-      "displayTime": "12/12 03:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-76cdaa",
-      "channel": "Yahoo 聚合",
-      "title": "Soaring prices of smartphones, laptops, and game consoles hit holiday shoppers' wallets thanks to AI",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPZFJnaU1NelhzUHg2dTkzVXBKUlFPeF9PU05IRjcyaXpnRFo5ci0xanhVbHlPdEh1aDFFU055b1NIcWt0Smx3U1dkN05ZZ0xqa0Rib2dNVDlMck9NeHJPdTJjOW5JVXZac1dydUJrVWVDRVpKMmhPRkFhWGozMmtIYXRnenBCS2s0dlRBaFVUZ3MtT1lNaGV1VlVsRU1OalllV19QQzBmZVBNYzFQUVVuaDlVNkVHY29RdkZGTVkzaGg0cWdfMi1kak91SFA3NVc1WjFWNnROeVZWazZtSkpkN244bDQtMEI3aTZzN1J3?oc=5",
-      "displayTime": "12/12 04:39",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMnVEcVVaMG1WM1p5QUJobEpGcmxsTHlrZHVWNzJNVmVkTUVDZ2NBUTA0dzFiY2RzdUdUVzZVWWI1ckV6VDN6Z1ZCUzZOVzVyVF9XdmhRdkltdU56QWw4ZWd2c3AyMWJ4cUo4V0hZTlVoeEUzdmRZTEdObjdjZlRYOTNOeFY4dVZkODQ4eGxRZUJHYW1oQmNXMzdjZ2Y?oc=5",
+      "displayTime": "12/12 03:17",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-437dda",
-      "source": "Yahoo Sports",
-      "title": "Former SEC Stars Brock Bowers And Sophie Cunningham Address Viral Las Vegas Encounter",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTGtGd1VLbTM5T040eXhhWTRKczh4MUY5MVRWWlhOZmxGX0lCZ3RBa0xvamUyRGwwWXd6ZXYxXzZhQ0FDZVVhVEJ5X29TRXVqTnNaamp4TTJtQWNDdkRTRlVDSWVPdjNhc21wVUd3Wm1hYTc0ektaMlhUdkpKbk5KTFpqNnV2bXhrV0ktTHRaTV9Relp4RkVCOA?oc=5",
-      "displayTime": "12/12 06:00"
+      "id": "wire-5f26e2",
+      "source": "Better Markets",
+      "title": "SEC Proposes Unleashing Abusive Short Selling & Reigniting GameStop-like Frenzy",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdFRuVGE0TXFHdlpaQzU4VngxWFh4ZkFmMzU0MTE3MUpEUzVMd0loMEtDZnhZaklXV25MbHFJMk1iZ3QtZTNPVmFnd3liU1lvVzRNT2dFVnVORXBramsyTnd1X0FDQmtSVl9jSzNPbko2ZkVVb3RFaGp5bS1WaVhsT0NHM2o3bE1KUW9NblE3Q1Z0M0lVS3UyX3k1emZOZUJWdkhDUldQU1RnQTBCR2prajlTWQ?oc=5",
+      "displayTime": "12/12 06:42"
     },
     {
-      "id": "wire-c2537f",
-      "source": "The Motley Fool",
-      "title": "Could Nvidia Stock Fall Below $100 Before the End of 2026?",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOX3V3dXQ4T3BWazRzbWhseFNvWTRuSGJmR1V4NmNLMjJCdjZaaUcyU2dra3ljT1BjcXNqNU9lM3RDdzhmeWJzTUFObkY5blZLa1FVWTFjZkdCUEhpUG9pQ2d3aXdudkhZbFZXSHo0WlU4U1hINjBDR25JWlpITXd5SnlXdDZ2Tko5U2wzNW5fRjBlcXpSTURwa3p2NGJaVGZSV0E1NQ?oc=5",
-      "displayTime": "12/12 06:00"
-    },
-    {
-      "id": "wire-758367",
+      "id": "wire-7bdb78",
       "source": "Bloomberg",
-      "title": "SEC Moves to Overhaul Short Seller, Securities Lending Reporting",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbmhRVTlHV2NMbXdCU3hSYkJhM29MenRTUVFpOTN4ZGhBZzhPbzhEU1gwM25OckpWalQ3NGl0ajZCY2wwWEhjcFBwekxXTklzOVJyWXFMeUNzNy04YjVrdnlUYldRS0JNTDhoaHVSNDdKNzR3dENlemdTUmJWS2FiU0V1MnVMTDdYT09fclZaX0xxMDYwMjA3b2F5RVBBQmJFRUROU0VjZTNlNmt2N0QzVnBseWY?oc=5",
-      "displayTime": "12/12 05:58"
+      "title": "Watch Chanos Talks Nvidia, AI, & PE; Wealth Tax",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNV1hmNC1oWDZGV2kzVmh0WjRTcjBaWG5jNG5XRjdvcDZHNW1tanlCZHNfdkYyZXI4UGRZazU1b2l4VTE5UlBjUFo3VVhxRDFsUjNyci0wUXVKaGJYaXRYWmRHMkpqYmRQSjVpWGpoeEJXTi1JMXBlcTJIR05yc21sYmgxY0VZVDlm?oc=5",
+      "displayTime": "12/12 06:41"
     },
     {
-      "id": "wire-11c8c7",
-      "source": "Boston Herald",
-      "title": "Ticker: Nvidia stock boost from the return of Jensen Huang is short-lived and just about gone",
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNZzlwVkdUenltczdDUHVkVzVPSVBEZHhEczNKdHdQODExd2FvMmIySWRZaDE5SlhVNmlVVFVCRWFrQ1phSHJUdFdVZmMxS2oxdnlBR1U2R2pZWUMtMUhDbmZtWDFqaVZTMXRQRnJHdUNyMHVuVkpISnU4Yks4dWd2eElzZVJIeWFTd0FGUUdlMm1JdFBZb2MydHAwcGUyNGcyMVp6bVQtZE9jMWt6bUl1ZVBkMzRrbVdGQ09CQ0ljS2p1c0lWdUpzRHF5UlZhQQ?oc=5",
-      "displayTime": "12/12 05:49"
+      "id": "wire-42eb97",
+      "source": "Manufacturing.net",
+      "title": "Nvidia Stock Gains Fade: Huang Return Rally Disappears",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNcjZBeHV6NFJkMXNkRkdZTEc2NlBXSXJadnJWa1dzUDFhQWNqd1QtdVhqQ3NvcDZLd2ViX2RkZ3hCeDc1R1c5Mno0aE9sRmFLVUVmaGlMeHllVngwQXpHdVg4RnhUc3gxelY5U0pielVWUTF6d0ZCejVqandWbzNoZ2R5T1FUQnlqXzNHeWh5VGJETUhSMkZOb29GN3oxS1VCUEZmS0dCN1FuR0c1dEd4SGVkU2Q0ZWFXd0ppVXNB?oc=5",
+      "displayTime": "12/12 06:38"
     },
     {
-      "id": "wire-eab00b",
+      "id": "wire-59f8b2",
+      "source": "CNBC",
+      "title": "Trump’s role in Huang return draws increased scrutiny as Nvidia crisis deepens",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQejFKZlBlNlc4TkE5LXlMcUZobzhXT2RDcUhKaWQ1VjE5eXNxdURoVWZFZ0RRVllrcVlaaTVTM3lRQzAzRmRKM3BmNHJ6RldEc1AtakpNTDdDUHhhNFpzV3dGR0pSVUN0Mkx1dHhPY0g0TzFPN19vS3c0VER4ZlRsODhmdWxiSkY5OGxLSkRn?oc=5",
+      "displayTime": "12/12 06:28"
+    },
+    {
+      "id": "wire-ec5dae",
       "source": "MarketWatch",
-      "title": "The 10-year Treasury yield is falling fast in December as investors flip between relief and fear",
-      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNUUVlMllaSVFOcTJoLU83U2s5MFRmRkVQME9DY1J2djhucDZOSnhaUThXODh4N2pMV05PMnR6SHNQVzVMVTFDMXRMVVFBU1FjY0tKUUszRnpkcEtyQlNGX0o2cDZMUkNWZkZVa0Nvb2pPVDNJUFBIYVJRSTVoWmVxSmZGODl4RWdhcTlxTU5Kdl94RmtIaHFFZnhmaGlrYzFMLV9zSG4zZHlwZlVYQWQxTEV5ZE1CRlRXSXhzcEcwRFJPdTF4dmYxU2FJTDZnODhRXzZHbEtR?oc=5",
-      "displayTime": "12/12 05:41"
+      "title": "Nvidia is changing the way it supplies its new chips. Here’s what that could mean for revenue.",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxObEJERXczeGUycjQwSmdvZnVNdk5Sa2VBMGNMMUZkYjBzT1pSTmQwZ1VpeHV5STlGeUhFU1VxdERoUkswYnpFUEJ3MTF0UEllWDF2emJlUVh6TzJaX3RjWUZ5cVZlcTdfaG8wM01wU3dZSFR5dVJpejJMVUl3OUlJdzJrNnFIV1AyT1pua2V6R21veXR4cGdzdmVaREtDelN0LVFUN3p0cVFMRDVyaWhEQ0o2T0had0htdlBWSlNSRlhubzB5dUVvbXplRS00NDQ?oc=5",
+      "displayTime": "12/12 06:27"
     },
     {
-      "id": "wire-3cf744",
-      "source": "Yahoo Sports",
-      "title": "Gunner Stockton earns major SEC recognition",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcXVCUnlQR0pkdnNYMlVNSWJLeUFjUmx4a2xSRldfUGtsREhrbUtNWnZjWEVjMm96c1c3dVg0VlJxaUtCOWs2MzZhbGRKUU9YV3pMUzVNbWFuX1E2dldCUExaX1dTaDBiYTljS1JIOWNSdjZmNDFja3BJN2hrdWxGUWt4LWJmYmVvbkQwRkdGanItQjZqZlk5cnFONkRlUQ?oc=5",
-      "displayTime": "12/12 05:38"
+      "id": "wire-e15f44",
+      "source": "Holland & Knight",
+      "title": "U.S. Treasury Certifies 25 New D.C. Opportunity Zones for 2027",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVVc2UmU2T3U5dUwxOWJteWpLa3RCYmhSZ1ptT0c4RGZwdjdha2RvODhndzlwMlpHdGVlQ013Z2t5U2xaNXhlbmtWcVVCcHJzZE54ZzIwV2VOZXRJdXZKaTBvWFNYMFZ6cEo0YzlINU1MXzlDa1dLR21ORzBTckpwZ25rSzBRNkNFc09PQ1JrUHdKcEhxUkY1a2l1N21jcm1xTjZkQlRoRjZsa3BGREIxMnRHMA?oc=5",
+      "displayTime": "12/12 06:26"
     }
   ]
 }
