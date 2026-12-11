@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11 12:09 北京时间",
+  "updatedAt": "2026-12-11 13:47 北京时间",
   "baseDate": "2026-12-11",
   "macros": [
     {
@@ -59,6 +59,15 @@
       "tagClass": "text-sky-300"
     },
     {
+      "id": "news-af0369",
+      "channel": "Yahoo 聚合",
+      "title": "Nasdaq, Dow, S&P 500 Futures Extend Selloff Despite Cooler Inflation, Nvidia-Led Tech Rout Deepens — Trump Slams Fed’s ‘INSANE’ Rate Policy",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOWmhWeHBvV2JMYlFzUzBqX3N6MUc5T1p1eWdGZzc2NDZDdnEyZnJFMWo2NWlPTXp4c0hselN5NXBZNTBRS3d5ejRsbHp0dy03M1lGTXVBVGl0VGdGZTZuaGhfWkVLTUFvdDlUUFg0YWRPTU1ORFB2bU1nWFRzUF9IMkxxS1ctTF9hR2F4UnkzclMyZUE?oc=5",
+      "displayTime": "12/11 10:49",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-93388d",
       "channel": "CNBC 财经",
       "title": "Chinese AI models lose ground as U.S. rivals dominate on performance, overcome cost gap",
@@ -84,59 +93,50 @@
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQMVRjQVFuSDN5U0Zvb1hpbUN5MjJYR2QwS181TzRpbV9XR21XZVNsbURVekE2WFhpYXR2UTAxdTAtOVI4R1JPQk1ma0VaSTdIcGN0dEU0Q1lqbklnUVFFaV9jZnc5WGFtbXY0ZHhrbjhRNU81VHkzVml5UzhfYXg0eGhCd05kM09aTW9WTFdnTktXZms?oc=5",
       "displayTime": "12/11 08:12",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-752cfe",
-      "channel": "Yahoo 聚合",
-      "title": "Palantir CEO Alex Karp warns one AI model to rule them all would be 'disastrous' for the US",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPZlktZzB1ZEI0elV3Qlg2WHpUSXZQcmpMMTVYVGhxeTF4aFNNWU5pLUxRT3dISnBsZWJCWHVmZmFBNDVJM2E0d1VnaXZHTnlsRTRFQmlKdXdzTWF4clFTUWVUVkJEV0hSdzgyMzBVYUdURVpzb0YyYlNjbFJGamczSXI4bTRLWF82ZFdiZ21VQk9FNnhqeVBUR0JncFc5bVRTbGRZY1l4RjRUZ3NPSVprUHF3cWgxekF0NXp4d3J1S0poU1RJcWlVVHJQOEl1RmFUdXpfcVJNUG40dVo0ZFFpMEE4aw?oc=5",
-      "displayTime": "12/11 07:03",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-8bc5de",
-      "source": "WTVB",
-      "title": "Japan core inflation seen above BOJ price target for third month: Reuters poll",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdmloWnZiZVcxQ3QzX1pTR2FXWWV0aE5oY0FHR3BBTV9FT0NLLWUtNURucnBab0NQb1V4Wm5fTzFOZUtxWjh1dHdqdVhsOENDMVhLYWMzd0ZMcnZRdXhEMVJ3TTU1MnAzOE1ZTkVRV1Rwd0UwT2tKcGNaQ1pacWtDME9JUjRuSHdDWDBIS3djeTYwQm1rQlRTLVlrTXNEMGF3VU1GTXp3MkdHTDhx?oc=5",
-      "displayTime": "12/11 12:00"
+      "id": "wire-2ccee1",
+      "source": "Bloomberg.com",
+      "title": "Nvidia Scandal Hangs Over Trump-Xi G20 Talks Despite Truce",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQUEttVVNJWUxjWENKdVFrQjg5ZVdhQ0hmOTNBUFAwVW5QTHdTakY0ZVRoejFXZktHNzlTMGdiSGoyQXNpLUZ1eVIyLUpWS1hycGVTVlhpVmZXVjl2MS0zWkExenYtVzZxY1BXaTA1b0huZGlvbVYwTXM5TWVRWkdOcTZVOFl3RF83T2NZY0tfeHhXYjUxc1FkQnlQc2NuYndvOUp3eDQtdVZjSDJPTmt4TXBlZTJ0dWpFeTJtWC1wNGFUM3FhaWVZbzBOa2xJaUE?oc=5",
+      "displayTime": "12/11 13:44"
     },
     {
-      "id": "wire-e24d2e",
-      "source": "The Register",
-      "title": "Nvidia won’t sell GPUs to ‘regional cloud providers’ - will ship entire systems it owns instead",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOQlh5RXRiTndLbjA5by1peWNLZ09IMEthWnVPSEd3cFVVTExpQTRNaFBYLVBiU2RKa3REREJiUEdnT1JaTXF2emlFOGVmUmc5d3BTYzc5ZDl5UGRsYngwQ0czXzkzN2ZLZG96RktGellqRGQ1UkdpS2F4OHRGSjF2MnVUQlFnTlQtM3NNS2xZc1N3TzRzeTJ1Ty1ScXVEVzlwN3h5Q1JIZnlJOWFsWmRPcGVvelNZZ1hjR0RUV1RXc2lpLUxOY3pvZEhlR0g1blhhT1hFeGZvb2tCNUtfR1E?oc=5",
-      "displayTime": "12/11 11:57"
+      "id": "wire-aa8d9d",
+      "source": "CoinDesk",
+      "title": "Japan's SBI faces $100 million paper loss on XRP treasury firm Evernorth",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZ2hOQ0dNdFZoV0dEdVdvOWlyYzhBRXpFcEgzUlEzdGx4Y1RvOXUxVEFsZXFxWHZfZHhPVXlWamR6bnFqYjZXZDA1ZkxJT3VsWklzdk5uS0QyenlQN01EN3RMUzV4NzgzS3BKUmFQbXFzRlVRS3hubXg1T0tsbXVkeTZRcklxdENqLWJSVTBTbVB3cDhGdGF5eXJuaW9sVklMTmtXc3JMdUw3Qm84WjdvTkU1TFJIVmNoeFE?oc=5",
+      "displayTime": "12/11 13:31"
     },
     {
-      "id": "wire-57dd86",
-      "source": "Charleston Gazette-Mail",
-      "title": "SEC Championship Football",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQV3Jxb1JxMmh4SkhnN3ljZXBwQ1ViRktNTnlibXFQZkRVWXJzcFlmaDRuNzVPY3lHNHNtcHYySm1FRG9sTDZRZ2lQQ1ZfRlFLb29LTTJ6WnBvUm1tN0xRclhiNEFSMnEzU3lKSDhscjJaZ1U1cWhrbDBlMDg5cGhoWUNjaUt6YWJpWnRSUkNnU2kyUkgxZVNNcGFQTGtzZGhVcHN4ejRB?oc=5",
-      "displayTime": "12/11 11:44"
+      "id": "wire-5fdf65",
+      "source": "South China Morning Post",
+      "title": "Nvidia to lease, not sell, Vera Rubin AI systems to curb chip diversion to China",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeV93WVBZYUhycVZWNnFDcllPUl8yZ0hSSkFzS3VOV2ZIX3gtdVgzY21YejItNlhxSVFhdjRYY21hamJlY3lrXzU0akZRZWVRcVpIbTltWllZZXEwMGNiaGNmQVp6OTJvb3JSTmwtVFYxeHQ3NWc2TGpXVzVUWVo5MWtXUkNPcFNiOWU4SVdSbDhZeHh1SC1idDZRWmc2WnMzcVpJV1JjUjdwZG0zM1hHWmFIT0VKaUNrMkI4UdIBvAFBVV95cUxPNlRWX0E2YXI2V1Y0eXJnSHd0bW8tc1NuSjJrdHFNWmFxejcwOFhaYlN0Y3RJVDU4cUVJZXdnVV9mdU9JMWhlYVl2cXpmTEdNekdHQlZwcXpjcHpyWF9DZUo3QXhNLTJIQzRGZzZUZmZ6eDJnbDRMeW0tcTZZTW45eDQ3cVV5UU1pXzdUR21kaUxXY1VJOHVmRFVqRy1mbVQtSS1kM3FxVmFqaFhjbnVQUnJTNk1MaEtZcVRvQw?oc=5",
+      "displayTime": "12/11 13:10"
     },
     {
-      "id": "wire-d0bfcf",
-      "source": "13WMAZ",
-      "title": "Nvidia CEO Jensen Huang continues to face tough questioning from lawmakers in congressional hearings",
-      "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNVVhZX200VWM0M0JjZGdLVjRiQ1E3WlpvZGlUV1lqb1dMY0o3eFE1T0FNeDAyLTY2LVhiRlEzejNqcnVyMm9KN2stcFJ5LWYtaXBkdjJ2aE51R1E2TXhra2F3bXUxU3dmaWxUQ0RPMEFqMFhwbVMxaVJlVU91VUV1MEdUUmxNckdGclRoU2t2TTFrbDN5Q3Z3RUR0NlYwLVRvb3NhZmFVUUZuREJ1RnRJYjV3U3h2NWFsd29nM09yUGhKZlVERGVCUm5iTkNlTVBzbFlnOFAxN3FkTXhFRkxGQjRiLXg4Qll5a1V5a05OaUpQQUFpUFZ4LTJzbm04NG11UzRZQk9wcWJFZU1mMU9Deg?oc=5",
-      "displayTime": "12/11 11:44"
+      "id": "wire-f9b348",
+      "source": "Yahoo Sports",
+      "title": "SEC Basketball Takes Center Stage This Weekend: Complete Schedule, Ranked Matchups And How To Watch",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPS1p0cWMycjdLNUlvZUlXazIwM2l5LW8welpPQ2FkUkdXRk9ya1AwakQ3bkhhZU9nemJ1TUFmWVhmODVqZHpFUm9Pck55blBsWk5VU2MtdUozdHVqOVVuRGFWaUJPQ1RtY1dkLXUwQlFFUkE0X3VHd0lxRVRoVE94ODRMU3pMN1Y4M2M4UE1zdmh2a3U4azlNWFR5TFRGc1MyQ1c3Z1NNQ1pkdw?oc=5",
+      "displayTime": "12/11 13:00"
     },
     {
-      "id": "wire-999bac",
-      "source": "Hypebeast",
-      "title": "Nvidia Cuts CEO Jensen Huang’s Salary to $1 USD and Warns of Potential Export Fines",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVXhlUW1VR2t1bUlwV2FEWEh4RzNhWjlMRzNVZ0QtSk1pMjR4ODRDQS1UamJkQUx2bXRydkhYQmNMX2Nra3NlVFJKSlk2MUswa2dGaVVuZ29BVHdLYWVvcDhJQkFVck1taU82TnV4eXNoTDNVbzRYTHcxU2FENGM5Yg?oc=5",
-      "displayTime": "12/11 11:35"
+      "id": "wire-074fcd",
+      "source": "WSJ",
+      "title": "How Nvidia CEO Jensen Huang and His Top Lawyer Differed in Their Testimony",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOYnQwQ0pYNng2RkNMNkVCZ3YxbnV4TUpMaWhyeENsbnIwd092Qm1zLUt6RFlVUkYwdXpULWF3b2dYdHhUV3ZjRVlXQXk3cUJ4LWFlWnBfM09HQXlUZTQyVWFJUUp5M3ZxUVRjNWpzSkdlVEY2akdmTUtrM2xnbXp0RXRQSk9iNkdNU0tUY21oQ0pGX2FON2ZaNGtndzJienlMQXlLLWIwMnQ3enRO?oc=5",
+      "displayTime": "12/11 12:56"
     },
     {
-      "id": "wire-facccc",
-      "source": "WIRE",
-      "title": "NVIDIA Shifts to Leasing AI Chips Instead of Selling - 조선일보",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNOWZFb0lqQnpidkVqdFZzWVZaZEd3cEd2NDlVeFJVV1BraXo3cm1QMVNocDJ2cFI4ay1wRjNnbi1nSm02ZHRjbkJWcmtLTUVsZ3pvYlRfUF8xQWJfd0NwajVuc3NWUjRZVjladjBZc1R5bzd4emZOQVYxWGxFcEg2T3R6eDJGWEpY?oc=5",
-      "displayTime": "12/11 11:31"
+      "id": "wire-461187",
+      "source": "CNBC",
+      "title": "Nvidia's bull case is 'kind of muted at the moment,' says Ray Wang",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSnE3QWpIeHdDWmd0YlBtUWZEdHJzMm1yamQxZGF2UWNUSXhKMG9GUG5ZdW5sVDl0RkxRMEtfcVlpRUgzc0FhQWQ1aFdYVndxZ3VnRGlEOU9uQ3VpajVUaUg4Y01jc1ZrVTk5cEFrM1RFeFJ4LTVaNGxJSUNaWDFfaGJ4eFBJaWR4YmZrTkJIcDNPWWF2US1iSXNVd0piNDhNUXFhTDZpU2Y?oc=5",
+      "displayTime": "12/11 12:54"
     }
   ]
 }
