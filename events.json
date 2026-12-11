@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 06:51 北京时间",
+  "updatedAt": "2026-12-12 07:50 北京时间",
   "baseDate": "2026-12-11",
   "macros": [
     {
@@ -50,6 +50,15 @@
       "tagClass": "text-sky-300"
     },
     {
+      "id": "news-265e82",
+      "channel": "Yahoo 聚合",
+      "title": "Wall Street stocks stage partial rebound after AI-led rout",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcm5HQ0hpWVRUUmY2ZTVoTHVCd3VMZW5XRzN1RjlLTjNYZGxIU01CN3VoRklxN0N5QzNKYThNVm45eUVpc0JDbUkwZEtGVThUYXp1V3JIcmZIWERHOVh3UmNRUWQ2NVhtOGJmUnQwU2I5alhJMXZTUTJfM0hEWXJMUVZIcGlvTWR0NmhKZ0oyeWxMZ0FkYXJDZUJzeEp3U1MyWXc?oc=5",
+      "displayTime": "12/12 05:38",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-52d921",
       "channel": "Yahoo 聚合",
       "title": "Why the open-source AI world is worried about Congress's TRACE Act",
@@ -84,59 +93,50 @@
       "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
       "displayTime": "12/12 03:52",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-ad7622",
-      "channel": "Yahoo 聚合",
-      "title": "Fed's Cook says financial system resilient amid volatility",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMnVEcVVaMG1WM1p5QUJobEpGcmxsTHlrZHVWNzJNVmVkTUVDZ2NBUTA0dzFiY2RzdUdUVzZVWWI1ckV6VDN6Z1ZCUzZOVzVyVF9XdmhRdkltdU56QWw4ZWd2c3AyMWJ4cUo4V0hZTlVoeEUzdmRZTEdObjdjZlRYOTNOeFY4dVZkODQ4eGxRZUJHYW1oQmNXMzdjZ2Y?oc=5",
-      "displayTime": "12/12 03:17",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
+    {
+      "id": "wire-0ad03e",
+      "source": "Yahoo Sports",
+      "title": "SEC Football Fans Have Another Major Date To Circle In December",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUmJxNjgxMzNPREtYZkZNRnl4Um5XWm9BYlYySmRqMl83d2RGR09UMy1wZm9GXzBqd1RBODNBY1NsakhrNmJLcVlaVnZCb2xqZl9jMGxNaHM5dVFlRUZvNXplazV2VFAxQmF0aENRWU0yRHRDS0JtSG5idnhIQm1XYzNsN0dkeFFGRUJMWHhwQ081TVAzYUlVM2R4eV9JQQ?oc=5",
+      "displayTime": "12/12 07:30"
+    },
+    {
+      "id": "wire-0fc93f",
+      "source": "Reuters",
+      "title": "Nvidia's leasing plan could slow AI chip sales, market expert says",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yTFA0dHhLekRfdzAtOXZudnczTHVOT3dWRWdMVUhVeGs1azFSWE9vWWkxSG5QaVlmMlVjTmNLZVBZMnBjaS00ZG9iM1daUE5vajNvR3RTWGFibDNlWjlvRUFHc0I4aFVJcTlOMXkzVmlRSTNaS0JwQ21NZ0xVZw?oc=5",
+      "displayTime": "12/12 07:06"
+    },
+    {
+      "id": "wire-1e0b97",
+      "source": "cbs19news.com",
+      "title": "McGuire disclosure shows Nvidia stock sale around time Huang fired",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOc3BMdGtUR0p6TDJXUV9tWlZUNURYWXphZGpnR2ZKcFR2X2dadVBLd3NRYXBaTEFpRTFUZWxSdV9vNUVWYkh1OGU2emViXzdEeXFVeXRYZ3dKX0UyZThLTVBZN0x5V0xWTjhDUnBsY1ZFdUk1dlpyUF9HeVJKdlpzR3M4MnVXbWhBcXFyWjVYb3ZGWjBZWUN0TGtiS1ZkcjdxR28wRFVrUEotY0tvT29qeElPWGx2RF9GMzNqWU5hRkhGa1JqcWYzbVlGUHM2X2VrdFJWb2EzLUhSb0tBOHdveA?oc=5",
+      "displayTime": "12/12 06:50"
+    },
+    {
+      "id": "wire-dc08d6",
+      "source": "Nasdaq",
+      "title": "Urban One, Inc. Announces SEC Grant of Waiver Requests for Financial Statement Disclosures",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRHFXVWhaVFZFdExkei1OT2FjaUwtUzdLSkxUaVNZQWhkRkhTYXUzUldYZ0lZeTZtQXFtTnJaTjZKRnpMNFZHNU5hVmVYZHNIZFFPZl9DUm51dlVGSkxzMlVlV1VHU2NTVkRTZ2s3SC11YWw5MVdIenl1NnVVZHRGSlB4OTdTd2VoV3RKNFhxWW5XWGlVUW9XREV3aGp4cmZJY1NSWTdGYjJGb3Z6eWVQa2dsRQ?oc=5",
+      "displayTime": "12/12 06:49"
+    },
     {
       "id": "wire-5f26e2",
       "source": "Better Markets",
       "title": "SEC Proposes Unleashing Abusive Short Selling & Reigniting GameStop-like Frenzy",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdFRuVGE0TXFHdlpaQzU4VngxWFh4ZkFmMzU0MTE3MUpEUzVMd0loMEtDZnhZaklXV25MbHFJMk1iZ3QtZTNPVmFnd3liU1lvVzRNT2dFVnVORXBramsyTnd1X0FDQmtSVl9jSzNPbko2ZkVVb3RFaGp5bS1WaVhsT0NHM2o3bE1KUW9NblE3Q1Z0M0lVS3UyX3k1emZOZUJWdkhDUldQU1RnQTBCR2prajlTWQ?oc=5",
-      "displayTime": "12/12 06:42"
-    },
-    {
-      "id": "wire-7bdb78",
-      "source": "Bloomberg",
-      "title": "Watch Chanos Talks Nvidia, AI, & PE; Wealth Tax",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNV1hmNC1oWDZGV2kzVmh0WjRTcjBaWG5jNG5XRjdvcDZHNW1tanlCZHNfdkYyZXI4UGRZazU1b2l4VTE5UlBjUFo3VVhxRDFsUjNyci0wUXVKaGJYaXRYWmRHMkpqYmRQSjVpWGpoeEJXTi1JMXBlcTJIR05yc21sYmgxY0VZVDlm?oc=5",
       "displayTime": "12/12 06:41"
     },
     {
-      "id": "wire-42eb97",
-      "source": "Manufacturing.net",
-      "title": "Nvidia Stock Gains Fade: Huang Return Rally Disappears",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNcjZBeHV6NFJkMXNkRkdZTEc2NlBXSXJadnJWa1dzUDFhQWNqd1QtdVhqQ3NvcDZLd2ViX2RkZ3hCeDc1R1c5Mno0aE9sRmFLVUVmaGlMeHllVngwQXpHdVg4RnhUc3gxelY5U0pielVWUTF6d0ZCejVqandWbzNoZ2R5T1FUQnlqXzNHeWh5VGJETUhSMkZOb29GN3oxS1VCUEZmS0dCN1FuR0c1dEd4SGVkU2Q0ZWFXd0ppVXNB?oc=5",
-      "displayTime": "12/12 06:38"
-    },
-    {
-      "id": "wire-59f8b2",
-      "source": "CNBC",
-      "title": "Trump’s role in Huang return draws increased scrutiny as Nvidia crisis deepens",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQejFKZlBlNlc4TkE5LXlMcUZobzhXT2RDcUhKaWQ1VjE5eXNxdURoVWZFZ0RRVllrcVlaaTVTM3lRQzAzRmRKM3BmNHJ6RldEc1AtakpNTDdDUHhhNFpzV3dGR0pSVUN0Mkx1dHhPY0g0TzFPN19vS3c0VER4ZlRsODhmdWxiSkY5OGxLSkRn?oc=5",
-      "displayTime": "12/12 06:28"
-    },
-    {
-      "id": "wire-ec5dae",
-      "source": "MarketWatch",
-      "title": "Nvidia is changing the way it supplies its new chips. Here’s what that could mean for revenue.",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxObEJERXczeGUycjQwSmdvZnVNdk5Sa2VBMGNMMUZkYjBzT1pSTmQwZ1VpeHV5STlGeUhFU1VxdERoUkswYnpFUEJ3MTF0UEllWDF2emJlUVh6TzJaX3RjWUZ5cVZlcTdfaG8wM01wU3dZSFR5dVJpejJMVUl3OUlJdzJrNnFIV1AyT1pua2V6R21veXR4cGdzdmVaREtDelN0LVFUN3p0cVFMRDVyaWhEQ0o2T0had0htdlBWSlNSRlhubzB5dUVvbXplRS00NDQ?oc=5",
-      "displayTime": "12/12 06:27"
-    },
-    {
-      "id": "wire-e15f44",
-      "source": "Holland & Knight",
-      "title": "U.S. Treasury Certifies 25 New D.C. Opportunity Zones for 2027",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVVc2UmU2T3U5dUwxOWJteWpLa3RCYmhSZ1ptT0c4RGZwdjdha2RvODhndzlwMlpHdGVlQ013Z2t5U2xaNXhlbmtWcVVCcHJzZE54ZzIwV2VOZXRJdXZKaTBvWFNYMFZ6cEo0YzlINU1MXzlDa1dLR21ORzBTckpwZ25rSzBRNkNFc09PQ1JrUHdKcEhxUkY1a2l1N21jcm1xTjZkQlRoRjZsa3BGREIxMnRHMA?oc=5",
-      "displayTime": "12/12 06:26"
+      "id": "wire-951147",
+      "source": "Bloomberg",
+      "title": "Tech Rout Calms as Nvidia Lifts Chip Stocks",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOeHVpbXNWWFF4VnIyVmNLVnVpbDZaUzVDRVktdmVKOE5aN2hVUUtvbTBMX05fRFA3QVllZ1lOVFFiLUdrVUhRSW1MZnlPSmYtQUtPZjR4X1BFdzlLdDE1dWFmcWdCODlId3d4SFJOTDNMWTZLSlhoTVZqQ0pJOVpsaWpObjZvV0ZYdmtEc21rSDJpdlZWWTRUcE56Z3pfZw?oc=5",
+      "displayTime": "12/12 06:41"
     }
   ]
 }
