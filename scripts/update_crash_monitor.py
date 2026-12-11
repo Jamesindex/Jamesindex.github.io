@@ -343,6 +343,9 @@ def _bars_to_voo_payload(bars: list[dict], source_label: str, has_fresh: bool) -
         "vol20Avg": int(round(avg_vol20)) if avg_vol20 else None,
         "volRatio": vol_ratio,
         "series15d": series_15d,
+        # True when the latest bar has no volume: it is a provisional
+        # close from the Finnhub /quote top-up, not an official daily bar.
+        "provisional": last_b["volume"] is None,
     }
 
 
@@ -475,6 +478,13 @@ def fetch_voo_daily() -> dict:
     fails but the cache already has >= 200 bars, the panel still shows
     MA/deviation from cache (hasFreshData=False, staleDays set) rather
     than going blank.
+
+    v3: after the history loop, the Finnhub /quote is always tried as a
+    top-up when FINNHUB_API_KEY is set. If the quote date is newer than
+    the last history bar, it is merged as a provisional close (volume
+    None, payload "provisional": true, source "Finnhub VOO quote
+    （暂定收盘）"). The next official Nasdaq bar for the same date
+    overwrites it by date via merge_voo_bars.
     """
     empty_voo = {
         "symbol": "VOO",
@@ -492,6 +502,7 @@ def fetch_voo_daily() -> dict:
         "vol20Avg": None,
         "volRatio": None,
         "series15d": [],
+        "provisional": False,
         "staleDays": None,
     }
 
@@ -519,8 +530,28 @@ def fetch_voo_daily() -> dict:
         except Exception as exc:
             print(f"[VOO WARN] {label}: {exc}")
 
+    # v3: provisional close top-up. Nasdaq/Yahoo/Stooq publish the
+    # official daily bar hours after the close, so a history fetch can
+    # succeed yet still end on the previous trading day. Always try the
+    # Finnhub /quote afterwards when a key is configured; it returns
+    # the latest close (no volume) even before the official bar lands.
+    base_bars = merge_voo_bars(cached_bars, fresh_bars)
+    if FINNHUB_API_KEY and source_label != "Finnhub VOO quote":
+        try:
+            quote_bars = _fetch_voo_finnhub_quote_bar()
+        except Exception as exc:
+            print(f"[VOO WARN] Finnhub VOO quote top-up: {exc}")
+            quote_bars = []
+        if quote_bars and base_bars and quote_bars[-1]["date"] > base_bars[-1]["date"]:
+            fresh_bars = quote_bars
+            source_label = "Finnhub VOO quote\uff08\u6682\u5b9a\u6536\u76d8\uff09"
+            print(
+                f"[VOO OK] Finnhub VOO quote top-up: {quote_bars[-1]['date']} "
+                f"close {quote_bars[-1]['close']} (provisional, no volume)"
+            )
+
     has_fresh = bool(fresh_bars)
-    merged_bars = merge_voo_bars(cached_bars, fresh_bars)
+    merged_bars = merge_voo_bars(base_bars, fresh_bars) if source_label.startswith("Finnhub VOO quote") and fresh_bars else base_bars
     if has_fresh:
         save_voo_cache(merged_bars)
     elif cached_bars:
