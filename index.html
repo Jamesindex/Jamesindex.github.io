@@ -471,6 +471,27 @@
       </div>
     </section>
 
+
+    <section id="sec-podcast" class="space-y-4">
+      <div onclick="toggleSection('sec-podcast')" class="flex items-center justify-between cursor-pointer select-none">
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">收盘播客</h2>
+          <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+        <span class="text-xs text-emerald-400 font-mono-num" id="podcastCountLabel">加载中…</span>
+      </div>
+
+      <div class="section-body space-y-3">
+        <div class="rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4">
+          <div id="podcastList" class="space-y-4">
+            <div class="text-sm text-slate-400">播客加载中…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 极简页脚 -->
     <footer class="pt-2 pb-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 border-t border-white/[0.05]">
       <div>标尺说明：市场卡片 0–100 为情绪与反向波动率分位；美债与公司卡片 0–100 为 52 周区间位置。</div>
@@ -1595,6 +1616,44 @@
       chartSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
+
+    function escPodcastText(t) {
+      return String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function loadPodcastFromJSON() {
+      const listEl = document.getElementById('podcastList');
+      const countEl = document.getElementById('podcastCountLabel');
+      let data = null;
+      try {
+        const res = await fetch('./podcasts.json', { cache: 'no-store' });
+        if (res.ok) data = await res.json();
+      } catch (e) {}
+      if (!listEl) return;
+      const eps = (data && Array.isArray(data.episodes))
+        ? data.episodes.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+        : [];
+      if (countEl) countEl.textContent = eps.length ? `${eps.length} 期` : '暂无播客';
+      if (!eps.length) {
+        listEl.innerHTML = '<div class="text-sm text-slate-400">暂无播客</div>';
+        return;
+      }
+      listEl.innerHTML = eps.map(ep => {
+        const secs = Number(ep.durationSec) || 0;
+        const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+        const ss = String(secs % 60).padStart(2, '0');
+        return `
+          <div class="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="font-bold text-white text-sm leading-snug">${escPodcastText(ep.title)}</div>
+              <div class="text-xs text-slate-400 font-mono-num whitespace-nowrap">${escPodcastText(ep.date || '')} · ${mm}:${ss}</div>
+            </div>
+            <div class="text-xs text-slate-400 leading-relaxed">${escPodcastText(ep.description || '')}</div>
+            <audio controls preload="none" src="${escPodcastText(ep.file)}" class="w-full"></audio>
+          </div>`;
+      }).join('');
+    }
+
     async function refreshAllData(manual = false) {
       const spinner = document.getElementById('refreshSpinner');
       spinner?.classList.add('animate-spin');
@@ -1602,7 +1661,8 @@
         fetchFinnhubControlled(),
         fetchLiveCrypto(),
         loadEventsFromJSON(),
-        loadCrashMonitorFromJSON()
+        loadCrashMonitorFromJSON(),
+        loadPodcastFromJSON()
       ]);
       renderAllGrids();
       secondsLeft = Number(APP_CONFIG.refreshIntervalSec) || 300;
@@ -1625,7 +1685,7 @@
       currentChartSymbol = APP_CONFIG.defaultChart.tvSymbol || 'NASDAQ:NVDA';
       document.getElementById('activeChartLabel').textContent = `${APP_CONFIG.defaultChart.title} (${currentChartSymbol})`;
       updateExternalBrokerLinks(currentChartSymbol);
-      await Promise.all([loadMacroFromJSON(), loadWatchlistFromJSON(), loadCrashMonitorFromJSON()]);
+      await Promise.all([loadMacroFromJSON(), loadWatchlistFromJSON(), loadCrashMonitorFromJSON(), loadPodcastFromJSON()]);
       renderAAIIChart();
       await refreshAllData(false);
       loadTradingViewWidget(currentChartSymbol);
