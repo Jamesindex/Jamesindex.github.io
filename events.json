@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11 15:19 北京时间",
+  "updatedAt": "2026-12-11 17:15 北京时间",
   "baseDate": "2026-12-11",
   "macros": [
     {
@@ -41,6 +41,15 @@
   ],
   "news": [
     {
+      "id": "news-ffc8f1",
+      "channel": "Yahoo 聚合",
+      "title": "Asian chip stocks tumble as fresh AI fears deepen technology selloff",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcnQ2eEU1TEtlSW0xNXlfdUliajVYVGtKZW00QmNaendkTHRqX0xVdWlOTWxWVWxXc245eGFsMGNWcVlrUW02NlNlX3diRTdfcmlkRTJlb1FVNUQ4c0RTa3NQTHgwdjNEUjA4MVlOT05QOUFxdVM0Y2ZrVHZzNXVnY3l1anlZRTVydk5qdl9jbWY5Y0xfbkRIYmxB?oc=5",
+      "displayTime": "12/11 13:50",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-642da5",
       "channel": "CNBC 科技",
       "title": "Forward-deployed engineers: The six-figure AI job companies can’t fill",
@@ -68,6 +77,15 @@
       "tagClass": "text-emerald-300"
     },
     {
+      "id": "news-207c9d",
+      "channel": "Yahoo 聚合",
+      "title": "Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders - Yahoo! Finance Canada",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQU4tYk1ONE1FRUFTOGViWmZvaHphaURJZW9NNGRnN01tXzBvU053YnV6UTNRX3BFVzhhcFY4NUxybHRaTW5zWkZ0a2drb3J1VlBrekc3TDlHLWxnYlpITEIwX3NPRFUycnM2WUxaSjhPc09MbmszcVg0cFZPNi0yeXc0ZDUyVDBVWk4zaWFIOA?oc=5",
+      "displayTime": "12/11 11:24",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-7694d4",
       "channel": "CNBC 科技",
       "title": "Former Supermicro sales director sues, alleging he was fired after flagging a China deal involving Nvidia chips",
@@ -75,68 +93,50 @@
       "link": "https://www.cnbc.com/2026/12/10/supermicro-china-nvidia-chip-lawsuit.html",
       "displayTime": "12/11 10:39",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-af0369",
-      "channel": "Yahoo 聚合",
-      "title": "Nasdaq, Dow, S&P 500 Futures Extend Selloff Despite Cooler Inflation, Nvidia-Led Tech Rout Deepens — Trump Slams Fed’s ‘INSANE’ Rate Policy",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOWmhWeHBvV2JMYlFzUzBqX3N6MUc5T1p1eWdGZzc2NDZDdnEyZnJFMWo2NWlPTXp4c0hselN5NXBZNTBRS3d5ejRsbHp0dy03M1lGTXVBVGl0VGdGZTZuaGhfWkVLTUFvdDlUUFg0YWRPTU1ORFB2bU1nWFRzUF9IMkxxS1ctTF9hR2F4UnkzclMyZUE?oc=5",
-      "displayTime": "12/11 10:49",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-93388d",
-      "channel": "CNBC 财经",
-      "title": "Chinese AI models lose ground as U.S. rivals dominate on performance, overcome cost gap",
-      "summary": "As of Thursday, no Chinese AI model made the top 10 list on rankings from Artificial Analysis, which runs an ind...",
-      "link": "https://www.cnbc.com/2026/12/10/china-us-ai-race-costs.html",
-      "displayTime": "12/11 09:35",
-      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-182ea7",
+      "id": "wire-fdcc1e",
+      "source": "Trefis",
+      "title": "Nvidia At 10x PE?",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPYUhkSUNSY3dCZl9LU0V5Tlhla29GR1YwbFNINHpqV0R3bUtzVnN3YWZsZmdsYmtnSDhURHpPUXVkMFpGbHp0djRWaWRYaHVTRHY4dC1JdWdPUnhWUGN4UXdNM0ZhSFJnX3pkLWRlM0k3XzFOdmFjMkZrWjdxWlE3a0picw?oc=5",
+      "displayTime": "12/11 16:52"
+    },
+    {
+      "id": "wire-af8bb9",
       "source": "The Motley Fool",
-      "title": "Nvidia Stock Is Down 47% From Its High. History Suggests a $5,000 Investment Now Will Be Worth This Much by 2028.",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPQkFBOW90TmhrLUhTRDJ2VXB2N1JGWGlnUTRfVVM1VXBMazkwNU5NRjlDd2dSNlN1cjNVcUxRVHotd1ZMY3J4QWgtZHBiRnNvVE8zSkNWLTU5R3RzVTRpRnduamp6RFdoNXgxcHhBR1dYWFpXRU1vV3QzUjQ0OHRsVlRkeERyWEZZeFY2bUh4WWNuR2NqSUtIYl9LTC1ZOHRSX0NjemdTeWZyT3VqMFpSV1lQNmFMQkV6ckU0WXlaOTRaMWhYbjFyYU5lb0k3VlItQ3h6N3Y5TlY4TFpUYl9jbWJxYzFCZw?oc=5",
-      "displayTime": "12/11 15:11"
+      "title": "How Risky Is Nvidia Stock Right Now?",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTVpmNU12Q2FEa2FuNGo1QkVpQ05HdHR4d3lRUWxFRjM3SVV2dFpUWnVuMWJ4XzQtc1BTTUl5ZnBHdEF3R0JsdzB5UU1WdkFfcExGUDNVOFQxNjdjWjNWXzNPSHJYaDNvVHVwN1VTdHdOTmJEdDRWSFRtR1NaMm1NVGtiVVk?oc=5",
+      "displayTime": "12/11 16:45"
     },
     {
-      "id": "wire-d069ae",
-      "source": "www.trendingtopics.eu",
-      "title": "Nvidia Has Lost Nearly $1 Trillion in Value Since Huang’s Comeback",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE10NDFHUWNScWNZZmFXT2wySlVmaVoxQjJOa1RuUU81STZVUVRlcWNDeUZSZDFEVU80Z1p0SHR3Mnk4TEhjamd1V3JMQ0hWSnJBYUlLNUszSEZlMnVGU0dCT09zT0szNEJFdVlyYUFDS1I?oc=5",
-      "displayTime": "12/11 15:06"
+      "id": "wire-c49b14",
+      "source": "The Verge",
+      "title": "Nvidia finally releases Reflex 2 to reduce latency on all GeForce RTX GPUs",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWVd3Q0FFTFlhUHZWcmNyb3o1ZlhnWWtCaTYyNktwTGhuOGhqdXdqcV96dHZnRU1ENDhsLXJ3bFJhdTJHM3RVcnVlRmxPbUdCYVhFZzlRZzJHNjNVcXNTZ3ZnMEZ4V2MyNnhtRjNDWjJYOVNpampSVWJwd25zanZRNGxYdw?oc=5",
+      "displayTime": "12/11 16:30"
     },
     {
-      "id": "wire-948bf8",
-      "source": "Ricoh",
-      "title": "Announcement Regarding Retirement of Treasury Shares Completion",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE42Q1JmNmpnNlFyMTRyZ3ZlbEpxZl9sdHlSbXdsSkdiM1BjWGd3WURIemgtQ2FoQ1Nlcko2bWVWWVFlYzM3YWhWdFJhcGZCTXhZWS1j?oc=5",
-      "displayTime": "12/11 14:36"
+      "id": "wire-220301",
+      "source": "CME Group",
+      "title": "Silver futures fell 4.5% following FOMC rate hike and CPI data.",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSEliZUxpMXpvdEZ1elR3bDl1MDlab2MtTDFKZ1Jra09tYXNYcmxwX1B5Y25jMDFEM1Rld295RUpwd3c1VXltaWtFb1R0b1VOWXByWXZCTndCN1lWYm9sSlViNktCbWZRN0d4UnhWYlR5cmVCazUtV3BxWEwwTkdsWEhWVm9TQXFsZlp2d1ZtSTlKQXZpVEdDMHZQUjFzMXIzSDBpYjZJN1J5OVVnTkRv?oc=5",
+      "displayTime": "12/11 16:27"
     },
     {
-      "id": "wire-286938",
-      "source": "The Motley Fool",
-      "title": "Could Investing $10,000 in Nvidia Stock in December Make You $100,000 Over the Next Decade?",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPTDhhTGhOcS1oWG9DMHVsWmwwNm5jSHR3eWo5eThNUnBBRExnNE1kd2pEUDJ2ZmRwako2R21Kd0JqR21BNVNiNEQ5MmlDOXJiUHVXclBKclJYYTE3c0ZOQ3NjM1NSdXFwejlkbU5ucEt2bktJXzhfUVlENEUtVWhWd3lrNDZtOHlmZEtZSHp2Z0J5dXhvaktVQm91VjNoaUlUMkpGeUl6LTFBMks1ZjV5VFYwN2hUeEg4cWtmVFE1WWZDNGZuTmxYc0JFcw?oc=5",
-      "displayTime": "12/11 14:07"
+      "id": "wire-21df1f",
+      "source": "Reuters",
+      "title": "US lawmakers blast Nvidia despite new move to fight chip smuggling",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdkYyQkthYzV0bDdsZFROMzdEQU0xbTlCZWRCWnhwc2NDSDVMaVozMXppZm1YYXlNNEtkWFpTMkpVTi1XRlRSdTA0ZVVHcGFnY0I0ZlBSU18wRXRoV3A4VkxKNjlnNHJrOV85dTlQRGF0R0EyRE1teDNSNVdnTy1XUy1TNkh2ZDNEZjExWXZ2QVJ3MDBaTVgzWVhUOU9lV2JkT3RXalpEck9UUE0?oc=5",
+      "displayTime": "12/11 16:23"
     },
     {
-      "id": "wire-da7cb8",
-      "source": "VitalLaw.com",
-      "title": "FORMS AND FILINGS—SEC proposes to...",
-      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQR20wd0hLUkVNelZsbkM2eEpOWUlRdVV4dS1ILWhqRUpZZ2RIbzl2b3VvYUt0dUZEY2gtYWF3V0lwRUttdGRFekhKcUYtTFhYaTE4OWpuT3A4RlhLbjZSMTJLSlN5LVVncTFadE1yYUI0bVpMSlcyMks0ZV9MNG5LUGtBWmFRNEhZZWtZa0pMZFVqZS1YWlhUQmlscF9FTDJFbHU5RjFiM2hIaGlZcFQ2WEcyU2t4UFAxQjJUd3RMUm81Z3p3UUZ1aVd5M3BmanpWb0EwVEVMcXlkU1Z4T0VQTWFjSmpUemRWZnBZVnRSdVJ0eHVvTktVZkNrbVUtdkoyS3ZKWXlmTlFacFVhVmc?oc=5",
-      "displayTime": "12/11 14:00"
-    },
-    {
-      "id": "wire-66b809",
-      "source": "C-SPAN",
-      "title": "Commerce Secy. Lutnick Testifies on Nvidia CEO Jensen Huang & Chip Exports",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNSWllbDBYR2VpNGZNb2dmbENDRFVtMVFaXzV2TTdUdnBhUndmd2Y4aFl1UFMyMWh1emhtUWQ0RDBVWmgtbXZtaXdLTXJfamRISTdhMFg4c09DM2w3X0JXcU00RFdxUUhEMlZaNTI1VTAtSTR6NlBQY203WGwxeUUwN0k0bHQ4eDVXUVJ0RzE3V1YxOHN2U2pCZG5HSUFsWWxGU0tGSWlFZVZZUEp2NFl3WHJ6Zk91YzU4eVhscmpuOWVYRTRxZ2Fr?oc=5",
-      "displayTime": "12/11 13:58"
+      "id": "wire-82734d",
+      "source": "Bloomberg.com",
+      "title": "Watch AI Fears Hit Global Stock Markets, Nvidia Tightens Chip Controls",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcjJPRXozZmFqTXhaUGhzaF9UOGItd2t1VnB4aFR3MGNBaUthTFZEb2Fyb0RfX1ZJSVEwZXpYaVVvaUwzaGVpc0ViMTY1MXc4WndFUUhaTHhLRkN2bkdwSm1NNXdIbjJrM0pKRVlIVUg2aXppLUJJMC1Rc1l4NFFMQXNhR3d2LVU0?oc=5",
+      "displayTime": "12/11 16:01"
     }
   ]
 }
