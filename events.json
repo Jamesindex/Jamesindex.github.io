@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 03:50 北京时间",
+  "updatedAt": "2026-12-12 04:54 北京时间",
   "baseDate": "2026-12-11",
   "macros": [
     {
@@ -41,102 +41,102 @@
   ],
   "news": [
     {
-      "id": "news-056eb5",
+      "id": "news-6759f4",
+      "channel": "CNBC 财经",
+      "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
+      "summary": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying ar...",
+      "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+      "displayTime": "12/12 03:52",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-ad7622",
       "channel": "Yahoo 聚合",
-      "title": "Nvidia Isn’t the Only AI Chip Stock That Could Make Investors Rich",
+      "title": "Fed's Cook says financial system resilient amid volatility",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSGRKTWhvVl9JUmxRSlI2X3dLd01QWHRZbGthVE5LeFBRX0hoVWEzcjRFSVV2dHdqeTg1OEtSZ2tPbjRlYnFGenM4VU5veFY2QTdBYjBoQURWcFJ1eDBjY0M1Y1lDVlBrYTIwVlNBZVdNOU02RElhanh1dnIxZURvY056S1M5R19mcGlGbg?oc=5",
-      "displayTime": "12/12 01:17",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMnVEcVVaMG1WM1p5QUJobEpGcmxsTHlrZHVWNzJNVmVkTUVDZ2NBUTA0dzFiY2RzdUdUVzZVWWI1ckV6VDN6Z1ZCUzZOVzVyVF9XdmhRdkltdU56QWw4ZWd2c3AyMWJ4cUo4V0hZTlVoeEUzdmRZTEdObjdjZlRYOTNOeFY4dVZkODQ4eGxRZUJHYW1oQmNXMzdjZ2Y?oc=5",
+      "displayTime": "12/12 03:17",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-bf6013",
+      "id": "news-4d34b7",
       "channel": "Yahoo 聚合",
-      "title": "Nvidia stock pops as chip sector attempts to rebound",
+      "title": "Nvidia Stock Hits a 2026 Low as Nearly $2.8 Trillion Vanishes Since October",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOWWs5MEkyVVBOdU1DUVJxU3J5NGl1ZE9zMXJYcndRQVloeXZwRzB4cWJkQXhDMmFBZGZfTDhlNXdoUm5kWVJuY3MyY2hwVl9NZVY1bHNXSHl6cTh1RWdLZVAzREtjcXozcTRFQlVQY0c4UzQ1UmhyRTlqT3o4MnZ3aHpRcnYwYmF0REpGampOb0NOMGkzMklIVDAyS2hReVE3aTNRMl9xdFc0SXRvRVVHajRn?oc=5",
-      "displayTime": "12/12 02:36",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxORjIteUVTMVVVQ0ZPNnlEdFFNVEdPZTJJZGU5RDRETE9Iemw1U25uMmdsdlZUa2FEcTQ0ZUxhUXhLcldHTkxVWUVDamE4YklOOXJFT2JnUzlBMm5oWlBEd0hnenNsS1VoeDJJU3ZwVExsM3dXMk1pR0dCUGVLbFNFeUgwNmZqSDFwM3RzX3Z2MUJYMVVjdEE?oc=5",
+      "displayTime": "12/12 03:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-99927c",
+      "id": "news-adcdca",
       "channel": "Yahoo 聚合",
-      "title": "Wall St bounces back as oil price slump powers AI recovery",
+      "title": "Nvidia Argues 1% of Sales Are at Risk, Gil Luria Says. He Says Up to “20% of Sales.” Who’s Right?",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQTdXLXlQbGl0dWY1YTNpVW93M0J0UDhmQjBjNEwwMV81ZU9JR1REd2tpYmxOY0dCQm56YV9lcWg5MnYyaGpHOVFqRFdhQ3ZUTFhzVnVLT3F1b3pOTGdCZ0RIQVBnOVZJeWxLVFZwRXV4dUcyU1FBRURmbGY4cDRjQkNMd2Ytb1U4dEU1ZmRrZXR5OHVXSDdj?oc=5",
-      "displayTime": "12/12 01:28",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPVUJTend3V1pGQWZ6Ync0OHd3MUdxUVZ1UzA5RmcwcHptS21jQWUzVEx3SDdjVDZRS0lnY3BlNXRibmJDUmwzNTgwUUJDdTVXc3IxX2pJWm5XU3FmZ0lwT2tuc2x6SHRsYjlMZDY1dU4yYkRkR1ZzeFlaVmZ0UGVfS1FYTUVVWXNqNjc3MzZzangxQ2t5SVE?oc=5",
+      "displayTime": "12/12 03:50",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-c133a1",
-      "channel": "Yahoo 聚合",
-      "title": "Fed Raises Rates a Quarter Percent: How It Affects Your Debt and Savings",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWEI2eWVqTGFsMzBubjI1ejFiNzNHbE5BS19QNXA0X1FyRG1oR1V2b0dYTVYtZnpMb3FiOWJ3OG53eElSenEzS21ueVBrYXI3ZlVkOWRwRHVNeU1oeWRUZGw3MEtCZnNFNkxyUGhYUXVKb0NxbDhfTk1Yc0NfYWR4ZzBfX0Vpc0RfNHl0RFhOYTVBYUdsQXJCM05EdDZEZw?oc=5",
-      "displayTime": "12/12 01:00",
-      "tagClass": "text-emerald-300"
+      "id": "news-f9a60b",
+      "channel": "CNBC 市场",
+      "title": "Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey",
+      "summary": "Forty-eight percent of registered voters believe the most crucial issue for the incoming Congress should be a ba...",
+      "link": "https://www.cnbc.com/2026/12/11/government-stock-trading-ban-cnbc-survey.html",
+      "displayTime": "12/12 04:37",
+      "tagClass": "text-sky-300"
     },
     {
-      "id": "news-6de729",
+      "id": "news-5bd9be",
       "channel": "Yahoo 聚合",
-      "title": "Applied Digital (APLD) Lands $1 Billion AI Data Center Lease",
+      "title": "Why IREN Stock Is Falling Again",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOakphR2JGZjZqbDFMY3pNa05TVUJMU3pPWW9Dd2FvRFlQbHFwaTlpcWFfOGpvWlNzXzF3VlQxcS1mNENGVm1IVlZlTkFaNUZhcmdYc082TkR1MTlJLTZvU0lJMHJkVHJ6U0UyRVJ3Vmdmbk5sSXlnNzljVG00eTRUZ2gzbTR2T2FyMU9waUFHbjlDdUY1S2VZ?oc=5",
-      "displayTime": "12/12 01:17",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-0bbd19",
-      "channel": "Yahoo 聚合",
-      "title": "Fed policymakers express concerns about inflation path",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUU4wTjYzcWgzYXAxQ3JoaDhMMlVpQm5sOWtfbS04SUlLOXZRM3BlYUJmMlFYcUxYeVdJR0Q5dzRCdElaemhIUmlHVFc4Y2VuNnVRaWNyalJjX3VZMkgtbV9qeHAyYnBFcWlzNTJ0b2JTZ1ZyOTktYlpVLWhsdVY2ejV1clpOUjQxeE8zemthc2RPVFJENW91TGplWHFzNGtWXzBkbk1DSktubTRL?oc=5",
-      "displayTime": "12/12 02:01",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdHhlWnNsNHFEaVJrRGFMd0VSR2ExamxjczBNQ1RBMUN0YldtZ3pSd0Vwdk9qU2tvLUhqbzZIdlpFRTZ5NjAxaUFpdnJaSUo4cVkwQWg2Sm9PcTNxdDZEMjVZTS1HR0NQbE9YcFNFME4wcFV3ZGtWZXhQbXRiQXFicGFqbTBRdnJPQVA2MXM2eV9TNkFsQUNLZA?oc=5",
+      "displayTime": "12/12 03:50",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-4a8197",
-      "source": "The Motley Fool",
-      "title": "If You'd Put $10,000 Into Nvidia in January, Here's How Much You'd Have Now",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQLXNobDJMUUd5XzF2a2d5R2VwNEZaY0I3M3NWMHBDWDg3Nkhyd19fWXE0Yklhd1dnRVpmMXlIOTZ2bTBfS0pPdVMxQlBqOXoxaEl5UlhDSWZuTWZGZHEzTlRxVjhGdndWYkNveHV3WTJEU0ctRzMtNk15VnV3d2o3ZEtpdmtac3luNnlXQU0tUEloOEtLci1BNW5ycU50TTl6U1VhSDhQdlpQeENZN1g2UUU1RGZCbWM2MFRF?oc=5",
-      "displayTime": "12/12 03:42"
+      "id": "wire-5168a5",
+      "source": "Nasdaq",
+      "title": "Nvidia Stock Is About 44% Below Its Record. Here's What a $1,000 Stake Could Be Worth in 10 Years.",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNXhvVUlibi1qamVmSXVPUTlkMXQ1LTY1SFFIenBTalFlNEFlS0x1WkVvV1BlOEY2VjFsVm5RRWRVZmh3MkNnLXNDQlVUdHR0ZkxHSzZhTjNOUEdQMGhEMEdMVk8tT1JZRnlfdE5USUtuTFJ0RHZueFFoT2psZ1FjbVhYakc5N2tuLXhjRmFRZkg5dHhyOXlQVDBtR2VVRXBRWmtzODBkS0pQckdibGQ3ZmEyNi1Dek0?oc=5",
+      "displayTime": "12/12 04:37"
     },
     {
-      "id": "wire-e282b2",
-      "source": "Bloomberg.com",
-      "title": "Watch Nvidia Tightens Chip Controls, AI Safety Warnings Grow",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSEI5dng2ejhRNEZMVjl5dzFmSXV4RjF4aGhTMUY4SFp1bkVHNHN5OS1Sb3R6M1VtdFZMbmhaeEoyVnNxMUktMTY1MzZGTDNNZzExZF8tc0tUMFp1NC02Zkk2bkxQV0NTM21iZERBckZDanVYanl5TTdqcFJKZDNVek9NX09kOHc?oc=5",
-      "displayTime": "12/12 03:38"
+      "id": "wire-cfb136",
+      "source": "Yahoo Sports",
+      "title": "LSU’s Geralds win AP SEC Freshman of the Year",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNR0tqTkhtWWJyOGxLTF94UU01MnpNajBucjBYM3JEYU83Qk9zMENnQW80eWUydGl6X19mYTNpZGFST3ZGVzZvU3oxdjZtSGMwVjJ5dmVVd2xSZFktOW1wdmNYQnNSNUVCSno4eTFra3dPeVZzYXpCVjE3ekJ2Nm54Nktncm42anBlYmtqbVB4MG94dw?oc=5",
+      "displayTime": "12/12 04:34"
     },
     {
-      "id": "wire-e42b00",
-      "source": "CNN",
-      "title": "New CNN reporting: Senator pushes for stock trading ban weeks after buying Nvidia stock",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPXy0wMFJDN3dTOFN5eU1XMGszZnZkSEdDMDJIVXlPbGxLVGpMOTJCLWh3Z3ppTzN5aGZDdy1FVnBiZ0tTTm1WV09TcXJmSm5OSzFHMTgxcjd1cU9hZUIyUW5NT19RY1hzREYxV2dfbTdONjNuRzZWeGtLRXlLdkctRDgzRV96cVphX095emJhdndlOVpfLV9HRk1xYUNvQnpQLWJ0N0lBU3M3Uzg?oc=5",
-      "displayTime": "12/12 03:16"
+      "id": "wire-6bb7a4",
+      "source": "MarketWatch",
+      "title": "Nvidia’s Jensen Huang frustrates Congress again. Is there a way Washington can oust him?",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPWldLeGxXQ18xMnkxcXVpS1hJRnFUYU5PbmVuUGtSUDBnN3p5a1hDdjhtQlBlRVlDVGVURUpLa1kyNDhLbVJFS3UyYVpxUnhGMld5M1RZTFZIek5DUjdQZ3hiVDVNWnFVMjVZLVBid1RjNF9JT1MtQk0wLVh4ajZ5NzJmdHpTRUpjaUtodzIyRG45TVF1SmhPc0RYUXVfaWE3eHM4ZE9rejR5aFktV0xjVmo5YlVueTEzOF9Yby1mSldua0U4NlM4?oc=5",
+      "displayTime": "12/12 04:31"
     },
     {
-      "id": "wire-03c03b",
-      "source": "Investor's Business Daily",
-      "title": "Nvidia Makes Changes To Block China's Access To Its AI Chips",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcC1KZzhoNVRQa0ttN3RRejYwR1N5aHI1ZUZvX281UlAtRUluWmpBeTNSRlhmaWN2dWM1VUE4b3cxSGw0SW80dVRTMDAtZmNqcVhfR2p3LW5LczM4bklzTlNrNkRWOGpfTmVwc0VEQWMtaGN3MkZ0aUdOemVMUzFvdUs3NDkwZWpxLVg4OEVmSm4yZw?oc=5",
-      "displayTime": "12/12 03:07"
+      "id": "wire-edd331",
+      "source": "WSJ",
+      "title": "Treasury, Eurozone Bond Yields Bounce Back Up as Stocks Recover",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbFdFMEtCcXJTVGxWNFhTdVlRSGJpMzRRZGYwVVYzNVdUaFN5dzVQYVY3cWliZW53VTQ1VVFiYW5mQUJOSjFkMXE1NW9fVVJVUkNBQWRfc25SNmlaYkNpOUtXcTBHTndkTHBlREk0VVdFLTQxcWR3eTVoLXNkUHFfY2JJNXQ1R1FwN3Bubw?oc=5",
+      "displayTime": "12/12 04:19"
     },
     {
-      "id": "wire-da6137",
-      "source": "Yahoo Finance",
-      "title": "Nvidia faces $45 billion warning from AI boom",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPNVpHREppX2QwRE13cXozVUxRUFR2akpnS2pMT09JR2lkZ2N0dmRvb1Y0WmJsd1ZYVjdJQ0VZWGtTY3loN0YwNTF6LThuMUFwY1h2cHB6OExRSVRpTFZXLXJyeUdiY0RMM0VvZ3BOS3o1d1RnTlUyQW9iQ1BRcS1nVTN4M1YxenJQOE5xcUZKYXpOWjM2V1FCRjNQOA?oc=5",
-      "displayTime": "12/12 03:03"
+      "id": "wire-d7c221",
+      "source": "Reuters",
+      "title": "Nvidia trades chip sales for rentals, taking on risks of aging hardware",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPcjlSZmNGa2F2eG5iY2NNUVBiNkh4R0pCV3hFbDloVlRfeTU5VktnazBnZi1WRnVhLWNGV2k4UDRGaWgzcG45RlZJTjdoQlZqOFJLN0hZVS1GeVNIWU5peEY2bGJwaXgweGpua2cwOE1OdjNMeHNvQ2hOeWh0NTJMbDlibl9TbExIM1pYRGFGX3I4bUJWWGViekJHelZabDB2VGFyN0xleDB3b2h5?oc=5",
+      "displayTime": "12/12 04:08"
     },
     {
-      "id": "wire-fc8148",
-      "source": "FedScoop",
-      "title": "Treasury to monitor workers’ attendance with computer-matching program",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQc1FPc21UYjJjbXFwejRPUnJuNWdtMklNUTVFanNhcUZaMkRXaHo3ZGp2SnA5U0J1VFZtazRhVzdkVXZ6M2FZMGFhQzQwSmtPZ1BTa1JMRTkzU0J5WEI5SmlTR2k2LTFleHdXZmNZUkl0NHJqVWxGczYyWFZvcTN5VWE2cWJOZjM0VTJoYlhiMW4?oc=5",
-      "displayTime": "12/12 02:47"
+      "id": "wire-ccad51",
+      "source": "Sports Illustrated",
+      "title": "Oklahoma Well Represented on AP’s All-SEC Teams",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaWNwaFhXYlNLZm1wOHh1RkVqX3FmV2sxb0RFd0ppS0hWZ01OUnMzcGpkR1RCUFVTSGQ0a0psMTN5NDB3Mm5UVEI5b3BaVnJUZml0ZEVJN1UyY1hXdC1nN0w3LVBrV2VfcmpLNTloMFg5SEhlSzRhOTh5bV9WU1JxbG5mUnV4Q0k0LWtGRGhsa0c5OGFwa0VSdnRYcFdsb0wwMXdTbWk5SW8?oc=5",
+      "displayTime": "12/12 04:02"
     }
   ]
 }
