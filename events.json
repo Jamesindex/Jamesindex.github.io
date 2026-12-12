@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-12 07:50 北京时间",
-  "baseDate": "2026-12-11",
+  "updatedAt": "2026-12-12 08:49 北京时间",
+  "baseDate": "2026-12-12",
   "macros": [
     {
       "id": "pce-2026-11",
@@ -40,6 +40,15 @@
     }
   ],
   "news": [
+    {
+      "id": "news-5b3528",
+      "channel": "Yahoo 聚合",
+      "title": "US stocks end mostly higher and bonds gain as oil drops",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSzM3WmRkTVFjZzhtNm5RVy1KQVpOS3k3TVB5eXdOczliSjBxZkE4OERtR2hSVkJROUZnT05TS3hBcmxWNURGYWRNcm9TcWNPN1hzb2dhLThleTFlWDdXV0hyanlxQWtPWWpyLXRJUDVIR3ZlYmhWUThMZDJxREdLMUxNd1IzUDdrbkJmWDZBYlkyUE9wRzZDVVViMzZVMkE?oc=5",
+      "displayTime": "12/12 07:32",
+      "tagClass": "text-emerald-300"
+    },
     {
       "id": "news-59f8b2",
       "channel": "CNBC 科技",
@@ -84,59 +93,50 @@
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdmRVdGhpUzhMWlFuRzAtYy1YMkQ5cWcyWHh2ZkQ0dDJJWXMzaDRuQi1VMVdSMk1yRFJ5Yzh5ZU5rdVNTQ1YtS28tZ0JnNnpJZ2N6LW9FYWpRRWZRNTBvZ3NONHRtRVdhaXdPOW15ZmxYM2tJQ0xBZVhVNmwtY0ZMSzZ5MjVyUDZfQV9wMWl0T0c?oc=5",
       "displayTime": "12/12 05:15",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-6759f4",
-      "channel": "CNBC 财经",
-      "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
-      "summary": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying ar...",
-      "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-      "displayTime": "12/12 03:52",
-      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-0ad03e",
+      "id": "wire-b8af8a",
+      "source": "CNN",
+      "title": "Scrutiny mounts as Lutnick tries to distance himself from Nvidia fallout",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYVpSZmZpU2NCT1dOUW02NWRUeTY2eU9Gb3B6X2NCWmdnWlNCdkk1OHl1LXFNbnhRcHpBMGZzQ3BUNUVTeXRrSkRNQlo3YlQ3Q0NPdGhrc1FPSkwzUU40NXlkYWFvZzM1T01XQTVrdGJxVUkzNmx2WDV6V1ZfQ3hadGxFbzNCMGZFMGxqVzJKclNvM21odFJ3dVZOdlVGcHFoOFpuTA?oc=5",
+      "displayTime": "12/12 08:44"
+    },
+    {
+      "id": "wire-e9422f",
+      "source": "Yahoo Finance",
+      "title": "Nvidia Cuts Jensen Huang’s Salary to $1 After Affair Scandal and Brief Resignation",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUVdpLTN2OGtDTDNzM0ZPaTRRV3lOWGowdHM3UzBZelZJWW1JQmtHX3JOU2RjLTg1VVpOVmlCRGhUd3QwTmFmUEZLRTctS1dVR25mMER4cFBYMU5LUXJ1VlM3cW5ENkFQZUlrZEJIZVkxOG1DTzl2X3EtUjR3MXlnUlNwSFVYc1pweEJCMjRmQUpBanU5Y0dFbDVrLTI?oc=5",
+      "displayTime": "12/12 08:30"
+    },
+    {
+      "id": "wire-87283f",
       "source": "Yahoo Sports",
-      "title": "SEC Football Fans Have Another Major Date To Circle In December",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUmJxNjgxMzNPREtYZkZNRnl4Um5XWm9BYlYySmRqMl83d2RGR09UMy1wZm9GXzBqd1RBODNBY1NsakhrNmJLcVlaVnZCb2xqZl9jMGxNaHM5dVFlRUZvNXplazV2VFAxQmF0aENRWU0yRHRDS0JtSG5idnhIQm1XYzNsN0dkeFFGRUJMWHhwQ081TVAzYUlVM2R4eV9JQQ?oc=5",
-      "displayTime": "12/12 07:30"
+      "title": "College Football Takes Center Stage Tonight As National Awards Await SEC Stars",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeXFLVkpIbDdnamZ2LUViYlZ4UHY4NVNydVMya2JNdzFZbFRGQlZsQWh6SmU0LVZOZlFYejJTbnJwYnA3bnNZMmt2aEN4UHVoNjJuQjg0dDN6SjE3MXhYNWJidmUzeXBYTUtRdlJPclFVU0pGTjRTTkFFVHdwOXNwa3lsVnJmeEZVdWtTbW5ER3JVYXVIRXd2UVFIQkh2MHNUTUQ0?oc=5",
+      "displayTime": "12/12 08:26"
     },
     {
-      "id": "wire-0fc93f",
-      "source": "Reuters",
-      "title": "Nvidia's leasing plan could slow AI chip sales, market expert says",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yTFA0dHhLekRfdzAtOXZudnczTHVOT3dWRWdMVUhVeGs1azFSWE9vWWkxSG5QaVlmMlVjTmNLZVBZMnBjaS00ZG9iM1daUE5vajNvR3RTWGFibDNlWjlvRUFHc0I4aFVJcTlOMXkzVmlRSTNaS0JwQ21NZ0xVZw?oc=5",
-      "displayTime": "12/12 07:06"
+      "id": "wire-0e9cd6",
+      "source": "Yahoo Finance",
+      "title": "JSPR 8-K & SEC Filings",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBycU9xUXFYc3k1RUxFV0gyZnYyZFVDNTNCQTFwLTBaMl85cHpEbF9KYjNyNzNGX1d4ZDBMUFV4cnpsVDZvYVZnamVTaDNrTWJkbmZ6SUhYQ3d4WGdVQ2h0WTdNdGpCQ0dxNS1CS0FVNHY1eERVOUVyLUJ3?oc=5",
+      "displayTime": "12/12 08:22"
     },
     {
-      "id": "wire-1e0b97",
-      "source": "cbs19news.com",
-      "title": "McGuire disclosure shows Nvidia stock sale around time Huang fired",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOc3BMdGtUR0p6TDJXUV9tWlZUNURYWXphZGpnR2ZKcFR2X2dadVBLd3NRYXBaTEFpRTFUZWxSdV9vNUVWYkh1OGU2emViXzdEeXFVeXRYZ3dKX0UyZThLTVBZN0x5V0xWTjhDUnBsY1ZFdUk1dlpyUF9HeVJKdlpzR3M4MnVXbWhBcXFyWjVYb3ZGWjBZWUN0TGtiS1ZkcjdxR28wRFVrUEotY0tvT29qeElPWGx2RF9GMzNqWU5hRkhGa1JqcWYzbVlGUHM2X2VrdFJWb2EzLUhSb0tBOHdveA?oc=5",
-      "displayTime": "12/12 06:50"
+      "id": "wire-79889a",
+      "source": "WSJ",
+      "title": "Nvidia-Backed Nscale Pauses Anthropic Data-Center Work Over Financing Holdup",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZDhrMjhFVHZBWkVLNVBNQ1lfNUhNNjZlWUN3NjZrWFZqa0dnRHlQOVdQVEpxRl92ZjZnWER5Y2wwNmNrbFV0SlpfZWxTY1BqaVRaZUt1ME1zX2dSVzRfZjhqTG5SX191UmJOcXpCcXhudVFzUTF0cnA2TjhTOEVNcjhKY0UwRUJqVjJ2eGQ2WDVYZW5xQkhZVTdzOVRtS0lHUkdFeWZoMmdzeEQ5QmR5bjRQZw?oc=5",
+      "displayTime": "12/12 08:21"
     },
     {
-      "id": "wire-dc08d6",
-      "source": "Nasdaq",
-      "title": "Urban One, Inc. Announces SEC Grant of Waiver Requests for Financial Statement Disclosures",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRHFXVWhaVFZFdExkei1OT2FjaUwtUzdLSkxUaVNZQWhkRkhTYXUzUldYZ0lZeTZtQXFtTnJaTjZKRnpMNFZHNU5hVmVYZHNIZFFPZl9DUm51dlVGSkxzMlVlV1VHU2NTVkRTZ2s3SC11YWw5MVdIenl1NnVVZHRGSlB4OTdTd2VoV3RKNFhxWW5XWGlVUW9XREV3aGp4cmZJY1NSWTdGYjJGb3Z6eWVQa2dsRQ?oc=5",
-      "displayTime": "12/12 06:49"
-    },
-    {
-      "id": "wire-5f26e2",
-      "source": "Better Markets",
-      "title": "SEC Proposes Unleashing Abusive Short Selling & Reigniting GameStop-like Frenzy",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdFRuVGE0TXFHdlpaQzU4VngxWFh4ZkFmMzU0MTE3MUpEUzVMd0loMEtDZnhZaklXV25MbHFJMk1iZ3QtZTNPVmFnd3liU1lvVzRNT2dFVnVORXBramsyTnd1X0FDQmtSVl9jSzNPbko2ZkVVb3RFaGp5bS1WaVhsT0NHM2o3bE1KUW9NblE3Q1Z0M0lVS3UyX3k1emZOZUJWdkhDUldQU1RnQTBCR2prajlTWQ?oc=5",
-      "displayTime": "12/12 06:41"
-    },
-    {
-      "id": "wire-951147",
-      "source": "Bloomberg",
-      "title": "Tech Rout Calms as Nvidia Lifts Chip Stocks",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOeHVpbXNWWFF4VnIyVmNLVnVpbDZaUzVDRVktdmVKOE5aN2hVUUtvbTBMX05fRFA3QVllZ1lOVFFiLUdrVUhRSW1MZnlPSmYtQUtPZjR4X1BFdzlLdDE1dWFmcWdCODlId3d4SFJOTDNMWTZLSlhoTVZqQ0pJOVpsaWpObjZvV0ZYdmtEc21rSDJpdlZWWTRUcE56Z3pfZw?oc=5",
-      "displayTime": "12/12 06:41"
+      "id": "wire-8e85a1",
+      "source": "Yahoo Finance",
+      "title": "Brad Gerstner Says Nvidia Is Trading at Under 10 Times Earnings After Its Latest Selloff",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNY2JFb1RoTldvYktwUnpnMWFRM1BjSXpma3VlM18zamprNjhoMjM5WFplU2lCM1FZZElVS3lXSXNJWWloRkxkU3BPd1ZEanpUenRkMC1EOF9FSC11dEdWQUZYaFpvTjN5TWloWjVhWG4zSnRCQU1WemFIU3dBeUh1STVqclZYV0JoTjVpcXF5dUNyX2k0OUNpMmdqdEtxNWM?oc=5",
+      "displayTime": "12/12 08:07"
     }
   ]
 }
