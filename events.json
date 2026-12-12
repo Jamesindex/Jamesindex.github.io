@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 23:38 北京时间",
+  "updatedAt": "2026-12-13 00:40 北京时间",
   "baseDate": "2026-12-12",
   "macros": [
     {
@@ -41,13 +41,13 @@
   ],
   "news": [
     {
-      "id": "news-af286f",
-      "channel": "Yahoo 聚合",
-      "title": "NVIDIA Corporation (NVDA.NE) Stock Price, News, Quote & History - Yahoo! Finance Canada",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA4anJyMDUzT2Z5Q2c5ZnRjVGhtMTg1eG5nWWlVRUFlaWEwdjl6TTFwbi1ySk45bzRFU2F6WXM0YkxzbUhNNUVUZFRfNFI4dnZjNktSTk9R?oc=5",
-      "displayTime": "12/12 21:31",
-      "tagClass": "text-emerald-300"
+      "id": "news-352e5e",
+      "channel": "CNBC 财经",
+      "title": "'Not a glass-half-empty market': Pimco sees fixed income ETFs as key tool for fighting volatility",
+      "summary": "High-yield fixed income exchange-traded funds are a strategic way for investors to navigate the turbulent stock ...",
+      "link": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html",
+      "displayTime": "12/13 00:00",
+      "tagClass": "text-sky-300"
     },
     {
       "id": "news-f7320d",
@@ -77,6 +77,15 @@
       "tagClass": "text-emerald-300"
     },
     {
+      "id": "news-bcd434",
+      "channel": "Yahoo 聚合",
+      "title": "META_TITLE_QUOTE",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9GekJBTGJQWHU4ejhQNEFaakJudmxxYV9Jc1hxVm9xTTBiZkd6cmlUQVpadWo5eEFyUEt2Ty1YTnJhRE5YYUIzWTNNN0E?oc=5",
+      "displayTime": "12/12 22:49",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-6b5416",
       "channel": "Yahoo 聚合",
       "title": "My Top Artificial Intelligence (AI) Stock to Buy in December Is This Incredibly Cheap Infrastructure Provider (Hint: It Isn’t Micron or Nvidia)",
@@ -84,59 +93,50 @@
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTi1Qc0c2MVJaVlJtM2hBTll0REdqbGZ5ZEF6RjBIbUVRdlhPaXpwQkctd0tGd3FDT2pFa01SZ1Jyb3NIb2tfbTl0X0hBaHVtRzJXS09OcDFEeThQWXRTck51VXluT2RPMjJxa0RWLTRoY2xQTERfdTVmTGtMWFpwVWlzYzZCdkctOWJKbmc0azJ3Q0lpajAyM0pLMGsyaU8wTnc?oc=5",
       "displayTime": "12/12 19:56",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-cf7594",
-      "channel": "Yahoo 聚合",
-      "title": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2031",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTTIxY0pqWHplWnAwcEQ5aG5wOVFRR3RZZzU0WUsyWEpseWw3bUtCT1FxbXdZX01lTElZNVpfdGpWZU1MMGJVRGhmQzVnaS1rOFpfcHJubjZ0VzhJZUhSYUhxckpwbFdIMjlQQXRsNmRzRlVpQTRBYUQ4c21xMl83T0tSU1VxQlhDY1djcFk2cDhjSmRFLXk0RWtWUnpaem1k?oc=5",
-      "displayTime": "12/12 19:56",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-6ee138",
-      "source": "Sports Illustrated",
-      "title": "Ole Miss Interested in Adding Former SEC Head Coach to Staff",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZ3J5NVFwSVlTTW1PcTl6OUhCWnNhZGhTUDhoNFQ0Z0VrOS1XeXJSQVRNRDRUM2Nsb3R2RWtwdEcxRGhqRHRiNC15SFFPMEMzXzFHam1XY1ZWdVBqWWRzZTlHaEI1UGVpUjdoRWVLajhZb2JrNjZENFVsaW01OG5zeWZkV0tZZkg4Z2RqM1VZVDQyN3BWdDE2dTFJdEpfUFdzQVVjR0RaUQ?oc=5",
-      "displayTime": "12/12 23:33"
-    },
-    {
-      "id": "wire-ab549b",
-      "source": "Sioux City Journal",
-      "title": "Nebraska Sen. Pete Ricketts pushes chip security bill amid scrutiny of Nvidia CEO Huang",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYWpHaXptYTFCNTRYX0dnX2NRR1poT0RQUE1YQS1wWWhBUl9nVEtodnJnZ19YVVNkOXFpbVc5bE1ndmJQVEl3dExLUE1aMFlWYUZyWXg2T0tBcVRIWFNuRDVFV3dQRkt5Q3VQZWpwcXV4dzNiR1gtQ2Y3bW9Yc2Q0Y1YtZW4zT014aG16WUg5ejh5LVgxVm04a0ZLU25HVzRBMlhFZy1BRld6NURjc3BnajZVekR1cndKZ1E?oc=5",
-      "displayTime": "12/12 23:30"
-    },
-    {
-      "id": "wire-32a9ca",
-      "source": "A to Z Sports",
-      "title": "Former Ohio State QB named potential candidate for an open SEC job that would have him recruiting against the Buckeyes",
-      "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPaU5Iak8yZENWRWxhUGdoaHctUWpFWmVQSFpmZFEwOXlOaXpoU1B0dWdiZ2dXNGtOYlpqYzR2NTBvd1ozTW9LdC1kRmNjZGR4MWdBTG5hTTdfb3ZvVlRCZGdBNUIxclRMUlBJUHZtTTZyU01mY2YwTThOZ0RnRUtZeFlaM0NPZnkwTjJIeDhKYmVrYUVCaHNWZW1MbUo4and4WEcyYjJSSlF6Z3lRSlBjdnktZFRSbGxVQTJTb3hCbTBGSVRibmlfdHZIdXRFbWNDbkpkTVo5QndTdlljR0k0bFM2QzRoSnQteFQ2MTFTNWRNSXhSZU1zU0hBckpfeXI0TjhqdEdlR01BUURGVWtWMEl3?oc=5",
-      "displayTime": "12/12 23:23"
-    },
-    {
-      "id": "wire-d2c33c",
-      "source": "MarketForces Africa",
-      "title": "NVDAB Price Climbs 2% As Investors Bet On Nvidia Rebound",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbDBmX3NrMWxJNVh1Y3h3WS1obDJlUy1wUXMxVGU4TktMMG8xa19ZSXNpMUF2UjhSSm4zaFlQa253ek5tSDBkcFNNdXNjRXpjX2oxS19GeDAyd2Q3T09CWENhdkROTkFNaEtqRnVSU3Z5SDc1OWRVRXplQW1ZR3ZqVUJPX055UkVEVUE?oc=5",
-      "displayTime": "12/12 23:23"
-    },
-    {
-      "id": "wire-2581ba",
+      "id": "wire-2205fe",
       "source": "The Motley Fool",
-      "title": "Is Nvidia Stock a Buy After Jensen Huang's Testimony to Congress?",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNE5qc0FrYkpPNE9BT05QVVRaUWQ5TmVEYkhYNGJBaXhLZWpROTAzWHZKelF0SVBYRkcwQ0FKSXpVcTRGWndmalRLZkdDUkNDd254bnl4Vy0tTW5OdEE2b21DRDg0c2RBMUtpSUlJaG1ucU1xU1dRSFI5WVNKcGtJOG44Sk9jbDZ1ZUZGOFJVQl9GYi1sTXFfX3gtbV9sd0hVSzU4NmN1cVNjSkk?oc=5",
-      "displayTime": "12/12 23:21"
+      "title": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2027",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQczN3MHVQbUlkZXdFTlBaQ1ZZZ1dSQlQzNklwQm9zTUJtMDV6dGJuNmNXTF9JSWxQX0I2YVhEcXRpQ2k2X2hWY082V01zc1RVd3BUUEtqUUViVExrTWN4dThEV2dlWTlYMFEtbHZ5V3ExSkl3WENwZExuZlhaUDFfMzdYQ3JsZldxTDdaa2h0aFNVekhZS29YTWtrUTZZUQ?oc=5",
+      "displayTime": "12/13 00:32"
     },
     {
-      "id": "wire-17790c",
-      "source": "TradingView",
-      "title": "Scaramucci says Bitcoin sell-off could reach low $30K: Bloomberg",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPM09scHh2bUtXRUZoXzFDcUJoNHM3ZUp5LWgtSVo0NXlnelRtNmpJQ3U3NHYtRTQ3bXFjR25GejV0eHNUUktzWGhPX1RLdmtwU0thOGM3YTRDQzVkdXBwZ0lseFZ6ZE9PVlA1cW9pOE9keEtwTkpPR2EwX2g4SnFMbHhoNHdxT1dGYXZiLVJlWHloanlBOXpxQVhNejI0TnNhRlM2NmhhQlMwT0F4dG9MaUhEX0xzRTNodFVLdnBpZ01HWTg?oc=5",
-      "displayTime": "12/12 23:19"
+      "id": "wire-19d2ec",
+      "source": "Briefs Finance",
+      "title": "Nvidia Warns of Possible Material Fines over Taiwan Shipments",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPT21uTDUyaGJVMk5aSnlVTDF2QVFDVzRsck5qMF92M2FyUHNJRHZ4VTZhcG9PY2FZWEdTT1Q4NGdIX3B0N08yUHVZT3lwS29vemp6OW1YRVhKU3F1MlI4cUE4SnFEb0wxLUxWbXNYVVk3M1QxemNRLUlEWmd2MDBPRVhPellnRVloNV82WGdneE9oZw?oc=5",
+      "displayTime": "12/13 00:30"
+    },
+    {
+      "id": "wire-8fd201",
+      "source": "Rocky Top Insider",
+      "title": "Ex-Tennessee Football Head Coach Jeremy Pruitt Could Be Back in the SEC Next Season, Returning to Neyland Stadium",
+      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQUWEySzVFMGlXYUFodWN6TzZ5SW4tTktxVXpockJjQjhkZWpYdnBkWXBZN3ZfSU1yVnlnOFVfcnp2SnY0b3VfeXRuZmRyYXJvOS1XaGt2RXZJYXJhU1U1WUhBOVhKYzVlVDExMlN0b1BaNTdoRUpQRjBRTkpzUE1lVlhJNGxsRGVhQ0l6ZlludlYtS1h4d0d6Mk9pNU1sajU0OGdCaGFSWnhTd2xqRzN1cDNrQ25SYWQzakxHNVVSZHUzclZVeTA4YmFYQUIxdWhPMkl6aVBUeHg0VnhWYzB1bmxOTWlkTHFEZVFNbg?oc=5",
+      "displayTime": "12/13 00:28"
+    },
+    {
+      "id": "wire-a4e278",
+      "source": "Quiver Quantitative",
+      "title": "Press Release: French Hill issues statement after classified hearing with Nvidia CEO Jensen Huang",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQY3hmT1dTTlVPb1RTY1FKUGl4RjRWWGM4TmlzbFVrWTJnZ0JPY0hNT2Z6bUFYTm9vZFFwWEhtejQ4Q2daTGhEOFctVUJ1em14eWNWRllBQjY1WGtDRU10Y3VSUmJIOHNqa3o4NTJyUmNINUtHUzRwQjBqaHVudFZOcXkxeVpZcVJ2YXY5dUVNMXFUQXoyOUtYdkxhQ1NtY2hkb0lOR1VnR050d013VzBYRGtSblE3ZTRtT0w5VXJ2Nm5HTXdYQ1ZwRXpwRkM?oc=5",
+      "displayTime": "12/13 00:20"
+    },
+    {
+      "id": "wire-5031c4",
+      "source": "Yahoo Sports",
+      "title": "SEC Basketball Schedule Today: Saturday’s Matchups, Tipoff Times And TV Channels",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQS3poTEVwUmtmdFVXTnozZTBKMnFtcFFkcHNxNUZnWDdGZjlCNkJLd1RVNTY1c09RZmRmTzVwTEM4V2hUQ2VzRjNFYWtMbTNxRUVVWGJCbVkwRVdsOFRfNC1EZGFhZ1dfbVRIdm45OVFTM1hZUXFMTmlGMWRGaXJEMXpKWm1aZXNpUzBUVXJBazdiTHg4NVB0a3JlTGhxQXJzNHRteW9HQ3JKemxFMmFRbQ?oc=5",
+      "displayTime": "12/13 00:13"
+    },
+    {
+      "id": "wire-f1eb1b",
+      "source": "Yahoo Finance",
+      "title": "New to The Street Show #784 Premieres Tonight on Bloomberg Television with Graphene Manufacturing Group, BioVie, CleanGo Innovations and Opportunity Austin",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVEIxX1d0NFo0TGRJSERrMTgtdlpQMlhPTDZYS09ZV2trcTBNMzFwRHEwLXIyWGc3UG9lTVBJTDZKWWh0MFlsa29DdDU3QkpJTFJSdGpNRnFVNk9CSE1aV2E2R3V5bXZCNkF4dmdTOUZTb1NtWnkxd0tmR1VqY3d0ck1oUTNGcDBNWktoQlRrazN6VG5tOFV3eDB3?oc=5",
+      "displayTime": "12/12 23:55"
     }
   ]
 }
