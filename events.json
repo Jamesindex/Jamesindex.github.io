@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 20:00 北京时间",
+  "updatedAt": "2026-12-12 21:08 北京时间",
   "baseDate": "2026-12-12",
   "macros": [
     {
@@ -41,12 +41,48 @@
   ],
   "news": [
     {
+      "id": "news-42b131",
+      "channel": "Yahoo 聚合",
+      "title": "‘We Should Audit the Fed,’ Says Rand Paul: Mohamed El-Erian Calls Interest Rate Hike ‘More Hawkish Than the Consensus Expectation’",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMUNERE5qUGZvYmtUX2ZBanVFNzV5M2NzWVlTOFU3MU55MDFzQUZRaVdHczRaTEgyTm83dlRWY2FaM2l6ZndEbVozZmh3MVlDc2kyZ3FGOHhMcXZFMTZ5NmlQYWgtQ242clNFajAyNkFKbkZXc2RTNy1wdHNaNnpMWmQ0Q3M0RmJLdEtTQk1mU3U4OVE?oc=5",
+      "displayTime": "12/12 19:45",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-6b3869",
+      "channel": "Yahoo 聚合",
+      "title": "Tesla, Inc. (TSLA) Stock Price, News, Quote & History",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5mbWY1cHQ5MEJvWUhYRWtaWjBMdEVIMlB0cnRkdFpKNDRCMjVIWlJmWDVxdE5jUlhkWGFHeU9DSDFGamNwR2ROYmx6NDhZZw?oc=5",
+      "displayTime": "12/12 19:50",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-6d1c9e",
+      "channel": "Yahoo 聚合",
+      "title": "The 2 biggest threats to the stock market in 2027: Strategist",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdjBtYTgtZUJQVkEteUIxRDg4UlNZYXlxTnFScUdDTXFjR0x5U3phQ2RVdjRPN0tuM0NyTDJSTWRrWDdVVHJmWk9xVXhDZlBqdVlBUl8xU3h3c2hLOXgxcWs5aVpiandkQ0N5cUZGc0JJd2ZNVXZYZ0o1RHhKdlNuUS1uU3l6dnpUeXJkTHJaZmljdTRTeXJ5S1lYRFNmOEgxS1RZOFJHLTJBTDQ4VndHQnBCNUx3cHhu?oc=5",
+      "displayTime": "12/12 20:30",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-e2867e",
       "channel": "Yahoo 聚合",
       "title": "Anthropic’s Dario Amodei Has ‘Achieved Regulatory Capture’ Of Washington, Warns Trump’s Former AI Czar David Sacks",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQ3BOaFRvNXdPVjJfUVZ2MlNUR05UOWUtdHVMNzZ2RTd6bkdkUUd2YU01WEp0S2JMOU9LdkN2cnhLR2Vic3daS1d2d0NydzA2cVhjYkxHdUIxQzJId0FGTnFGVlEyeGtBNEpqVUV1SkRIUTY5eXAxQ2hZMHIyZGpxLTd3TW11a3ZiZENqYzk0OVZfRWJfUm1uNzF3ZWl3bnpwb2JvU0RCUzBJZw?oc=5",
       "displayTime": "12/12 17:32",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-ec5385",
+      "channel": "Yahoo 聚合",
+      "title": "Down 47% From Its High, Is Nvidia a Must-Buy Heading Into 2027?",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQNFA1X0lUdkgzc2hSb0NoejdjeGk4YVpFbkhCVTEzVG1ubW1hNEt4RU9iMzFsQzJaSEhMSWRQQ0czWlVPV2U1d0JyLUVOSkVFWjMwejFLaGVLQnBMSHhpT0NhZjVRTjRQZEppQzdLcDB5MXJWMUM1NWVvR05FVEE1MjdFbTRIS2xPWFJxVWxLXzY2WWM?oc=5",
+      "displayTime": "12/12 18:54",
       "tagClass": "text-emerald-300"
     },
     {
@@ -57,86 +93,50 @@
       "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5QVkVnNXlCX0x5VnlSd3lkUzJQVEkwbWJpWjFLb2I0RXh0c3owa0pqUWxOME5QVGZjVmYtWnFFalJaVGI0Z0dGdHpsRk4?oc=5",
       "displayTime": "12/12 17:14",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-fa766c",
-      "channel": "Yahoo 聚合",
-      "title": "Space Exploration Technologies Corp. (SPCX) Stock Price, News, Quote & History",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5BdWtxQ1gwenoyVXR0bkhlRldhZzhJZ09aR1JwMnR1ckxodEY3aDlHRjk1TTN2bTE5TzJfdTZZaW5lY25xLUVEM2pySm5oUQ?oc=5",
-      "displayTime": "12/12 17:11",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-6b3869",
-      "channel": "Yahoo 聚合",
-      "title": "Tesla, Inc. (TSLA) Stock Price, News, Quote & History",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5mbWY1cHQ5MEJvWUhYRWtaWjBMdEVIMlB0cnRkdFpKNDRCMjVIWlJmWDVxdE5jUlhkWGFHeU9DSDFGamNwR2ROYmx6NDhZZw?oc=5",
-      "displayTime": "12/12 18:51",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-e6076f",
-      "channel": "Yahoo 聚合",
-      "title": "Will AI Agents Ever Pay in Bitcoin? Brian Armstrong's Case vs. Coinbase's Data",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNbGhDWVZlQ2c4S2JoTlRNbWJvMUxOZ191UTZ0WWI0Uk5KTWhoelhjNl9QdVRzV0dlR2lYUGlsYUZWVEhwWHRubVRuM3VsbVl6MWxSMHNxQlZURWU4eVp3Tk1VamNxbGRDQ3dXeGN2WVJ6VjdtR1BRbjJZSi11djRsVjZ0WGhhRXVJM0g5MjBWWWlkd3FoS2c?oc=5",
-      "displayTime": "12/12 16:16",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-0fd1c6",
-      "channel": "Yahoo 聚合",
-      "title": "Microsoft Corporation (MSFT) Stock Price, News, Quote & History",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE02aDBpUWN4ZVp0ajliNXhvdWpuVWc1Z1B4eEVyUUFmN2RoazgzbUlUaU9kR1JTU2Q0bVR6ck45M2szN28wUWVmcmRoZlRnQQ?oc=5",
-      "displayTime": "12/12 16:32",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-511050",
-      "source": "Quiver Quantitative",
-      "title": "Freedom Holding Corp. CEO Says Freedom Finance Europe Operates Normally Amid SEC Lawsuit",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQ1BoUElJYnkzVUw5bWZ2OXFyVV9rUlZQZ0xUS1JzTzFQT0NTU0VhRkh4ZW5WdGVycnNaOG9UT3dYZDk2NkpkNThWMDQ0ODBnSTdpUFllVnE5X3UyMVJwQ2twaFZ5N2lCNFZFRHVGV3d0X1h0NldIY0VaVlE4a2gyR0dYdnBnWmFUeXI2OXZTNFoxUlpwaXQ1REZlRXVvZDJWQU9INFcxWWpLOVNROUd6bk85SDVMSmh6elNVSWVB?oc=5",
-      "displayTime": "12/12 19:40"
+      "id": "wire-349f81",
+      "source": "Bloomberg.com",
+      "title": "Watch Nvidia’s Business Model Faces Major Overhaul",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORzZaTWtnMHRya2F3RnJSZllYa2NobzBvMlQxQmlhRkZTbmZDSEpBVjliWjhnMEFkbXBuRGZ2Rk5UanE2YWFSX3J6TVBTN1lDWXdBRi13bUFXcHlCTDNTR09LNnd2bG5DbnVDVkcwaVBici1iaVpnMzdHR1MwQUNuM2hoQ2o0OWhUeEZrQlRjb2dOc3FWWVNBVlZpRUpBa0Va?oc=5",
+      "displayTime": "12/12 20:59"
     },
     {
-      "id": "wire-cf7594",
-      "source": "The Motley Fool",
-      "title": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2031",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNa1BPQ3lGNm9PbTNpRUJSSVRpbzE4OVFscExSWFZlbmtjSWlyYU9Cd1dSLXpKU1hQX0NKaDlXMktqeTZDWW5DY1Z5MFlscHR5WFFKT01wXzUtZ1V1ZVNiSHdyNU5wNXZ6RnFVYWtUMjFqSFI1NzBHR0hPTUlyZVJpdmVDUzZHMkoyM3ViQnpfc0xDSS15VzNoZE1nVHAzWWw1ek14aHhwMDAtVUJJMFE?oc=5",
-      "displayTime": "12/12 19:36"
+      "id": "wire-a64ece",
+      "source": "TIKR.com",
+      "title": "Suppliers May Be Building for More Capex Than “We Can Actually Install,” per a Fund Manager. Bad News for Nvidia",
+      "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQNGN2bXJ2YlhNZ0hIUGM3Z3FmYnNXczhfSHFvQ2VsdWtYNTc2bDl1cWNCUkg2TEtadGJSSFpUWHpsckxQMVc4X0xWMXVoM0lNZHA3amZFeVpVSzhGbFU2VkkzZTBiNU9zV0hYNUhLLUFoNlllczlKaGktTng0dnp6TmduSHFqV003ZG1fNXRZRkp2N1h3MFZDVkRyVWdpV21yUWV1VTFDdERleTdkbmVDRUVtVDNGZFB0N19aWW1RaG9GeXdCVGJnYmtmOGdKSS1lRzdTTHdXRTVFSXpqdzNDN0hPNXFRTGI1Rk02MUFrMWY4akxDYmR4aUdnNGtPMWY3dnZ4S1ln?oc=5",
+      "displayTime": "12/12 20:51"
     },
     {
-      "id": "wire-6b5416",
-      "source": "The Motley Fool",
-      "title": "My Top Artificial Intelligence (AI) Stock to Buy in December Is This Incredibly Cheap Infrastructure Provider (Hint: It Isn’t Micron or Nvidia)",
-      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPX3dFaERyeWxxSWNMZDZLYTdlQzNKdTlUOHgzcWgza3EwODZMNjdVZDdLcHlOQzYtZUNKWXFuVXhwQ1RIVWpRdTlZa1doZVZsbXQ3Vmw3OENMX1ZSZDNXemI4N204eDV6MEdLN3BwNkMxckpZT3hMeGcybzNjZ0FJYXh4VEtKYUZ1TUJFZnpSaFEwRTFWaXZmRHNJZW9qWF9JRXd3dUJ2Z3RPUUhMWmdOTjROQU52OC1taHRCXzNJdmItdWNPRXVBTG9lUmxqdWhCUUs2NzRqWGVZU2hPNjlhOVh2ZUNUZUIyeDl1MXB4d1dXMTU4dXBGYWRfUkZvbVhIdUlxemFVM21qVXJzOEE?oc=5",
-      "displayTime": "12/12 19:36"
+      "id": "wire-07179f",
+      "source": "Notebookcheck",
+      "title": "New Cyberpunk 2077 mod hits 475 FPS with Nvidia Reflex 2 and 6X Frame Generation",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRzVGRlVURnV3d1ZsdVkwVnR3a2ZrUTQwV2NCMXZ1T29HMERNSVNqbmUzeHh4dkFZLUFLQVBuN1FfQ3hDNi1QaGhPN0h1M1lRWkk4UFZoQXFiV3EtYlFGSG1YYjJwQUFRLWRYRkZOeWJNNi11bmhBUUhTMzhYbWxpLXFJeFhMZ2c0bWVLUEdmV2hqdFlHaFR3d01IT1VBaHN5WW56cjgxSnI0ZlNQeEpKWFBjVlEzTUEyQkhfV3FoNWlSdUU?oc=5",
+      "displayTime": "12/12 20:45"
     },
     {
-      "id": "wire-6f0967",
-      "source": "Armenpress",
-      "title": "Erdoğan seeks to discuss route through Armenia with Trump: Bloomberg",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE04aFc1ZlpBRWw4d01Pa1o0NW4zbmo4eGs4SlBuNjNLSmJmVGtMUmVPTzNucnBRZno3ZFZjU0s1Xy1GVVRTUk1YeVRXb0owVkZxUkHSAVdBVV95cUxPTnc0elV5WUcxR3IwR2RLbmk0dVdrenV2NWt5cE1JRm1za18wa1RuUEZrVWtURC03U2hnbVBqQUpONGdlQjRYTXE1WUt0LWtOSzRERHpLWkk?oc=5",
-      "displayTime": "12/12 19:33"
+      "id": "wire-c3d772",
+      "source": "NPR",
+      "title": "Before his recent scandal, Nvidia's Jensen Huang was known for his leather jackets",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNalZhMXZVOFJlS241OFZoU292SjFmck1FR2txTkZzVUFiYnhKQmdCRmdQQWVlWmN0d0RsMGdKbU1mR3ZSNFF5bUpLQVVLcDJjd014VkdvRTNZZS1SdjhMME5SZWN2QmNPOUdMakZ4X3c4amZieHhqWkdJRjROUkg5anVBODE0U3ItNVNyblM2RlNQMFV3SmZQSUNfV3F5bUsxbGMxMW51QTJkZWJaVFZsYXRjS3oxZWl1alhJcVF6aFVKcTZ6ZUw0?oc=5",
+      "displayTime": "12/12 20:40"
     },
     {
-      "id": "wire-e67a18",
-      "source": "Startup Fortune",
-      "title": "Lutnick reportedly tells senators to blame Bessent for Nvidia chips reaching China",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcEhKWmctZFBXU0gwMFZSQkUyeG1ULVFwNV9TRVRSQmJqODF5WUZrc1NyMWVWaUN5cjdmOEdPeW1UZzc1aks1aWt0RlJ1S0E5aGNqRGt1MExNOWJLYXR1Q3ZtbXdvT1pJaTNPbnFTTEZDc2RnV1o5OEtwRDAyQXFYdEFlY25uaWhDRlR3TVZ6RkM4Z2JYOGprMUhsSE4wX2hxazRPdzFOZVlPeHJYeVM4?oc=5",
-      "displayTime": "12/12 19:27"
+      "id": "wire-4ff830",
+      "source": "NPR",
+      "title": "Week in Politics: Government spending bill passes; Nvidia CEO testifies to House",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOV3Rkc25vTjVDQWpfN3RfZ2Jnb0lLVzd3SUk5S2daVGlfamR4S1hsRHptajlmdHVRaU9PWjlFbXNMZHhOZkJ2eGlGc0NzcVN4VkZUTHZyMDdXVUczMEJrN09PbkQ5SGk0MDk5elhhY05qd2hfUU1TZGl4d3BEeHUzS3RaQ05fbEsxcVB2SmpzbjVSUU14aThHZ2poY2IxX2JlSG1HbVpsUFZJbVZwM2RQU1hNSVhGa0lSZkRrTG45UnM?oc=5",
+      "displayTime": "12/12 20:40"
     },
     {
-      "id": "wire-d471cf",
-      "source": "MLQ.ai",
-      "title": "Alice Huang kept running Megaspeed work via a Shanghai firm, Reuters finds",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNdEJJeWlmRXZIZ3NrUjRXNEI2elFYQ0E0NV9vSk5PcERJaWNiQUpva1ViWmRZR2w5V1llNkpmMUpYRWdfZFplSXVMTGZ1UklOQzhwTU5QVW0zMWVVSGRrZE94N05SN0JKdVVhR19kaTROb1YwckllRVZBdjVnZE9ZWWEtenhPU1NNSlpGZzVzbTJxcHJPNFljWlZR?oc=5",
-      "displayTime": "12/12 19:19"
+      "id": "wire-fecf46",
+      "source": "Investing.com Nigeria",
+      "title": "Form 4 Evernorth Holdings Inc: Jessica Jonas (CLO and Sec.) For: 9 December",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZTNKRk1FTC1ZOXNQZkNaYzEtNXNTS1E1TkgxNlBLdjVUWG1UYzFwR3FzZ3NtQVVxTGtCUUp5eXI5YWRMSlZYcVI3UXNoU2c0bFRKM2dvQm5uZnlWWkdVS1ZEc2I5dVhqSWkybUFaZ1h2YThySkdTMnVob25DN2d5SWZlcHp5UWU5ckZaTkpSeHdWNnljMmdHcXc1MEltemI3Wk1xamlzZTAwc3g1ZmdXQWpYZ2N6T3dzZjhiOFZHNmRWQjFvWG1NOXQzOA?oc=5",
+      "displayTime": "12/12 20:40"
     }
   ]
 }
