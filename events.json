@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 16:42 北京时间",
+  "updatedAt": "2026-12-12 17:59 北京时间",
   "baseDate": "2026-12-12",
   "macros": [
     {
@@ -41,102 +41,102 @@
   ],
   "news": [
     {
-      "id": "news-b4625c",
-      "channel": "CNBC 科技",
-      "title": "Europe is betting on homegrown energy startups to power its AI ambitions",
-      "summary": "European startups are raising capital for batteries, storage and synthetic fuels as AI power demand and clean-te...",
-      "link": "https://www.cnbc.com/2026/12/12/-europe-energy-startups-ai-power-demand.html",
-      "displayTime": "12/12 14:00",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-98a524",
+      "id": "news-e2867e",
       "channel": "Yahoo 聚合",
-      "title": "Elon Musk Warns AI Debt Crisis Is ‘Already Here’ as Neoclouds Struggle to Fund Data Center Buildout: ‘If Even Meta, Who Has Niagara Falls…’",
+      "title": "Anthropic’s Dario Amodei Has ‘Achieved Regulatory Capture’ Of Washington, Warns Trump’s Former AI Czar David Sacks",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZE40eVB4TnRRbm1FaGNjX05IWVVvS2stMzZNNUZmQkxmS2k3em5BZXpvLXVKRzBadVFXRFVWSjRYN0NMSVp3akwxZ2NmVmJhaTB1SV9pVE1RYkQ0Z05ESTJpVVdleTBTUS13QWM0WUcxOGtfeU53TC1aZ2lNbUlXcVBpSkREckFuVXRPQVAzWHc?oc=5",
-      "displayTime": "12/12 07:30",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQ3BOaFRvNXdPVjJfUVZ2MlNUR05UOWUtdHVMNzZ2RTd6bkdkUUd2YU01WEp0S2JMOU9LdkN2cnhLR2Vic3daS1d2d0NydzA2cVhjYkxHdUIxQzJId0FGTnFGVlEyeGtBNEpqVUV1SkRIUTY5eXAxQ2hZMHIyZGpxLTd3TW11a3ZiZENqYzk0OVZfRWJfUm1uNzF3ZWl3bnpwb2JvU0RCUzBJZw?oc=5",
+      "displayTime": "12/12 17:32",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-5b3528",
+      "id": "news-bcd434",
       "channel": "Yahoo 聚合",
-      "title": "US stocks end mostly higher and bonds gain as oil drops",
+      "title": "META_TITLE_QUOTE",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSzM3WmRkTVFjZzhtNm5RVy1KQVpOS3k3TVB5eXdOczliSjBxZkE4OERtR2hSVkJROUZnT05TS3hBcmxWNURGYWRNcm9TcWNPN1hzb2dhLThleTFlWDdXV0hyanlxQWtPWWpyLXRJUDVIR3ZlYmhWUThMZDJxREdLMUxNd1IzUDdrbkJmWDZBYlkyUE9wRzZDVVViMzZVMkE?oc=5",
-      "displayTime": "12/12 07:32",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5BdWtxQ1gwenoyVXR0bkhlRldhZzhJZ09aR1JwMnR1ckxodEY3aDlHRjk1TTN2bTE5TzJfdTZZaW5lY25xLUVEM2pySm5oUQ?oc=5",
+      "displayTime": "12/12 17:11",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-59f8b2",
-      "channel": "CNBC 科技",
-      "title": "Trump’s role in Huang return draws increased scrutiny as Nvidia crisis deepens",
-      "summary": "Nvidia’s delayed quarterly filing has renewed scrutiny of President Donald Trump’s role in Jensen Huang’s return...",
-      "link": "https://www.cnbc.com/2026/12/11/nvidia-10-q-jensen-huang-reinstatement-trump-sec.html",
-      "displayTime": "12/12 06:29",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-35ae77",
+      "id": "news-e6076f",
       "channel": "Yahoo 聚合",
-      "title": "OpenAI launches GPT-6.3 Astra following criticisms of prior AI model",
+      "title": "Will AI Agents Ever Pay in Bitcoin? Brian Armstrong's Case vs. Coinbase's Data",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZmQtSUtyQURNVk5zcnVKMHJHZzlOaWFjbTRmMTJMcUd5TFdLX2RGRWUtejQtRm1KelRGYzlIZVZtSGE0X0owRUI3djFaZXhaX0VtVm5mVFB0QUthR1B4Nkg2Y3Y4S0FodWRiWlQ1RWlpaTN4NHRlSnlnLTRUbmtYQUFLMjFHbE9PYS1rdDQzZm5PVlh2enBwQWFQN2dHT3NmRmVZZU12MnNvMm9Jczc2R05nSFNaUUlNdGlIRV9PdWphb3FuSUE?oc=5",
-      "displayTime": "12/12 05:22",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNbGhDWVZlQ2c4S2JoTlRNbWJvMUxOZ191UTZ0WWI0Uk5KTWhoelhjNl9QdVRzV0dlR2lYUGlsYUZWVEhwWHRubVRuM3VsbVl6MWxSMHNxQlZURWU4eVp3Tk1VamNxbGRDQ3dXeGN2WVJ6VjdtR1BRbjJZSi11djRsVjZ0WGhhRXVJM0g5MjBWWWlkd3FoS2c?oc=5",
+      "displayTime": "12/12 16:16",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-6c90d5",
+      "id": "news-0fd1c6",
       "channel": "Yahoo 聚合",
-      "title": "Anthropic is winning as cracks emerge in the AI boom",
+      "title": "Microsoft Corporation (MSFT) Stock Price, News, Quote & History",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdEg1U051VmZfdGttUXNGOVk3TXcyY0YwRDY1X2JrR2Nlc3dhZzJfb181VVdkN0F3VEVzcDhqZjlreDlRX2tzVmtpMTlXamVMeldLNW42al9kNF9hSzJBZHpWczB6cXE2VVBVbVRya0FiWkVDMGN1V01MNzlmT3VpV1MtNGJZVnJmM2x2QzI0MUF3a3FBdHFWWTlfUm53S0JV?oc=5",
-      "displayTime": "12/12 06:13",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE02aDBpUWN4ZVp0ajliNXhvdWpuVWc1Z1B4eEVyUUFmN2RoazgzbUlUaU9kR1JTU2Q0bVR6ck45M2szN28wUWVmcmRoZlRnQQ?oc=5",
+      "displayTime": "12/12 16:32",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-35d12e",
+      "channel": "Yahoo 聚合",
+      "title": "NASDAQ Composite (^IXIC) Charts, Data & News",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9aSUhWeElNUGdhSS1RWWFWU2IzelpJYUdjTVh2TkV1RFhkbU5ydnNTaGV2eGxfRVJJVnM1OU9rcVVvTzVaSTNrWGhnRzdYNVowSHc?oc=5",
+      "displayTime": "12/12 16:28",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-6b3869",
+      "channel": "Yahoo 聚合",
+      "title": "Tesla, Inc. (TSLA) Stock Price, News, Quote & History",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5mbWY1cHQ5MEJvWUhYRWtaWjBMdEVIMlB0cnRkdFpKNDRCMjVIWlJmWDVxdE5jUlhkWGFHeU9DSDFGamNwR2ROYmx6NDhZZw?oc=5",
+      "displayTime": "12/12 16:43",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-f1a06d",
-      "source": "WIRE",
-      "title": "US SEC proposes easing short-selling disclosure rules adopted after GameStop saga - 联合早报",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNS09nQXk5U1RjRTBMLXgzRnN1UzVINk9iR2EyQXltTjNuQkJ1VEZvSnRmTE8tSDczSFBtNHJFV0huU245U1hnNFBRTDBGaVlsNHkwU3VVdzhzenJGRG1HTzUtTkRPbmd6NGxlWGRMSjhrTHlkWTU2RUVQWUVlVF82MFl4cnNqT2o5V3I1dmdFQVZpNnl5VGVEWkU1dWNXaDgwbWx0S3Bvemh6Y2xRX0hSTXdWdXJKdVc2QW52WHRfVGZldw?oc=5",
-      "displayTime": "12/12 16:33"
+      "id": "wire-dcdec1",
+      "source": "The Next Web",
+      "title": "Lutnick lobbies senators over Nvidia blame",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPektWcmxRVGxXWjBDSnRXU0had3FIaDJJUHNWV1JFb3c1VUltRjdvYW9aS1NLbDNCekpyTGhFS0VVaDRrcURBcUZ0ZnJWNnh0WG50NUJ4SGhIWkxKVkJzNGhScTBORDlWMDlPWGNRYVJBM0dNN0p6NTZaNDN2TmdCaVBWaDl0cnFyLWxOWXhMVUJHcklkOHNKVVpqODRPazg?oc=5",
+      "displayTime": "12/12 17:53"
     },
     {
-      "id": "wire-3eb5e6",
-      "source": "Ticker News",
-      "title": "Nvidia and Tesla stocks lead Wall Street declines",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNT0RxNFlTaFFNTUkxQ0dZZHA3R3BBT3B2V1o0Z3c4UmZXTmxpZGZGVzNweEpsOUhjcjhMeFpzVUNwR1VPRDRxb25CSngwcm96SEJPT2JraVZjQ0tHMzM2YnJTeGV6aGpUUXBmc2NaTTJNMU5adENRWTNnV05BRDhEeEFJQktKeEV2WlJJ?oc=5",
-      "displayTime": "12/12 16:30"
+      "id": "wire-af7bcc",
+      "source": "TIKR.com",
+      "title": "Opinion: “The Best Days of the AI Trade Are Now in the Rearview Mirror.” Nvidia Holders, Brace Yourselves",
+      "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQMDlIQnJOVnpVd25uLXVXanU4WHItNnNod3Mtb0ZCVm5Lc2tVVjU0dDlzTFRRa2kwQ0E4MmFsM3VHZ21CVXJpcWN0SHpfc0lUTUhnU0dGenQzc3NCc2owVjlrVmhSQWVfUGdoWkRNa3VLN05oV3JmSnZLRl9DRlI5VzRKN1E1T3gzZVdtTEVlRkMxNzcxQUhfMldCdVJsSTQ1V2hBNHFuemRpakFVYVlZVlo1U2lEd1prZUdUdWN5N2tPejM0UWJ0cEItbmRUVHJJSEdaVDdob1drdlk3UVd4YlJWcDNPd1RWLVNzenQ1YkJiRDl3ZHVoT1JNaw?oc=5",
+      "displayTime": "12/12 17:42"
     },
     {
-      "id": "wire-acc679",
-      "source": "The Presidential Prayer Team",
-      "title": "Treasury Department Targets Iran’s Oil Network",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPc2sybkRPeWhFUlpYcXRSaExSZ09RTkdMRkFmZTN3RmhnQ2RFX01YbnBMQ3BVZ3BQUWNNRWZOb3JsaEEyRnRyMGkydlVCYzhUWTduREtneG5XSXBJT0lPWGtGd0RfMDR0aXlSWkRoR3NrY0lQTDl5S2xXa1pqaFFiRVpURUJYR2pPaUtWUEJuckFIVFprMDlxYTRsM2Q?oc=5",
-      "displayTime": "12/12 16:30"
+      "id": "wire-e8de0c",
+      "source": "Kyiv Post",
+      "title": "Putin Chose to Skip Miami G20 to Avoid Meeting Zelensky – Bloomberg",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBJelFRMmVaemJ0c0dHVzVGR0oxRmJaM252RnpvbzBaR0FYMEx5aDhUSXVFZWdzRmJFdXFfaW1qRkJ2VVd6X0lwUFJKYw?oc=5",
+      "displayTime": "12/12 17:40"
     },
     {
-      "id": "wire-5d3b69",
-      "source": "WIRE",
-      "title": "Nvidia to rent AI chips instead of selling them to prevent China access - شبكة تواصل الإخبارية",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1mTDgxcG9QZFJTNkh4UWhpRlNrT2dhWERrMVJLWWZVaTJpOHRPSDhUa1l0b0I1ODM1bnE0QUczRjRyMWdvQ2gwSm5wWmVUTjNZcXVv?oc=5",
-      "displayTime": "12/12 16:29"
+      "id": "wire-03a2a6",
+      "source": "Wisevoter",
+      "title": "Rep. Himes Says Patel and Other Intelligence Leaders Owe Congress Answers on Nvidia Security",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaTBKYUlUNlU2NC1BZDNhVllyOWU3T0hXMVJKdHpCMU8yUmRKb253WllRdjAtRVNvdkwxSjVmUmhWdjdrbmlxcUVYSklIeEJqWTUtRVFGYUFZY3ZJVU9Id1J2QzNXTU9JWTNhdW84SDNOcktaVW9rQ3N3VFFXaUZDVkJfNnM?oc=5",
+      "displayTime": "12/12 17:35"
     },
     {
-      "id": "wire-e3ed41",
-      "source": "www.taxi-point.co.uk",
-      "title": "VAT CONSULTATION OPENS: HM Treasury seeking views on VAT change that could affect large private hire platforms",
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNcFVMcXFoNjg3QjRVcS1TVHRxc3NBazRTb21pYnJ1bDUyUFpDRTY4a2wycHlqdWFHc0RFSlRLWGduUWFSN3lxdGpYTjhnV0FTVUF6cTd5aS0yeDdfWjA3VFVMN2pWVjdJcTJnblNONUE3THhZZFBCdnQ3ZDNxSGlBTjB6Sk85ajVlODZqYVotSVdtNzJ1eVVmSXB6YjhEaUpjSlNndlhLaVlCMG9XemVhTzB1dC1WUl8zRmVaZlVwd0tUVmpwZWU3aVJnNGZLUQ?oc=5",
-      "displayTime": "12/12 16:26"
+      "id": "wire-ab9e73",
+      "source": "Seeking Alpha",
+      "title": "Broadcom: A Dividend Growth Machine Coming For Nvidia",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOWVU0eXRDZFBpQmhSU2kySGd4dktQdnBhY0tDQ01PMzJqSjhlOUg2YXFob3JKSkpxVE5JR3psZGFWejZZc3R1WndlcUQ5NlJacFhsVjI4cVlQaG9DTHM5V3NxV2o5Tl9pQkJNajhuV1phaThlMzhZRnBlS0Q4TlhwVUVYak9PemEyMlQyZXpBdkQtZ2tKWmc?oc=5",
+      "displayTime": "12/12 17:22"
     },
     {
-      "id": "wire-f924d8",
-      "source": "BigGo Finance",
-      "title": "Cardano Treasury Funding Controversy Widens as Founder Hoskinson Pledges Full Disclosure of IOG Holdings",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBtWmVWNUZFSXNIUld6cm9tUmFhT083cTgxNmVVRU9kYl9pVl85a09SVlBPMTlWRWZXck5JRk9DV090bkpnNVZ3bFBJd012LU1Fdy01Njc5a0FsbVRWLUdVSm8zWEdXZkZUMmV0SGZ0b3VPODlRbnc?oc=5",
-      "displayTime": "12/12 16:25"
+      "id": "wire-885040",
+      "source": "kare11.com",
+      "title": "Here is the latest SEC sports news from The Associated Press",
+      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPWWxBaTZVV3FwanRROEpXY1dWME1wbFRWanNSRXZMZnZxVXdBTldlY056am1XVnNfbC0xMjJQbk50eVFKNWdyWVlSaTlITVBKOWQ5LVBTN0RDdVV6WTFuT3dXTVMtdjRmM1BpUzRLbDdJb0c3WGJMNXlLdy1Oa3p5Q0s1VGRqNlFmRlBvWTFwT0g2NWc4NngxYVdDazVETEoxcW5DVnNJNnRuejlvS2QtSmwyczRQRzlySG9CbTdTZXdkWE0xdGhxdkh2MmFaUlZ1WXpnQW1VMlp1MmpmYm4wY0NYLUFtY3NvX1QtU0dKY1pwQQ?oc=5",
+      "displayTime": "12/12 17:18"
     }
   ]
 }
