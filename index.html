@@ -1910,8 +1910,14 @@
         try {
           const g = await fetch('https://api.coingecko.com/api/v3/global').then(r => r.json());
           const dom = g && g.data && g.data.market_cap_percentage && g.data.market_cap_percentage.btc;
-          if (Number.isFinite(dom)) domEl.textContent = dom.toFixed(1) + '%';
-        } catch (e) {}
+          if (Number.isFinite(dom)) { domEl.textContent = dom.toFixed(1) + '%'; return; }
+          throw new Error('no dominance');
+        } catch (e) {
+          try {
+            const cp = await fetch('https://api.coinpaprika.com/v1/global').then(r => r.json());
+            if (cp && Number.isFinite(cp.bitcoin_dominance_percentage)) domEl.textContent = cp.bitcoin_dominance_percentage.toFixed(1) + '%';
+          } catch (e2) {}
+        }
       };
       // seed sparkline with recent hourly closes (free, keyless)
       try {
