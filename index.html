@@ -1880,14 +1880,20 @@
       const fetchBtc = async () => {
         if (!document.body.contains(priceEl)) return;
         try {
-          const b = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT').then(r => r.json());
-          if (b && b.lastPrice) { applyPrice(Number(b.lastPrice), Number(b.priceChangePercent), Number(b.highPrice), Number(b.lowPrice)); return; }
-          throw new Error('binance empty');
+          const b = await fetch('https://www.bitstamp.net/api/v2/ticker/btcusd/').then(r => r.json());
+          if (b && b.last) { applyPrice(Number(b.last), Number(b.percent_change_24), Number(b.high), Number(b.low)); return; }
+          throw new Error('bitstamp empty');
         } catch (e) {
           try {
-            const cg = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true&include_24hr_vol=false').then(r => r.json());
-            if (cg && cg.bitcoin) applyPrice(Number(cg.bitcoin.usd), Number(cg.bitcoin.usd_24h_change), NaN, NaN);
-          } catch (e2) {}
+            const c = await fetch('https://api.exchange.coinbase.com/products/BTC-USD/ticker').then(r => r.json());
+            if (c && c.price) { applyPrice(Number(c.price), NaN, NaN, NaN); return; }
+            throw new Error('coinbase empty');
+          } catch (e2) {
+            try {
+              const cg = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true').then(r => r.json());
+              if (cg && cg.bitcoin) applyPrice(Number(cg.bitcoin.usd), Number(cg.bitcoin.usd_24h_change), NaN, NaN);
+            } catch (e3) {}
+          }
         }
       };
       const fetchExtras = async () => {
@@ -1909,9 +1915,16 @@
       };
       // seed sparkline with recent hourly closes (free, keyless)
       try {
-        const kl = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=24').then(r => r.json());
-        if (Array.isArray(kl)) pts = kl.map(k => Number(k[4])).filter(Number.isFinite);
+        const oh = await fetch('https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=3600&limit=24').then(r => r.json());
+        const arr = oh && oh.data && oh.data.ohlc;
+        if (Array.isArray(arr)) pts = arr.map(k => Number(k.close)).filter(Number.isFinite);
       } catch (e) {}
+      if (!pts.length) {
+        try {
+          const kl = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=24').then(r => r.json());
+          if (Array.isArray(kl)) pts = kl.map(k => Number(k[4])).filter(Number.isFinite);
+        } catch (e) {}
+      }
       if (!pts.length) {
         try {
           const cg = await fetch('https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=1').then(r => r.json());
@@ -1921,7 +1934,7 @@
       drawSpark();
       await fetchBtc();
       fetchExtras();
-      setInterval(fetchBtc, 10000);
+      setInterval(fetchBtc, 5000);
       setInterval(fetchExtras, 300000);
     }
     function podcastCaptionsHTML(ep) {
@@ -2000,7 +2013,7 @@
             <div>恐惧贪婪<br><b id="podcastBtcFng" class="text-[13px]">--</b></div>
             <div>市值占比<br><b id="podcastBtcDom" class="text-slate-200 text-[13px]">--</b></div>
           </div>
-          <div class="flex items-center gap-1.5 text-[10px] text-slate-500" style="margin-left:auto"><span id="podcastBtcLive" style="width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;transition:opacity .4s"></span>LIVE · 每10秒刷新</div>
+          <div class="flex items-center gap-1.5 text-[10px] text-slate-500" style="margin-left:auto"><span id="podcastBtcLive" style="width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;transition:opacity .4s"></span>LIVE · 每5秒刷新</div>
         </div>
         <div class="flex flex-col sm:flex-row gap-4" data-podcast-ep>
           <div class="flex-1 min-w-0 space-y-1">
