@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 10:39 北京时间",
+  "updatedAt": "2026-12-12 12:09 北京时间",
   "baseDate": "2026-12-12",
   "macros": [
     {
@@ -68,6 +68,15 @@
       "tagClass": "text-sky-300"
     },
     {
+      "id": "news-6c90d5",
+      "channel": "Yahoo 聚合",
+      "title": "Anthropic is winning as cracks emerge in the AI boom",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdEg1U051VmZfdGttUXNGOVk3TXcyY0YwRDY1X2JrR2Nlc3dhZzJfb181VVdkN0F3VEVzcDhqZjlreDlRX2tzVmtpMTlXamVMeldLNW42al9kNF9hSzJBZHpWczB6cXE2VVBVbVRya0FiWkVDMGN1V01MNzlmT3VpV1MtNGJZVnJmM2x2QzI0MUF3a3FBdHFWWTlfUm53S0JV?oc=5",
+      "displayTime": "12/12 06:13",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-265e82",
       "channel": "Yahoo 聚合",
       "title": "Wall Street stocks stage partial rebound after AI-led rout",
@@ -84,59 +93,50 @@
       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ2h6c3c5SzNQdG5VcTh4MWZ6Q016THZuYzJKNWV1ckQzM1cxQzRVLVJXOHE0OXBNQ2VRUUpEZmRLdGlVLVV2UlNXYl9hMGFiYWlLNzJjQlVmZHNWSW9tcHN1YzRRMHNyenRVV0RBd2RMRFRfdGVwNk50em50S0JwQ25FWmNOMGEtZzhFUGgtWmo1VUFuUzVCM2U0REd0Nk9PZHVOZVhGNk9iZ3lBSHhOMmtB?oc=5",
       "displayTime": "12/12 05:59",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-82e73a",
-      "channel": "Yahoo 聚合",
-      "title": "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQTdXLXlQbGl0dWY1YTNpVW93M0J0UDhmQjBjNEwwMV81ZU9JR1REd2tpYmxOY0dCQm56YV9lcWg5MnYyaGpHOVFqRFdhQ3ZUTFhzVnVLT3F1b3pOTGdCZ0RIQVBnOVZJeWxLVFZwRXV4dUcyU1FBRURmbGY4cDRjQkNMd2Ytb1U4dEU1ZmRrZXR5OHVXSDdj?oc=5",
-      "displayTime": "12/12 05:00",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-4b1af3",
-      "source": "immigration-analytics.com",
-      "title": "OCAHO Protective Order Covers NVIDIA Pay Data in Hiring Bias Case",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPLVVzUW9OdDlkNTZzUlhKTmZwaHlzQ0VEckhPYlVJR1BrdG84QTNudXJGbG84X3JycUx4UUg2NG9RNVBERjZnbjcwWGVsN3g5V1NtcmJuNFZodDhvdV9XYW0yQ1FMeGpVRnAyN29LNl84cUdSTFQ5aEpoYWJzQzQyOEdiV1lhYmpXWnc?oc=5",
-      "displayTime": "12/12 10:35"
+      "id": "wire-b15c87",
+      "source": "Morningstar",
+      "title": "Freedom Holding (FRHC) Investors: Kahn Swick & Foti Investigates Following SEC Fraud Charges Against Company and CEO",
+      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQb3lRVGNEdmlFVGllY0tSYlZEY3A1N0QxcUpYejlFRXNpb0FSVWNGTy12Q2JwMldIMGZacmh1RG05bWpkdDlrYmxyQjhYVlo2c1JZT2tsTkg4YldmRGNRQ3NlTExiRjZIREk2Ui1HMVJQajN1OHRCb0xWaHhtMndQaG51cVZBeXVJZ0FoblIxMWpQOElBOUVVbVQxSEl3cUZ3aUtDeWNYeGNHVlBqeUI4RTVXUWhVZ0FtbWtrblIyS0lKeFVxUjRCeTFZTUpFd0RmQWNTRmI3UkNRVGFaVlFOOXcwMTVPckdqenhNTzJKUnBpdHFEY2hGakVaTXRFaEdSQUE?oc=5",
+      "displayTime": "12/12 11:55"
     },
     {
-      "id": "wire-0de494",
-      "source": "WZZM13.com",
-      "title": "West Michigan couple struggles with state tax refund delay amid ongoing Treasury review",
-      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQX3VOeU0zSG9ybjBYZ0VWcUczTUhmNFZFV2FWRmpNZW8zSHdGOFJ2bUJSY1B5Ykc4ZkNvVzd6MjdoXzI0dDBmem9Vck5hQVlYZW1HN1J5WnlUN0J6enk3YWhFZlFsNjA5cEFnRFlzVTVLYWhmUjkyOXY0ak13UlQwNE51U2VON3F6clNDX2hucU8wWXhZckdOZ3pUTUV4VDc2SGE0SDMzakJvYVMzOEZpdnZncmpwc2RobmdkaWQyUjhVVWxXaEp5cVdiRE02eXc4bnpLZ3dzVFBRTUJkMklUaFlNWmNGWFdBdlFTOXNIX3Rud2hjTFNCV1ZJNnpyWkswcHY0?oc=5",
-      "displayTime": "12/12 10:28"
-    },
-    {
-      "id": "wire-3d4f5b",
-      "source": "WIRE",
-      "title": "NVIDIA shifts to a leasing model; Nscale exacerbates \"debt crisis\"! AI cloud stocks suffer consecutive sharp declines, dragging down Dell as well. - 富途牛牛",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQaUgzcUYwOEdYbk8wQVZNM0o0VWNXN1B3NWhjN3pCaHdjUG5SMXRtVWljVS1wVTFueDVKdWVrVjFPckFKRXVPYnBsR010TlRDZDNZSlpici1SSTRHMkxYeWF4djN0amhFWFVHTExMS0wydXZsSFpBMHoyc2ZKV1lFRTM0TEQ0THZBdl9JVUVZVzUxYTRvYWtqNzBfaS1FTnlpcWp6Q0hEb3JuZw?oc=5",
-      "displayTime": "12/12 10:13"
-    },
-    {
-      "id": "wire-2c4cb0",
-      "source": "BigGo Finance",
-      "title": "Palantir's Karp Calls Anthropic and Palantir the AI Leaders, Backs Nvidia's Huang",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE94SUZnaFlUajlzSEJCcjZSRnpxWVF4amt4bnFzYjZ3UVRlaG93NmF5U25GWVFNblh2ekZXWmd3TTVmc3Zoall0eG9YaWZ3dXdvUXJWcDZTM0V0S2RrdW1udUNtVElKYmd2ZDVLbHQxY01OYVpDM1E?oc=5",
-      "displayTime": "12/12 10:05"
-    },
-    {
-      "id": "wire-cb62b4",
+      "id": "wire-3b5c5e",
       "source": "Briefs Finance",
-      "title": "Nvidia Slumps as Tech-Led Selloff Hits Markets",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPX2o3djQ4WU4yU2lFbl9Ja0JiS2pJOUpuYVlFcnhsRzJmcFB5c091eVlGLUg4TXQyalZmUGhhMGQzTklhOXZUOEFXZWxwU2lXN2c0X3EwZ2d2ZWU5TTZwZEl4OHAzdXQ1a0dwakVxWkVic0ZrMWU1SVlEdU80WXdQMXJQaXdGRHFUY1gxdEJLTUt4dw?oc=5",
-      "displayTime": "12/12 09:59"
+      "title": "US Probe Traces Nvidia Servers Routed to China",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVVRlck9zOGlQR3h2S1JCdVNNSDVzSnBXVGZhUlpWZE8xZm1mWk5Zd1F4Zm5FaWxpYWtlZ3poREw0SS03ejBkeGFJNWdMVFRqMFVkRHRzNWdPVXJSRklrZS1GU09NeGt4ZkREUUo4YXRXZUwwcHRJVmJ1aTNXLUJTTW5BQm5RVVFSSndqR1RaUXdjQQ?oc=5",
+      "displayTime": "12/12 11:28"
     },
     {
-      "id": "wire-069c8c",
-      "source": "CryptoSlate",
-      "title": "Bitcoin treasury firm sold £27.5 million in BTC and is now raising thousands to buy it back",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOXzEwb3pOX0lyQXpIVFc5R3l1eDMwdUlleV9ZT21vOTRQdkZVdmNDalJrTDhuWXVjNGxpbEJjRHJ1S1ZuVjY1UmlxY1AtUnpaNzF1aUVrYy1EYXBWSEVGbEVrWkZoRTBjeFdvZi1RXzVTX0pmU3VhUnB3YnpHUTFWSlZFdjZ3dUpCMUswWThydFU4YTRoeWtXOElvbFpLRDlZYlB0cUpnN1ZKbXVHZkdlUkFHblBFdw?oc=5",
-      "displayTime": "12/12 09:50"
+      "id": "wire-8bf2be",
+      "source": "The National News Desk",
+      "title": "Lawmakers blast Nvidia CEO Huang after closed-door hearing; 'I don't recall' responses",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNcFVwb0lzeU1jWHpfdmtIQmF0cng4MF9CWWpSQ2FfNlNhQ1E0U01IZWtvaDFucUJBUjVnUjZyY2x5czFjUUNQUmJ5Qlo5RllzUE9VbmRaQVBuU1JhSWhtZ0dKczZORlZNYlM2bkNLZk9JNHc3SFFIVU8xaHdHYWpDZWtJbEN1UFFrdjFITHZBUVRpUHd1QjRnNDF4VFYyOWZ1a1FiNmJwRkZMaWl5RE1zYW5kMGU1YXo3all3SU42ZDZFM29ocFpIcVlES1ZMbVF0Z25NUVN5NjA?oc=5",
+      "displayTime": "12/12 11:18"
+    },
+    {
+      "id": "wire-2389af",
+      "source": "KTVN",
+      "title": "NVIDIA CEO faces more questions",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMEhPcjBsTXktUHFGSUZSbVctTm9UWmdQLXlpT2g3SUM0RGJxR2JJNzdaZWdkbU1kckFWbEx6M1NZcFZHR2xLZUtRei1tUXhERk0wVUlfVlpBWjJXbmF3MWFnZTdLbTIzR2JIb0RXSHVWclFtR09yQ0NjVy1xY1BWVndkX0NoRlNLTkxoQlIyaEVpZDhGRnNhbEhVR1RzUFV3cm9Nai16ZW1PX2V4emlUNlBIRlNvZw?oc=5",
+      "displayTime": "12/12 11:11"
+    },
+    {
+      "id": "wire-df7ec1",
+      "source": "Hindustan Times",
+      "title": "US Commerce Secretary Lutnick blames Treasury Secretary Bessent over China chip exports ahead of Senate hearing | Hindustan Times",
+      "link": "https://news.google.com/rss/articles/CBMioAJBVV95cUxOcEN6OWFPbURIaEtCSTJaeVI3N3RrZ3ZNaUpnWnd6T1lXTFhXb3lLUjJOWXFYdHcwUXZkUHBTckVTVEI3aXJKZ2NsTTB3eW5rTUpyOGZEY1lPcmdFZkdSMlJHaXRvUU1SRTluTnoyWTB2dFVBSGlxVkx0NEFJMThZeHJnUHAxSGZ3Q3hRbVJKUkptcU5PcU5ScDl3SDhxaDNBQkV1UWtIQnRrZEdsSVphNUVPVHNjZkc4MURXLUxJV0o2OGNpbTRxRnpJX1VTN09DWGFjRTM3RUxRekFCd25rd3hlSnBwcXdxVHFkdEV1VmhhU3BUdzdienhnTnVubmotbEdxM0tUTjJPWk5DS3BSOUtrdHExbDEzaGo2dXhpOG7SAaYCQVVfeXFMTkRGYk5ReFA0V0J6YmNMMXpkRzEwWFo0Y0dObWYybTU0Nno5TFJsekxEQkZvWG5CSlZxeGNNR2JBaEF2V1N3TFZKamMyRERTanh4TzFwNlQydktVTmhJeVF2TFlzT0RnVTJBTzRWU2xuVEZPUFBpZzV5M2hBbFRJQ2F2OWRsM3FEZ08zZDZfWUVkclJscFkzcXZ3U1dfV2JkeER4RHdjTjVUcU9Fampab290amcyTUxUeEhUNHoyM0s5OUhmNWswOGFqUXdNMDV4cXE0dUZpRUFBbG9yMXJTZEhUeVBPY0FFQU5WUDg3bjM3NWhMd093UnFhZm0yUTBaQURpVmxydDhxWVgzRDNTVlI0X0htU3lhQ1hMcHpweUhYOFJoMVdB?oc=5",
+      "displayTime": "12/12 11:09"
+    },
+    {
+      "id": "wire-d1be04",
+      "source": "BigGo Finance",
+      "title": "US Overnight Trading Debuts With $40.3 Billion First-Week Surge, Concentrated in 3x Semiconductor ETF and Nvidia",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1QTmFNWnFSVVlZbElQYTVEb0VwcnNCcmJPWEZhZUhmM05ZQ3pENEZvV3ktRUFpRE1zYUJXdDUxYW8yTEdieXY1bmJNWXVMd0hpckhaTGM1WHo0UXlKSFNoLWtlMFN3YUxKN29BbjEzOWp6cmVqeWc?oc=5",
+      "displayTime": "12/12 11:05"
     }
   ]
 }

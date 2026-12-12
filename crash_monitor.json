@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-12 10:39 北京时间",
-  "marketDate": "2026-12-10",
+  "updatedAt": "2026-12-12 12:09 北京时间",
+  "marketDate": "2026-12-11",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
   "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
@@ -30,36 +30,31 @@
     "极端估值红线托底（≥72）"
   ],
   "raw": {
-    "buffettRatio": 224.8,
+    "buffettRatio": 225.5,
     "shillerCape": 38.3,
     "hyOas": 3.76,
     "creditMidrankPct": 97.4,
     "creditSampleN": 786,
     "t10y2y": 0.14,
-    "vooDev200Pct": -4.34,
+    "vooDev200Pct": -4.1,
     "vix": 26.23
   },
   "voo": {
     "symbol": "VOO",
     "source": "Nasdaq VOO",
     "hasFreshData": true,
-    "asOfDate": "2026-12-10",
+    "asOfDate": "2026-12-11",
     "barCount": 450,
     "has200Dma": true,
-    "close": 646.73,
-    "changePct": -2.91,
-    "ma50": 689.53,
-    "ma200": 676.05,
-    "dev200Pct": -4.34,
-    "volume": 13139400,
-    "vol20Avg": 11758034,
-    "volRatio": 1.12,
+    "close": 648.43,
+    "changePct": 0.26,
+    "ma50": 688.45,
+    "ma200": 676.12,
+    "dev200Pct": -4.1,
+    "volume": 9947103,
+    "vol20Avg": 11946147,
+    "volRatio": 0.83,
     "series15d": [
-      {
-        "date": "11-19",
-        "close": 658.01,
-        "volume": 12789160
-      },
       {
         "date": "11-20",
         "close": 635.54,
@@ -129,17 +124,22 @@
         "date": "12-10",
         "close": 646.73,
         "volume": 13139400
+      },
+      {
+        "date": "12-11",
+        "close": 648.43,
+        "volume": 9947103
       }
     ],
     "provisional": false,
-    "staleDays": 2
+    "staleDays": 1
   },
   "factors": [
     {
       "id": "buffett",
       "title": "巴菲特指标",
       "subTitle": "SP500 / GDP 映射估值",
-      "value": "224.8%",
+      "value": "225.5%",
       "score": 100,
       "weight": 0.2,
       "effectiveWeight": 0.2,
@@ -195,14 +195,14 @@
       "id": "ma_dev",
       "title": "均线乖离",
       "subTitle": "VOO 相对 200 日均线偏离",
-      "value": "-4.34%",
-      "score": 48,
+      "value": "-4.10%",
+      "score": 47,
       "weight": 0.16,
       "effectiveWeight": 0.16,
-      "contribution": 7.7,
-      "dataState": "最新(2026-12-10)",
+      "contribution": 7.5,
+      "dataState": "最新(2026-12-11)",
       "zeroWeightExcluded": false,
-      "note": "200-DMA $676.05 (450日)",
+      "note": "200-DMA $676.12 (450日)",
       "tvSymbol": "AMEX:VOO"
     },
     {
@@ -285,6 +285,24 @@
     {
       "marketDate": "2026-12-10",
       "recordedAt": "12/12 10:39",
+      "modelVersion": "v1.4-voo-aligned",
+      "profileKey": "e2a466809d",
+      "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
+      "weights": {
+        "buffett": 0.2,
+        "cape": 0.18,
+        "credit": 0.16,
+        "curve": 0.14,
+        "ma_dev": 0.16,
+        "fg": 0.16
+      },
+      "score": 75,
+      "linearScore": 75,
+      "nonlinearAdj": 0
+    },
+    {
+      "marketDate": "2026-12-11",
+      "recordedAt": "12/12 12:09",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
