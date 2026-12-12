@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JAMES INDEX · 全球宏观与跨资产监控终端</title>
+  <title>JAMES TERMINAL · 全球宏观与跨资产监控终端</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -37,9 +37,9 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-7 h-7 rounded-md bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-xs shrink-0">
-          JI
+          JT
         </div>
-        <span class="font-bold tracking-tight text-white text-sm sm:text-base truncate">JAMES INDEX</span>
+        <span class="font-bold tracking-tight text-white text-sm sm:text-base truncate">JAMES TERMINAL</span>
         <span class="hidden sm:inline text-slate-600">/</span>
         <span class="hidden sm:inline text-xs text-slate-400 truncate">全球宏观与跨资产监控终端</span>
         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono-num bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
@@ -82,105 +82,30 @@
       <button onclick="handleQuickLookup(true)" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs">查询</button>
     </div>
 
-    <!-- ==================== 1. 全球市场情绪 + 流动性/波动率 ==================== -->
-    <section id="sec-global" class="space-y-4">
-      <div onclick="toggleSection('sec-global')" class="flex items-center justify-between cursor-pointer select-none">
-        <div class="flex items-center gap-2">
-          <h2 class="text-lg sm:text-xl font-bold text-white">全球市场情绪与流动性风向</h2>
-          <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
-        <span class="text-xs text-slate-500 font-mono-num">12 项 · 0–100 标尺</span>
-      </div>
-      <div class="section-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-global"></div>
-    </section>
-
-    <!-- ==================== 2. 美债收益率曲线 ==================== -->
-    <section id="sec-treasury" class="space-y-4">
-      <div onclick="toggleSection('sec-treasury')" class="flex items-center justify-between cursor-pointer select-none">
-        <div class="flex items-center gap-2">
-          <h2 class="text-lg sm:text-xl font-bold text-white">美债收益率曲线</h2>
-          <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
-        <span class="text-xs text-slate-500 font-mono-num">10Y · 20Y · 30Y · 利差</span>
-      </div>
-      <div class="section-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-treasury"></div>
-    </section>
-
-    <!-- ==================== 3. 独立模块：点阵图 / PCE / 实际利率 ==================== -->
-    <section id="sec-macro-anchor" class="space-y-4">
-      <div onclick="toggleSection('sec-macro-anchor')" class="flex items-center justify-between cursor-pointer select-none">
-        <div class="flex items-center gap-2">
-          <h2 class="text-lg sm:text-xl font-bold text-white">点阵图 · PCE · 实际利率</h2>
-          <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
-        <span class="text-xs text-slate-500 font-mono-num" id="macroMetaLabel">macro.json · 趋势与对比</span>
-      </div>
-
-      <div class="section-body rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5 space-y-5">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <div class="p-3.5 rounded-xl bg-black/30 border border-white/[0.06] space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-sky-300">FOMC 点阵图预期</span>
-              <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">利率路径</span>
-            </div>
-            <div class="text-xl font-bold font-mono-num text-white"><span id="dotPlotVal">3.75%–4.00%</span> <span id="dotPlotSub" class="text-xs font-normal text-slate-400">中位路径参考</span></div>
-            <p id="dotPlotNote" class="text-[11px] text-slate-400 leading-relaxed">关注下次 FOMC 点阵图对未来降息节奏的修正；路径上移会直接抬高长端利率中枢。</p>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-black/30 border border-white/[0.06] space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-amber-300">PCE / 核心 PCE 通胀</span>
-              <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">通胀粘性</span>
-            </div>
-            <div class="text-xl font-bold font-mono-num text-white"><span id="pceVal">2.60%</span> <span id="pceSub" class="text-xs font-normal text-slate-400">核心同比参考</span></div>
-            <p id="pceNote" class="text-[11px] text-slate-400 leading-relaxed">通胀若降速放缓或反弹，会削弱政策宽松空间，使美债端维持高位震荡。</p>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-black/30 border border-white/[0.06] space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-rose-300">实际利率（名义 - 通胀）</span>
-              <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300">估值折现</span>
-            </div>
-            <div class="text-xl font-bold font-mono-num text-white"><span id="realRateVal">+2.47%</span> <span id="realRateSub" class="text-xs font-normal text-slate-400">10Y 5.07% - 2.60%</span></div>
-            <p id="realRateNote" class="text-[11px] text-slate-400 leading-relaxed">实际利率偏高时，高估值 AI/成长股分母端承压，更看重真实盈利兑现与现金流。</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="p-3.5 rounded-xl bg-black/25 border border-white/[0.06] space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-slate-200">趋势图：点阵中枢 · 核心PCE · 实际利率</span>
-              <span class="text-[10px] font-mono-num text-slate-500">近6期走势</span>
-            </div>
-            <div class="h-[220px] w-full">
-              <canvas id="macroTrendChart"></canvas>
-            </div>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-black/25 border border-white/[0.06] space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-slate-200">对比图：名义10Y vs 核心PCE vs 隐含实际利率</span>
-              <span class="text-[10px] font-mono-num text-slate-500">当前水平对比</span>
-            </div>
-            <div class="h-[220px] w-full">
-              <canvas id="macroCompareChart"></canvas>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3.5 对齐 US_Stock_Crash_Monitor 规则的独立模块 ==================== -->
+    <nav class="flex gap-2 overflow-x-auto pb-1 text-xs whitespace-nowrap">
+<a href="#zone-risk" class="px-3 py-1.5 rounded-full bg-emerald-500 text-emerald-950 font-bold">今日风险总览</a>
+<a href="#zone-macro" class="px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.08] text-slate-200">宏观环境</a>
+<a href="#zone-structure" class="px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.08] text-slate-200">市场结构</a>
+<a href="#zone-tools" class="px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.08] text-slate-200">个人与工具</a>
+<a href="#sec-podcast" class="px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.08] text-slate-200">收盘播客</a>
+</nav>
+<div id="zone-risk" class="pt-2 scroll-mt-20"><span class="font-bold text-base sm:text-lg" style="color:#34d399">今日风险总览</span> <span class="text-xs text-slate-500">Risk Overview</span><div class="mt-2 h-px bg-white/[0.06]"></div></div>
+<section id="sec-overview" class="rounded-2xl border border-white/[0.08] p-4 sm:p-5" style="background:linear-gradient(135deg,#0d1322,#0a1f16)">
+<div class="flex flex-wrap items-center gap-4">
+<div class="text-center"><div id="ovScore" class="text-4xl sm:text-5xl font-extrabold text-amber-400 leading-none">--</div><div class="text-[11px] text-slate-400 mt-1">综合风险 / 100</div><div id="ovRisk" class="text-xs text-amber-400 mt-0.5">加载中</div></div>
+<div class="flex-1 min-w-[200px]"><div id="ovHeadline" class="text-base sm:text-lg font-bold text-white">今日状态加载中…</div><div id="ovDetail" class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed"></div><div id="ovMeta" class="text-[11px] text-slate-500 mt-1"></div></div>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<div class="bg-black/30 rounded-lg px-3 py-2">VOO 乖离<br><b id="ovVoo" class="text-rose-400">--</b></div>
+<div class="bg-black/30 rounded-lg px-3 py-2">VIX<br><b id="ovVix">--</b></div>
+<div class="bg-black/30 rounded-lg px-3 py-2">信用利差<br><b id="ovHy">--</b></div>
+<div class="bg-black/30 rounded-lg px-3 py-2">BTC<br><b id="ovBtc" class="text-emerald-400">--</b></div></div></div>
+<div id="ovStatus" class="mt-4 rounded-xl border border-amber-500/60 bg-black/30 px-3 py-2.5 flex flex-wrap items-center gap-2 text-sm"><span id="ovLight">🟡</span><b id="ovStatusTitle" class="text-amber-400">警戒状态</b><span id="ovStatusText">底仓持有 · 交易仓减半 · 不追高</span><span class="ml-auto text-[11px] text-slate-500">按风控纪律自动显示</span></div>
+</section>
+<!-- ==================== 3.5 对齐 US_Stock_Crash_Monitor 规则的独立模块 ==================== -->
     <section id="sec-crash-monitor" class="space-y-4">
       <div onclick="toggleSection('sec-crash-monitor')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2 flex-wrap">
-          <h2 class="text-lg sm:text-xl font-bold text-white">美股崩盘风险监测仪（VOO 对齐版）</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-white">美股崩盘风险监测仪</h2>
           <span id="crashRiskBadge" class="text-[11px] font-mono-num px-2 py-0.5 rounded-full border text-slate-300 bg-white/[0.05] border-white/[0.1]">--</span>
           <span id="crashModelVersionBadge" class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.04] text-slate-400 border border-white/[0.07]">--</span>
           <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -294,11 +219,107 @@
       </div>
     </section>
 
-    <!-- ==================== 4. AAII 散户资产配置 + 固定宏观日程 + 滚动资讯 + 高频突发快讯 ==================== -->
+    <div id="zone-macro" class="pt-2 scroll-mt-20"><span class="font-bold text-base sm:text-lg" style="color:#38bdf8">宏观环境</span> <span class="text-xs text-slate-500">Macro Environment</span><div class="mt-2 h-px bg-white/[0.06]"></div></div>
+<!-- ==================== 1. 全球市场情绪 + 流动性/波动率 ==================== -->
+    <section id="sec-global" class="space-y-4">
+      <div onclick="toggleSection('sec-global')" class="flex items-center justify-between cursor-pointer select-none">
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">全球情绪与流动性</h2>
+          <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+        <span class="text-xs text-slate-500 font-mono-num">12 项 · 0–100 标尺</span>
+      </div>
+      <div class="section-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-global"></div>
+    </section>
+
+    <!-- ==================== 2. 美债收益率曲线 ==================== -->
+    <section id="sec-treasury" class="space-y-4">
+      <div onclick="toggleSection('sec-treasury')" class="flex items-center justify-between cursor-pointer select-none">
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">美债收益率曲线</h2>
+          <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+        <span class="text-xs text-slate-500 font-mono-num">10Y · 20Y · 30Y · 利差</span>
+      </div>
+      <div class="section-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-treasury"></div>
+    </section>
+
+    <!-- ==================== 3. 独立模块：点阵图 / PCE / 实际利率 ==================== -->
+    <section id="sec-macro-anchor" class="space-y-4">
+      <div onclick="toggleSection('sec-macro-anchor')" class="flex items-center justify-between cursor-pointer select-none">
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">点阵图 · PCE · 实际利率</h2>
+          <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+        <span class="text-xs text-slate-500 font-mono-num" id="macroMetaLabel">macro.json · 趋势与对比</span>
+      </div>
+
+      <div class="section-body rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="p-3.5 rounded-xl bg-black/30 border border-white/[0.06] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-sky-300">FOMC 点阵图预期</span>
+              <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">利率路径</span>
+            </div>
+            <div class="text-xl font-bold font-mono-num text-white"><span id="dotPlotVal">3.75%–4.00%</span> <span id="dotPlotSub" class="text-xs font-normal text-slate-400">中位路径参考</span></div>
+            <p id="dotPlotNote" class="text-[11px] text-slate-400 leading-relaxed">关注下次 FOMC 点阵图对未来降息节奏的修正；路径上移会直接抬高长端利率中枢。</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-black/30 border border-white/[0.06] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-amber-300">PCE / 核心 PCE 通胀</span>
+              <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">通胀粘性</span>
+            </div>
+            <div class="text-xl font-bold font-mono-num text-white"><span id="pceVal">2.60%</span> <span id="pceSub" class="text-xs font-normal text-slate-400">核心同比参考</span></div>
+            <p id="pceNote" class="text-[11px] text-slate-400 leading-relaxed">通胀若降速放缓或反弹，会削弱政策宽松空间，使美债端维持高位震荡。</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-black/30 border border-white/[0.06] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-rose-300">实际利率（名义 - 通胀）</span>
+              <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300">估值折现</span>
+            </div>
+            <div class="text-xl font-bold font-mono-num text-white"><span id="realRateVal">+2.47%</span> <span id="realRateSub" class="text-xs font-normal text-slate-400">10Y 5.07% - 2.60%</span></div>
+            <p id="realRateNote" class="text-[11px] text-slate-400 leading-relaxed">实际利率偏高时，高估值 AI/成长股分母端承压，更看重真实盈利兑现与现金流。</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-3.5 rounded-xl bg-black/25 border border-white/[0.06] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-200">趋势图：点阵中枢 · 核心PCE · 实际利率</span>
+              <span class="text-[10px] font-mono-num text-slate-500">近6期走势</span>
+            </div>
+            <div class="h-[220px] w-full">
+              <canvas id="macroTrendChart"></canvas>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-black/25 border border-white/[0.06] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-200">对比图：名义10Y vs 核心PCE vs 隐含实际利率</span>
+              <span class="text-[10px] font-mono-num text-slate-500">当前水平对比</span>
+            </div>
+            <div class="h-[220px] w-full">
+              <canvas id="macroCompareChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="zone-structure" class="pt-2 scroll-mt-20"><span class="font-bold text-base sm:text-lg" style="color:#a78bfa">市场结构</span> <span class="text-xs text-slate-500">Market Structure</span><div class="mt-2 h-px bg-white/[0.06]"></div></div>
+<!-- ==================== 4. AAII 散户资产配置 + 固定宏观日程 + 滚动资讯 + 高频突发快讯 ==================== -->
     <section id="sec-aaii" class="space-y-4">
       <div onclick="toggleSection('sec-aaii')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
-          <h2 class="text-lg sm:text-xl font-bold text-white">AAII 散户资产配置与重点事件窗口</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-white">AAII 散户配置与事件窗口</h2>
           <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
@@ -382,7 +403,8 @@
       </div>
     </section>
 
-    <!-- ==================== 6. 仓位纪律自检（默认折叠 + 实时建议） ==================== -->
+    <div id="zone-tools" class="pt-2 scroll-mt-20"><span class="font-bold text-base sm:text-lg" style="color:#fbbf24">个人与工具</span> <span class="text-xs text-slate-500">Discipline & Tools</span><div class="mt-2 h-px bg-white/[0.06]"></div></div>
+<!-- ==================== 6. 仓位纪律自检（默认折叠 + 实时建议） ==================== -->
     <section id="sec-discipline" class="section-collapsed space-y-3">
       <div onclick="toggleSection('sec-discipline')" class="flex items-center justify-between cursor-pointer select-none px-4 py-2.5 rounded-xl bg-[#0d1322] border border-white/[0.08]">
         <div class="flex items-center gap-2">
@@ -472,7 +494,8 @@
     </section>
 
 
-    <section id="sec-podcast" class="space-y-4">
+    <div id="zone-podcast" class="pt-2 scroll-mt-20"><span class="font-bold text-base sm:text-lg" style="color:#34d399">收盘播客</span> <span class="text-xs text-slate-500">Daily Close Podcast · James 与小北</span><div class="mt-2 h-px bg-white/[0.06]"></div></div>
+<section id="sec-podcast" class="space-y-4">
       <div onclick="toggleSection('sec-podcast')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
           <h2 class="text-lg sm:text-xl font-bold text-white">收盘播客</h2>
@@ -2145,5 +2168,32 @@
       loadTradingViewWidget(currentChartSymbol);
     });
   </script>
+<script>
+(async function(){
+  try{
+    const cm=await fetch('./crash_monitor.json?t='+Date.now()).then(r=>r.json());
+    const score=cm.compositeScore, risk=cm.riskLevel||'';
+    document.getElementById('ovScore').textContent=score;
+    document.getElementById('ovRisk').textContent='⚠ '+risk;
+    const dev=cm.voo&&cm.voo.dev200Pct;
+    document.getElementById('ovVoo').textContent=(dev!=null?dev.toFixed(1)+'%':'--');
+    document.getElementById('ovVix').textContent=(cm.raw&&cm.raw.vix!=null?Number(cm.raw.vix).toFixed(1):'--');
+    document.getElementById('ovHy').textContent=(cm.raw&&cm.raw.hyOas!=null?Number(cm.raw.hyOas).toFixed(2)+'%':'--');
+    document.getElementById('ovHeadline').textContent=score>=80?'高风险区，防守优先':score>=65?'高位脆弱，反弹中保持警惕':score>=50?'中性偏紧，控制节奏':'风险缓和，可适度积极';
+    document.getElementById('ovDetail').textContent='VOO 乖离 '+(dev!=null?dev.toFixed(1)+'%':'--')+'，综合风险 '+score+' 分（'+risk+'），覆盖率 '+(cm.coveragePct!=null?cm.coveragePct:cm.coverage||100)+'%。细节见下方各区，复盘听收盘播客。';
+    document.getElementById('ovMeta').textContent='数据更新 '+(cm.updatedAt||'')+' · 市场日期 '+(cm.marketDate||'');
+    const st=document.getElementById('ovStatus');
+    if(score>=80){document.getElementById('ovLight').textContent='🔴';document.getElementById('ovStatusTitle').textContent='高风险状态';document.getElementById('ovStatusText').textContent='底仓防守 · 交易仓清仓观望 · 不抄底';}
+    else if(score>=65){document.getElementById('ovLight').textContent='🟡';document.getElementById('ovStatusTitle').textContent='警戒状态';document.getElementById('ovStatusText').textContent='底仓持有 · 交易仓减半 · 不追高';}
+    else if(score>=50){document.getElementById('ovLight').textContent='🟢';document.getElementById('ovStatusTitle').textContent='中性状态';document.getElementById('ovStatusText').textContent='底仓持有 · 交易仓正常 · 分批参与';}
+    else{document.getElementById('ovLight').textContent='🟢';document.getElementById('ovStatusTitle').textContent='积极状态';document.getElementById('ovStatusText').textContent='底仓持有 · 交易仓可加 · 逢低分批';}
+  }catch(e){}
+  try{
+    const b=await fetch('https://www.bitstamp.net/api/v2/ticker/btcusd/').then(r=>r.json());
+    const pct=Number(b.percent_change_24);
+    document.getElementById('ovBtc').textContent='$'+Math.round(Number(b.last)).toLocaleString('en-US')+' '+(pct>=0?'▲':'▼')+Math.abs(pct).toFixed(1)+'%';
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
