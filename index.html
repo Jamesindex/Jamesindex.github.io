@@ -1887,7 +1887,10 @@
         if (!document.body.contains(priceEl)) return;
         try {
           const b = await fetch('https://www.bitstamp.net/api/v2/ticker/btcusd/').then(r => r.json());
-          if (b && b.last) { const open24 = Number(b.open_24); const pct = Number.isFinite(Number(b.percent_change_24)) ? Number(b.percent_change_24) : (open24 ? (Number(b.last) - open24) / open24 * 100 : NaN); applyPrice(Number(b.last), pct, Number(b.high), Number(b.low)); return; }
+          if (b && b.last) {
+            const volEl = document.getElementById('podcastBtcVol');
+            if (volEl && Number.isFinite(Number(b.volume))) volEl.textContent = Number(b.volume).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' BTC';
+            const open24 = Number(b.open_24); const pct = Number.isFinite(Number(b.percent_change_24)) ? Number(b.percent_change_24) : (open24 ? (Number(b.last) - open24) / open24 * 100 : NaN); applyPrice(Number(b.last), pct, Number(b.high), Number(b.low)); return; }
           throw new Error('bitstamp empty');
         } catch (e) {
           try {
