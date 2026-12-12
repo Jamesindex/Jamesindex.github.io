@@ -1838,6 +1838,11 @@
           fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=' + sym).then(r => r.json()).catch(() => null)));
         if (btc && btc.lastPrice) items.push(`🟠 BTC <b style="color:#fff">$${Number(btc.lastPrice).toLocaleString('en-US', { maximumFractionDigits: 0 })}</b> ${fmtPct(btc.priceChangePercent)}`);
         if (eth && eth.lastPrice) items.push(`🔷 ETH <b style="color:#fff">$${Number(eth.lastPrice).toLocaleString('en-US', { maximumFractionDigits: 0 })}</b> ${fmtPct(eth.priceChangePercent)}`);
+        if (!items.length) {
+          const cg = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true').then(r => r.json()).catch(() => null);
+          if (cg && cg.bitcoin) items.push(`🟠 BTC <b style="color:#fff">$${Number(cg.bitcoin.usd).toLocaleString('en-US', { maximumFractionDigits: 0 })}</b> ${fmtPct(cg.bitcoin.usd_24h_change)}`);
+          if (cg && cg.ethereum) items.push(`🔷 ETH <b style="color:#fff">$${Number(cg.ethereum.usd).toLocaleString('en-US', { maximumFractionDigits: 0 })}</b> ${fmtPct(cg.ethereum.usd_24h_change)}`);
+        }
       } catch (e) {}
       try {
         const cm = await fetch('./crash_monitor.json', { cache: 'no-store' }).then(r => r.json());
