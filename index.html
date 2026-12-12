@@ -1829,36 +1829,98 @@
       });
     }
     async function loadPodcastTicker() {
-      const el = document.getElementById('podcastTickerTrack');
-      if (!el) return;
-      const items = [];
-      const fmtPct = (v) => { const n = Number(v); return Number.isFinite(n) ? `<span style="color:${n >= 0 ? '#34d399' : '#f87171'}">${n >= 0 ? '▲' : '▼'}${Math.abs(n).toFixed(2)}%</span>` : ''; };
-      try {
-        const [btc, eth] = await Promise.all(['BTCUSDT', 'ETHUSDT'].map(sym =>
-          fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=' + sym).then(r => r.json()).catch(() => null)));
-        if (btc && btc.lastPrice) items.push(`🟠 BTC <b style="color:#fff">$${Number(btc.lastPrice).toLocaleString('en-US', { maximumFractionDigits: 0 })}</b> ${fmtPct(btc.priceChangePercent)}`);
-        if (eth && eth.lastPrice) items.push(`🔷 ETH <b style="color:#fff">$${Number(eth.lastPrice).toLocaleString('en-US', { maximumFractionDigits: 0 })}</b> ${fmtPct(eth.priceChangePercent)}`);
-        if (!items.length) {
-          const cg = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true').then(r => r.json()).catch(() => null);
-          if (cg && cg.bitcoin) items.push(`🟠 BTC <b style="color:#fff">$${Number(cg.bitcoin.usd).toLocaleString('en-US', { maximumFractionDigits: 0 })}</b> ${fmtPct(cg.bitcoin.usd_24h_change)}`);
-          if (cg && cg.ethereum) items.push(`🔷 ETH <b style="color:#fff">$${Number(cg.ethereum.usd).toLocaleString('en-US', { maximumFractionDigits: 0 })}</b> ${fmtPct(cg.ethereum.usd_24h_change)}`);
+      const priceEl = document.getElementById('podcastBtcPrice');
+      if (!priceEl || priceEl.dataset.btcStarted) return;
+      priceEl.dataset.btcStarted = '1';
+      const chgEl = document.getElementById('podcastBtcChg');
+      const highEl = document.getElementById('podcastBtcHigh');
+      const lowEl = document.getElementById('podcastBtcLow');
+      const fngEl = document.getElementById('podcastBtcFng');
+      const domEl = document.getElementById('podcastBtcDom');
+      const liveEl = document.getElementById('podcastBtcLive');
+      const spark = document.getElementById('podcastBtcSpark');
+      const fmtUsd = (v) => '$' + Number(v).toLocaleString('en-US', { maximumFractionDigits: 0 });
+      let pts = [], lastPrice = null;
+      const drawSpark = () => {
+        if (!spark || pts.length < 2) return;
+        const ctx = spark.getContext('2d');
+        ctx.clearRect(0, 0, 360, 72);
+        const min = Math.min(...pts), max = Math.max(...pts), rg = (max - min) || 1;
+        const grad = ctx.createLinearGradient(0, 0, 0, 72);
+        grad.addColorStop(0, 'rgba(245,158,11,.35)'); grad.addColorStop(1, 'rgba(245,158,11,0)');
+        ctx.beginPath();
+        pts.forEach((v, i) => { const x = i / (pts.length - 1) * 356 + 2, y = 66 - (v - min) / rg * 58; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.lineTo(358, 72); ctx.lineTo(2, 72); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
+        ctx.beginPath();
+        pts.forEach((v, i) => { const x = i / (pts.length - 1) * 356 + 2, y = 66 - (v - min) / rg * 58; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4; ctx.shadowColor = 'rgba(245,158,11,.9)'; ctx.shadowBlur = 7; ctx.stroke(); ctx.shadowBlur = 0;
+        const ly = 66 - (pts[pts.length - 1] - min) / rg * 58;
+        ctx.beginPath(); ctx.arc(358, ly, 4, 0, 6.283); ctx.fillStyle = '#fff'; ctx.fill();
+      };
+      const applyPrice = (price, chgPct, high, low) => {
+        if (!Number.isFinite(price)) return;
+        if (lastPrice !== null && price !== lastPrice) {
+          priceEl.style.color = price > lastPrice ? '#34d399' : '#f87171';
+          setTimeout(() => { priceEl.style.color = '#fff'; }, 450);
         }
-      } catch (e) {}
-      try {
-        const cm = await fetch('./crash_monitor.json', { cache: 'no-store' }).then(r => r.json());
-        if (cm.voo && cm.voo.close) items.push(`📈 VOO <b style="color:#fff">$${Number(cm.voo.close).toFixed(2)}</b> ${fmtPct(cm.voo.changePct)}`);
-        if (cm.raw) {
-          if (cm.raw.vix) items.push(`😱 VIX <b style="color:#fff">${Number(cm.raw.vix).toFixed(1)}</b>`);
-          if (cm.raw.buffettRatio) items.push(`🎩 巴菲特指标 <b style="color:#fff">${Number(cm.raw.buffettRatio).toFixed(1)}%</b>`);
-          if (cm.raw.shillerCape) items.push(`📐 CAPE <b style="color:#fff">${Number(cm.raw.shillerCape).toFixed(1)}</b>`);
-          if (cm.raw.hyOas) items.push(`💳 高收益债利差 <b style="color:#fff">${Number(cm.raw.hyOas).toFixed(2)}%</b>`);
-          if (cm.raw.t10y2y !== undefined) items.push(`🏦 10Y-2Y <b style="color:#fff">${Number(cm.raw.t10y2y) >= 0 ? '+' : ''}${Number(cm.raw.t10y2y).toFixed(2)}%</b>`);
+        lastPrice = price;
+        priceEl.textContent = fmtUsd(price);
+        if (Number.isFinite(chgPct)) {
+          chgEl.textContent = (chgPct >= 0 ? '▲' : '▼') + Math.abs(chgPct).toFixed(2) + '%';
+          chgEl.style.color = chgPct >= 0 ? '#34d399' : '#f87171';
         }
-        if (cm.compositeScore !== undefined) items.push(`🧭 综合风险 <b style="color:#fff">${cm.compositeScore}</b> <span style="color:#f59e0b">${escPodcastText(cm.riskLevel || '')}</span>`);
+        if (Number.isFinite(high)) highEl.textContent = fmtUsd(high);
+        if (Number.isFinite(low)) lowEl.textContent = fmtUsd(low);
+        pts.push(price); if (pts.length > 90) pts.shift();
+        drawSpark();
+        if (liveEl) liveEl.style.opacity = liveEl.style.opacity === '0.25' ? '1' : '0.25';
+      };
+      const fetchBtc = async () => {
+        if (!document.body.contains(priceEl)) return;
+        try {
+          const b = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT').then(r => r.json());
+          if (b && b.lastPrice) { applyPrice(Number(b.lastPrice), Number(b.priceChangePercent), Number(b.highPrice), Number(b.lowPrice)); return; }
+          throw new Error('binance empty');
+        } catch (e) {
+          try {
+            const cg = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true&include_24hr_vol=false').then(r => r.json());
+            if (cg && cg.bitcoin) applyPrice(Number(cg.bitcoin.usd), Number(cg.bitcoin.usd_24h_change), NaN, NaN);
+          } catch (e2) {}
+        }
+      };
+      const fetchExtras = async () => {
+        try {
+          const fng = await fetch('https://api.alternative.me/fng/?limit=1').then(r => r.json());
+          const d = fng && fng.data && fng.data[0];
+          if (d) {
+            const v = parseInt(d.value, 10);
+            const label = v >= 75 ? '极度贪婪' : v >= 55 ? '贪婪' : v >= 45 ? '中性' : v >= 25 ? '恐慌' : '极度恐慌';
+            fngEl.textContent = v + ' ' + label;
+            fngEl.style.color = v >= 55 ? '#34d399' : v >= 45 ? '#e2e8f0' : '#f87171';
+          }
+        } catch (e) {}
+        try {
+          const g = await fetch('https://api.coingecko.com/api/v3/global').then(r => r.json());
+          const dom = g && g.data && g.data.market_cap_percentage && g.data.market_cap_percentage.btc;
+          if (Number.isFinite(dom)) domEl.textContent = dom.toFixed(1) + '%';
+        } catch (e) {}
+      };
+      // seed sparkline with recent hourly closes (free, keyless)
+      try {
+        const kl = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=24').then(r => r.json());
+        if (Array.isArray(kl)) pts = kl.map(k => Number(k[4])).filter(Number.isFinite);
       } catch (e) {}
-      if (!items.length) return;
-      const seg = items.map(i => `<span style="padding:0 14px">${i}</span><span style="color:#334155">|</span>`).join('');
-      el.innerHTML = seg + seg;
+      if (!pts.length) {
+        try {
+          const cg = await fetch('https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=1').then(r => r.json());
+          if (cg && Array.isArray(cg.prices)) pts = cg.prices.filter((_, i) => i % 6 === 0).map(p => Number(p[1])).filter(Number.isFinite);
+        } catch (e) {}
+      }
+      drawSpark();
+      await fetchBtc();
+      fetchExtras();
+      setInterval(fetchBtc, 10000);
+      setInterval(fetchExtras, 300000);
     }
     function podcastCaptionsHTML(ep) {
       if (!Array.isArray(ep.captions) || !ep.captions.length) return '';
@@ -1921,9 +1983,22 @@
       const latest = eps[0];
       const history = eps.slice(1);
       let html = `
-        <style>@keyframes podcastTickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}#podcastTickerTrack{display:flex;width:max-content;animation:podcastTickerScroll 30s linear infinite}#podcastTicker:hover #podcastTickerTrack{animation-play-state:paused}</style>
-        <div id="podcastTicker" class="overflow-hidden rounded-[10px] border border-emerald-400/25 mb-3" style="background:linear-gradient(90deg,#04120c,#0d1322 30%,#0d1322 70%,#120a04);padding:7px 0">
-          <div id="podcastTickerTrack" class="font-mono-num text-xs whitespace-nowrap text-slate-300"><span style="padding:0 14px">行情加载中…</span></div>
+        <div class="rounded-xl border border-amber-400/35 mb-3 px-3.5 py-2.5 flex items-center gap-4 flex-wrap" style="background:linear-gradient(90deg,#160f02,#0d1322 35%,#0d1322 75%,#04120c)">
+          <div class="flex items-center gap-2.5">
+            <div class="flex items-center justify-center font-extrabold text-white" style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fcd34d,#d97706 72%);font-size:17px;box-shadow:0 0 14px rgba(245,158,11,.55)">₿</div>
+            <div>
+              <div class="text-[10px] text-slate-400" style="letter-spacing:1px">BITCOIN · 实时</div>
+              <div class="font-mono-num"><span id="podcastBtcPrice" class="text-[22px] font-extrabold text-white" style="transition:color .45s">加载中…</span> <span id="podcastBtcChg" class="text-xs font-bold"></span></div>
+            </div>
+          </div>
+          <canvas id="podcastBtcSpark" width="360" height="72" style="width:180px;height:36px;flex-shrink:0" class="max-w-full"></canvas>
+          <div class="flex gap-4 font-mono-num text-[11px] text-slate-400 flex-wrap">
+            <div>24h高<br><b id="podcastBtcHigh" class="text-slate-200 text-[13px]">--</b></div>
+            <div>24h低<br><b id="podcastBtcLow" class="text-slate-200 text-[13px]">--</b></div>
+            <div>恐惧贪婪<br><b id="podcastBtcFng" class="text-[13px]">--</b></div>
+            <div>市值占比<br><b id="podcastBtcDom" class="text-slate-200 text-[13px]">--</b></div>
+          </div>
+          <div class="flex items-center gap-1.5 text-[10px] text-slate-500" style="margin-left:auto"><span id="podcastBtcLive" style="width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;transition:opacity .4s"></span>LIVE · 每10秒刷新</div>
         </div>
         <div class="flex flex-col sm:flex-row gap-4" data-podcast-ep>
           <div class="flex-1 min-w-0 space-y-1">
