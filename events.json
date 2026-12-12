@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 18:58 北京时间",
+  "updatedAt": "2026-12-12 20:00 北京时间",
   "baseDate": "2026-12-12",
   "macros": [
     {
@@ -68,6 +68,15 @@
       "tagClass": "text-emerald-300"
     },
     {
+      "id": "news-6b3869",
+      "channel": "Yahoo 聚合",
+      "title": "Tesla, Inc. (TSLA) Stock Price, News, Quote & History",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5mbWY1cHQ5MEJvWUhYRWtaWjBMdEVIMlB0cnRkdFpKNDRCMjVIWlJmWDVxdE5jUlhkWGFHeU9DSDFGamNwR2ROYmx6NDhZZw?oc=5",
+      "displayTime": "12/12 18:51",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-e6076f",
       "channel": "Yahoo 聚合",
       "title": "Will AI Agents Ever Pay in Bitcoin? Brian Armstrong's Case vs. Coinbase's Data",
@@ -77,66 +86,57 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-35d12e",
+      "id": "news-0fd1c6",
       "channel": "Yahoo 聚合",
-      "title": "NASDAQ Composite (^IXIC) Charts, Data & News",
+      "title": "Microsoft Corporation (MSFT) Stock Price, News, Quote & History",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9aSUhWeElNUGdhSS1RWWFWU2IzelpJYUdjTVh2TkV1RFhkbU5ydnNTaGV2eGxfRVJJVnM1OU9rcVVvTzVaSTNrWGhnRzdYNVowSHc?oc=5",
-      "displayTime": "12/12 16:28",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-6b3869",
-      "channel": "Yahoo 聚合",
-      "title": "Tesla, Inc. (TSLA) Stock Price, News, Quote & History",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5mbWY1cHQ5MEJvWUhYRWtaWjBMdEVIMlB0cnRkdFpKNDRCMjVIWlJmWDVxdE5jUlhkWGFHeU9DSDFGamNwR2ROYmx6NDhZZw?oc=5",
-      "displayTime": "12/12 16:43",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE02aDBpUWN4ZVp0ajliNXhvdWpuVWc1Z1B4eEVyUUFmN2RoazgzbUlUaU9kR1JTU2Q0bVR6ck45M2szN28wUWVmcmRoZlRnQQ?oc=5",
+      "displayTime": "12/12 16:32",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-8ca3e6",
-      "source": "Quantisnow",
-      "title": "RDNT: RadNet Inc. filed SEC Form 8-K: Other Events",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQV3ZQSmNWRlAtekl1NmpqVGlWUnNxcVVKVExQaVYzbnJCSHBRTGNMQUVlMGhxQVRUSmFhMTRVWU5aRTZQMmcwbHdITnNPd2kzYnRRd1RsRXFZR2tjaVQxbHBuMzlHbXRoWjdPSG5ZUnhuU1doN2g3VDFKTGNyRWd5RFhVYXl6X2tuNnFNUkVR?oc=5",
-      "displayTime": "12/12 18:53"
+      "id": "wire-511050",
+      "source": "Quiver Quantitative",
+      "title": "Freedom Holding Corp. CEO Says Freedom Finance Europe Operates Normally Amid SEC Lawsuit",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQ1BoUElJYnkzVUw5bWZ2OXFyVV9rUlZQZ0xUS1JzTzFQT0NTU0VhRkh4ZW5WdGVycnNaOG9UT3dYZDk2NkpkNThWMDQ0ODBnSTdpUFllVnE5X3UyMVJwQ2twaFZ5N2lCNFZFRHVGV3d0X1h0NldIY0VaVlE4a2gyR0dYdnBnWmFUeXI2OXZTNFoxUlpwaXQ1REZlRXVvZDJWQU9INFcxWWpLOVNROUd6bk85SDVMSmh6elNVSWVB?oc=5",
+      "displayTime": "12/12 19:40"
     },
     {
-      "id": "wire-bcece8",
-      "source": "Quantisnow",
-      "title": "CVGI: Commercial Vehicle Group Inc. filed SEC Form 8-K: Leadership Update, Financial Statements and Exhibits",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObncyQnA5QTVobm9GQzN3akdjb1hUdkRkMW95NHFHNHA5MTNSUkRIY0VZb2tLWjBtNG9adTQ4QnhJLV9LSkxnRHhqSGVGYjZqWHRuLTY3OHdnd3VUSkpPeWVZeTMxX0FBb3VlMnZWdmE4Mmw0NDRncE00UVNzTlBoMW1tVXJ3SmFoV3VSMjliM3hSNlA4WXlnem1zTC1YcXlZOFc3endxaERzaGJp?oc=5",
-      "displayTime": "12/12 18:53"
+      "id": "wire-cf7594",
+      "source": "The Motley Fool",
+      "title": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2031",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNa1BPQ3lGNm9PbTNpRUJSSVRpbzE4OVFscExSWFZlbmtjSWlyYU9Cd1dSLXpKU1hQX0NKaDlXMktqeTZDWW5DY1Z5MFlscHR5WFFKT01wXzUtZ1V1ZVNiSHdyNU5wNXZ6RnFVYWtUMjFqSFI1NzBHR0hPTUlyZVJpdmVDUzZHMkoyM3ViQnpfc0xDSS15VzNoZE1nVHAzWWw1ek14aHhwMDAtVUJJMFE?oc=5",
+      "displayTime": "12/12 19:36"
     },
     {
-      "id": "wire-87eaa4",
-      "source": "Quantisnow",
-      "title": "PMTR: Perimeter Acquisition Corp. I filed SEC Form 8-K: Entry into...",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSXctbGpBdmZxYm9XaWI1aFNFaUFxaWxPQ0o4ZENrdFRrVXFpZW01MGswOGc5alFGWUQ5RTFmM1VTOUxBZnROc2hBNjJsVmo3anVoV0NuQ0JHR3ZESVdfTWhkMGpOUDNBMkdMYnFua2VTWlFPcnNnaXJqVVU0dDRaWHo0UEFMQlk3VVRaOWd3Q0IyUlJUSDFLV1hpTVVXbmF5cmo4?oc=5",
-      "displayTime": "12/12 18:53"
+      "id": "wire-6b5416",
+      "source": "The Motley Fool",
+      "title": "My Top Artificial Intelligence (AI) Stock to Buy in December Is This Incredibly Cheap Infrastructure Provider (Hint: It Isn’t Micron or Nvidia)",
+      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPX3dFaERyeWxxSWNMZDZLYTdlQzNKdTlUOHgzcWgza3EwODZMNjdVZDdLcHlOQzYtZUNKWXFuVXhwQ1RIVWpRdTlZa1doZVZsbXQ3Vmw3OENMX1ZSZDNXemI4N204eDV6MEdLN3BwNkMxckpZT3hMeGcybzNjZ0FJYXh4VEtKYUZ1TUJFZnpSaFEwRTFWaXZmRHNJZW9qWF9JRXd3dUJ2Z3RPUUhMWmdOTjROQU52OC1taHRCXzNJdmItdWNPRXVBTG9lUmxqdWhCUUs2NzRqWGVZU2hPNjlhOVh2ZUNUZUIyeDl1MXB4d1dXMTU4dXBGYWRfUkZvbVhIdUlxemFVM21qVXJzOEE?oc=5",
+      "displayTime": "12/12 19:36"
     },
     {
-      "id": "wire-2a1581",
-      "source": "Quantisnow",
-      "title": "GLIBK: Liberty Capital Corporation filed SEC Form 8-K: Leadership Update, Financial Statements and Exhibits",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbkp4WnpvaDZGQWxJaDVUc0RueTR1NXJaSlBXald4UWFRTElkTWJZUW9WYkYtaVp1eVFzRWpZOXlrdGh2WjlEdVJYSVhLQ1J0ZEY3X1k2NnJwMC1WdUpuREtTSjlNNE5zby1UNU9rSDlkUjZEX2xza2hjRUpYaEtEbHJJSGRWTnh6TGhaZHVyazhQUUJLaEhVTG1Ib0tDbmxzSU1TaFJFVkRkaU1RMTR0TlRGbzZadF9l?oc=5",
-      "displayTime": "12/12 18:53"
+      "id": "wire-6f0967",
+      "source": "Armenpress",
+      "title": "Erdoğan seeks to discuss route through Armenia with Trump: Bloomberg",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE04aFc1ZlpBRWw4d01Pa1o0NW4zbmo4eGs4SlBuNjNLSmJmVGtMUmVPTzNucnBRZno3ZFZjU0s1Xy1GVVRTUk1YeVRXb0owVkZxUkHSAVdBVV95cUxPTnc0elV5WUcxR3IwR2RLbmk0dVdrenV2NWt5cE1JRm1za18wa1RuUEZrVWtURC03U2hnbVBqQUpONGdlQjRYTXE1WUt0LWtOSzRERHpLWkk?oc=5",
+      "displayTime": "12/12 19:33"
     },
     {
-      "id": "wire-8042c3",
-      "source": "Quantisnow",
-      "title": "TCRX: TScan Therapeutics Inc. filed SEC Form 8-K: Leadership Update",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTjU3dzFBOWE0NUtDa21KM1JIUTZqYmctWGxNNXpQcEx1VHUyZk5ETG1WTTZUdlhzUkVkM3lCNDlxZDJKbS1RRW1KNTUwVkNaN3hZdTV5SnNZdV90dDVTQ0dGVG1tVXdOR0tGX3JVY0t5akNRRzF4U3FoMnZtTmZCYUstTVlQQ3p5SldRNXpSVWtSVHJJZmpDMVR2ZF9LWnEzU3JCSQ?oc=5",
-      "displayTime": "12/12 18:53"
+      "id": "wire-e67a18",
+      "source": "Startup Fortune",
+      "title": "Lutnick reportedly tells senators to blame Bessent for Nvidia chips reaching China",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcEhKWmctZFBXU0gwMFZSQkUyeG1ULVFwNV9TRVRSQmJqODF5WUZrc1NyMWVWaUN5cjdmOEdPeW1UZzc1aks1aWt0RlJ1S0E5aGNqRGt1MExNOWJLYXR1Q3ZtbXdvT1pJaTNPbnFTTEZDc2RnV1o5OEtwRDAyQXFYdEFlY25uaWhDRlR3TVZ6RkM4Z2JYOGprMUhsSE4wX2hxazRPdzFOZVlPeHJYeVM4?oc=5",
+      "displayTime": "12/12 19:27"
     },
     {
-      "id": "wire-6d1b15",
-      "source": "IntelliNews",
-      "title": "CORPWATCH: S&P cuts outlook on Kazakhstan's Freedom Holding to negative after SEC lawsuit",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdE5SdFN1MjJIR0ZYUGpRRmpwbWRyS1J4dEh2OVJRZ2RKdlJvcFllWW92VVh6dmNKZmNjekw4WkdGdWg5LUN3TTZBU2gyLS1Yak5GYnU0ZG9oYWV5M2ZNZEhFU0I5WHNuUVJtTjJfdmZfT3lhejMyV1JjRG1YNTh0ME8tSzZrRGE0YXNQbEg0bzlGcjB3WWtJOXpRQmlqYXNiaDlqdTVCTUt5al82STZVdzNGS2tfdw?oc=5",
-      "displayTime": "12/12 18:43"
+      "id": "wire-d471cf",
+      "source": "MLQ.ai",
+      "title": "Alice Huang kept running Megaspeed work via a Shanghai firm, Reuters finds",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNdEJJeWlmRXZIZ3NrUjRXNEI2elFYQ0E0NV9vSk5PcERJaWNiQUpva1ViWmRZR2w5V1llNkpmMUpYRWdfZFplSXVMTGZ1UklOQzhwTU5QVW0zMWVVSGRrZE94N05SN0JKdVVhR19kaTROb1YwckllRVZBdjVnZE9ZWWEtenhPU1NNSlpGZzVzbTJxcHJPNFljWlZR?oc=5",
+      "displayTime": "12/12 19:19"
     }
   ]
 }
