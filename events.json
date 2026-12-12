@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 22:32 北京时间",
+  "updatedAt": "2026-12-12 23:38 北京时间",
   "baseDate": "2026-12-12",
   "macros": [
     {
@@ -50,6 +50,15 @@
       "tagClass": "text-emerald-300"
     },
     {
+      "id": "news-f7320d",
+      "channel": "Yahoo 聚合",
+      "title": "3 AI Chip Stocks Retail Investors May Watch as Funding Risks Hit Infrastructure",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxON3VlaHNBb0ZQc29BWGk2eV9Da1VJaTFJMm1wU2xSaUc1dHMtbDdxOEJualpiR0UzUF8xZ3pORDJ2TXRJYTRMeENiMkNuWjJGNGN2UnhMWndLUTYxRHFNeFhHajdCS19zZTNpRl9Bd29fQkswR1ViblRob0JCRXQ4cW91M3RzY1E4SThjZkhhZVc?oc=5",
+      "displayTime": "12/12 22:10",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-e28ca5",
       "channel": "CNBC 科技",
       "title": "Amazon’s Fauna wants to build ‘robots for everyone.’ Its humanoids still have a way to go",
@@ -57,6 +66,15 @@
       "link": "https://www.cnbc.com/2026/12/12/amazons-fauna-is-building-robots-for-everyone-its-still-early.html",
       "displayTime": "12/12 21:00",
       "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-cec0a7",
+      "channel": "Yahoo 聚合",
+      "title": "BofA says 4 of 10 bear market warning signs are flashing red: Chart of the Day",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPak1Fa3ZSM0h2V0N1V0l4cWF3MUctcC1qTUs2MV9DYlFwWGFqZ0Y4c2h3aDFNbjNmLUNrXzFGVm5kc0w0cjBnRFJpbEJHa0xabXZnbjNsVE9rRGlZUzRtV0RrQnVsWU5FSF96X3A1ZzZMWkpZLUsxOGJhVGNaLWh2NnNVUUEtV3lwMGRTWHZWZTRpQmRlNm94RjVHU1Zhb1RHYkZqTEhkRkJEMzRST2I0cV9zUXRvQ0M4WkxKaUNQUnB5MThOaGl5REthTGNocVk?oc=5",
+      "displayTime": "12/12 22:00",
+      "tagClass": "text-emerald-300"
     },
     {
       "id": "news-6b5416",
@@ -75,68 +93,50 @@
       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTTIxY0pqWHplWnAwcEQ5aG5wOVFRR3RZZzU0WUsyWEpseWw3bUtCT1FxbXdZX01lTElZNVpfdGpWZU1MMGJVRGhmQzVnaS1rOFpfcHJubjZ0VzhJZUhSYUhxckpwbFdIMjlQQXRsNmRzRlVpQTRBYUQ4c21xMl83T0tSU1VxQlhDY1djcFk2cDhjSmRFLXk0RWtWUnpaem1k?oc=5",
       "displayTime": "12/12 19:56",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-42b131",
-      "channel": "Yahoo 聚合",
-      "title": "‘We Should Audit the Fed,’ Says Rand Paul: Mohamed El-Erian Calls Interest Rate Hike ‘More Hawkish Than the Consensus Expectation’",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMUNERE5qUGZvYmtUX2ZBanVFNzV5M2NzWVlTOFU3MU55MDFzQUZRaVdHczRaTEgyTm83dlRWY2FaM2l6ZndEbVozZmh3MVlDc2kyZ3FGOHhMcXZFMTZ5NmlQYWgtQ242clNFajAyNkFKbkZXc2RTNy1wdHNaNnpMWmQ0Q3M0RmJLdEtTQk1mU3U4OVE?oc=5",
-      "displayTime": "12/12 19:45",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-128ff8",
-      "channel": "Yahoo 聚合",
-      "title": "Is xAI Broadcom’s Mystery Fifth AI Customer? Two Analysts Think So",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPak1IUHNiM2Nyc3NKUUVHLUM0aWp4U0pEeVZkMURhQk0tUG9LeXNYOXdZSHFwMjFNc0NLS2FTV2FLWXdnTkhacnZKVm5zLWJoc2lRMzNOWHdKMlNfZnZVVnRidzVmNWpCZ0R5M0lKWExJTVJWVnp0S2ltaEgxWGJKeUp2d1dRT05ZOHRRSGpzYU1nTkxKUlZ5Ng?oc=5",
-      "displayTime": "12/12 20:32",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-911db9",
-      "source": "MLQ.ai",
-      "title": "Baidu's PaddlePaddle logs show tests on unlisted Nvidia B300-class 'B30Z'",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPVGNYNUpDMGFaeW1md2dRR3VnOXR3Q3Rhem5oRnhMMk15UHRNRDhGSHBJQmJFTG9GTmVqSi1LVmcxaFh0WFhWcDVESnR2Z09YRUhuVWxKTWVqaWNpeTlpalhCTHA2Z1VHQkdpM1N3VDFzUHJNY19kWDNhVGNqck1mQkhVSXR0ZWtfQmNud3ZBdkFWeE1QSHc?oc=5",
-      "displayTime": "12/12 22:22"
+      "id": "wire-6ee138",
+      "source": "Sports Illustrated",
+      "title": "Ole Miss Interested in Adding Former SEC Head Coach to Staff",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZ3J5NVFwSVlTTW1PcTl6OUhCWnNhZGhTUDhoNFQ0Z0VrOS1XeXJSQVRNRDRUM2Nsb3R2RWtwdEcxRGhqRHRiNC15SFFPMEMzXzFHam1XY1ZWdVBqWWRzZTlHaEI1UGVpUjdoRWVLajhZb2JrNjZENFVsaW01OG5zeWZkV0tZZkg4Z2RqM1VZVDQyN3BWdDE2dTFJdEpfUFdzQVVjR0RaUQ?oc=5",
+      "displayTime": "12/12 23:33"
     },
     {
-      "id": "wire-bf51cc",
-      "source": "Briefs Finance",
-      "title": "Nvidia Shares Slide Below $130 After Delayed 10-Q Cites Material Weaknesses",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNN1RCdURlU1JBTzlRYmtLc3BzczNYd1RlRm1EZFpoWXBubTZkTE1TeU8yY0lBUkJLMHJIX2ZhT19RMlFPb0xUM1E3R2w5ekRESzcwSDdnUDVTWTR1cWhXMy1Hdm9zOTBfSzZFWktCQ2FfNGt4RERNczF4a3lEYnNadWk4enJwNDBoUC03YnA0cTZNZw?oc=5",
-      "displayTime": "12/12 22:15"
+      "id": "wire-ab549b",
+      "source": "Sioux City Journal",
+      "title": "Nebraska Sen. Pete Ricketts pushes chip security bill amid scrutiny of Nvidia CEO Huang",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYWpHaXptYTFCNTRYX0dnX2NRR1poT0RQUE1YQS1wWWhBUl9nVEtodnJnZ19YVVNkOXFpbVc5bE1ndmJQVEl3dExLUE1aMFlWYUZyWXg2T0tBcVRIWFNuRDVFV3dQRkt5Q3VQZWpwcXV4dzNiR1gtQ2Y3bW9Yc2Q0Y1YtZW4zT014aG16WUg5ejh5LVgxVm04a0ZLU25HVzRBMlhFZy1BRld6NURjc3BnajZVekR1cndKZ1E?oc=5",
+      "displayTime": "12/12 23:30"
     },
     {
-      "id": "wire-4f54e3",
-      "source": "The Independent",
-      "title": "Howard Lutnick is pointing fingers over Nvidia scandal before his Senate hearing this week",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZG03V19BM1U4Y1BHc044R3FtVXFTTm5EN0Z1WURocTNBOFVwWGhiTktxbWFhVXF4YmY0Ql8xd0hKbnBXMWNQaDA5a3c1Vm9Ka0c5d2FQSHdhMVhONFlrM1NseTNfaWd0ZElKOHZERUQ0RElpSTVNbW1BamxWRkE5Q011QzFRMEozNmtPMjRvdXRYMmxmN3RNNjVvU3p1d2ZmbXpGbHFNQS1YVlc5Um1penZBT09wa0JJVnJF?oc=5",
-      "displayTime": "12/12 22:12"
+      "id": "wire-32a9ca",
+      "source": "A to Z Sports",
+      "title": "Former Ohio State QB named potential candidate for an open SEC job that would have him recruiting against the Buckeyes",
+      "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPaU5Iak8yZENWRWxhUGdoaHctUWpFWmVQSFpmZFEwOXlOaXpoU1B0dWdiZ2dXNGtOYlpqYzR2NTBvd1ozTW9LdC1kRmNjZGR4MWdBTG5hTTdfb3ZvVlRCZGdBNUIxclRMUlBJUHZtTTZyU01mY2YwTThOZ0RnRUtZeFlaM0NPZnkwTjJIeDhKYmVrYUVCaHNWZW1MbUo4and4WEcyYjJSSlF6Z3lRSlBjdnktZFRSbGxVQTJTb3hCbTBGSVRibmlfdHZIdXRFbWNDbkpkTVo5QndTdlljR0k0bFM2QzRoSnQteFQ2MTFTNWRNSXhSZU1zU0hBckpfeXI0TjhqdEdlR01BUURGVWtWMEl3?oc=5",
+      "displayTime": "12/12 23:23"
     },
     {
-      "id": "wire-2c1ff5",
+      "id": "wire-d2c33c",
+      "source": "MarketForces Africa",
+      "title": "NVDAB Price Climbs 2% As Investors Bet On Nvidia Rebound",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbDBmX3NrMWxJNVh1Y3h3WS1obDJlUy1wUXMxVGU4TktMMG8xa19ZSXNpMUF2UjhSSm4zaFlQa253ek5tSDBkcFNNdXNjRXpjX2oxS19GeDAyd2Q3T09CWENhdkROTkFNaEtqRnVSU3Z5SDc1OWRVRXplQW1ZR3ZqVUJPX055UkVEVUE?oc=5",
+      "displayTime": "12/12 23:23"
+    },
+    {
+      "id": "wire-2581ba",
       "source": "The Motley Fool",
-      "title": "Prediction: This Artificial Intelligence (AI) Stock Will Beat Nvidia and AMD in 2027",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVWw0QXVrOC1CN0o4U0ZHYlY0YUhlT09OYXRMeUpBTE9XbzlsSDcwZk9HZkhFaUpEeEhwZGN3ekVWdnl5a2JfWFExdDV6ejlOT2t3R0RrMXQtNTl3eGxQaHhmU19kendjVVQzNU1oMFRIX29aWjFyY0RqeGMwX2E0VlpkWXJGa3dORjlLcTVFVzNBNU11TjY0TTdRVmlKSXE3YlYwek9TbFppMk5qc2g5MHYzUGpraXlLRjlOU0dvSWRfdw?oc=5",
-      "displayTime": "12/12 22:06"
+      "title": "Is Nvidia Stock a Buy After Jensen Huang's Testimony to Congress?",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNE5qc0FrYkpPNE9BT05QVVRaUWQ5TmVEYkhYNGJBaXhLZWpROTAzWHZKelF0SVBYRkcwQ0FKSXpVcTRGWndmalRLZkdDUkNDd254bnl4Vy0tTW5OdEE2b21DRDg0c2RBMUtpSUlJaG1ucU1xU1dRSFI5WVNKcGtJOG44Sk9jbDZ1ZUZGOFJVQl9GYi1sTXFfX3gtbV9sd0hVSzU4NmN1cVNjSkk?oc=5",
+      "displayTime": "12/12 23:21"
     },
     {
-      "id": "wire-0ff64c",
-      "source": "Wccftech",
-      "title": "A Routine Baidu Bug Report Just Exposed Its Hidden Stash Of 6,144 NVIDIA B300 GPUs, Scrubbed Within 3 Minutes But Still Caught",
-      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPS1A1MkNjc0ZjYmJVLUxNZUM3TkJOSWxnNkVuMjJZWWZuYThPWDRpMFp5SXRTd2hRd0Zma1RReUhfaTBuX3NFb1QwdUEyZnF2bEVzRzJXTGpwRVc3ZmhhUXItcEpOTEJaOUFESFhvV2dndU5pNUIybmFGUEMwRVI4aUNuS083ekxuV2JnVnR2Z1UwaFNQV2lzWVE2Z2xMUG1HM2F6RlJOdmJhdzYxWk1OLW9mRlc4NUxGM2dKTkFaQkwzNThVU0Z5NDFBVWg1SFpQb0xVQU1EUmxwZkNNc1hR0gHkAUFVX3lxTE1yVFFxMEhSZmlBR3RoWGJUMTc2bExKVnFET3ZBMGVnb2hBN1ZIeU43R3hSMU0taXhnZ3J0Z3FZNFZjaHVtdGJvU3ZHN3k5UzdKb05DMVF0Y2owOVlQVGo2eTJUcGJqRDZqQ2Q1Q0FjV3pUSjhoTmR1djEwdFZ5QVpLZGcydU1BMVRHcmtMWEgyRlJhb1V2Wjd4dXJuVVE4enlBQmpTMG9VaTIyZkNSTm9qcHBfeVphUzFyQ3d3TGJtYUZHYXJTV2V1T3QzWVk1a2dHdmNyamx1RFJPdG5ZclVPN3pfeg?oc=5",
-      "displayTime": "12/12 22:02"
-    },
-    {
-      "id": "wire-cbd98f",
-      "source": "Yahoo Sports",
-      "title": "ESPN’s College GameDay Adds A Familiar Face For SEC Fans To Saturday’s Broadcast",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbHlKbkNWUTlVNF9CS0VqYm5tX2NVTGNFRnRoZzBLbXNIdE01XzZEbUhwaDVPVExXMzNpYTg2QjVuY1J3SjZaMGhnQktobWFLbVdaMXhPeHZWVW5iaGJ0MGg5OFZkNmxoX0RmQWJ4M3Y4N0JxcGJTblpqRVBCdWJvZlpocGlGOEpkVUlTb2ZUUHk2cHVpWml5cmRGa1RJUjBYWmc?oc=5",
-      "displayTime": "12/12 22:00"
+      "id": "wire-17790c",
+      "source": "TradingView",
+      "title": "Scaramucci says Bitcoin sell-off could reach low $30K: Bloomberg",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPM09scHh2bUtXRUZoXzFDcUJoNHM3ZUp5LWgtSVo0NXlnelRtNmpJQ3U3NHYtRTQ3bXFjR25GejV0eHNUUktzWGhPX1RLdmtwU0thOGM3YTRDQzVkdXBwZ0lseFZ6ZE9PVlA1cW9pOE9keEtwTkpPR2EwX2g4SnFMbHhoNHdxT1dGYXZiLVJlWHloanlBOXpxQVhNejI0TnNhRlM2NmhhQlMwT0F4dG9MaUhEX0xzRTNodFVLdnBpZ01HWTg?oc=5",
+      "displayTime": "12/12 23:19"
     }
   ]
 }
