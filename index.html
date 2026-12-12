@@ -1938,7 +1938,20 @@
           if (q && volEl && Number.isFinite(q.volume_24h)) volEl.textContent = fmtYi(q.volume_24h);
           if (q && mcapEl && Number.isFinite(q.market_cap)) mcapEl.textContent = fmtYi(q.market_cap);
           if (q && athEl && Number.isFinite(q.percent_from_price_ath)) athEl.textContent = q.percent_from_price_ath.toFixed(1) + '%';
-        } catch (e) {}
+          if (!q) throw new Error('paprika empty');
+        } catch (e) {
+          try {
+            const cg = await fetch('https://api.coingecko.com/api/v3/coins/bitcoin?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false').then(r => r.json());
+            const md = cg && cg.market_data;
+            const volEl = document.getElementById('podcastBtcVol');
+            const mcapEl = document.getElementById('podcastBtcMcap');
+            const athEl = document.getElementById('podcastBtcAth');
+            const fmtYi = (v) => '$' + Math.round(v / 1e8).toLocaleString('en-US') + '亿';
+            if (md && volEl && md.total_volume && Number.isFinite(md.total_volume.usd)) volEl.textContent = fmtYi(md.total_volume.usd);
+            if (md && mcapEl && md.market_cap && Number.isFinite(md.market_cap.usd)) mcapEl.textContent = fmtYi(md.market_cap.usd);
+            if (md && athEl && md.ath_change_percentage && Number.isFinite(md.ath_change_percentage.usd)) athEl.textContent = md.ath_change_percentage.usd.toFixed(1) + '%';
+          } catch (e2) {}
+        }
       };
       // seed sparkline with recent hourly closes (free, keyless)
       try {
