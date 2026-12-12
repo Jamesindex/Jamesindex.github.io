@@ -2192,7 +2192,13 @@
     const b=await fetch('https://www.bitstamp.net/api/v2/ticker/btcusd/').then(r=>r.json());
     const pct=Number(b.percent_change_24);
     document.getElementById('ovBtc').textContent='$'+Math.round(Number(b.last)).toLocaleString('en-US')+' '+(pct>=0?'▲':'▼')+Math.abs(pct).toFixed(1)+'%';
-  }catch(e){}
+  }catch(e){
+    try{
+      const c=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true').then(r=>r.json());
+      const pct=c.bitcoin.usd_24h_change;
+      document.getElementById('ovBtc').textContent='$'+Math.round(c.bitcoin.usd).toLocaleString('en-US')+' '+(pct>=0?'▲':'▼')+Math.abs(pct).toFixed(1)+'%';
+    }catch(e2){}
+  }
 })();
 </script>
 </body>
