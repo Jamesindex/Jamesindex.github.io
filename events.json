@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 08:49 北京时间",
+  "updatedAt": "2026-12-12 10:39 北京时间",
   "baseDate": "2026-12-12",
   "macros": [
     {
@@ -40,6 +40,15 @@
     }
   ],
   "news": [
+    {
+      "id": "news-98a524",
+      "channel": "Yahoo 聚合",
+      "title": "Elon Musk Warns AI Debt Crisis Is ‘Already Here’ as Neoclouds Struggle to Fund Data Center Buildout: ‘If Even Meta, Who Has Niagara Falls…’",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZE40eVB4TnRRbm1FaGNjX05IWVVvS2stMzZNNUZmQkxmS2k3em5BZXpvLXVKRzBadVFXRFVWSjRYN0NMSVp3akwxZ2NmVmJhaTB1SV9pVE1RYkQ0Z05ESTJpVVdleTBTUS13QWM0WUcxOGtfeU53TC1aZ2lNbUlXcVBpSkREckFuVXRPQVAzWHc?oc=5",
+      "displayTime": "12/12 07:30",
+      "tagClass": "text-emerald-300"
+    },
     {
       "id": "news-5b3528",
       "channel": "Yahoo 聚合",
@@ -84,59 +93,50 @@
       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQTdXLXlQbGl0dWY1YTNpVW93M0J0UDhmQjBjNEwwMV81ZU9JR1REd2tpYmxOY0dCQm56YV9lcWg5MnYyaGpHOVFqRFdhQ3ZUTFhzVnVLT3F1b3pOTGdCZ0RIQVBnOVZJeWxLVFZwRXV4dUcyU1FBRURmbGY4cDRjQkNMd2Ytb1U4dEU1ZmRrZXR5OHVXSDdj?oc=5",
       "displayTime": "12/12 05:00",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-cf9945",
-      "channel": "Yahoo 聚合",
-      "title": "Five9 Announces Inducement Award Under Nasdaq Listing Rule 5635(c)(4) - Yahoo Finance Singapore",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdmRVdGhpUzhMWlFuRzAtYy1YMkQ5cWcyWHh2ZkQ0dDJJWXMzaDRuQi1VMVdSMk1yRFJ5Yzh5ZU5rdVNTQ1YtS28tZ0JnNnpJZ2N6LW9FYWpRRWZRNTBvZ3NONHRtRVdhaXdPOW15ZmxYM2tJQ0xBZVhVNmwtY0ZMSzZ5MjVyUDZfQV9wMWl0T0c?oc=5",
-      "displayTime": "12/12 05:15",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-b8af8a",
-      "source": "CNN",
-      "title": "Scrutiny mounts as Lutnick tries to distance himself from Nvidia fallout",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYVpSZmZpU2NCT1dOUW02NWRUeTY2eU9Gb3B6X2NCWmdnWlNCdkk1OHl1LXFNbnhRcHpBMGZzQ3BUNUVTeXRrSkRNQlo3YlQ3Q0NPdGhrc1FPSkwzUU40NXlkYWFvZzM1T01XQTVrdGJxVUkzNmx2WDV6V1ZfQ3hadGxFbzNCMGZFMGxqVzJKclNvM21odFJ3dVZOdlVGcHFoOFpuTA?oc=5",
-      "displayTime": "12/12 08:44"
+      "id": "wire-4b1af3",
+      "source": "immigration-analytics.com",
+      "title": "OCAHO Protective Order Covers NVIDIA Pay Data in Hiring Bias Case",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPLVVzUW9OdDlkNTZzUlhKTmZwaHlzQ0VEckhPYlVJR1BrdG84QTNudXJGbG84X3JycUx4UUg2NG9RNVBERjZnbjcwWGVsN3g5V1NtcmJuNFZodDhvdV9XYW0yQ1FMeGpVRnAyN29LNl84cUdSTFQ5aEpoYWJzQzQyOEdiV1lhYmpXWnc?oc=5",
+      "displayTime": "12/12 10:35"
     },
     {
-      "id": "wire-e9422f",
-      "source": "Yahoo Finance",
-      "title": "Nvidia Cuts Jensen Huang’s Salary to $1 After Affair Scandal and Brief Resignation",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUVdpLTN2OGtDTDNzM0ZPaTRRV3lOWGowdHM3UzBZelZJWW1JQmtHX3JOU2RjLTg1VVpOVmlCRGhUd3QwTmFmUEZLRTctS1dVR25mMER4cFBYMU5LUXJ1VlM3cW5ENkFQZUlrZEJIZVkxOG1DTzl2X3EtUjR3MXlnUlNwSFVYc1pweEJCMjRmQUpBanU5Y0dFbDVrLTI?oc=5",
-      "displayTime": "12/12 08:30"
+      "id": "wire-0de494",
+      "source": "WZZM13.com",
+      "title": "West Michigan couple struggles with state tax refund delay amid ongoing Treasury review",
+      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQX3VOeU0zSG9ybjBYZ0VWcUczTUhmNFZFV2FWRmpNZW8zSHdGOFJ2bUJSY1B5Ykc4ZkNvVzd6MjdoXzI0dDBmem9Vck5hQVlYZW1HN1J5WnlUN0J6enk3YWhFZlFsNjA5cEFnRFlzVTVLYWhmUjkyOXY0ak13UlQwNE51U2VON3F6clNDX2hucU8wWXhZckdOZ3pUTUV4VDc2SGE0SDMzakJvYVMzOEZpdnZncmpwc2RobmdkaWQyUjhVVWxXaEp5cVdiRE02eXc4bnpLZ3dzVFBRTUJkMklUaFlNWmNGWFdBdlFTOXNIX3Rud2hjTFNCV1ZJNnpyWkswcHY0?oc=5",
+      "displayTime": "12/12 10:28"
     },
     {
-      "id": "wire-87283f",
-      "source": "Yahoo Sports",
-      "title": "College Football Takes Center Stage Tonight As National Awards Await SEC Stars",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeXFLVkpIbDdnamZ2LUViYlZ4UHY4NVNydVMya2JNdzFZbFRGQlZsQWh6SmU0LVZOZlFYejJTbnJwYnA3bnNZMmt2aEN4UHVoNjJuQjg0dDN6SjE3MXhYNWJidmUzeXBYTUtRdlJPclFVU0pGTjRTTkFFVHdwOXNwa3lsVnJmeEZVdWtTbW5ER3JVYXVIRXd2UVFIQkh2MHNUTUQ0?oc=5",
-      "displayTime": "12/12 08:26"
+      "id": "wire-3d4f5b",
+      "source": "WIRE",
+      "title": "NVIDIA shifts to a leasing model; Nscale exacerbates \"debt crisis\"! AI cloud stocks suffer consecutive sharp declines, dragging down Dell as well. - 富途牛牛",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQaUgzcUYwOEdYbk8wQVZNM0o0VWNXN1B3NWhjN3pCaHdjUG5SMXRtVWljVS1wVTFueDVKdWVrVjFPckFKRXVPYnBsR010TlRDZDNZSlpici1SSTRHMkxYeWF4djN0amhFWFVHTExMS0wydXZsSFpBMHoyc2ZKV1lFRTM0TEQ0THZBdl9JVUVZVzUxYTRvYWtqNzBfaS1FTnlpcWp6Q0hEb3JuZw?oc=5",
+      "displayTime": "12/12 10:13"
     },
     {
-      "id": "wire-0e9cd6",
-      "source": "Yahoo Finance",
-      "title": "JSPR 8-K & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBycU9xUXFYc3k1RUxFV0gyZnYyZFVDNTNCQTFwLTBaMl85cHpEbF9KYjNyNzNGX1d4ZDBMUFV4cnpsVDZvYVZnamVTaDNrTWJkbmZ6SUhYQ3d4WGdVQ2h0WTdNdGpCQ0dxNS1CS0FVNHY1eERVOUVyLUJ3?oc=5",
-      "displayTime": "12/12 08:22"
+      "id": "wire-2c4cb0",
+      "source": "BigGo Finance",
+      "title": "Palantir's Karp Calls Anthropic and Palantir the AI Leaders, Backs Nvidia's Huang",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE94SUZnaFlUajlzSEJCcjZSRnpxWVF4amt4bnFzYjZ3UVRlaG93NmF5U25GWVFNblh2ekZXWmd3TTVmc3Zoall0eG9YaWZ3dXdvUXJWcDZTM0V0S2RrdW1udUNtVElKYmd2ZDVLbHQxY01OYVpDM1E?oc=5",
+      "displayTime": "12/12 10:05"
     },
     {
-      "id": "wire-79889a",
-      "source": "WSJ",
-      "title": "Nvidia-Backed Nscale Pauses Anthropic Data-Center Work Over Financing Holdup",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZDhrMjhFVHZBWkVLNVBNQ1lfNUhNNjZlWUN3NjZrWFZqa0dnRHlQOVdQVEpxRl92ZjZnWER5Y2wwNmNrbFV0SlpfZWxTY1BqaVRaZUt1ME1zX2dSVzRfZjhqTG5SX191UmJOcXpCcXhudVFzUTF0cnA2TjhTOEVNcjhKY0UwRUJqVjJ2eGQ2WDVYZW5xQkhZVTdzOVRtS0lHUkdFeWZoMmdzeEQ5QmR5bjRQZw?oc=5",
-      "displayTime": "12/12 08:21"
+      "id": "wire-cb62b4",
+      "source": "Briefs Finance",
+      "title": "Nvidia Slumps as Tech-Led Selloff Hits Markets",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPX2o3djQ4WU4yU2lFbl9Ja0JiS2pJOUpuYVlFcnhsRzJmcFB5c091eVlGLUg4TXQyalZmUGhhMGQzTklhOXZUOEFXZWxwU2lXN2c0X3EwZ2d2ZWU5TTZwZEl4OHAzdXQ1a0dwakVxWkVic0ZrMWU1SVlEdU80WXdQMXJQaXdGRHFUY1gxdEJLTUt4dw?oc=5",
+      "displayTime": "12/12 09:59"
     },
     {
-      "id": "wire-8e85a1",
-      "source": "Yahoo Finance",
-      "title": "Brad Gerstner Says Nvidia Is Trading at Under 10 Times Earnings After Its Latest Selloff",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNY2JFb1RoTldvYktwUnpnMWFRM1BjSXpma3VlM18zamprNjhoMjM5WFplU2lCM1FZZElVS3lXSXNJWWloRkxkU3BPd1ZEanpUenRkMC1EOF9FSC11dEdWQUZYaFpvTjN5TWloWjVhWG4zSnRCQU1WemFIU3dBeUh1STVqclZYV0JoTjVpcXF5dUNyX2k0OUNpMmdqdEtxNWM?oc=5",
-      "displayTime": "12/12 08:07"
+      "id": "wire-069c8c",
+      "source": "CryptoSlate",
+      "title": "Bitcoin treasury firm sold £27.5 million in BTC and is now raising thousands to buy it back",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOXzEwb3pOX0lyQXpIVFc5R3l1eDMwdUlleV9ZT21vOTRQdkZVdmNDalJrTDhuWXVjNGxpbEJjRHJ1S1ZuVjY1UmlxY1AtUnpaNzF1aUVrYy1EYXBWSEVGbEVrWkZoRTBjeFdvZi1RXzVTX0pmU3VhUnB3YnpHUTFWSlZFdjZ3dUpCMUswWThydFU4YTRoeWtXOElvbFpLRDlZYlB0cUpnN1ZKbXVHZkdlUkFHblBFdw?oc=5",
+      "displayTime": "12/12 09:50"
     }
   ]
 }

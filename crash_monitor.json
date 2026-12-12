@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 08:50 北京时间",
+  "updatedAt": "2026-12-12 10:39 北京时间",
   "marketDate": "2026-12-10",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
@@ -30,7 +30,7 @@
     "极端估值红线托底（≥72）"
   ],
   "raw": {
-    "buffettRatio": 224.2,
+    "buffettRatio": 224.8,
     "shillerCape": 38.3,
     "hyOas": 3.76,
     "creditMidrankPct": 97.4,
@@ -139,7 +139,7 @@
       "id": "buffett",
       "title": "巴菲特指标",
       "subTitle": "SP500 / GDP 映射估值",
-      "value": "224.2%",
+      "value": "224.8%",
       "score": 100,
       "weight": 0.2,
       "effectiveWeight": 0.2,
@@ -284,7 +284,7 @@
     },
     {
       "marketDate": "2026-12-10",
-      "recordedAt": "12/12 08:50",
+      "recordedAt": "12/12 10:39",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
