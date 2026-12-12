@@ -485,7 +485,7 @@
 
       <div class="section-body space-y-3">
         <div class="rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4">
-          <div id="podcastList" class="space-y-2">
+          <div id="podcastList" class="space-y-4">
             <div class="text-sm text-slate-400">播客加载中…</div>
           </div>
         </div>
@@ -1621,46 +1621,6 @@
       return String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    function fmtPodcastDate(d) {
-      const m = String(d || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-      return m ? `${m[1]}年${Number(m[2])}月${Number(m[3])}日` : String(d || '');
-    }
-    function fmtPodcastDur(secs) {
-      secs = Number(secs) || 0;
-      return secs ? `${Math.floor(secs / 60)}分${secs % 60}秒` : '';
-    }
-    function podcastMeta(ep) {
-      return [fmtPodcastDate(ep.date), fmtPodcastDur(ep.durationSec)].filter(Boolean).join(' · ');
-    }
-
-    function podcastAudioHTML(ep) {
-      if (String(ep.file || '').endsWith('.mp3')) {
-        return `${podcastAudioHTML(ep)}`;
-      }
-      return `<button type="button" onclick="loadPodcastAudio(this, '${escPodcastText(ep.file)}')" class="text-xs text-emerald-400 border border-emerald-400/40 rounded-full px-4 py-1.5 hover:bg-emerald-400/10 cursor-pointer">▶ 播放本期</button>`;
-    }
-    async function loadPodcastAudio(btn, file) {
-      btn.textContent = '加载中…';
-      btn.disabled = true;
-      try {
-        const res = await fetch('./' + file, { cache: 'no-store' });
-        const b64 = (await res.text()).trim();
-        const bin = atob(b64);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
-        const audio = document.createElement('audio');
-        audio.controls = true;
-        audio.src = url;
-        audio.className = 'w-full h-9';
-        btn.replaceWith(audio);
-        audio.play();
-      } catch (e) {
-        btn.textContent = '加载失败，点此重试';
-        btn.disabled = false;
-      }
-    }
-
     async function loadPodcastFromJSON() {
       const listEl = document.getElementById('podcastList');
       const countEl = document.getElementById('podcastCountLabel');
@@ -1673,42 +1633,25 @@
       const eps = (data && Array.isArray(data.episodes))
         ? data.episodes.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
         : [];
-      if (countEl) countEl.textContent = eps.length ? `共 ${eps.length} 期` : '暂无播客';
+      if (countEl) countEl.textContent = eps.length ? `${eps.length} 期` : '暂无播客';
       if (!eps.length) {
         listEl.innerHTML = '<div class="text-sm text-slate-400">暂无播客</div>';
         return;
       }
-      const latest = eps[0];
-      const history = eps.slice(1);
-      let html = `
-        <div class="space-y-1.5">
-          <div class="flex items-baseline justify-between gap-3">
-            <div class="font-bold text-white text-sm leading-snug">${escPodcastText(latest.title)}</div>
-            <div class="text-xs text-slate-400 whitespace-nowrap">${escPodcastText(podcastMeta(latest))}</div>
-          </div>
-          <div class="text-xs text-slate-400 leading-relaxed">${escPodcastText(latest.description || '')}</div>
-          ${podcastAudioHTML(latest)}
-        </div>`;
-      if (history.length) {
-        html += `
-        <div class="pt-1">
-          <button type="button" onclick="document.getElementById('podcastHistory').classList.toggle('hidden');this.querySelector('span').textContent=document.getElementById('podcastHistory').classList.contains('hidden')?'▸':'▾'" class="text-xs text-slate-400 hover:text-emerald-400 cursor-pointer">历史往期（共 ${history.length} 期）<span>▸</span></button>
-          <div id="podcastHistory" class="hidden mt-2 space-y-1">` +
-          history.map(ep => `
-            <div class="rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2">
-              <div class="flex items-baseline justify-between gap-3 cursor-pointer" onclick="this.nextElementSibling.classList.toggle('hidden')">
-                <div class="text-sm text-slate-200 leading-snug">${escPodcastText(ep.title)}</div>
-                <div class="text-xs text-slate-500 whitespace-nowrap">${escPodcastText(podcastMeta(ep))}</div>
-              </div>
-              <div class="hidden pt-2 space-y-1.5">
-                <div class="text-xs text-slate-400 leading-relaxed">${escPodcastText(ep.description || '')}</div>
-                ${podcastAudioHTML(ep)}
-              </div>
-            </div>`).join('') + `
-          </div>
-        </div>`;
-      }
-      listEl.innerHTML = html;
+      listEl.innerHTML = eps.map(ep => {
+        const secs = Number(ep.durationSec) || 0;
+        const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+        const ss = String(secs % 60).padStart(2, '0');
+        return `
+          <div class="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="font-bold text-white text-sm leading-snug">${escPodcastText(ep.title)}</div>
+              <div class="text-xs text-slate-400 font-mono-num whitespace-nowrap">${escPodcastText(ep.date || '')} · ${mm}:${ss}</div>
+            </div>
+            <div class="text-xs text-slate-400 leading-relaxed">${escPodcastText(ep.description || '')}</div>
+            <audio controls preload="none" src="${escPodcastText(ep.file)}" class="w-full"></audio>
+          </div>`;
+      }).join('');
     }
 
     async function refreshAllData(manual = false) {
