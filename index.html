@@ -1866,8 +1866,9 @@
         lastPrice = price;
         priceEl.textContent = fmtUsd(price);
         if (Number.isFinite(chgPct)) {
-          chgEl.textContent = (chgPct >= 0 ? '▲' : '▼') + Math.abs(chgPct).toFixed(2) + '%';
-          chgEl.style.color = chgPct >= 0 ? '#34d399' : '#f87171';
+          chgEl.textContent = (chgPct >= 0 ? '▲ ' : '▼ ') + Math.abs(chgPct).toFixed(2) + '%';
+          chgEl.style.background = chgPct >= 0 ? '#34d399' : '#f87171';
+          chgEl.style.color = chgPct >= 0 ? '#06281c' : '#2b0606';
         }
         pts.push(price); if (pts.length > 90) pts.shift();
         const hi = Number.isFinite(high) ? high : Math.max(...pts);
@@ -1918,6 +1919,17 @@
             if (cp && Number.isFinite(cp.bitcoin_dominance_percentage)) domEl.textContent = cp.bitcoin_dominance_percentage.toFixed(1) + '%';
           } catch (e2) {}
         }
+        try {
+          const tk = await fetch('https://api.coinpaprika.com/v1/tickers/btc-bitcoin').then(r => r.json());
+          const q = tk && tk.quotes && tk.quotes.USD;
+          const volEl = document.getElementById('podcastBtcVol');
+          const mcapEl = document.getElementById('podcastBtcMcap');
+          const athEl = document.getElementById('podcastBtcAth');
+          const fmtYi = (v) => '$' + Math.round(v / 1e8).toLocaleString('en-US') + '亿';
+          if (q && volEl && Number.isFinite(q.volume_24h)) volEl.textContent = fmtYi(q.volume_24h);
+          if (q && mcapEl && Number.isFinite(q.market_cap)) mcapEl.textContent = fmtYi(q.market_cap);
+          if (q && athEl && Number.isFinite(q.percent_from_price_ath)) athEl.textContent = q.percent_from_price_ath.toFixed(1) + '%';
+        } catch (e) {}
       };
       // seed sparkline with recent hourly closes (free, keyless)
       try {
@@ -1941,7 +1953,7 @@
       await fetchBtc();
       fetchExtras();
       setInterval(fetchBtc, 5000);
-      setInterval(fetchExtras, 300000);
+      setInterval(fetchExtras, 60000);
     }
     function podcastCaptionsHTML(ep) {
       if (!Array.isArray(ep.captions) || !ep.captions.length) return '';
@@ -2009,7 +2021,7 @@
             <div class="flex items-center justify-center font-extrabold text-white" style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fcd34d,#d97706 72%);font-size:17px;box-shadow:0 0 14px rgba(245,158,11,.55)">₿</div>
             <div>
               <div class="text-[10px] text-slate-400" style="letter-spacing:1px">BITCOIN · 实时</div>
-              <div class="font-mono-num"><span id="podcastBtcPrice" class="text-[22px] font-extrabold text-white" style="transition:color .45s">加载中…</span> <span id="podcastBtcChg" class="text-xs font-bold"></span></div>
+              <div class="font-mono-num"><span id="podcastBtcPrice" class="text-[22px] font-extrabold text-white" style="transition:color .45s">加载中…</span> <span id="podcastBtcChg" class="text-xs font-extrabold" style="border-radius:999px;padding:2px 9px"></span></div>
             </div>
           </div>
           <canvas id="podcastBtcSpark" width="360" height="72" style="width:180px;height:36px;flex-shrink:0" class="max-w-full"></canvas>
@@ -2018,6 +2030,9 @@
             <div>24h低<br><b id="podcastBtcLow" class="text-slate-200 text-[13px]">--</b></div>
             <div>恐惧贪婪<br><b id="podcastBtcFng" class="text-[13px]">--</b></div>
             <div>市值占比<br><b id="podcastBtcDom" class="text-slate-200 text-[13px]">--</b></div>
+            <div style="border-left:1px solid rgba(255,255,255,.12);padding-left:16px">24h成交量<br><b id="podcastBtcVol" class="text-slate-200 text-[13px]">--</b></div>
+            <div>流通市值<br><b id="podcastBtcMcap" class="text-slate-200 text-[13px]">--</b></div>
+            <div>距历史高点<br><b id="podcastBtcAth" class="text-[13px]" style="color:#f59e0b">--</b></div>
           </div>
           <div class="flex items-center gap-1.5 text-[10px] text-slate-500" style="margin-left:auto"><span id="podcastBtcLive" style="width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;transition:opacity .4s"></span>LIVE · 每5秒刷新</div>
         </div>
