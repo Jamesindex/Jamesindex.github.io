@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 14:58 北京时间",
+  "updatedAt": "2026-12-12 16:42 北京时间",
   "baseDate": "2026-12-12",
   "macros": [
     {
@@ -97,46 +97,46 @@
   ],
   "wires": [
     {
-      "id": "wire-e908a6",
-      "source": "Coinpedia",
-      "title": "Nvidia Stock Volatility: Jensen Huang’s Company Loses $2.9 Trillion in 66 Days",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZmFtUFVZYmZoUngyTzdlVDZqYTNXZFRFSlFwNXdYNVo4SHdDM1ZFQ2pxTEtXX0NybFhXeVRRTndoTXlSc2l5X2ROeEJlR3NSbE02RVZGNjAwZ3pLU2lxZE9DWTJSQnBpal9sbnVhOXFTZ3k4NURFRUU0VWF3aVVaSFMyWXF4YjA0eTd6eE9hRjNtRGNDcUlJdTlMY3ZSMHBZbnFoZ0dsb0lBdW92a3JCWEY2UDZ3ZVN3MDRN0gG7AUFVX3lxTFBmYW1QVVliZmhSeDJPN2VUNmphM1dkVEVKUXA1d1g1WjhId0MzVkVDanFMS1dfQ3JsWFd5VFFOd2hNeVJzaXlfZE54QmVHc1JsTTZFVkY2MDBnektTaXFkT0NZMlJCcGlqX2xudWE5cVNneTg1REVFRTRVYXdpVVpIUzJZcXhiMDR5N3p4T2FGM21EY0NxSUl1OUxjdlIwcFlucWhnR2xvSUF1b3ZrckJYRjZQNndlU3cwNE0?oc=5",
-      "displayTime": "12/12 14:54"
-    },
-    {
-      "id": "wire-36d806",
-      "source": "shattered.io",
-      "title": "NVIDIA Reflex 2 Launches: 50 ms to 13 ms on RTX GPUs",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQLUV2ZW9JZ3RGbU53b2V1TVpmd2p5TVF0aEkzZ2FpMktrMkNjcTBEZ29CMXFoZE5VNlB5R18ycVhYZWM5VEpaU29SQVAzUVFybGVVX3VnZExIUW81SWk3Qm5vWll0NkFEZDdEMWs1X1RPOGc5aW1ndlYxSEt0NG0zaDhZZHJwOVJiUDBQa2pNc2puM2xmaFRmVm53?oc=5",
-      "displayTime": "12/12 14:54"
-    },
-    {
-      "id": "wire-655506",
+      "id": "wire-f1a06d",
       "source": "WIRE",
-      "title": "Gold rebounds as dollar and U.S. Treasury yields decline - سانا",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4tN3pGUVljcTZ6Q2FJM2h4RnpGNWJDemxTS050ZW1yWE56dUMtQjA2dTZ5eEtBMFEtQ3ktSXJBOTU5SEJpMlRsOEowaDI?oc=5",
-      "displayTime": "12/12 14:40"
+      "title": "US SEC proposes easing short-selling disclosure rules adopted after GameStop saga - 联合早报",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNS09nQXk5U1RjRTBMLXgzRnN1UzVINk9iR2EyQXltTjNuQkJ1VEZvSnRmTE8tSDczSFBtNHJFV0huU245U1hnNFBRTDBGaVlsNHkwU3VVdzhzenJGRG1HTzUtTkRPbmd6NGxlWGRMSjhrTHlkWTU2RUVQWUVlVF82MFl4cnNqT2o5V3I1dmdFQVZpNnl5VGVEWkU1dWNXaDgwbWx0S3Bvemh6Y2xRX0hSTXdWdXJKdVc2QW52WHRfVGZldw?oc=5",
+      "displayTime": "12/12 16:33"
     },
     {
-      "id": "wire-c40098",
-      "source": "TelegraphHerald.com",
-      "title": "Leubsdorf: Nvidia shows Trump’s casual attitude to national security",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPX2hidGFiZVdRRjlleFZDVWdKTTktUVhxbWlFcEtxVG5qYUt4YXBLWlI3X0JCcFViWE5adVdDc21yc3lnZWNWb3JqbUlNLWZ0R1ZJcjk5S3pUNy02OFl3cW5XRzlNVkd4OXBId0xzY1RHbjN6eWZPNEZ5NWJleEstRDQ4S1QzaGt3SGFFM0FudWx0Z0ZIdmtqd1R3?oc=5",
-      "displayTime": "12/12 14:30"
+      "id": "wire-3eb5e6",
+      "source": "Ticker News",
+      "title": "Nvidia and Tesla stocks lead Wall Street declines",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNT0RxNFlTaFFNTUkxQ0dZZHA3R3BBT3B2V1o0Z3c4UmZXTmxpZGZGVzNweEpsOUhjcjhMeFpzVUNwR1VPRDRxb25CSngwcm96SEJPT2JraVZjQ0tHMzM2YnJTeGV6aGpUUXBmc2NaTTJNMU5adENRWTNnV05BRDhEeEFJQktKeEV2WlJJ?oc=5",
+      "displayTime": "12/12 16:30"
     },
     {
-      "id": "wire-cac9e3",
-      "source": "Investing.com Australia",
-      "title": "Form 4 NVIDIA Corporation: Scott Gawel (Principal Accounting Officer) For: 9 December",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNTGc1WDRHeU9PYlVTMFFMbkJZNG9kSUxhZjVmdHJUamp3cWNFN2QycVgyUUpIWTNZcFU2OElnRm1vTzh1eWcwcDdWYWl2Y3RUeHMtRmI5MExSU2xiSW5VTkI0aDFsUVEtM3l2ejQ1VWpTS2p1RGRLSW5SNUZzYUllOGliZEN0T1RuUlJWcXU4eVhKWjNCclpSZmRlOFVMbzJrUmIybWppUi1rZURMWWFfWDM3OHJCbVZFWm5BOXlrbnZIRHFTRzQyUmpJWDlzSi0zVEdHM0VSRGs5UQ?oc=5",
-      "displayTime": "12/12 14:28"
+      "id": "wire-acc679",
+      "source": "The Presidential Prayer Team",
+      "title": "Treasury Department Targets Iran’s Oil Network",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPc2sybkRPeWhFUlpYcXRSaExSZ09RTkdMRkFmZTN3RmhnQ2RFX01YbnBMQ3BVZ3BQUWNNRWZOb3JsaEEyRnRyMGkydlVCYzhUWTduREtneG5XSXBJT0lPWGtGd0RfMDR0aXlSWkRoR3NrY0lQTDl5S2xXa1pqaFFiRVpURUJYR2pPaUtWUEJuckFIVFprMDlxYTRsM2Q?oc=5",
+      "displayTime": "12/12 16:30"
     },
     {
-      "id": "wire-586768",
-      "source": "Investing.com Canada",
-      "title": "Form 4 NVIDIA Corporation: Colette Kress (EVP & Chief Financial Officer) For: 9 December",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQbnlnTnJMRUVPd2cxUFB5c0J5cGVpUzJOVV9TbEtlMzExeVdRcG1heUUxcEhkZWZJRzFfVlpGcUdGUGtSM2R2OGF6U2hOTUM4YmhuUzE0TnRLdERlUnV6b2NleDlXM1VRUGgtaXZqQTJ3VXZ3blZSZ2gxc0FSRW1ZTGUyN2RpWHRhbVRaRElGTU9DZ2w3WjB2V3EtM2tMMTRsV0hnLTE4RndoX3JrN09kUi1LWEhGZTJaS0RKaHlkalVKX3EwOU1WbDdlbVgybTN6UndzTFVRYjYtTV9R?oc=5",
-      "displayTime": "12/12 14:26"
+      "id": "wire-5d3b69",
+      "source": "WIRE",
+      "title": "Nvidia to rent AI chips instead of selling them to prevent China access - شبكة تواصل الإخبارية",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1mTDgxcG9QZFJTNkh4UWhpRlNrT2dhWERrMVJLWWZVaTJpOHRPSDhUa1l0b0I1ODM1bnE0QUczRjRyMWdvQ2gwSm5wWmVUTjNZcXVv?oc=5",
+      "displayTime": "12/12 16:29"
+    },
+    {
+      "id": "wire-e3ed41",
+      "source": "www.taxi-point.co.uk",
+      "title": "VAT CONSULTATION OPENS: HM Treasury seeking views on VAT change that could affect large private hire platforms",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNcFVMcXFoNjg3QjRVcS1TVHRxc3NBazRTb21pYnJ1bDUyUFpDRTY4a2wycHlqdWFHc0RFSlRLWGduUWFSN3lxdGpYTjhnV0FTVUF6cTd5aS0yeDdfWjA3VFVMN2pWVjdJcTJnblNONUE3THhZZFBCdnQ3ZDNxSGlBTjB6Sk85ajVlODZqYVotSVdtNzJ1eVVmSXB6YjhEaUpjSlNndlhLaVlCMG9XemVhTzB1dC1WUl8zRmVaZlVwd0tUVmpwZWU3aVJnNGZLUQ?oc=5",
+      "displayTime": "12/12 16:26"
+    },
+    {
+      "id": "wire-f924d8",
+      "source": "BigGo Finance",
+      "title": "Cardano Treasury Funding Controversy Widens as Founder Hoskinson Pledges Full Disclosure of IOG Holdings",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBtWmVWNUZFSXNIUld6cm9tUmFhT083cTgxNmVVRU9kYl9pVl85a09SVlBPMTlWRWZXck5JRk9DV090bkpnNVZ3bFBJd012LU1Fdy01Njc5a0FsbVRWLUdVSm8zWEdXZkZUMmV0SGZ0b3VPODlRbnc?oc=5",
+      "displayTime": "12/12 16:25"
     }
   ]
 }
