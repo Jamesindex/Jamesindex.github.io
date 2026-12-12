@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 17:59 北京时间",
+  "updatedAt": "2026-12-12 18:58 北京时间",
   "baseDate": "2026-12-12",
   "macros": [
     {
@@ -54,6 +54,15 @@
       "channel": "Yahoo 聚合",
       "title": "META_TITLE_QUOTE",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5QVkVnNXlCX0x5VnlSd3lkUzJQVEkwbWJpWjFLb2I0RXh0c3owa0pqUWxOME5QVGZjVmYtWnFFalJaVGI0Z0dGdHpsRk4?oc=5",
+      "displayTime": "12/12 17:14",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-fa766c",
+      "channel": "Yahoo 聚合",
+      "title": "Space Exploration Technologies Corp. (SPCX) Stock Price, News, Quote & History",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
       "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5BdWtxQ1gwenoyVXR0bkhlRldhZzhJZ09aR1JwMnR1ckxodEY3aDlHRjk1TTN2bTE5TzJfdTZZaW5lY25xLUVEM2pySm5oUQ?oc=5",
       "displayTime": "12/12 17:11",
       "tagClass": "text-emerald-300"
@@ -65,15 +74,6 @@
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNbGhDWVZlQ2c4S2JoTlRNbWJvMUxOZ191UTZ0WWI0Uk5KTWhoelhjNl9QdVRzV0dlR2lYUGlsYUZWVEhwWHRubVRuM3VsbVl6MWxSMHNxQlZURWU4eVp3Tk1VamNxbGRDQ3dXeGN2WVJ6VjdtR1BRbjJZSi11djRsVjZ0WGhhRXVJM0g5MjBWWWlkd3FoS2c?oc=5",
       "displayTime": "12/12 16:16",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-0fd1c6",
-      "channel": "Yahoo 聚合",
-      "title": "Microsoft Corporation (MSFT) Stock Price, News, Quote & History",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE02aDBpUWN4ZVp0ajliNXhvdWpuVWc1Z1B4eEVyUUFmN2RoazgzbUlUaU9kR1JTU2Q0bVR6ck45M2szN28wUWVmcmRoZlRnQQ?oc=5",
-      "displayTime": "12/12 16:32",
       "tagClass": "text-emerald-300"
     },
     {
@@ -97,46 +97,46 @@
   ],
   "wires": [
     {
-      "id": "wire-dcdec1",
-      "source": "The Next Web",
-      "title": "Lutnick lobbies senators over Nvidia blame",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPektWcmxRVGxXWjBDSnRXU0had3FIaDJJUHNWV1JFb3c1VUltRjdvYW9aS1NLbDNCekpyTGhFS0VVaDRrcURBcUZ0ZnJWNnh0WG50NUJ4SGhIWkxKVkJzNGhScTBORDlWMDlPWGNRYVJBM0dNN0p6NTZaNDN2TmdCaVBWaDl0cnFyLWxOWXhMVUJHcklkOHNKVVpqODRPazg?oc=5",
-      "displayTime": "12/12 17:53"
+      "id": "wire-8ca3e6",
+      "source": "Quantisnow",
+      "title": "RDNT: RadNet Inc. filed SEC Form 8-K: Other Events",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQV3ZQSmNWRlAtekl1NmpqVGlWUnNxcVVKVExQaVYzbnJCSHBRTGNMQUVlMGhxQVRUSmFhMTRVWU5aRTZQMmcwbHdITnNPd2kzYnRRd1RsRXFZR2tjaVQxbHBuMzlHbXRoWjdPSG5ZUnhuU1doN2g3VDFKTGNyRWd5RFhVYXl6X2tuNnFNUkVR?oc=5",
+      "displayTime": "12/12 18:53"
     },
     {
-      "id": "wire-af7bcc",
-      "source": "TIKR.com",
-      "title": "Opinion: “The Best Days of the AI Trade Are Now in the Rearview Mirror.” Nvidia Holders, Brace Yourselves",
-      "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQMDlIQnJOVnpVd25uLXVXanU4WHItNnNod3Mtb0ZCVm5Lc2tVVjU0dDlzTFRRa2kwQ0E4MmFsM3VHZ21CVXJpcWN0SHpfc0lUTUhnU0dGenQzc3NCc2owVjlrVmhSQWVfUGdoWkRNa3VLN05oV3JmSnZLRl9DRlI5VzRKN1E1T3gzZVdtTEVlRkMxNzcxQUhfMldCdVJsSTQ1V2hBNHFuemRpakFVYVlZVlo1U2lEd1prZUdUdWN5N2tPejM0UWJ0cEItbmRUVHJJSEdaVDdob1drdlk3UVd4YlJWcDNPd1RWLVNzenQ1YkJiRDl3ZHVoT1JNaw?oc=5",
-      "displayTime": "12/12 17:42"
+      "id": "wire-bcece8",
+      "source": "Quantisnow",
+      "title": "CVGI: Commercial Vehicle Group Inc. filed SEC Form 8-K: Leadership Update, Financial Statements and Exhibits",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObncyQnA5QTVobm9GQzN3akdjb1hUdkRkMW95NHFHNHA5MTNSUkRIY0VZb2tLWjBtNG9adTQ4QnhJLV9LSkxnRHhqSGVGYjZqWHRuLTY3OHdnd3VUSkpPeWVZeTMxX0FBb3VlMnZWdmE4Mmw0NDRncE00UVNzTlBoMW1tVXJ3SmFoV3VSMjliM3hSNlA4WXlnem1zTC1YcXlZOFc3endxaERzaGJp?oc=5",
+      "displayTime": "12/12 18:53"
     },
     {
-      "id": "wire-e8de0c",
-      "source": "Kyiv Post",
-      "title": "Putin Chose to Skip Miami G20 to Avoid Meeting Zelensky – Bloomberg",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBJelFRMmVaemJ0c0dHVzVGR0oxRmJaM252RnpvbzBaR0FYMEx5aDhUSXVFZWdzRmJFdXFfaW1qRkJ2VVd6X0lwUFJKYw?oc=5",
-      "displayTime": "12/12 17:40"
+      "id": "wire-87eaa4",
+      "source": "Quantisnow",
+      "title": "PMTR: Perimeter Acquisition Corp. I filed SEC Form 8-K: Entry into...",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSXctbGpBdmZxYm9XaWI1aFNFaUFxaWxPQ0o4ZENrdFRrVXFpZW01MGswOGc5alFGWUQ5RTFmM1VTOUxBZnROc2hBNjJsVmo3anVoV0NuQ0JHR3ZESVdfTWhkMGpOUDNBMkdMYnFua2VTWlFPcnNnaXJqVVU0dDRaWHo0UEFMQlk3VVRaOWd3Q0IyUlJUSDFLV1hpTVVXbmF5cmo4?oc=5",
+      "displayTime": "12/12 18:53"
     },
     {
-      "id": "wire-03a2a6",
-      "source": "Wisevoter",
-      "title": "Rep. Himes Says Patel and Other Intelligence Leaders Owe Congress Answers on Nvidia Security",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaTBKYUlUNlU2NC1BZDNhVllyOWU3T0hXMVJKdHpCMU8yUmRKb253WllRdjAtRVNvdkwxSjVmUmhWdjdrbmlxcUVYSklIeEJqWTUtRVFGYUFZY3ZJVU9Id1J2QzNXTU9JWTNhdW84SDNOcktaVW9rQ3N3VFFXaUZDVkJfNnM?oc=5",
-      "displayTime": "12/12 17:35"
+      "id": "wire-2a1581",
+      "source": "Quantisnow",
+      "title": "GLIBK: Liberty Capital Corporation filed SEC Form 8-K: Leadership Update, Financial Statements and Exhibits",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbkp4WnpvaDZGQWxJaDVUc0RueTR1NXJaSlBXald4UWFRTElkTWJZUW9WYkYtaVp1eVFzRWpZOXlrdGh2WjlEdVJYSVhLQ1J0ZEY3X1k2NnJwMC1WdUpuREtTSjlNNE5zby1UNU9rSDlkUjZEX2xza2hjRUpYaEtEbHJJSGRWTnh6TGhaZHVyazhQUUJLaEhVTG1Ib0tDbmxzSU1TaFJFVkRkaU1RMTR0TlRGbzZadF9l?oc=5",
+      "displayTime": "12/12 18:53"
     },
     {
-      "id": "wire-ab9e73",
-      "source": "Seeking Alpha",
-      "title": "Broadcom: A Dividend Growth Machine Coming For Nvidia",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOWVU0eXRDZFBpQmhSU2kySGd4dktQdnBhY0tDQ01PMzJqSjhlOUg2YXFob3JKSkpxVE5JR3psZGFWejZZc3R1WndlcUQ5NlJacFhsVjI4cVlQaG9DTHM5V3NxV2o5Tl9pQkJNajhuV1phaThlMzhZRnBlS0Q4TlhwVUVYak9PemEyMlQyZXpBdkQtZ2tKWmc?oc=5",
-      "displayTime": "12/12 17:22"
+      "id": "wire-8042c3",
+      "source": "Quantisnow",
+      "title": "TCRX: TScan Therapeutics Inc. filed SEC Form 8-K: Leadership Update",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTjU3dzFBOWE0NUtDa21KM1JIUTZqYmctWGxNNXpQcEx1VHUyZk5ETG1WTTZUdlhzUkVkM3lCNDlxZDJKbS1RRW1KNTUwVkNaN3hZdTV5SnNZdV90dDVTQ0dGVG1tVXdOR0tGX3JVY0t5akNRRzF4U3FoMnZtTmZCYUstTVlQQ3p5SldRNXpSVWtSVHJJZmpDMVR2ZF9LWnEzU3JCSQ?oc=5",
+      "displayTime": "12/12 18:53"
     },
     {
-      "id": "wire-885040",
-      "source": "kare11.com",
-      "title": "Here is the latest SEC sports news from The Associated Press",
-      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPWWxBaTZVV3FwanRROEpXY1dWME1wbFRWanNSRXZMZnZxVXdBTldlY056am1XVnNfbC0xMjJQbk50eVFKNWdyWVlSaTlITVBKOWQ5LVBTN0RDdVV6WTFuT3dXTVMtdjRmM1BpUzRLbDdJb0c3WGJMNXlLdy1Oa3p5Q0s1VGRqNlFmRlBvWTFwT0g2NWc4NngxYVdDazVETEoxcW5DVnNJNnRuejlvS2QtSmwyczRQRzlySG9CbTdTZXdkWE0xdGhxdkh2MmFaUlZ1WXpnQW1VMlp1MmpmYm4wY0NYLUFtY3NvX1QtU0dKY1pwQQ?oc=5",
-      "displayTime": "12/12 17:18"
+      "id": "wire-6d1b15",
+      "source": "IntelliNews",
+      "title": "CORPWATCH: S&P cuts outlook on Kazakhstan's Freedom Holding to negative after SEC lawsuit",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdE5SdFN1MjJIR0ZYUGpRRmpwbWRyS1J4dEh2OVJRZ2RKdlJvcFllWW92VVh6dmNKZmNjekw4WkdGdWg5LUN3TTZBU2gyLS1Yak5GYnU0ZG9oYWV5M2ZNZEhFU0I5WHNuUVJtTjJfdmZfT3lhejMyV1JjRG1YNTh0ME8tSzZrRGE0YXNQbEg0bzlGcjB3WWtJOXpRQmlqYXNiaDlqdTVCTUt5al82STZVdzNGS2tfdw?oc=5",
+      "displayTime": "12/12 18:43"
     }
   ]
 }
