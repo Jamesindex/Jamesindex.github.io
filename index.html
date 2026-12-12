@@ -1954,7 +1954,14 @@
             if (md && volEl && md.total_volume && Number.isFinite(md.total_volume.usd)) volEl.textContent = fmtYi(md.total_volume.usd);
             if (md && mcapEl && md.market_cap && Number.isFinite(md.market_cap.usd)) mcapEl.textContent = fmtYi(md.market_cap.usd);
             if (md && athEl && md.ath_change_percentage && Number.isFinite(md.ath_change_percentage.usd)) athEl.textContent = md.ath_change_percentage.usd.toFixed(1) + '%';
-          } catch (e2) {}
+            if (!md) throw new Error('coingecko empty');
+          } catch (e2) {
+            try {
+              const bn = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT').then(r => r.json());
+              const volEl = document.getElementById('podcastBtcVol');
+              if (bn && volEl && Number.isFinite(Number(bn.quoteVolume))) volEl.textContent = '$' + Math.round(Number(bn.quoteVolume) / 1e8).toLocaleString('en-US') + '亿';
+            } catch (e3) {}
+          }
         }
       };
       // seed sparkline with recent hourly closes (free, keyless)
