@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 13:35 北京时间",
+  "updatedAt": "2026-12-12 14:58 北京时间",
   "baseDate": "2026-12-12",
   "macros": [
     {
@@ -41,6 +41,15 @@
   ],
   "news": [
     {
+      "id": "news-b4625c",
+      "channel": "CNBC 科技",
+      "title": "Europe is betting on homegrown energy startups to power its AI ambitions",
+      "summary": "European startups are raising capital for batteries, storage and synthetic fuels as AI power demand and clean-te...",
+      "link": "https://www.cnbc.com/2026/12/12/-europe-energy-startups-ai-power-demand.html",
+      "displayTime": "12/12 14:00",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-98a524",
       "channel": "Yahoo 聚合",
       "title": "Elon Musk Warns AI Debt Crisis Is ‘Already Here’ as Neoclouds Struggle to Fund Data Center Buildout: ‘If Even Meta, Who Has Niagara Falls…’",
@@ -77,15 +86,6 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-c817f3",
-      "channel": "Yahoo 聚合",
-      "title": "Fed’s Waller says he ‘deleted’ Trump email demanding interest rate cut",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQRWg2eTdGeWp2eGI2dFVPRmlIMFVaclNFcnl2dm1KUnR5N2RVT0diOXMtWEw1UEM5ZFJ0bElnM3MyM1VBMTZUVGNDSjVCN0F4RENHVkRGS29QOVoxWVEtdUVQYy1BbmZQYXRGYnc4X2toQ0E3UnptWEVFYTlBYzVEZ3hGWXllOVBTSUpESWQwVVNQeFM1ZVJCYUxn?oc=5",
-      "displayTime": "12/12 05:07",
-      "tagClass": "text-emerald-300"
-    },
-    {
       "id": "news-6c90d5",
       "channel": "Yahoo 聚合",
       "title": "Anthropic is winning as cracks emerge in the AI boom",
@@ -97,46 +97,46 @@
   ],
   "wires": [
     {
-      "id": "wire-4ff2bf",
-      "source": "MLQ.ai",
-      "title": "Huang's clout with Trump slowed Nvidia smuggling probes, sources say",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOSWhNN1pQLWFXbUxILVNzajVKUi1TdTJnY2JqejNnSFdhQVFaNGZpUjQ5SVQ5Nk01SlluZGMyY1JzNmVUTmNmUF9nd3FOdmJ6eXl6RXhSZnRGUGRLOTNFRGdWWTlmdWIyQlQ5TzhEV3k0Y2Z1dG9Fd2xwa0tkZEpmbjd4OXhZUHpuZVhOZXNlNS0?oc=5",
-      "displayTime": "12/12 13:19"
+      "id": "wire-e908a6",
+      "source": "Coinpedia",
+      "title": "Nvidia Stock Volatility: Jensen Huang’s Company Loses $2.9 Trillion in 66 Days",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZmFtUFVZYmZoUngyTzdlVDZqYTNXZFRFSlFwNXdYNVo4SHdDM1ZFQ2pxTEtXX0NybFhXeVRRTndoTXlSc2l5X2ROeEJlR3NSbE02RVZGNjAwZ3pLU2lxZE9DWTJSQnBpal9sbnVhOXFTZ3k4NURFRUU0VWF3aVVaSFMyWXF4YjA0eTd6eE9hRjNtRGNDcUlJdTlMY3ZSMHBZbnFoZ0dsb0lBdW92a3JCWEY2UDZ3ZVN3MDRN0gG7AUFVX3lxTFBmYW1QVVliZmhSeDJPN2VUNmphM1dkVEVKUXA1d1g1WjhId0MzVkVDanFMS1dfQ3JsWFd5VFFOd2hNeVJzaXlfZE54QmVHc1JsTTZFVkY2MDBnektTaXFkT0NZMlJCcGlqX2xudWE5cVNneTg1REVFRTRVYXdpVVpIUzJZcXhiMDR5N3p4T2FGM21EY0NxSUl1OUxjdlIwcFlucWhnR2xvSUF1b3ZrckJYRjZQNndlU3cwNE0?oc=5",
+      "displayTime": "12/12 14:54"
     },
     {
-      "id": "wire-140ce0",
-      "source": "MLQ.ai",
-      "title": "Nvidia engineer says agent-built WeaveLayer beats vLLM throughput by 144%",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPV1I3QkNYSlk0aWZBSzdhaG90ZDBGS3padmRtcnZ4MTk3WTdmZ1gyM1BTYzBCazk4cTRYTXNSb1N6V0VBQ2lHUWNzN1lYeTlsZUJMLXptVUxHUEgyNnNERWk2NGFDUmt3MDZYc2VkODU4b05yS01QbkhUNHJhUHRmQlAyN0xtc3ZRMktUUE1zeHFvUzNSLXlSQg?oc=5",
-      "displayTime": "12/12 13:19"
+      "id": "wire-36d806",
+      "source": "shattered.io",
+      "title": "NVIDIA Reflex 2 Launches: 50 ms to 13 ms on RTX GPUs",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQLUV2ZW9JZ3RGbU53b2V1TVpmd2p5TVF0aEkzZ2FpMktrMkNjcTBEZ29CMXFoZE5VNlB5R18ycVhYZWM5VEpaU29SQVAzUVFybGVVX3VnZExIUW81SWk3Qm5vWll0NkFEZDdEMWs1X1RPOGc5aW1ndlYxSEt0NG0zaDhZZHJwOVJiUDBQa2pNc2puM2xmaFRmVm53?oc=5",
+      "displayTime": "12/12 14:54"
     },
     {
-      "id": "wire-8785ec",
-      "source": "Yahoo Finance",
-      "title": "JOUT 8-K & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE45UzVqb0dNSEtvTEJKS1NZVU1NTVlLcm9HUWpTWlVyTEhVX1NCZE9HbVZ6ZXVjWGlGc1pPQm9wbURnZTVXNlU4TDhzbWZQSW5Ia00tSy1ZZnJDeWtlVWJEWFp3UWxxVFJmZ1kyeEx4UlZEOWVmR082UQ?oc=5",
-      "displayTime": "12/12 13:10"
+      "id": "wire-655506",
+      "source": "WIRE",
+      "title": "Gold rebounds as dollar and U.S. Treasury yields decline - سانا",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4tN3pGUVljcTZ6Q2FJM2h4RnpGNWJDemxTS050ZW1yWE56dUMtQjA2dTZ5eEtBMFEtQ3ktSXJBOTU5SEJpMlRsOEowaDI?oc=5",
+      "displayTime": "12/12 14:40"
     },
     {
-      "id": "wire-af3d67",
-      "source": "Yahoo Finance",
-      "title": "JOUT 10-K & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8zYmc1eGdQWGVpZ1BYa0hJT2x1VUhhLTNJMExwWmtQaUV6dl8xc0NWNE9zUi1NSVN5N3hpa3hPOFFFSGRhLXZjYWs3TzFMbzBHcWtuZk5ONTlrRHhrQkIwZ1o3VV9HejdOOHl0UFBjbGRSSnpEbVlGbQ?oc=5",
-      "displayTime": "12/12 13:04"
+      "id": "wire-c40098",
+      "source": "TelegraphHerald.com",
+      "title": "Leubsdorf: Nvidia shows Trump’s casual attitude to national security",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPX2hidGFiZVdRRjlleFZDVWdKTTktUVhxbWlFcEtxVG5qYUt4YXBLWlI3X0JCcFViWE5adVdDc21yc3lnZWNWb3JqbUlNLWZ0R1ZJcjk5S3pUNy02OFl3cW5XRzlNVkd4OXBId0xzY1RHbjN6eWZPNEZ5NWJleEstRDQ4S1QzaGt3SGFFM0FudWx0Z0ZIdmtqd1R3?oc=5",
+      "displayTime": "12/12 14:30"
     },
     {
-      "id": "wire-764e27",
-      "source": "Bloomberg",
-      "title": "Huang Is Turning Nvidia Into World’s Gatekeeper of AI Computing",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUUVfS2p5a2gxS3BfNjFlUFlNVVY0RUdfVEZqR1dFT1lSWS1YNDdPMXNNazJ6MkpHeHdwd0VLYlV1T2NVQzluLTRWUlQzdGQtcGl2OWJuQzlsMU5pLU1SWV9UOHh5WlFFdDg3XzlGNGlCek5zM3JjYnVQVGoybFhWVGRWTXIxcVJjQnVrUDdpMU5pbmJIaHhGbmJ3RDM5dEN2a3dWYmRjVXlFRUR1R2lYQ1NNa00?oc=5",
-      "displayTime": "12/12 12:55"
+      "id": "wire-cac9e3",
+      "source": "Investing.com Australia",
+      "title": "Form 4 NVIDIA Corporation: Scott Gawel (Principal Accounting Officer) For: 9 December",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNTGc1WDRHeU9PYlVTMFFMbkJZNG9kSUxhZjVmdHJUamp3cWNFN2QycVgyUUpIWTNZcFU2OElnRm1vTzh1eWcwcDdWYWl2Y3RUeHMtRmI5MExSU2xiSW5VTkI0aDFsUVEtM3l2ejQ1VWpTS2p1RGRLSW5SNUZzYUllOGliZEN0T1RuUlJWcXU4eVhKWjNCclpSZmRlOFVMbzJrUmIybWppUi1rZURMWWFfWDM3OHJCbVZFWm5BOXlrbnZIRHFTRzQyUmpJWDlzSi0zVEdHM0VSRGs5UQ?oc=5",
+      "displayTime": "12/12 14:28"
     },
     {
-      "id": "wire-6a8345",
-      "source": "CEOWORLD magazine",
-      "title": "Nvidia Will Still Own the AI Supercomputers It Ships Abroad",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOeEdUUHRFc2JzUUhlQ3liVGhIUEU4VWVEUFVSdEdaSXZPQzJfcTdnNkF4aE5vUFJWUF91R1lNTUVSWnF4dXA2bk5ualBsVE14OXhUdldGVXA5b1pXYmF6TmZRc0V3QmsyX0NBSjlMRlNtMk5KMXEtS2ZLc0xSWEVMUVhGX05JZFlpYWJESVI4TC1zN0xoSEZV?oc=5",
-      "displayTime": "12/12 12:52"
+      "id": "wire-586768",
+      "source": "Investing.com Canada",
+      "title": "Form 4 NVIDIA Corporation: Colette Kress (EVP & Chief Financial Officer) For: 9 December",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQbnlnTnJMRUVPd2cxUFB5c0J5cGVpUzJOVV9TbEtlMzExeVdRcG1heUUxcEhkZWZJRzFfVlpGcUdGUGtSM2R2OGF6U2hOTUM4YmhuUzE0TnRLdERlUnV6b2NleDlXM1VRUGgtaXZqQTJ3VXZ3blZSZ2gxc0FSRW1ZTGUyN2RpWHRhbVRaRElGTU9DZ2w3WjB2V3EtM2tMMTRsV0hnLTE4RndoX3JrN09kUi1LWEhGZTJaS0RKaHlkalVKX3EwOU1WbDdlbVgybTN6UndzTFVRYjYtTV9R?oc=5",
+      "displayTime": "12/12 14:26"
     }
   ]
 }
