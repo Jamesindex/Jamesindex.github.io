@@ -1872,6 +1872,10 @@
           chgEl.style.color = chgPct >= 0 ? '#06281c' : '#2b0606';
         }
         pts.push(price); if (pts.length > 90) pts.shift();
+        const mcapEl2 = document.getElementById('podcastBtcMcap');
+        const athEl2 = document.getElementById('podcastBtcAth');
+        if (mcapEl2) mcapEl2.textContent = '$' + Math.round(price * 20124297 / 1e8).toLocaleString('en-US') + '亿';
+        if (athEl2) athEl2.textContent = ((price - 126173) / 126173 * 100).toFixed(1) + '%';
         const hi = Number.isFinite(high) ? high : Math.max(...pts);
         const lo = Number.isFinite(low) ? low : Math.min(...pts);
         if (Number.isFinite(hi)) highEl.textContent = fmtUsd(hi);
