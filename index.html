@@ -28,6 +28,8 @@
     }
     .section-collapsed .section-body { display: none; }
     .section-collapsed .chevron-icon { transform: rotate(-90deg); }
+    .tip { position: relative; cursor: help; border-bottom: 1px dotted rgba(148,163,184,.6); }
+    .tip:hover::after, .tip:focus::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: max-content; max-width: 240px; white-space: normal; background: #0f172a; color: #e2e8f0; border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 8px 10px; font-size: 11px; line-height: 1.5; z-index: 60; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-500/30">
@@ -95,10 +97,10 @@
 <div class="text-center"><div id="ovScore" class="text-4xl sm:text-5xl font-extrabold text-amber-400 leading-none">--</div><div class="text-[11px] text-slate-400 mt-1">综合风险 / 100</div><div id="ovRisk" class="text-xs text-amber-400 mt-0.5">加载中</div></div>
 <div class="flex-1 min-w-[200px]"><div id="ovHeadline" class="text-base sm:text-lg font-bold text-white">今日状态加载中…</div><div id="ovDetail" class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed"></div><div id="ovMeta" class="text-[11px] text-slate-500 mt-1"></div></div>
 <div class="grid grid-cols-2 gap-2 text-xs">
-<div class="bg-black/30 rounded-lg px-3 py-2">VOO 乖离<br><b id="ovVoo" class="text-rose-400">--</b></div>
-<div class="bg-black/30 rounded-lg px-3 py-2">VIX<br><b id="ovVix">--</b></div>
-<div class="bg-black/30 rounded-lg px-3 py-2">信用利差<br><b id="ovHy">--</b></div>
-<div class="bg-black/30 rounded-lg px-3 py-2">BTC<br><b id="ovBtc" class="text-emerald-400">--</b></div></div></div>
+<div class="bg-black/30 rounded-lg px-3 py-2"><span class="tip" tabindex="0" data-tip="VOO 现价相对 200 日均线的偏离，负值说明在长期趋势下方，越负越弱">VOO 乖离<br</span><br><b id="ovVoo" class="text-rose-400">--</b></div>
+<div class="bg-black/30 rounded-lg px-3 py-2"><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率，越高市场越恐慌，30 以上算高波动">VIX<br</span><br><b id="ovVix">--</b></div>
+<div class="bg-black/30 rounded-lg px-3 py-2"><span class="tip" tabindex="0" data-tip="高收益债与国债的利差，扩大说明信用风险上升">信用利差<br</span><br><b id="ovHy">--</b></div>
+<div class="bg-black/30 rounded-lg px-3 py-2"><span class="tip" tabindex="0" data-tip="比特币实时价与 24 小时涨跌，Bitstamp 数据源">BTC<br</span><br><b id="ovBtc" class="text-emerald-400">--</b></div></div></div>
 <div id="ovStatus" class="mt-4 rounded-xl border border-amber-500/60 bg-black/30 px-3 py-2.5 flex flex-wrap items-center gap-2 text-sm"><span id="ovLight">🟡</span><b id="ovStatusTitle" class="text-amber-400">警戒状态</b><span id="ovStatusText">底仓持有 · 交易仓减半 · 不追高</span><span class="ml-auto text-[11px] text-slate-500">按风控纪律自动显示</span></div>
 </section>
 <!-- ==================== 3.5 对齐 US_Stock_Crash_Monitor 规则的独立模块 ==================== -->
@@ -1922,6 +1924,8 @@
               fetch('https://api.exchange.coinbase.com/products/BTC-USD/stats').then(r => r.json()).catch(() => null)
             ]);
             if (c && c.price) {
+              const volEl = document.getElementById('podcastBtcVol');
+              if (volEl && st && Number.isFinite(Number(st.volume))) volEl.textContent = Number(st.volume).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' BTC';
               const open = st ? Number(st.open) : NaN;
               const pct = open ? (Number(c.price) - open) / open * 100 : NaN;
               applyPrice(Number(c.price), pct, st ? Number(st.high) : NaN, st ? Number(st.low) : NaN);
@@ -1930,8 +1934,8 @@
             throw new Error('coinbase empty');
           } catch (e2) {
             try {
-              const cg = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true').then(r => r.json());
-              if (cg && cg.bitcoin) applyPrice(Number(cg.bitcoin.usd), Number(cg.bitcoin.usd_24h_change), NaN, NaN);
+              const cg = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true&include_24hr_vol=true').then(r => r.json());
+              if (cg && cg.bitcoin) { const volEl=document.getElementById('podcastBtcVol'); if(volEl&&Number.isFinite(cg.bitcoin.usd_24h_vol)) volEl.textContent='$'+Math.round(cg.bitcoin.usd_24h_vol/1e8).toLocaleString('en-US')+'亿'; applyPrice(Number(cg.bitcoin.usd), Number(cg.bitcoin.usd_24h_change), NaN, NaN); }
             } catch (e3) {}
           }
         }
