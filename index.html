@@ -1643,7 +1643,7 @@
         const h = 6 + (seed % 20);
         bars += `<span style="width:3px;height:${h}px;background:rgba(255,255,255,.25);border-radius:1px;flex-shrink:0"></span>`;
       }
-      return `<div class="flex-1 flex items-center gap-[2px] h-[26px] cursor-pointer overflow-hidden" onclick="seekPodcast(this, event)">${bars}</div>`;
+      return `<div class="flex-1 flex items-center gap-[2px] h-[26px] cursor-pointer overflow-hidden" style="touch-action:none" onpointerdown="dragPodcastSeek(this, event)">${bars}</div>`;
     }
     function podcastAudioHTML(ep) {
       return `<div class="flex items-center gap-2 pt-0.5">
@@ -1689,6 +1689,7 @@
       const lit = Math.round(ratio * bars.length);
       bars.forEach((b, i) => { b.style.background = i < lit ? '#34d399' : 'rgba(255,255,255,.25)'; });
       label.textContent = `${fmtPodcastTime(audio.currentTime)}/${fmtPodcastTime(audio.duration)}`;
+      syncPodcastCaptions(audio);
     }
     async function seekPodcast(track, ev) {
       const audio = track.parentElement.querySelector('audio');
@@ -1697,6 +1698,202 @@
       const ratio = Math.min(1, Math.max(0, (ev.clientX - rect.left) / rect.width));
       const apply = () => { audio.currentTime = ratio * audio.duration; };
       if (audio.duration) apply(); else audio.addEventListener('loadedmetadata', apply, { once: true });
+    }
+
+
+    async function dragPodcastSeek(track, ev) {
+      ev.preventDefault();
+      const audio = track.parentElement.querySelector('audio');
+      if (!(await ensurePodcastSrc(audio))) return;
+      const seekTo = (clientX) => {
+        const rect = track.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        if (audio.duration) { audio.currentTime = ratio * audio.duration; updatePodcastBar(audio); }
+      };
+      seekTo(ev.clientX);
+      const move = (e) => seekTo(e.clientX);
+      const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+    }
+    function podcastCoverHTML(ep) {
+      const score = Number(ep.score);
+      const hasScore = Number.isFinite(score);
+      const risk = ep.risk || '';
+      const riskColor = score >= 85 ? '#ef4444' : score >= 70 ? '#f59e0b' : score >= 55 ? '#eab308' : '#34d399';
+      return `<div class="shrink-0 w-full sm:w-[190px] rounded-[14px] border border-emerald-400/40 p-2 relative overflow-hidden" style="background:radial-gradient(circle at 50% 30%,#0a2436 0%,#04070d 75%)">
+          <canvas class="podcast-fx block mx-auto max-w-full" width="348" height="430" style="width:174px;height:215px"></canvas>
+          <div class="absolute flex" style="right:10px;bottom:36px;pointer-events:none">
+            <div class="podcast-host-j flex items-center justify-center font-extrabold text-white" style="width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6ee7b7,#059669 70%);font-size:22px;border:2px solid rgba(110,231,183,.95);box-shadow:0 0 18px rgba(52,211,153,.9);transition:all .45s;z-index:2">J</div>
+            <div class="podcast-host-b flex items-center justify-center font-extrabold text-white" style="width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9a8d4,#be185d 72%);font-size:19px;border:2px solid rgba(249,168,212,.55);opacity:.6;margin-left:-14px;transition:all .45s">北</div>
+          </div>
+          ${hasScore ? `<div class="px-1 pb-1">
+            <span class="text-[26px] font-extrabold text-white font-mono-num">${score}</span>
+            <span class="text-[11px] text-slate-400"> 综合风险</span>
+            ${risk ? `<span class="text-[11px] font-bold" style="color:${riskColor}"> ⚠ ${escPodcastText(risk)}</span>` : ''}
+          </div>` : ''}
+        </div>`;
+    }
+    function startPodcastFx() {
+      document.querySelectorAll('#podcastList canvas.podcast-fx').forEach(canvas => {
+        if (canvas.dataset.fxStarted) return;
+        canvas.dataset.fxStarted = '1';
+        const ctx = canvas.getContext('2d');
+        const box = canvas.closest('[data-podcast-ep]');
+        let t = Math.random() * 10;
+        const parts = [], sparks = [];
+        for (let i = 0; i < 80; i++) parts.push({ a: Math.random() * 6.28, r: 96 + Math.random() * 62, sp: 0.2 + Math.random() * 0.9, sz: Math.random() * 2.2 + 0.6, hue: Math.random() });
+        for (let i = 0; i < 44; i++) sparks.push({ x: Math.random() * 348, ph: Math.random() * 6.28, sp: 0.6 + Math.random() * 1.4, sz: Math.random() * 1.8 + 0.5 });
+        const layers = [
+          { amp: 15, f: 0.019, sp: 2.2, ph: 0, col: 'rgba(56,189,248,', w: 1.6, fill: 0.10, dy: 14 },
+          { amp: 19, f: 0.015, sp: -1.7, ph: 1.4, col: 'rgba(167,139,250,', w: 1.8, fill: 0.12, dy: 9 },
+          { amp: 13, f: 0.026, sp: 3.1, ph: 2.6, col: 'rgba(244,114,182,', w: 1.5, fill: 0.08, dy: 18 },
+          { amp: 11, f: 0.033, sp: -2.6, ph: 4.0, col: 'rgba(245,158,11,', w: 1.4, fill: 0.07, dy: 22 }
+        ];
+        const mainY = (x) => 348 - 18 * Math.sin(x * 0.016 + t * 2.5) - 10 * Math.sin(x * 0.040 - t * 3.9) - 21 * Math.exp(-Math.pow((x - 235) / 56, 2)) + 13 * Math.exp(-Math.pow((x - 88) / 44, 2));
+        function frame() {
+          if (!document.body.contains(canvas)) return;
+          const audio = box ? box.querySelector('audio') : null;
+          const playing = audio && !audio.paused;
+          t += playing ? 0.02 : 0.010;
+          const cx = 174, cy = 138;
+          ctx.clearRect(0, 0, 348, 430);
+          const g = ctx.createRadialGradient(cx, cy, 8, cx, cy, 160);
+          const pulse = 0.18 + 0.08 * Math.sin(t * 2.1);
+          g.addColorStop(0, 'rgba(45,212,191,' + pulse + ')'); g.addColorStop(0.55, 'rgba(56,189,248,0.06)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 348, 320);
+          const breathe = 1 + 0.035 * Math.sin(t * 1.6);
+          const Rout = 104 * breathe, Rin = 38 * breathe;
+          for (let i = 0; i < 150; i++) {
+            const a = i / 150 * Math.PI * 2 + t * 0.12;
+            const wob = 10 * Math.sin(a * 3 + t * 1.8) + 6 * Math.sin(a * 7 - t * 2.6);
+            const x1 = cx + Math.cos(a) * Rin, y1 = cy + Math.sin(a) * Rin;
+            const mx = cx + Math.cos(a + 0.16) * (Rin + Rout) / 2, my = cy + Math.sin(a + 0.16) * (Rin + Rout) / 2;
+            const x2 = cx + Math.cos(a + 0.34) * (Rout + wob), y2 = cy + Math.sin(a + 0.34) * (Rout + wob);
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(mx, my, x2, y2);
+            const br = 0.10 + 0.34 * Math.abs(Math.sin(a * 2 + t * 1.5));
+            ctx.strokeStyle = i % 9 === 0 ? 'rgba(245,158,11,' + (br * 0.9) + ')' : 'rgba(45,212,191,' + br + ')';
+            ctx.lineWidth = 1; ctx.stroke();
+          }
+          ctx.beginPath(); ctx.arc(cx, cy, Rin - 4, 0, 6.283); ctx.fillStyle = 'rgba(3,10,14,.92)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(cx, cy, Rin - 4, 0, 6.283); ctx.strokeStyle = 'rgba(45,212,191,.5)'; ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx, cy, 4 + 1.6 * Math.sin(t * 3), 0, 6.283); ctx.fillStyle = 'rgba(167,243,208,.95)'; ctx.fill();
+          parts.forEach(pt => {
+            pt.a += 0.0035 * pt.sp * (playing ? 2 : 1);
+            const px = cx + Math.cos(pt.a) * pt.r, py = cy + Math.sin(pt.a) * pt.r * 0.94 + Math.sin(t * 1.6 + pt.hue * 6) * 3;
+            const tw = 0.3 + 0.7 * Math.abs(Math.sin(t * 2 + pt.hue * 9));
+            ctx.beginPath(); ctx.arc(px, py, pt.sz, 0, 6.283);
+            ctx.fillStyle = pt.hue > 0.8 ? 'rgba(245,158,11,' + tw + ')' : 'rgba(204,251,241,' + (tw * 0.9) + ')'; ctx.fill();
+          });
+          for (let b = 0; b < 16; b++) {
+            const bx = 12 + b * 21, mid = mainY(bx) + 36, bh = 16 + 22 * Math.abs(Math.sin(b * 1.7 + t * 0.7));
+            const up = Math.sin(b * 2.3 + t) > 0;
+            ctx.strokeStyle = up ? 'rgba(52,211,153,.26)' : 'rgba(239,68,68,.26)';
+            ctx.fillStyle = up ? 'rgba(52,211,153,.15)' : 'rgba(239,68,68,.15)';
+            ctx.beginPath(); ctx.moveTo(bx + 4, mid - bh); ctx.lineTo(bx + 4, mid + bh); ctx.lineWidth = 1.4; ctx.stroke();
+            ctx.fillRect(bx, mid - bh * 0.55, 8, bh * 1.1);
+          }
+          layers.forEach(ly => {
+            const lyY = (x) => 348 + ly.dy - ly.amp * Math.sin(x * ly.f + t * ly.sp + ly.ph) - 6 * Math.sin(x * 0.05 - t * 2.2 + ly.ph);
+            const fg = ctx.createLinearGradient(0, 322, 0, 426);
+            fg.addColorStop(0, ly.col + ly.fill + ')'); fg.addColorStop(1, ly.col + '0)');
+            ctx.beginPath();
+            for (let x = 4; x <= 344; x += 3) { const y = lyY(x); if (x === 4) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+            ctx.lineTo(344, 428); ctx.lineTo(4, 428); ctx.closePath(); ctx.fillStyle = fg; ctx.fill();
+            ctx.beginPath();
+            for (let x = 4; x <= 344; x += 3) { const y = lyY(x); if (x === 4) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+            ctx.strokeStyle = ly.col + '0.75)'; ctx.lineWidth = ly.w; ctx.shadowColor = ly.col + '0.9)'; ctx.shadowBlur = 7; ctx.stroke(); ctx.shadowBlur = 0;
+          });
+          const mg = ctx.createLinearGradient(0, 304, 0, 428);
+          mg.addColorStop(0, 'rgba(52,211,153,.42)'); mg.addColorStop(0.6, 'rgba(245,158,11,.16)'); mg.addColorStop(1, 'rgba(52,211,153,0)');
+          ctx.beginPath();
+          for (let x = 4; x <= 344; x += 3) { const y = mainY(x); if (x === 4) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+          ctx.lineTo(344, 428); ctx.lineTo(4, 428); ctx.closePath(); ctx.fillStyle = mg; ctx.fill();
+          const lg = ctx.createLinearGradient(0, 0, 348, 0);
+          lg.addColorStop(0, '#34d399'); lg.addColorStop(0.45, '#a3e635'); lg.addColorStop(0.75, '#f59e0b'); lg.addColorStop(1, '#34d399');
+          ctx.beginPath();
+          for (let x = 4; x <= 344; x += 3) { const y = mainY(x); if (x === 4) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+          ctx.strokeStyle = lg; ctx.lineWidth = 3; ctx.shadowColor = 'rgba(163,230,53,.95)'; ctx.shadowBlur = 13; ctx.stroke(); ctx.shadowBlur = 0;
+          sparks.forEach(sk => {
+            const prog = ((t * 22 * sk.sp + sk.ph * 14) % 46);
+            const sy = mainY(sk.x) - prog, alpha = Math.max(0, 1 - prog / 46);
+            ctx.beginPath(); ctx.arc(sk.x + Math.sin(t * 2 + sk.ph) * 3, sy, sk.sz, 0, 6.283);
+            ctx.fillStyle = 'rgba(254,240,138,' + (alpha * 0.95) + ')'; ctx.fill();
+          });
+          const dx = 4 + ((t * 56) % 340), dy = mainY(dx);
+          ctx.beginPath(); ctx.arc(dx, dy, 5, 0, 6.283); ctx.fillStyle = '#fff'; ctx.fill();
+          ctx.beginPath(); ctx.arc(dx, dy, 10 + 2 * Math.sin(t * 5), 0, 6.283); ctx.strokeStyle = 'rgba(163,230,53,.85)'; ctx.lineWidth = 1.8; ctx.stroke();
+          requestAnimationFrame(frame);
+        }
+        frame();
+      });
+    }
+    async function loadPodcastTicker() {
+      const el = document.getElementById('podcastTickerTrack');
+      if (!el) return;
+      const items = [];
+      const fmtPct = (v) => { const n = Number(v); return Number.isFinite(n) ? `<span style="color:${n >= 0 ? '#34d399' : '#f87171'}">${n >= 0 ? '▲' : '▼'}${Math.abs(n).toFixed(2)}%</span>` : ''; };
+      try {
+        const [btc, eth] = await Promise.all(['BTCUSDT', 'ETHUSDT'].map(sym =>
+          fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=' + sym).then(r => r.json()).catch(() => null)));
+        if (btc && btc.lastPrice) items.push(`🟠 BTC <b style="color:#fff">$${Number(btc.lastPrice).toLocaleString('en-US', { maximumFractionDigits: 0 })}</b> ${fmtPct(btc.priceChangePercent)}`);
+        if (eth && eth.lastPrice) items.push(`🔷 ETH <b style="color:#fff">$${Number(eth.lastPrice).toLocaleString('en-US', { maximumFractionDigits: 0 })}</b> ${fmtPct(eth.priceChangePercent)}`);
+      } catch (e) {}
+      try {
+        const cm = await fetch('./crash_monitor.json', { cache: 'no-store' }).then(r => r.json());
+        if (cm.voo && cm.voo.close) items.push(`📈 VOO <b style="color:#fff">$${Number(cm.voo.close).toFixed(2)}</b> ${fmtPct(cm.voo.changePct)}`);
+        if (cm.raw) {
+          if (cm.raw.vix) items.push(`😱 VIX <b style="color:#fff">${Number(cm.raw.vix).toFixed(1)}</b>`);
+          if (cm.raw.buffettRatio) items.push(`🎩 巴菲特指标 <b style="color:#fff">${Number(cm.raw.buffettRatio).toFixed(1)}%</b>`);
+          if (cm.raw.shillerCape) items.push(`📐 CAPE <b style="color:#fff">${Number(cm.raw.shillerCape).toFixed(1)}</b>`);
+          if (cm.raw.hyOas) items.push(`💳 高收益债利差 <b style="color:#fff">${Number(cm.raw.hyOas).toFixed(2)}%</b>`);
+          if (cm.raw.t10y2y !== undefined) items.push(`🏦 10Y-2Y <b style="color:#fff">${Number(cm.raw.t10y2y) >= 0 ? '+' : ''}${Number(cm.raw.t10y2y).toFixed(2)}%</b>`);
+        }
+        if (cm.compositeScore !== undefined) items.push(`🧭 综合风险 <b style="color:#fff">${cm.compositeScore}</b> <span style="color:#f59e0b">${escPodcastText(cm.riskLevel || '')}</span>`);
+      } catch (e) {}
+      if (!items.length) return;
+      const seg = items.map(i => `<span style="padding:0 14px">${i}</span><span style="color:#334155">|</span>`).join('');
+      el.innerHTML = seg + seg;
+    }
+    function podcastCaptionsHTML(ep) {
+      if (!Array.isArray(ep.captions) || !ep.captions.length) return '';
+      const lines = ep.captions.map((c, i) =>
+        `<div class="podcast-cap-line cursor-pointer rounded px-1.5 py-0.5 text-slate-500" data-t="${Number(c.t) || 0}" data-speaker="${escPodcastText(c.speaker || '')}" onclick="seekPodcastCaption(this)"><span class="text-slate-400 font-semibold">${escPodcastText(c.speaker || '')}：</span>${escPodcastText(c.text || '')}</div>`).join('');
+      return `<div class="podcast-captions mt-2.5 max-h-[104px] overflow-y-auto rounded-[10px] border border-white/[0.06] bg-white/[0.03] px-2 py-1.5 text-xs leading-relaxed">${lines}</div>`;
+    }
+    async function seekPodcastCaption(line) {
+      const box = line.closest('[data-podcast-ep]');
+      const audio = box ? box.querySelector('audio') : null;
+      if (!audio) return;
+      if (!(await ensurePodcastSrc(audio))) return;
+      const t = Number(line.dataset.t) || 0;
+      const apply = () => { audio.currentTime = t; audio.play(); const btn = box.querySelector('button'); if (btn) btn.textContent = '⏸'; };
+      if (audio.duration) apply(); else audio.addEventListener('loadedmetadata', apply, { once: true });
+    }
+    function syncPodcastCaptions(audio) {
+      const box = audio.closest('[data-podcast-ep]');
+      if (!box) return;
+      const lines = box.querySelectorAll('.podcast-cap-line');
+      if (!lines.length) return;
+      let current = null;
+      lines.forEach(l => { if ((Number(l.dataset.t) || 0) <= audio.currentTime + 0.01) current = l; });
+      lines.forEach(l => {
+        const on = l === current;
+        l.style.color = on ? '#34d399' : '';
+        l.style.fontWeight = on ? '600' : '';
+        l.style.background = on ? 'rgba(52,211,153,.08)' : '';
+      });
+      if (current && !audio.paused) current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      const jEl = box.querySelector('.podcast-host-j'), bEl = box.querySelector('.podcast-host-b');
+      if (jEl && bEl && current) {
+        const isJ = current.dataset.speaker !== '小北';
+        jEl.style.boxShadow = isJ ? '0 0 18px rgba(52,211,153,.9)' : 'none';
+        jEl.style.opacity = isJ ? '1' : '.6';
+        jEl.style.transform = isJ ? 'scale(1.1)' : 'scale(1)';
+        bEl.style.boxShadow = isJ ? 'none' : '0 0 18px rgba(244,114,182,.9)';
+        bEl.style.opacity = isJ ? '.6' : '1';
+        bEl.style.transform = isJ ? 'scale(1)' : 'scale(1.1)';
+      }
     }
 
     async function loadPodcastFromJSON() {
@@ -1719,13 +1916,21 @@
       const latest = eps[0];
       const history = eps.slice(1);
       let html = `
-        <div class="space-y-1">
-          <div class="flex items-baseline justify-between gap-3">
-            <div class="font-bold text-white text-sm leading-snug">${escPodcastText(latest.title)}</div>
-            <div class="text-xs text-slate-400 whitespace-nowrap">${escPodcastText(podcastMeta(latest))}</div>
+        <style>@keyframes podcastTickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}#podcastTickerTrack{display:flex;width:max-content;animation:podcastTickerScroll 30s linear infinite}#podcastTicker:hover #podcastTickerTrack{animation-play-state:paused}</style>
+        <div id="podcastTicker" class="overflow-hidden rounded-[10px] border border-emerald-400/25 mb-3" style="background:linear-gradient(90deg,#04120c,#0d1322 30%,#0d1322 70%,#120a04);padding:7px 0">
+          <div id="podcastTickerTrack" class="font-mono-num text-xs whitespace-nowrap text-slate-300"><span style="padding:0 14px">行情加载中…</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4" data-podcast-ep>
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex items-baseline justify-between gap-3">
+              <div class="font-bold text-white text-[15px] leading-snug">${escPodcastText(latest.title)}</div>
+              <div class="text-xs text-slate-400 whitespace-nowrap">${escPodcastText(podcastMeta(latest))}</div>
+            </div>
+            <div class="text-[11px] text-slate-500">主持：James 与小北</div>
+            ${podcastAudioHTML(latest)}
+            ${podcastCaptionsHTML(latest)}
           </div>
-          <div class="text-[11px] text-slate-500">主持：James 与小北</div>
-          ${podcastAudioHTML(latest)}
+          ${podcastCoverHTML(latest)}
         </div>`;
       if (history.length) {
         html += `
@@ -1733,13 +1938,14 @@
           <button type="button" onclick="document.getElementById('podcastHistory').classList.toggle('hidden');this.querySelector('span').textContent=document.getElementById('podcastHistory').classList.contains('hidden')?'▸':'▾'" class="text-xs text-slate-400 hover:text-emerald-400 cursor-pointer">历史往期（共 ${history.length} 期）<span>▸</span></button>
           <div id="podcastHistory" class="hidden mt-2 space-y-1">` +
           history.map(ep => `
-            <div class="rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2">
+            <div class="rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2" data-podcast-ep>
               <div class="flex items-baseline justify-between gap-3 cursor-pointer" onclick="this.nextElementSibling.classList.toggle('hidden')">
                 <div class="text-sm text-slate-200 leading-snug">${escPodcastText(ep.title)}</div>
                 <div class="text-xs text-slate-500 whitespace-nowrap">${escPodcastText(podcastMeta(ep))}</div>
               </div>
               <div class="hidden pt-2 space-y-1.5">
                 ${podcastAudioHTML(ep)}
+                ${podcastCaptionsHTML(ep)}
               </div>
             </div>`).join('') + `
           </div>
