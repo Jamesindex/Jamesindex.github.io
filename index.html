@@ -1633,6 +1633,34 @@
       return [fmtPodcastDate(ep.date), fmtPodcastDur(ep.durationSec)].filter(Boolean).join(' · ');
     }
 
+    function podcastAudioHTML(ep) {
+      if (String(ep.file || '').endsWith('.mp3')) {
+        return `${podcastAudioHTML(ep)}`;
+      }
+      return `<button type="button" onclick="loadPodcastAudio(this, '${escPodcastText(ep.file)}')" class="text-xs text-emerald-400 border border-emerald-400/40 rounded-full px-4 py-1.5 hover:bg-emerald-400/10 cursor-pointer">▶ 播放本期</button>`;
+    }
+    async function loadPodcastAudio(btn, file) {
+      btn.textContent = '加载中…';
+      btn.disabled = true;
+      try {
+        const res = await fetch('./' + file, { cache: 'no-store' });
+        const b64 = (await res.text()).trim();
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+        const audio = document.createElement('audio');
+        audio.controls = true;
+        audio.src = url;
+        audio.className = 'w-full h-9';
+        btn.replaceWith(audio);
+        audio.play();
+      } catch (e) {
+        btn.textContent = '加载失败，点此重试';
+        btn.disabled = false;
+      }
+    }
+
     async function loadPodcastFromJSON() {
       const listEl = document.getElementById('podcastList');
       const countEl = document.getElementById('podcastCountLabel');
@@ -1659,7 +1687,7 @@
             <div class="text-xs text-slate-400 whitespace-nowrap">${escPodcastText(podcastMeta(latest))}</div>
           </div>
           <div class="text-xs text-slate-400 leading-relaxed">${escPodcastText(latest.description || '')}</div>
-          <audio controls preload="none" src="${escPodcastText(latest.file)}" class="w-full h-9"></audio>
+          ${podcastAudioHTML(latest)}
         </div>`;
       if (history.length) {
         html += `
@@ -1674,7 +1702,7 @@
               </div>
               <div class="hidden pt-2 space-y-1.5">
                 <div class="text-xs text-slate-400 leading-relaxed">${escPodcastText(ep.description || '')}</div>
-                <audio controls preload="none" src="${escPodcastText(ep.file)}" class="w-full h-9"></audio>
+                ${podcastAudioHTML(ep)}
               </div>
             </div>`).join('') + `
           </div>
