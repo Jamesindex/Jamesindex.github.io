@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T06:04:33.495562+00:00",
+  "updatedAt": "2026-12-15T06:29:58.405297+00:00",
   "quotes": {
     "VOO": {
       "price": 641.02,
@@ -187,10 +187,10 @@
     },
     "KOSPI": {
       "symbol": "KOSPI",
-      "price": 4955.96,
-      "quoteTs": 1797313470,
+      "price": 4989.55,
+      "quoteTs": 1797314990,
       "asOfDate": "2026-12-15",
-      "changePct": -3.4159,
+      "changePct": -2.7613,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
@@ -198,10 +198,10 @@
     },
     "DXY": {
       "symbol": "DXY",
-      "price": 105.979,
-      "quoteTs": 1797314071,
+      "price": 106.027,
+      "quoteTs": 1797315596,
       "asOfDate": "2026-12-15",
-      "changePct": 0.0557,
+      "changePct": 0.101,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
