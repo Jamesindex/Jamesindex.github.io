@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T06:29:58.405297+00:00",
+  "updatedAt": "2026-12-15T06:44:40.920971+00:00",
   "quotes": {
     "VOO": {
       "price": 641.02,
@@ -52,9 +52,9 @@
       "unit": "USD"
     },
     "BTC": {
-      "price": 44761.54,
-      "changePct": -5.29,
-      "quoteTs": 1797311658,
+      "price": 44072.05,
+      "changePct": -7.14,
+      "quoteTs": 1797316224,
       "kind": "24h",
       "source": "Bitstamp",
       "symbol": "BTC",
@@ -187,10 +187,10 @@
     },
     "KOSPI": {
       "symbol": "KOSPI",
-      "price": 4989.55,
-      "quoteTs": 1797314990,
+      "price": 4993.61,
+      "quoteTs": 1797315880,
       "asOfDate": "2026-12-15",
-      "changePct": -2.7613,
+      "changePct": -2.6822,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
@@ -198,10 +198,10 @@
     },
     "DXY": {
       "symbol": "DXY",
-      "price": 106.027,
-      "quoteTs": 1797315596,
+      "price": 105.999,
+      "quoteTs": 1797316479,
       "asOfDate": "2026-12-15",
-      "changePct": 0.101,
+      "changePct": 0.0746,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
