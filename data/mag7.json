@@ -1,59 +1,59 @@
 {
-  "updatedAt": "2026-12-15T06:44:40.848745+00:00",
+  "updatedAt": "2026-12-15T14:53:59.842811+00:00",
   "quotes": {
     "NVDA": {
-      "price": 123.62,
-      "previousClose": 127.53,
-      "changePct": -3.0659,
-      "quoteTs": 1797282000,
+      "price": 123.0,
+      "previousClose": 123.62,
+      "changePct": -0.5015,
+      "quoteTs": 1797346412,
       "source": "Finnhub",
       "kind": "quote"
     },
     "MSFT": {
-      "price": 428.19,
-      "previousClose": 439.91,
-      "changePct": -2.6642,
-      "quoteTs": 1797282000,
+      "price": 433.46,
+      "previousClose": 428.19,
+      "changePct": 1.2308,
+      "quoteTs": 1797346412,
       "source": "Finnhub",
       "kind": "quote"
     },
     "GOOGL": {
-      "price": 266.59,
-      "previousClose": 268.85,
-      "changePct": -0.8406,
-      "quoteTs": 1797282000,
+      "price": 268.2,
+      "previousClose": 266.59,
+      "changePct": 0.6039,
+      "quoteTs": 1797346412,
       "source": "Finnhub",
       "kind": "quote"
     },
     "AMZN": {
-      "price": 253.28,
-      "previousClose": 252.39,
-      "changePct": 0.3526,
-      "quoteTs": 1797282000,
+      "price": 256.2,
+      "previousClose": 253.28,
+      "changePct": 1.1529,
+      "quoteTs": 1797346412,
       "source": "Finnhub",
       "kind": "quote"
     },
     "META": {
-      "price": 659.14,
-      "previousClose": 687.34,
-      "changePct": -4.1028,
-      "quoteTs": 1797282000,
+      "price": 671.71,
+      "previousClose": 659.14,
+      "changePct": 1.907,
+      "quoteTs": 1797346412,
       "source": "Finnhub",
       "kind": "quote"
     },
     "AAPL": {
-      "price": 332.67,
-      "previousClose": 338.65,
-      "changePct": -1.7658,
-      "quoteTs": 1797282000,
+      "price": 331.93,
+      "previousClose": 332.67,
+      "changePct": -0.2224,
+      "quoteTs": 1797346412,
       "source": "Finnhub",
       "kind": "quote"
     },
     "TSLA": {
-      "price": 362.57,
-      "previousClose": 349.17,
-      "changePct": 3.8377,
-      "quoteTs": 1797282000,
+      "price": 378.04,
+      "previousClose": 362.57,
+      "changePct": 4.2668,
+      "quoteTs": 1797346412,
       "source": "Finnhub",
       "kind": "quote"
     }
