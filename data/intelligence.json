@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T06:30:18.958397+00:00",
+  "updatedAt": "2026-12-15T15:56:17.698414+00:00",
   "metrics": {
     "score": {
       "value": 74,
@@ -20,8 +20,8 @@
       "valid": true
     },
     "breadth": {
-      "value": 2.84,
-      "asOf": "2026-12-10",
+      "value": 2.61,
+      "asOf": "2026-12-11",
       "source": "Nasdaq RSP/VOO",
       "valid": true
     },
@@ -111,66 +111,66 @@
     "breadth": {
       "active": false,
       "status": "normal",
-      "value": 2.84,
-      "asOf": "2026-12-10",
-      "lastValid": "2026-12-10"
+      "value": 2.61,
+      "asOf": "2026-12-11",
+      "lastValid": "2026-12-11"
     }
   },
   "transitions": [],
   "history": [],
   "assets": {
     "VOO": {
-      "price": 641.02,
-      "previousClose": 648.43,
-      "changePct": -1.1428,
-      "quoteTs": 1797282000,
+      "price": 638.2,
+      "previousClose": 641.02,
+      "changePct": -0.4399,
+      "quoteTs": 1797350154,
       "source": "Finnhub",
       "kind": "quote"
     },
     "TLT": {
-      "price": 82.34,
-      "previousClose": 81.78,
-      "changePct": 0.6848,
-      "quoteTs": 1797282000,
+      "price": 82.04,
+      "previousClose": 82.34,
+      "changePct": -0.3643,
+      "quoteTs": 1797350148,
       "source": "Finnhub",
       "kind": "quote"
     },
     "GLD": {
-      "price": 335.36,
-      "previousClose": 340.79,
-      "changePct": -1.5934,
-      "quoteTs": 1797282000,
+      "price": 339.06,
+      "previousClose": 335.36,
+      "changePct": 1.1033,
+      "quoteTs": 1797350151,
       "source": "Finnhub",
       "kind": "quote"
     },
     "USO": {
-      "price": 129.57,
-      "previousClose": 128.87,
-      "changePct": 0.5432,
-      "quoteTs": 1797282000,
+      "price": 127.86,
+      "previousClose": 129.57,
+      "changePct": -1.3197,
+      "quoteTs": 1797350056,
       "source": "Finnhub",
       "kind": "quote"
     },
     "UUP": {
-      "price": 30.3,
-      "previousClose": 30.17,
-      "changePct": 0.4309,
-      "quoteTs": 1797282000,
+      "price": 30.31,
+      "previousClose": 30.3,
+      "changePct": 0.033,
+      "quoteTs": 1797350130,
       "source": "Finnhub",
       "kind": "quote"
     },
     "BTC": {
-      "price": 44072.05,
-      "changePct": -7.14,
-      "quoteTs": 1797316224,
+      "price": 45143.08,
+      "changePct": -3.7,
+      "quoteTs": 1797350178,
       "kind": "24h",
       "source": "Bitstamp"
     }
   },
   "regime": {
-    "label": "Risk OFF",
-    "reason": "股票 ETF 下跌，长债或黄金 ETF 上涨",
-    "asOf": "2026-12-14"
+    "label": "混合 / 中性",
+    "reason": "尚未满足预设跨资产组合条件",
+    "asOf": "2026-12-15"
   },
   "calendars": {
     "XNYS": {
