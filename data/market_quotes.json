@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T22:16:20.942546+00:00",
+  "updatedAt": "2026-12-15T23:55:59.939033+00:00",
   "quotes": {
     "VOO": {
       "price": 633.02,
@@ -52,9 +52,9 @@
       "unit": "USD"
     },
     "BTC": {
-      "price": 45208.76,
-      "changePct": -2.62,
-      "quoteTs": 1797370386,
+      "price": 44220.79,
+      "changePct": -3.08,
+      "quoteTs": 1797377967,
       "kind": "24h",
       "source": "Bitstamp",
       "symbol": "BTC",
@@ -199,7 +199,7 @@
     "DXY": {
       "symbol": "DXY",
       "price": 105.807,
-      "quoteTs": 1797372378,
+      "quoteTs": 1797375899,
       "asOfDate": "2026-12-15",
       "changePct": -0.1067,
       "changeBps": null,
