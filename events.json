@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 14:02 北京时间",
+  "updatedAt": "2026-12-15 14:30 北京时间",
   "baseDate": "2026-12-15",
   "macros": [
     {
@@ -50,6 +50,15 @@
       "tagClass": "text-sky-300"
     },
     {
+      "id": "news-bcd434",
+      "channel": "Yahoo 聚合",
+      "title": "META_TITLE_QUOTE",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
+      "displayTime": "12/15 11:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-bbf33c",
       "channel": "Yahoo 聚合",
       "title": "AMD vs. Broadcom: Which Artificial Intelligence (AI) Chip Stock Is the Better Buy for 2027?",
@@ -68,6 +77,15 @@
       "tagClass": "text-emerald-300"
     },
     {
+      "id": "news-086159",
+      "channel": "Yahoo 聚合",
+      "title": "Dow, S&P 500, Nasdaq Futures Climb Overnight As Oracle Results Lift Sentiment Ahead Of PPI Data — ORCL, NFLX, NVAX, USAR Stocks In Focus",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQNzJaal9JaVpINVpGem5JUmI5a21rdlVLZjVibnBnRVZuRENBVXByVFQ0alNSQlJvSUE2ZXlYTk5iQWVMa2lBSFlKaE9tQ21PVVlIelp1U1B4MnNGMUlzeWU1TkR4dmFqbVV5WDdiaHpER2dOdHdOaXNEcTMwUG96NkgtemlsS2NCR2ZLUDMxdGI2dWc?oc=5",
+      "displayTime": "12/15 10:52",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-c95a35",
       "channel": "Yahoo 聚合",
       "title": "Oracle Wraps Abilene Data Center Ahead of Schedule, Earning Praise From OpenAI’s Greg Brockman: ‘Grateful for Our Partnership’",
@@ -75,33 +93,29 @@
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQb3RlNmFQc1hQbU9sT3NSQ3E4czNBajhZdk9qN0M1d0I0ZDNpTnhGYUN5RWIzcW9DWVZyaWoxalJhOEZVei1faTc2T0ZqZlZ1TDJxYzd3ZGU4STg4UTdkbUY5a19fSW1yTkVnTVhYa2NYZlhzbzg3V3NidWFUdXVXcXNhSkhyMFZxTm00WUJFWndhMmhHcm9vQ0xOZVU?oc=5",
       "displayTime": "12/15 09:46",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-33d921",
-      "channel": "Yahoo 聚合",
-      "title": "Anthropic vs SpaceX: Which IPO Is the One to Own in 2027 and Beyond",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQXhIc3RMaUg4YThXTzFFS2dseUdFUTl3WGtPMzVFaDdSQURCUUVYWW1uMmJwMVlQSUttel90QkdId3ZUaExYNmUySmhYRW10UlFRQXFhTm0zcVNCNXNtVEcwM1pRbmVLRkVBbVJ5OTI5X1lfalRLTVhBcjNsSTlYc2NFRV9PN3dqM3lURVQtMmNqVDBFV1E?oc=5",
-      "displayTime": "12/15 09:20",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-582895",
-      "channel": "Yahoo 聚合",
-      "title": "Buried in Jensen Huang's Testimony: Nvidia Plans to Stop Selling Its Newest AI Systems to Some Customers",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYklwQ0tfa2ZUSWVhTE82U3F4dUlSX0dCTlJJMjNLTnE3cXhFNXg1UmdwY3ZDd19MeGljajdmazVOcmdFWnYwMkZoYUFUWkY4UFhmRHdrVjAtLTFNekx1eWd0U2hkMW43c3VBQXc5bFlUd1dTdlA0Q0ttT3N1TGRERUNzYmRNZUVjd1dCV0VIWnBYdVNsbUp1d08yYkl1NUFGLVlJ?oc=5",
-      "displayTime": "12/15 07:04",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-a41574",
-      "source": "Newser",
-      "title": "Nvidia CEO Jensen Huang Backs Out of G20 Summit",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcEtMMjE2Z2w3UVZ0ZlBIcDlhQmMtQVRNbTFDQjh5aU9Wa2lkOEtrRzl2WU9Ia0hpY1J1VmV4emJsdFR0bEFwLTFiNU5OV19JYktRVVBzd09vX29GOGVVMGtCeDQ3d3A2WHI3cjV6bGNXVk8yQlk1UTNVeUU0TkR2TEtuazhvQm5vdWtIRVp3ZERMUQ?oc=5",
-      "displayTime": "12/15 14:00"
+      "id": "wire-5e86c2",
+      "source": "Reuters",
+      "title": "Morning Bid: Nvidia's China pullback clouds Oracle's AI cheer",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9vbU1JRWtiMUNPZ3FiZkRkS0plZDR6amgzLVFmM3l3V3N0RW1Bc0FyM2RrU0w1UTdwNS0tNVBuSTRyLTFYX1lzdnpNMHVESi1ER21JMmhXSlluWWliUWNZdkU4NktSbUdlWGlfRW9LMGNSc0FnVUVVQkhYSzhoUkE?oc=5",
+      "displayTime": "12/15 14:17"
+    },
+    {
+      "id": "wire-22db49",
+      "source": "Yahoo Sports",
+      "title": "SEC Men’s Basketball Power Rankings: Breaking Down All 16 Teams Ahead Of Conference Play",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNc0xXejB5aXQ2bmVIODMyR1lheVZnUllaclZCWEVDN01oVXl0Sk5YVGxoLXgtTjBqeGlkMHV5YjZ0ZGoxRm5hM082ZmdpLUx3dzRabFhwb3AwdjJFaXFuT0ZUYU5xaVhXN2s1c1ZkM3ZlNHZmT3czVlBBSEl6bGpjU05kM0NDVXJOWjNFV0FTc1Zsa3V6dTBJTklWZEN2clRaZktlNVlrSy1PZw?oc=5",
+      "displayTime": "12/15 14:01"
+    },
+    {
+      "id": "wire-0e9350",
+      "source": "Yahoo Sports",
+      "title": "SEC Women’s Basketball Power Rankings: Sizing Up All 16 Teams Ahead Of Conference Play",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSUhRVlZ0OEQ1Vy1LZE1sWHJYNHdfVXlXQUZzcDVySWxOb0dfc0hVSmp1Y1R1STJmX05XS2M0OVcyRXg4d3JLek0ycl9oVlkxcUFxTXhvNTI3RFJqUEowR2YyczVUZ055SV84RC0yNzRoeGc2VXQtNXFScEZ5WGFCdE5yOFdscmtZV3RfMExmUUY0aF9WUDNpUy1nclZvNjNObE1qRWctSWlTb1RmSDU4?oc=5",
+      "displayTime": "12/15 13:55"
     },
     {
       "id": "wire-13c73d",
@@ -111,31 +125,17 @@
       "displayTime": "12/15 13:49"
     },
     {
-      "id": "wire-f7dced",
-      "source": "Investing.com",
-      "title": "Nvidia halts China shipments of AI chips that comply with U.S. rules- Reuters",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQeUV4YmZ1SHVuQThOSnV4emMxdENwX082eGNIQVAyc0lsSnNDVFJ2R0VsWG5GSG05WVgwRXRWdFJLN2ExU0JnV0dtWnNGUVk2dnJVSjRhTU92NlA3WnZmU29hdE5sRVA4U3U0MDFUcXVhZFVFbWRVSmRqcEVvbU91eFAtNFBDUEU4N2VIZ25jV0tNYTcyZnFjQWlublBMMGNPLV9tRjJCZndjbFRGajJJblNzUTRFTXpaVVJVQlRNdXV6UmpXV0xodTI0TQ?oc=5",
-      "displayTime": "12/15 13:44"
-    },
-    {
-      "id": "wire-1478bb",
-      "source": "TradingView",
-      "title": "Nvidia Gives Amazon 364 Days to Pay for AI Chips to Lower Infrastructure Costs",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPdTlwSzR2OEViVnBheG9UeU83SUZScTROc29KczgtaHFPWmRlRVBiSklOS2dIYUNSMnFLS0Y1akRKWUlMaHI0elY0amxfWllKSm9lZTN5ekFqR0tPZ182T1dEbmNtSGw3TTl4VEU5azBmcGVnYmNMWG5VNnlva2YyVVFWelJNX2NBNWcyTmlPOUN3Ul81cU9idzNlZ2NTYlVFT2ZTRmZMNkxOaDFaQnoycEtMSjNxY0NSQ2ZOaXJrMnRsdnpNQzc4ODNETlQxeklMQVgwR2hNcEE?oc=5",
-      "displayTime": "12/15 13:21"
+      "id": "wire-79c20d",
+      "source": "The Defiant",
+      "title": "Google Weighed Nscale Stake Tied to Chip Sales: Reuters",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSzFTdlRSQlN2RjY5Ukc3VUFKZkV3bU5fSWFMUzU3UFh4azJFcVppaTU0OE5aVF9OTkxKODdTYXJMVVZrTjVabzhrV2FpMmhQdkpUOFc0MTN5Z0haUkFZZjZZNjNNel83YlZoQ0RiRlU5aUtXX3NxNFNfaVVmSlVhaURHeDJON1hNR1hYajJmZjZFdw?oc=5",
+      "displayTime": "12/15 13:36"
     },
     {
       "id": "wire-b89d03",
       "source": "Reuters",
       "title": "EXCLUSIVE: Nvidia halts China shipments of AI chips that comply with US export rules, sources say",
       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNmRoMWVWS1JkVGpidHRvV2FVclBnbktER1FTdUJkMXZGNlI0bDdFWExqRkZoSmUxR3RkNEJwaTEzUkNKenZzbEk4eTA1LTNFbUZSYTlLcHZkS2ZoLWhDbG1WSzE2QnVEeXNTb1ltXzdhOEZxRUNJRENkMTZnbGJiZ01icjZlR0dDdmhXeTgwRDUzWmwxc1I0ZjJsTmtZMVhHTm1WWDEzUkRSaTUwcThrME5aSEh1MVFfQlhwVTF0dmNPb3lr?oc=5",
-      "displayTime": "12/15 13:17"
-    },
-    {
-      "id": "wire-c0939c",
-      "source": "Yahoo Sports",
-      "title": "SEC Network Announces College Football Playoff Coverage Schedule",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVmNxNVRMakZ3MklIY0wyYl9ici02YlN5TGhmNjRCOEpIYUFvUDY2UEViam1nRmpYS3RLT3puVnE0cVN1MUdodF9PcXM0VGxxZGxwcXVjM09FNVhsMWYwdUVpaEFjSEE2Y2ZYTmQ5RHBLWFhzSk1YSmlveUl2d0tCNHVlMU5qb2twQW55NDV3LXBFWFZiX25mTzRYbTNROVU0ZUZNRmhSbw?oc=5",
       "displayTime": "12/15 13:17"
     }
   ]
