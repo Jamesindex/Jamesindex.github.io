@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "JAMES TERMINAL · 全球宏观风险监控",
+  "short_name": "JAMES",
+  "start_url": "./#zone-risk",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080e18",
+  "theme_color": "#080e18",
+  "icons": [
+    {
+      "src": "./assets/jt-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "updatedAt": "2026-12-15T05:14:14.551042+00:00",
+  "metrics": {
+    "score": {
+      "value": 74,
+      "asOf": "2026-12-14",
+      "source": "六因子模型",
+      "valid": true
+    },
+    "vix": {
+      "value": 23.25,
+      "asOf": "2026-12-11",
+      "source": "FRED VIXCLS",
+      "valid": true
+    },
+    "credit": {
+      "value": 3.8,
+      "asOf": "2026-12-11",
+      "source": "FRED BAMLH0A0HYM2",
+      "valid": true
+    },
+    "breadth": {
+      "value": 2.84,
+      "asOf": "2026-12-10",
+      "source": "Nasdaq RSP/VOO",
+      "valid": true
+    },
+    "real": {
+      "value": 2.79,
+      "asOf": "2026-12-11",
+      "source": "FRED DFII10",
+      "valid": true
+    }
+  },
+  "rules": [
+    {
+      "id": "score",
+      "label": "综合风险评分",
+      "priority": 1,
+      "unit": "分",
+      "direction": "above",
+      "trigger": 80,
+      "recover": 77
+    },
+    {
+      "id": "vix",
+      "label": "VIX 波动率",
+      "priority": 1,
+      "unit": "",
+      "direction": "above",
+      "trigger": 30,
+      "recover": 28
+    },
+    {
+      "id": "real",
+      "label": "10Y 实际利率",
+      "priority": 2,
+      "unit": "%",
+      "direction": "above",
+      "trigger": 3,
+      "recover": 2.8
+    },
+    {
+      "id": "credit",
+      "label": "高收益债 OAS",
+      "priority": 2,
+      "unit": "%",
+      "direction": "above",
+      "trigger": 5,
+      "recover": 4.5
+    },
+    {
+      "id": "breadth",
+      "label": "RSP − VOO 20日收益差",
+      "priority": 3,
+      "unit": "百分点",
+      "direction": "below",
+      "trigger": -2,
+      "recover": -1
+    }
+  ],
+  "states": {
+    "score": {
+      "active": false,
+      "status": "normal",
+      "value": 74,
+      "asOf": "2026-12-14",
+      "lastValid": "2026-12-14"
+    },
+    "vix": {
+      "active": false,
+      "status": "normal",
+      "value": 23.25,
+      "asOf": "2026-12-11",
+      "lastValid": "2026-12-11"
+    },
+    "real": {
+      "active": false,
+      "status": "normal",
+      "value": 2.79,
+      "asOf": "2026-12-11",
+      "lastValid": "2026-12-11"
+    },
+    "credit": {
+      "active": false,
+      "status": "normal",
+      "value": 3.8,
+      "asOf": "2026-12-11",
+      "lastValid": "2026-12-11"
+    },
+    "breadth": {
+      "active": false,
+      "status": "normal",
+      "value": 2.84,
+      "asOf": "2026-12-10",
+      "lastValid": "2026-12-10"
+    }
+  },
+  "transitions": [],
+  "history": [],
+  "assets": {
+    "VOO": {
+      "price": 641.02,
+      "previousClose": 648.43,
+      "changePct": -1.1428,
+      "quoteTs": 1797282000,
+      "source": "Finnhub",
+      "kind": "quote"
+    },
+    "TLT": {
+      "price": 82.34,
+      "previousClose": 81.78,
+      "changePct": 0.6848,
+      "quoteTs": 1797282000,
+      "source": "Finnhub",
+      "kind": "quote"
+    },
+    "GLD": {
+      "price": 335.36,
+      "previousClose": 340.79,
+      "changePct": -1.5934,
+      "quoteTs": 1797282000,
+      "source": "Finnhub",
+      "kind": "quote"
+    },
+    "USO": {
+      "price": 129.57,
+      "previousClose": 128.87,
+      "changePct": 0.5432,
+      "quoteTs": 1797282000,
+      "source": "Finnhub",
+      "kind": "quote"
+    },
+    "UUP": {
+      "price": 30.3,
+      "previousClose": 30.17,
+      "changePct": 0.4309,
+      "quoteTs": 1797282000,
+      "source": "Finnhub",
+      "kind": "quote"
+    },
+    "BTC": {
+      "price": 44761.54,
+      "changePct": -5.29,
+      "quoteTs": 1797311658,
+      "kind": "24h",
+      "source": "Bitstamp"
+    }
+  },
+  "regime": {
+    "label": "Risk OFF",
+    "reason": "股票 ETF 下跌，长债或黄金 ETF 上涨",
+    "asOf": "2026-12-14"
+  },
+  "calendars": {
+    "XNYS": {
+      "through": "2026-12-29",
+      "sessions": [
+        {
+          "date": "2026-12-14",
+          "open": 1797258600,
+          "close": 1797282000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-15",
+          "open": 1797345000,
+          "close": 1797368400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-16",
+          "open": 1797431400,
+          "close": 1797454800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-17",
+          "open": 1797517800,
+          "close": 1797541200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-18",
+          "open": 1797604200,
+          "close": 1797627600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-21",
+          "open": 1797863400,
+          "close": 1797886800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-22",
+          "open": 1797949800,
+          "close": 1797973200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-23",
+          "open": 1798036200,
+          "close": 1798059600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-24",
+          "open": 1798122600,
+          "close": 1798135200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-28",
+          "open": 1798468200,
+          "close": 1798491600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-29",
+          "open": 1798554600,
+          "close": 1798578000,
+          "breakStart": null,
+          "breakEnd": null
+        }
+      ]
+    },
+    "XHKG": {
+      "through": "2026-12-29",
+      "sessions": [
+        {
+          "date": "2026-12-14",
+          "open": 1797211800,
+          "close": 1797235200,
+          "breakStart": 1797220800,
+          "breakEnd": 1797224400
+        },
+        {
+          "date": "2026-12-15",
+          "open": 1797298200,
+          "close": 1797321600,
+          "breakStart": 1797307200,
+          "breakEnd": 1797310800
+        },
+        {
+          "date": "2026-12-16",
+          "open": 1797384600,
+          "close": 1797408000,
+          "breakStart": 1797393600,
+          "breakEnd": 1797397200
+        },
+        {
+          "date": "2026-12-17",
+          "open": 1797471000,
+          "close": 1797494400,
+          "breakStart": 1797480000,
+          "breakEnd": 1797483600
+        },
+        {
+          "date": "2026-12-18",
+          "open": 1797557400,
+          "close": 1797580800,
+          "breakStart": 1797566400,
+          "breakEnd": 1797570000
+        },
+        {
+          "date": "2026-12-21",
+          "open": 1797816600,
+          "close": 1797840000,
+          "breakStart": 1797825600,
+          "breakEnd": 1797829200
+        },
+        {
+          "date": "2026-12-22",
+          "open": 1797903000,
+          "close": 1797926400,
+          "breakStart": 1797912000,
+          "breakEnd": 1797915600
+        },
+        {
+          "date": "2026-12-23",
+          "open": 1797989400,
+          "close": 1798012800,
+          "breakStart": 1797998400,
+          "breakEnd": 1798002000
+        },
+        {
+          "date": "2026-12-24",
+          "open": 1798075800,
+          "close": 1798084800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-28",
+          "open": 1798421400,
+          "close": 1798444800,
+          "breakStart": 1798430400,
+          "breakEnd": 1798434000
+        },
+        {
+          "date": "2026-12-29",
+          "open": 1798507800,
+          "close": 1798531200,
+          "breakStart": 1798516800,
+          "breakEnd": 1798520400
+        }
+      ]
+    },
+    "XSHG": {
+      "through": "2026-12-29",
+      "sessions": [
+        {
+          "date": "2026-12-14",
+          "open": 1797211800,
+          "close": 1797231600,
+          "breakStart": 1797219000,
+          "breakEnd": 1797224400
+        },
+        {
+          "date": "2026-12-15",
+          "open": 1797298200,
+          "close": 1797318000,
+          "breakStart": 1797305400,
+          "breakEnd": 1797310800
+        },
+        {
+          "date": "2026-12-16",
+          "open": 1797384600,
+          "close": 1797404400,
+          "breakStart": 1797391800,
+          "breakEnd": 1797397200
+        },
+        {
+          "date": "2026-12-17",
+          "open": 1797471000,
+          "close": 1797490800,
+          "breakStart": 1797478200,
+          "breakEnd": 1797483600
+        },
+        {
+          "date": "2026-12-18",
+          "open": 1797557400,
+          "close": 1797577200,
+          "breakStart": 1797564600,
+          "breakEnd": 1797570000
+        },
+        {
+          "date": "2026-12-21",
+          "open": 1797816600,
+          "close": 1797836400,
+          "breakStart": 1797823800,
+          "breakEnd": 1797829200
+        },
+        {
+          "date": "2026-12-22",
+          "open": 1797903000,
+          "close": 1797922800,
+          "breakStart": 1797910200,
+          "breakEnd": 1797915600
+        },
+        {
+          "date": "2026-12-23",
+          "open": 1797989400,
+          "close": 1798009200,
+          "breakStart": 1797996600,
+          "breakEnd": 1798002000
+        },
+        {
+          "date": "2026-12-24",
+          "open": 1798075800,
+          "close": 1798095600,
+          "breakStart": 1798083000,
+          "breakEnd": 1798088400
+        },
+        {
+          "date": "2026-12-25",
+          "open": 1798162200,
+          "close": 1798182000,
+          "breakStart": 1798169400,
+          "breakEnd": 1798174800
+        },
+        {
+          "date": "2026-12-28",
+          "open": 1798421400,
+          "close": 1798441200,
+          "breakStart": 1798428600,
+          "breakEnd": 1798434000
+        },
+        {
+          "date": "2026-12-29",
+          "open": 1798507800,
+          "close": 1798527600,
+          "breakStart": 1798515000,
+          "breakEnd": 1798520400
+        }
+      ]
+    }
+  }
+}
