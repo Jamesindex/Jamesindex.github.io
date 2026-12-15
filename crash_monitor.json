@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 01:31 北京时间",
+  "updatedAt": "2026-12-16 05:14 北京时间",
   "marketDate": "2026-12-15",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
@@ -41,7 +41,7 @@
   },
   "voo": {
     "symbol": "VOO",
-    "source": "Finnhub VOO quote（暂定收盘）",
+    "source": "Nasdaq VOO",
     "hasFreshData": true,
     "asOfDate": "2026-12-15",
     "barCount": 450,
@@ -365,7 +365,7 @@
     },
     {
       "marketDate": "2026-12-15",
-      "recordedAt": "12/16 01:31",
+      "recordedAt": "12/16 05:14",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
