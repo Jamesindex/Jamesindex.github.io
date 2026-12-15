@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-15T15:56:17.698414+00:00",
+  "updatedAt": "2026-12-15T17:47:58.913155+00:00",
   "metrics": {
     "score": {
-      "value": 74,
-      "asOf": "2026-12-14",
+      "value": 75,
+      "asOf": "2026-12-15",
       "source": "六因子模型",
       "valid": true
     },
     "vix": {
-      "value": 23.25,
-      "asOf": "2026-12-11",
+      "value": 24.61,
+      "asOf": "2026-12-14",
       "source": "FRED VIXCLS",
       "valid": true
     },
     "credit": {
-      "value": 3.8,
-      "asOf": "2026-12-11",
+      "value": 3.85,
+      "asOf": "2026-12-14",
       "source": "FRED BAMLH0A0HYM2",
       "valid": true
     },
@@ -83,16 +83,16 @@
     "score": {
       "active": false,
       "status": "normal",
-      "value": 74,
-      "asOf": "2026-12-14",
-      "lastValid": "2026-12-14"
+      "value": 75,
+      "asOf": "2026-12-15",
+      "lastValid": "2026-12-15"
     },
     "vix": {
       "active": false,
       "status": "normal",
-      "value": 23.25,
-      "asOf": "2026-12-11",
-      "lastValid": "2026-12-11"
+      "value": 24.61,
+      "asOf": "2026-12-14",
+      "lastValid": "2026-12-14"
     },
     "real": {
       "active": false,
@@ -104,9 +104,9 @@
     "credit": {
       "active": false,
       "status": "normal",
-      "value": 3.8,
-      "asOf": "2026-12-11",
-      "lastValid": "2026-12-11"
+      "value": 3.85,
+      "asOf": "2026-12-14",
+      "lastValid": "2026-12-14"
     },
     "breadth": {
       "active": false,
@@ -120,56 +120,56 @@
   "history": [],
   "assets": {
     "VOO": {
-      "price": 638.2,
+      "price": 636.65,
       "previousClose": 641.02,
-      "changePct": -0.4399,
-      "quoteTs": 1797350154,
+      "changePct": -0.6817,
+      "quoteTs": 1797356863,
       "source": "Finnhub",
       "kind": "quote"
     },
     "TLT": {
-      "price": 82.04,
+      "price": 82.26,
       "previousClose": 82.34,
-      "changePct": -0.3643,
-      "quoteTs": 1797350148,
+      "changePct": -0.0972,
+      "quoteTs": 1797356864,
       "source": "Finnhub",
       "kind": "quote"
     },
     "GLD": {
-      "price": 339.06,
+      "price": 339.6,
       "previousClose": 335.36,
-      "changePct": 1.1033,
-      "quoteTs": 1797350151,
+      "changePct": 1.2643,
+      "quoteTs": 1797356862,
       "source": "Finnhub",
       "kind": "quote"
     },
     "USO": {
-      "price": 127.86,
+      "price": 127.8,
       "previousClose": 129.57,
-      "changePct": -1.3197,
-      "quoteTs": 1797350056,
+      "changePct": -1.3661,
+      "quoteTs": 1797356835,
       "source": "Finnhub",
       "kind": "quote"
     },
     "UUP": {
-      "price": 30.31,
+      "price": 30.27,
       "previousClose": 30.3,
-      "changePct": 0.033,
-      "quoteTs": 1797350130,
+      "changePct": -0.099,
+      "quoteTs": 1797356826,
       "source": "Finnhub",
       "kind": "quote"
     },
     "BTC": {
-      "price": 45143.08,
-      "changePct": -3.7,
-      "quoteTs": 1797350178,
+      "price": 45033.62,
+      "changePct": -3.6,
+      "quoteTs": 1797356879,
       "kind": "24h",
       "source": "Bitstamp"
     }
   },
   "regime": {
-    "label": "混合 / 中性",
-    "reason": "尚未满足预设跨资产组合条件",
+    "label": "Risk OFF",
+    "reason": "股票 ETF 下跌，长债或黄金 ETF 上涨",
     "asOf": "2026-12-15"
   },
   "calendars": {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 21:42 北京时间",
+  "updatedAt": "2026-12-16 01:30 北京时间",
   "baseDate": "2026-12-15",
   "macros": [
     {
@@ -41,102 +41,102 @@
   ],
   "news": [
     {
-      "id": "news-810d4f",
-      "channel": "CNBC 科技",
-      "title": "Tesla shares rise as Musk's EV maker gets EU approval for assisted driving system",
-      "summary": "Tesla said European Union countries had voted in favor of its assisted driving.",
-      "link": "https://www.cnbc.com/2026/12/15/tesla-eu-assisted-driving.html",
-      "displayTime": "12/15 21:20",
+      "id": "news-45e60e",
+      "channel": "CNBC 市场",
+      "title": "The economy isn't doing Main Street many favors",
+      "summary": "Corporate profits are booming and the economy is growing, but everyday workers and small businesses don't feel l...",
+      "link": "https://www.cnbc.com/2026/12/15/us-economic-growth-wages-small-business.html",
+      "displayTime": "12/16 01:00",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-4cde5f",
+      "id": "news-45f643",
       "channel": "Yahoo 聚合",
-      "title": "Nvidia Gives Amazon 364 Days to Pay for AI Chips in Stunning Deal",
+      "title": "Nvidia stopping shipments of approved AI chips to China: Report",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQXzlxaTR5c0MzUkY2bUp6b1ZvV1Y5TmZLTkFhRnNKdm9Yb2JHSHltakhSMWIxaDB5QnVOVFJCRE9wQTF5bnp6Q0pVV2g3Ni1hVkVLeEJTREVSaFZQZFhoUHM3aTVXSWQyR3ZLOTN4TzFaMVlqcEFLX1ZmQXBBcmNuR2xVQ1FTSTYzVGVKNXJuZ2NSaDNBeVpN?oc=5",
-      "displayTime": "12/15 19:34",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNVXZVVFZhZ2NDdlQ0NlRfaTZHMzFqYk1rakF5MDNDa0VvTnU2ZVFmbUVJaWRUU29KUzhWSF9wTTBIY191NWF3dTBFdF9sd1hXbmZnR2xQQ3plVmIwUFZWbFh6YzJiNUdMNUhvb2daQ04tU1lDUTcyeXpPeWdLTGMyVmMyaE5PWVpGT0tnNXRTWGx5SGwzWTB2RVpVTnBLcE9pM3gybzQzY29wWkRuWVktY0NmbkVUYkZ1NGpsZUVCTQ?oc=5",
+      "displayTime": "12/15 23:09",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-8ecf3d",
-      "channel": "CNBC 科技",
-      "title": "Trump's cyber chief pick invested in Anthropic after helping Pentagon blacklist AI giant",
-      "summary": "The Trump administration’s fight with Anthropic escalated after Pete Hegseth blacklisted the AI company over res...",
-      "link": "https://www.cnbc.com/2026/12/15/trump-kirsten-davies-anthropic-stock-pentagon-ban.html",
-      "displayTime": "12/15 19:00",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-3eff8b",
+      "id": "news-2c404f",
       "channel": "Yahoo 聚合",
-      "title": "JPMorgan says the Fed is the biggest risk as stocks face a potential 20% wipeout",
+      "title": "Nvidia reportedly pauses AI chip shipments to China",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNenRDSDVTb3ZMd3hQTmxEdHdRZ1BkblVfSVdqNmhpcVNJQ3NpMzNXQjNwdDk5NklmYmVqbUlHSTlmcGhqaktsb19OTG1HOGR1WjNMU0kzbkk4bzN6T0ZscmxSSXNNeE1CNmZSMVNxak10Q3VJSTJwSUpDTnlvOXB3MjJOb1EwNnZNcVZwWHdxZXRtX1Ntd0JXSS1KRXJhVWZ6dFhjYjhVbVhCUTdzdnJocVU1QkR1NXlKVTYzaXpCdEZORTNEU1dKZnd6TWludk50VWc?oc=5",
-      "displayTime": "12/15 19:52",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdC1qRXNoVTlOdWNvV0tNaXhqbzJHSUtkdVRSMGlPSHdkeVhreUVVc29VQzRGa19mZlRoSGM5eEVRZzFXU1hYRm01TzZRX01yUFk0Yk50NTZYOXpfZDJiYkxYeXQ2bmV1N2RpMnIyenpXYlYwMmItMExZalR3eldrbU5fd2NEQ3lJTVFSUWZ5MklJa0o4OE5lQ2N2ZFM?oc=5",
+      "displayTime": "12/15 23:11",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-fd8891",
+      "id": "news-46d60b",
       "channel": "Yahoo 聚合",
-      "title": "The S&P 500 is having its fourth-worst start to December since 1950, but history says a Santa Claus rally could still be coming",
+      "title": "Nvidia stock sinks 2%, on pace for lowest close since May 2025",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPWDFTZkNRazB5VW5NMWNnX3hCR2ZSUlJHaXAwVWx4ZWdMZUNGNmpwN2pCTU02eVdQcC1KZ21TdmF6OGV4emZWYmxaZ1I2bXN2bVFWdnRRU1FaMzN3dzBHMzFMNUZYNHVFdFF1STBhZV83NVI0UHZ1aU8tUWNXbHVGYVNCbjJvSHkwYnJLc2M1LWJzQTBza0lHZGdVV1ltN2llVVNleHhYbUNYMHZ1QmpGeXluZnZXa08yZVlUeExyTzRLaWNYbVpoZUdHdFowcjRYSkZ3YUJrYS02MlBxSzVzb3BfSGVLRTdiU1VqUTlYVHZoMFR4ZVhQYkhMNXd6YlhaNU52ejU5VW5CNnJZUURN?oc=5",
-      "displayTime": "12/15 20:50",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRVBVZTA4d0FMZFE2TFh1dGFXa01VdTJFdVpBbExjUWdVSWNuRlRsS2Q3VEFaSlZZcVdTTE9nM2plZktIQkVIcksxekZMWFhxczVKOWw1R0IzX3dGQ3NKLVd5N3RodlBYcGd3aVdNZUVCN0Q2aC1QSnVJNlBudUdDZ3hRUmpXNGR1MEhiSDF0OU1SdExoUUdrZTF4SzNSZHliWTRLdF9BNEJoeE85Rm04cEphVnIwNTVySHh1SQ?oc=5",
+      "displayTime": "12/16 00:20",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-7574ef",
+      "id": "news-4ac14a",
       "channel": "Yahoo 聚合",
-      "title": "Oracle's Blockbuster Earnings Reveal One Troubling Detail",
+      "title": "Oracle's data center secret: 70% of new AI capacity came from outside its biggest sites",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQczF5SW1FQXdzQWprcWtCSTVwSTk2QnpETXR0bS1vRmVoSS02eE1jQ0NKM0lmSWVMXzJFV1FoNnFkME5KeTdqN2dRMEJaOUFmdkhXbzd2TEg3TnVSS3Z3NU13QlJMbzFIOEplNHlydjFxMDRaakc2LUFxS2pmczNFV1VrS3d4ZDRZd0JrNTlyaTEtVHZLM2gyMDdheHpTY0pBOWJUUlFB?oc=5",
-      "displayTime": "12/15 19:53",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPMWM4MWlPcm9xek5DcmJuZ3ExTzhpcmduV2t2ak9yM1BEV25oTGhJZEgzdzdTZm9fTkpSVGVUNXpvaW5NOTd2OC1JRFhwekg3czVkZVRGbzIwaTJ3c2ljSFc3dmhvVm44ZG0xZGEwZVIwOVZieGdJSjN2WGhyVTV0eklhSnE0SnRoTVJzQjQ4WGRhdkhPWHdBUng5NEh2U3o3U0o0WDg2ZU5ERzd0TVltLUExQ29NaUZ3b2lhOHJEOF83TFY4YmJrV1oyemcwNE9xalpYam5qcmlIZHJH?oc=5",
+      "displayTime": "12/15 23:28",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-c24acf",
+      "channel": "Yahoo 聚合",
+      "title": "S&P 500 wobbles as bank, healthcare losses offset AI gains; Oracle up",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOd1RCNVRFd1FuaWJ6UnF0OF91aGhoOW9ZRUhXT3htSlg2aTZPX2JpT1VnRG5Xa3UtMjc5RlpXZXh1cl9FQ1JvUHdaQmliRW9Mdm84WjNRSXhOSmhEbW9JencxbERKTmhLQmI3cUdFRzJrY0J3SjloVVhsYnpGZ01KSXN0Z29ZRExnakZZQkVyazlJRUlNZHd2RzV6UlU?oc=5",
+      "displayTime": "12/15 23:45",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-dfd04c",
-      "source": "Nasdaq",
-      "title": "Nvidia Just Hit a 52-Week Low. Here Are 5 Reasons to Buy It",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOOGdiMHVBZmNlak1FZWZmMmxhbUU4aTdJUlMzTXhVdEJ0TGhZcDBWQTdvd2RNQ2tsMGZ5NndVVDlqQlVwamQ4QlY2VFE5SDhFTjh3QzVBQjJraWFpMUdhRjhQb3BXQWwxSEdXRm9udlFLU1hwam5iRjBIeWRJX3BqbU94WlQ0WlplM09Jbm5B?oc=5",
-      "displayTime": "12/15 21:27"
+      "id": "wire-0fb723",
+      "source": "Yahoo Finance",
+      "title": "Nvidia’s Investments and Commitments Are Now 54% of Its Equity. It’s Starting to Look Like “GMAC and Ford Motor Credit”",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNcTY4d3F3SHc1aGVGa1NjMWxQM2VWak9NcWcxSEpDRm1FUHV3MUNPaTdDQklNa2pxMmItcU5FVHFJMFRaZi1Kd1cxaklaay02eV9tdG1xRW8td0pXS19ObWJSZmtmYndNSnJ1ekhLNUtFbzc3UXk4VERnTUlOcW9XNmpHY2pBbUpEZTA0d1lJOS1qaFhwT1BfY3hhTU5vOXlPRmlnMw?oc=5",
+      "displayTime": "12/16 01:03"
     },
     {
-      "id": "wire-16588d",
-      "source": "Morningstar",
-      "title": "Rathbones’ Thomson: Why I’ve Sold Out of Nvidia and Invested Elsewhere",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUEtqNkV1N3R2VUk0aXFRY3VYVGVNNXNMRTJJd2dJLW91N01BbnpDaVBWZDc0YkFvYkRyczNoZVFFeWFqdFAyM2VLbjdMSmxJY2ZrOGZ6NmtDT1ZNQU9IV2tLR0k4anpLR0xzLTdyVEVLdFZZWklPZWpja2hIZEpSQ0txTF95cC1xSkNzZWtMdDZtX1lEOG1BU0VVc2hzZnAtQVZqTWF3?oc=5",
-      "displayTime": "12/15 21:06"
+      "id": "wire-28f88c",
+      "source": "CNBC",
+      "title": "Here's what Jim Cramer says Nvidia must do after the stock hit a 1-year low",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPOGJNQXl4Z1M1U3kwSU9TaWZCbm5RYXhlcXFuWnE5ejhJajNweS1qLU9qQklvUEE1VG9CTUJ1a3FleFNvOGgwdUtXazZDek9GdkpGRjVMcDdNcEhKSnl3M2FQNHdtX29ucW1yaVlnSmE4VnEyZXJPSUU0UnFlUXRQTTdTd1FuOERUNnZ6dElsZkhNR2kySk54dVRlS3E4cWIzMWRTRHlIYmEwbFlfZXNZVnNGTDd1Szk1UUh4VF9YMW9QY2s?oc=5",
+      "displayTime": "12/16 00:49"
     },
     {
-      "id": "wire-d17433",
-      "source": "Reuters",
-      "title": "Gold gains 1% as US yields ease ahead of inflation data",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdjlDZGVwQXNYcTZPSVZkSldjRnhHclgtQ3FJOWJTTjdkUndZU1NDdUZ3SUxkUXNmUnREM0VlWjU5M1ctV3lRWDRtcldLMm5PSmVCVnhETTItZlFBTGx0b3ByYzU1WHRzZldCRlhva2tlMUZyRFh0QktjaWwtY0dSS1Jmdm9VclFnWE13Nm1uRDNaUnFh?oc=5",
-      "displayTime": "12/15 20:25"
+      "id": "wire-dafba5",
+      "source": "Yahoo Finance",
+      "title": "Nvidia Just Introduced Buy Now, Pay Later to the AI Boom. That’s Not a Good Sign for Wall Street.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWnRWcHNwRkhJWGpBNnRucG5kanJQdHZrbWxESHN2b2xPMDFydHJZQ1FOQjVSTGF3VjBRNEpodzIyeGdPVUZocS1MNTZrOXRZQnFVREdWREtrSklia1otWnNXZkV6MkdHRllvNkQ1Y1FtZWlzUndTZUFsOVVXSUM1eTdFbk1Iak9WeGVtYXZsVGxPOUU1Q3ZhaXFB?oc=5",
+      "displayTime": "12/16 00:41"
     },
     {
-      "id": "wire-2907e2",
-      "source": "Reuters",
-      "title": "EXCLUSIVE: Nvidia halts China shipments of several AI chips that meet US export rules, sources say",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNmRoMWVWS1JkVGpidHRvV2FVclBnbktER1FTdUJkMXZGNlI0bDdFWExqRkZoSmUxR3RkNEJwaTEzUkNKenZzbEk4eTA1LTNFbUZSYTlLcHZkS2ZoLWhDbG1WSzE2QnVEeXNTb1ltXzdhOEZxRUNJRENkMTZnbGJiZ01icjZlR0dDdmhXeTgwRDUzWmwxc1I0ZjJsTmtZMVhHTm1WWDEzUkRSaTUwcThrME5aSEh1MVFfQlhwVTF0dmNPb3lr?oc=5",
-      "displayTime": "12/15 19:56"
+      "id": "wire-9118da",
+      "source": "Barron's",
+      "title": "Nvidia Stock: Hold Your Breath and Sell. The Stock Could Drop to $100.",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMy1oaUFfZUxRYVN5VWxSNWtwY3l4bnltc2RsRWY4MWRZV1NRX016eEZ5V0NCWFVpdlAwVkpMcm54S21zbHM0YUdkUHJEdzVlaVBCdDYybDNrSklBc3pmMU4tb29IU2xqWUt3T2ZsRC1Fb1JRYTZIZzNmZDhHc2o1am00eHBEYVJtc3ZYSg?oc=5",
+      "displayTime": "12/16 00:30"
     },
     {
-      "id": "wire-1c7cb3",
-      "source": "WSJ",
-      "title": "Behind the Nvidia Affair: How Beijing’s Spies Find and Exploit Access",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOOUc3WDhRZGhTREVkSzhUTUxsa08tODloMzQ1eXZnekNpaVo5WU1VSHNYV3REMzlxZGlxRjBZQU9UQ0U0eDRrN1NEdkpmVkt5RVZ5eTFMNVliRGVOUkxRYUhZdjRfd0psbnlESmdxTWdPM1VwSmZvbkRaNnU3SEVwMi1ZQUNJRERFQnNLR2R6Yml6S1hmRmlPQWFQTWRBLXo0WjVTc0R2NmdJSE1l?oc=5",
-      "displayTime": "12/15 19:55"
+      "id": "wire-46d60b",
+      "source": "Yahoo Finance",
+      "title": "Nvidia stock sinks 2%, on pace for lowest close since May 2025",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRVBVZTA4d0FMZFE2TFh1dGFXa01VdTJFdVpBbExjUWdVSWNuRlRsS2Q3VEFaSlZZcVdTTE9nM2plZktIQkVIcksxekZMWFhxczVKOWw1R0IzX3dGQ3NKLVd5N3RodlBYcGd3aVdNZUVCN0Q2aC1QSnVJNlBudUdDZ3hRUmpXNGR1MEhiSDF0OU1SdExoUUdrZTF4SzNSZHliWTRLdF9BNEJoeE85Rm04cEphVnIwNTVySHh1SQ?oc=5",
+      "displayTime": "12/16 00:20"
     },
     {
-      "id": "wire-0b85af",
-      "source": "The Motley Fool",
-      "title": "This Is the Price at Which Nvidia Becomes a No-Brainer Buy",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNM05obm0wYTc1dTgwdkxBZ2pTNExmSGkxNjk1THVqZ041akJsd2JqVk9NaUozQ1VvQ2pzelNydm1zdlRRSGZQRzJFSy01RGlsWVF1Rm5CNzF4bmU0bml4SjhwYTVaS0hGSEMtZ1RTOEVGbjlGNUl6MHJGNV92SGg3VEtXM0g4d19KcmJHdlVfRlZQV25ncGVEZTNnUThHdw?oc=5",
-      "displayTime": "12/15 19:45"
+      "id": "wire-d44455",
+      "source": "NVIDIA Developer",
+      "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents | NVIDIA Technical Blog",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRm1yRklYNUhyT2ExMDkwUVdUY3U3UlY3Q01XMW5idlFwNjd3U1JoOEROZHJUN25mYklFYTRWZ2Exb0k3LTh1b2xaQkFpUnNtanhqMWVYaGlhNXJtTmVNZXc4cFhCVVlWajhFMnNoMU1xZWlKcms0SjB2djl5U1ZWc0ZEajJMaElLTnFzOU1pV1E0SFRvb25GTGcxcFh2SjBjTDFhSUptd2pVWTg?oc=5",
+      "displayTime": "12/16 00:03"
     }
   ]
 }

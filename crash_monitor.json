@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-15 21:42 北京时间",
-  "marketDate": "2026-12-14",
+  "updatedAt": "2026-12-16 01:31 北京时间",
+  "marketDate": "2026-12-15",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
   "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
   "allZeroWeightFallback": false,
-  "compositeScore": 74,
-  "linearScore": 74,
+  "compositeScore": 75,
+  "linearScore": 75,
   "nonlinearAdj": 0,
   "weightCoverage": 100.0,
-  "riskLevel": "警戒积聚",
-  "badgeClass": "text-amber-400 bg-amber-500/15 border-amber-500/30",
-  "color": "#f59e0b",
+  "riskLevel": "高脆弱度",
+  "badgeClass": "text-rose-400 bg-rose-500/15 border-rose-500/30",
+  "color": "#ef4444",
   "normalizedWeights": {
     "buffett": 0.2,
     "cape": 0.18,
@@ -30,37 +30,32 @@
     "极端估值红线托底（≥72）"
   ],
   "raw": {
-    "buffettRatio": 225.2,
+    "buffettRatio": 222.7,
     "shillerCape": 38.3,
-    "hyOas": 3.8,
+    "hyOas": 3.85,
     "creditMidrankPct": 98.0,
     "creditSampleN": 784,
     "t10y2y": 0.14,
-    "vooDev200Pct": -5.2,
-    "vix": 23.25
+    "vooDev200Pct": -5.82,
+    "vix": 24.61
   },
   "voo": {
     "symbol": "VOO",
-    "source": "Nasdaq VOO",
+    "source": "Finnhub VOO quote（暂定收盘）",
     "hasFreshData": true,
-    "asOfDate": "2026-12-14",
+    "asOfDate": "2026-12-15",
     "barCount": 450,
     "has200Dma": true,
-    "close": 641.02,
-    "changePct": -1.14,
-    "ma50": 687.12,
-    "ma200": 676.17,
-    "dev200Pct": -5.2,
-    "volume": 10990190,
+    "close": 636.87,
+    "changePct": -0.65,
+    "ma50": 685.61,
+    "ma200": 676.2,
+    "dev200Pct": -5.82,
+    "volume": null,
     "vol20Avg": 12214346,
     "vol20AsOf": "2026-12-14",
-    "volRatio": 0.9,
+    "volRatio": null,
     "series15d": [
-      {
-        "date": "11-23",
-        "close": 663.91,
-        "volume": 16835190
-      },
       {
         "date": "11-24",
         "close": 660.71,
@@ -130,27 +125,32 @@
         "date": "12-14",
         "close": 641.02,
         "volume": 10990190
+      },
+      {
+        "date": "12-15",
+        "close": 636.87,
+        "volume": null
       }
     ],
-    "provisional": false,
-    "staleDays": 1
+    "provisional": true,
+    "staleDays": 0
   },
   "spx": {
     "symbol": "SPX",
     "source": "FRED SP500（日收盘）",
-    "asOfDate": "2026-12-11",
-    "close": 7066.17,
-    "changePct": 0.28,
-    "ma50": 7509.68,
-    "ma200": 7374.05,
-    "dev200Pct": -4.18
+    "asOfDate": "2026-12-14",
+    "close": 6984.58,
+    "changePct": -1.15,
+    "ma50": 7494.91,
+    "ma200": 7374.58,
+    "dev200Pct": -5.29
   },
   "factors": [
     {
       "id": "buffett",
       "title": "巴菲特指标",
       "subTitle": "SP500 / GDP 映射估值",
-      "value": "225.2%",
+      "value": "222.7%",
       "score": 100,
       "weight": 0.2,
       "effectiveWeight": 0.2,
@@ -178,12 +178,12 @@
       "id": "credit",
       "title": "信用利差",
       "subTitle": "高收益债 OAS · Midrank 分位",
-      "value": "3.80%",
+      "value": "3.85%",
       "score": 80,
       "weight": 0.16,
       "effectiveWeight": 0.16,
       "contribution": 12.8,
-      "dataState": "最新(2026-12-11)",
+      "dataState": "最新(2026-12-14)",
       "zeroWeightExcluded": false,
       "note": "Midrank 98.0% (N=784)",
       "tvSymbol": "AMEX:HYG"
@@ -206,26 +206,26 @@
       "id": "ma_dev",
       "title": "均线乖离",
       "subTitle": "VOO 相对 200 日均线偏离",
-      "value": "-5.20%",
-      "score": 49,
+      "value": "-5.82%",
+      "score": 51,
       "weight": 0.16,
       "effectiveWeight": 0.16,
-      "contribution": 7.8,
-      "dataState": "最新(2026-12-14)",
+      "contribution": 8.2,
+      "dataState": "最新(2026-12-15)",
       "zeroWeightExcluded": false,
-      "note": "200-DMA $676.17 (450日)",
+      "note": "200-DMA $676.20 (450日)",
       "tvSymbol": "AMEX:VOO"
     },
     {
       "id": "fg",
       "title": "恐慌贪婪",
       "subTitle": "VIX 波动率映射情绪",
-      "value": "VIX 23.2",
-      "score": 59,
+      "value": "VIX 24.6",
+      "score": 63,
       "weight": 0.16,
       "effectiveWeight": 0.16,
-      "contribution": 9.4,
-      "dataState": "最新(2026-12-11)",
+      "contribution": 10.1,
+      "dataState": "最新(2026-12-14)",
       "zeroWeightExcluded": false,
       "note": "FRED VIXCLS",
       "tvSymbol": "TVC:VIX"
@@ -361,6 +361,32 @@
       },
       "score": 74,
       "linearScore": 74,
+      "nonlinearAdj": 0
+    },
+    {
+      "marketDate": "2026-12-15",
+      "recordedAt": "12/16 01:31",
+      "modelVersion": "v1.4-voo-aligned",
+      "profileKey": "e2a466809d",
+      "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
+      "weights": {
+        "buffett": 0.2,
+        "cape": 0.18,
+        "credit": 0.16,
+        "curve": 0.14,
+        "ma_dev": 0.16,
+        "fg": 0.16
+      },
+      "factorScores": {
+        "buffett": 100,
+        "cape": 83,
+        "credit": 80,
+        "curve": 66,
+        "ma_dev": 51,
+        "fg": 63
+      },
+      "score": 75,
+      "linearScore": 75,
       "nonlinearAdj": 0
     }
   ],
