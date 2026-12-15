@@ -4,3 +4,12 @@
 @media(max-width:850px){.jr-ranks{grid-template-columns:repeat(2,minmax(0,1fr))}.jr-detail-grid{grid-template-columns:1fr}.jr-stage{grid-template-columns:1fr 1fr}.jr-stage>div:last-child{grid-column:1/-1;max-width:450px;width:100%;margin:auto}.jr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){#sec-market-radar,#sec-structure-intelligence{padding:10px}.jr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.jr-ranks{grid-template-columns:1fr 1fr}.jr-rank{padding:6px;font-size:11px}.jr-matrix{grid-template-columns:repeat(auto-fill,minmax(69px,1fr))}.jr-matrix button{padding:6px}.jr-stage{padding:5px}.jr-label{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.jr-orbit,.jr-reverse,.jr-flow,.jr-pulse{animation:none!important}}
+
+.jr-tabbar{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #314b60;padding:9px 0;margin:8px 0}
+.jr-tabbar button{padding:8px 12px;border-radius:6px;background:#142638;border:1px solid #2c465b;color:#a8bfd0;font-size:12px;cursor:pointer}
+.jr-tabbar button[aria-selected=true]{background:#1c3a42;border-color:#62c8cc;color:#b4f1ed}
+.jr-tabpane[hidden]{display:none!important}
+#sec-market-radar .jr-stage canvas{max-height:none;height:auto;object-fit:contain}
+#sec-structure-intelligence .jr-field svg{max-height:390px}
+@media(min-width:1000px){#sec-market-radar .jr-stage{max-height:480px}#sec-market-radar .jr-stage canvas,#sec-market-radar .jr-stage svg{max-height:440px;object-fit:contain}}
+@media(max-width:600px){.jr-tabbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.jr-tabbar button{padding:9px 3px;font-size:11px}#sec-structure-intelligence .jr-field svg{max-height:300px}.jr-detail-grid{grid-template-columns:minmax(0,1fr)}}

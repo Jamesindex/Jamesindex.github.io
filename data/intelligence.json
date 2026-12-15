@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T21:33:02.121976+00:00",
+  "updatedAt": "2026-12-15T23:39:24.069891+00:00",
   "metrics": {
     "score": {
       "value": 75,
@@ -160,9 +160,9 @@
       "kind": "quote"
     },
     "BTC": {
-      "price": 45208.76,
-      "changePct": -2.62,
-      "quoteTs": 1797370386,
+      "price": 44220.79,
+      "changePct": -3.08,
+      "quoteTs": 1797377967,
       "kind": "24h",
       "source": "Bitstamp"
     }
