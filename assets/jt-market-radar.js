@@ -9,7 +9,7 @@ const etdate=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',yea
 const status=t=>t===1?'多头':t===-1?'空头':t===0?'未确认':'缺数据';
 let d=null,detail=null,busy=false,failed=false,selectedSector='',selected='',filter='all',period='1D',span=100,offset=0,layers={BOS:true,MSS:true,MA:true,BOLL:false,levels:true,GAP:true,FVG:true,'供需区':false,'共振区':false,volume:true,RSI:true,MACD:false};
 let lastDetail=null,chartState=null,visible=true,manualPause=false,optionStrike=null,optionEvent=null;
-let fastView=null,fastRankPrior=null,fastRankMoves=new Map(),fastLeaderNote='';
+let fastView=null,fastRankPrior=null,fastRankMoves=new Map(),fastLeaderNote='',refreshFast=()=>{};
 function privateView(){return fastView&&Date.now()<=fastView.validUntil?fastView:null}
 function marketView(){return privateView()||d}
 function marketGroups(){return marketView()?.groups||[]}
@@ -28,7 +28,8 @@ function ingestFast(v){
 }
 // Patch nodes in place so orbit / flow animations are not recreated each tick.
 function patchMarkup(el,html){
- if(!el||el.contains(document.activeElement))return;
+ if(!el)return;
+ const focused=document.activeElement;if(el.contains(focused)&&focused?.matches?.(':focus-visible'))return;
  const next=el.cloneNode(false);next.innerHTML=html;
  function sync(a,b){
   if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b.cloneNode(true));return}
@@ -303,9 +304,9 @@ function renderScanner(){
 const privateLocalToken=location.protocol==='http:'&&location.hostname==='127.0.0.1'?location.hash.match(/^#jt-private=([A-Za-z0-9_-]{40,60})$/)?.[1]:null;
 if(privateLocalToken)history.replaceState(null,'',location.pathname+location.search);
 if(privateLocalToken){
- const panel=document.createElement('details');panel.className='jr-fold jr-fast-radar';panel.open=true;
+ const panel=document.createElement('details');panel.className='jr-fold jr-fast-radar';panel.open=false;
  panel.innerHTML='<summary>LIVE RADAR · 私人高频行情</summary><div class="jr-note" id="jr-fast-status">等待本机采集</div><div class="jr-fast-grid"><div><div class="jr-sub">01 / 11行业ETF</div><div id="jr-fast-sectors"></div></div><div><div class="jr-sub">02 / 核心产业</div><div id="jr-fast-themes"></div></div><div><div class="jr-sub">03 / 相对强弱扫描</div><div id="jr-fast-scanner"></div></div></div><div class="jr-note">盘前：IEX 成交或延迟 SIP 分钟线（不混合）；盘中：IEX。各自对比同源上一交易日收盘；行业相对 SPY，主题及扫描相对 QQQ。扫描仅限核心股票池，非全市场资金流；过期成交不参与计算。覆盖达标时原有星球、漏斗、产业星系和策略行情联动；日周线仍为已确认公开数据。</div>';
- $('jr-status').after(panel);
+ $('jr-ranks').after(panel);
  let fastBusy=false;
  const pctFast=v=>Number.isFinite(v)?(v>0?'+':'')+v.toFixed(2)+'%':'--';
  function fastRows(id,rows,format){const el=$(id),html=rows.map(format).join('');if(el.dataset.last!==html){el.innerHTML=html;el.dataset.last=html;}}
@@ -319,7 +320,7 @@ if(privateLocalToken){
    const age=Math.max(0,(Date.now()-Date.parse(v.asOf))/1000),fresh=Number.isFinite(age)&&age<=Math.max(30,Number(v.intervalSec||10)*2+10);
    const phase=v.phase==='premarket'?'盘前':v.phase==='regular'?'盘中':'休市';
    const source=v.feed==='sip_delayed'?'SIP 延迟≥15分钟 · 分钟线':'IEX 单交易所成交';
-   const status=!fresh?'采集滞后':({observed:phase+' · '+source,insufficient:phase+' · '+source+' · 覆盖不足',outside_session:'休市 · 保留公开收盘快照',unavailable:phase+' · 接口暂不可用'}[v.status]||'等待采集');
+   const status=!fresh?'采集滞后':({observed:phase+' · '+source,insufficient:phase+' · '+source+' · 覆盖不足',outside_session:'休市 · 保留公开收盘快照',unavailable:phase+' · 接口暂不可用',rate_limited:phase+' · API限流 · 自动退避 '+(v.retryAfterSec||0)+'秒'}[v.status]||'等待采集');
    $('jr-fast-status').textContent=status+' · 核心 '+v.coreCoverage+'/'+v.coreTotal+' · ETF '+v.sectorCoverage+'/'+v.sectorTotal+' · 目标 '+v.intervalSec+'秒 · 快照 '+(Number.isFinite(age)?Math.round(age)+'秒前':'--')+(Number.isFinite(v.tradeAgeSec)?' · 最旧有效行情 '+Math.round(v.tradeAgeSec)+'秒前':'');
    ingestFast(v);renderMarket(true);if(!raf)scene(lastFrame/1000);
    const valid=fresh&&['observed','insufficient'].includes(v.status);
@@ -329,6 +330,7 @@ if(privateLocalToken){
   }catch(e){clearFast();renderMarket(true);if(!raf)scene(lastFrame/1000);$('jr-fast-status').textContent='私人高频服务暂不可用 · 公开快照仍保留';for(const id of ['jr-fast-sectors','jr-fast-themes','jr-fast-scanner'])fastRows(id,[],()=> '');}
   finally{fastBusy=false;}
  }
+ refreshFast=syncFastRadar;
  setInterval(syncFastRadar,10000);document.addEventListener('visibilitychange',syncFastRadar);syncFastRadar();
 }
 let privateBusy=false,privateStatus='等待私人数据服务';
@@ -441,6 +443,7 @@ chart.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();span=
 function renderAll(){if(!selected&&d){selected=groups().find(g=>g.leader)?.leader||Object.keys(stockRows())[0]||''}renderMarket();renderStructure();if(!raf)scene(lastFrame/1000);window.jtRadarBreadthState={snapshot:d,fetchFailed:failed};window.dispatchEvent?.(new Event('jt:radar-snapshot'));if(privateLocalToken)syncPrivateOptions()}
 async function load(path){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{let q=await fetch('./data/'+path+'?v='+Math.floor(Date.now()/60000),{signal:c.signal,cache:'no-cache'});if(!q.ok)throw Error('HTTP');return await q.json()}finally{clearTimeout(t)}}
 async function refresh(){if(busy)return;busy=true;$('jr-refresh').disabled=true;try{const v=await load('market_radar.json');if(v.schema!==1)throw Error('schema');if(!d||!d.updatedAt||Date.parse(v.updatedAt)>=Date.parse(d.updatedAt))d=v;failed=false;if((activeTab==='chart'||activeTab==='features')&&(!detail||lastDetail!==d.detailVersion)){try{const q=await load('market_structure_detail.json');if(q.schema!==1)throw Error('detail schema');if(d.detailVersion&&q.attempt?.ts!==d.detailVersion)throw Error('snapshot version mismatch');detail=q;lastDetail=d.detailVersion}catch{failed=true}}}catch{failed=true}finally{busy=false;$('jr-refresh').disabled=false;renderAll()}}
+root.addEventListener('focusout',()=>{if(privateLocalToken)requestAnimationFrame(()=>renderMarket(true))});
 root.addEventListener('click',e=>{const g=e.target.closest('[data-sector]');if(g){chooseSector(g.dataset.sector);return}});
 root.addEventListener('keydown',e=>{const g=e.target.closest('g[data-sector]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();chooseSector(g.dataset.sector)}});
 sr.addEventListener('click',e=>{const s=e.target.closest('[data-symbol]');if(s){chooseSymbol(s.dataset.symbol);return}const p=e.target.closest('[data-period]');if(p){period=p.dataset.period;offset=0;drawChart()}});
@@ -450,7 +453,7 @@ $('js-layers').onchange=e=>{if(e.target.dataset.layer){layers[e.target.dataset.l
 $('js-prev').onclick=()=>{offset+=Math.round(span*.6);drawChart()};$('js-next').onclick=()=>{offset=Math.max(0,offset-Math.round(span*.6));drawChart()};$('js-in').onclick=()=>{span-=15;drawChart()};$('js-out').onclick=()=>{span+=15;drawChart()};$('js-reset').onclick=()=>{span=100;offset=0;drawChart()};
 function fullscreen(el){if(document.fullscreenElement){document.exitFullscreen?.();return}if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});else{el.scrollIntoView({block:'start'});}}
 $('jr-full').onclick=()=>fullscreen(root);$('js-full').onclick=()=>fullscreen(sr);root.classList.add('jr-focus');sr.classList.add('jr-focus');
-$('jr-refresh').onclick=refresh;
+$('jr-refresh').onclick=()=>{refresh();refreshFast()};
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 let motionOverride=null;
 const wantsMotion=()=>motionOverride===null?!motionPreference.matches:motionOverride;
