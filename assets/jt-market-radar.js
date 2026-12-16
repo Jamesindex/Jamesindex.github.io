@@ -303,8 +303,10 @@ function renderScanner(){
  }
  out.sort((a,b)=>a.dist-b.dist||a.s.localeCompare(b.s));el.innerHTML='<div class="jr-note">有效 '+covered+'/'+Object.keys(stockRows()).length+' · 命中 '+out.length+' · 非交易信号</div><div class="jr-tablewrap"><table class="jr-table"><thead><tr><th>股票</th><th>参考价</th><th>观察位置</th><th>距区域</th><th>结构</th></tr></thead><tbody>'+out.map(x=>'<tr><td><button data-symbol="'+esc(x.s)+'">'+esc(x.s)+'</button></td><td>'+fmt(x.p)+'</td><td>'+esc(x.label)+'</td><td>'+fmt(x.dist,2)+'%</td><td>'+esc(status(x.trend))+'</td></tr>').join('')+'</tbody></table></div>';
 }
-// Private same-origin loopback only. Never contact a local service from public Pages.
-const privateLocalToken=location.protocol==='http:'&&location.hostname==='127.0.0.1'?location.hash.match(/^#jt-private=([A-Za-z0-9_-]{40,60})$/)?.[1]:null;
+// Private loopback or explicit HTTPS origin injected by the private server, never Pages.
+const trustedPrivateOrigin=document.querySelector('meta[name="jt-private-origin"]')?.content;
+const privateOrigin=(location.protocol==='http:'&&location.hostname==='127.0.0.1')||(location.protocol==='https:'&&location.hostname.endsWith('.ts.net')&&trustedPrivateOrigin===location.origin);
+const privateLocalToken=privateOrigin?location.hash.match(/^#jt-private=([A-Za-z0-9_-]{40,60})$/)?.[1]:null;
 if(privateLocalToken)history.replaceState(null,'',location.pathname+location.search);
 if(privateLocalToken){
  const panel=document.createElement('details');panel.className='jr-fold jr-fast-radar';panel.open=false;

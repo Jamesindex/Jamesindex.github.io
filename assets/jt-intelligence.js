@@ -44,7 +44,7 @@
      const status=p?.delivery==='local_only'?'本地导入 · 未开放自动行情':'状态待确认';
      opt.innerHTML='<div class="jti-sub"><b>期权研究数据</b><span>'+esc(status)+'</span></div><div class="jt-v5-option-health">'+[['数据模式',p?.delivery==='local_only'?'本地导入':'待确认'],['自动更新',p?.delivery==='local_only'?'未启用':'待确认'],['IV / OI / 累计量','以实际导入字段为准']].map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="jti-footer">公开页面不提供自动期权行情；导入仅在当前浏览器使用。</p>';
    }
-   const local=location.protocol==='http:'&&location.hostname==='127.0.0.1'?window.jtPrivateHealth:null;
+   const local=window.jtPrivateHealth||null;
    if(opt&&local){
      const rows=Array.isArray(local.rows)?local.rows:[],n=rows.filter(x=>x.available).length;
      const syncLabel=({checked:'已检查 · 不代表所有源已更新',partial_or_failed:'部分失败 · 保留旧数据',not_checked:'等待检查',disabled:'未启用'})[local.publicSync]||'待确认';
