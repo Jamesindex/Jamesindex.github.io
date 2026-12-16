@@ -261,7 +261,7 @@ const privateLocalToken=location.protocol==='http:'&&location.hostname==='127.0.
 if(privateLocalToken)history.replaceState(null,'',location.pathname+location.search);
 if(privateLocalToken){
  const panel=document.createElement('details');panel.className='jr-fold jr-fast-radar';panel.open=true;
- panel.innerHTML='<summary>LIVE RADAR · 私人高频行情</summary><div class="jr-note" id="jr-fast-status">等待本机采集</div><div class="jr-fast-grid"><div><div class="jr-sub">01 / 11行业ETF</div><div id="jr-fast-sectors"></div></div><div><div class="jr-sub">02 / 核心产业</div><div id="jr-fast-themes"></div></div><div><div class="jr-sub">03 / 相对强弱扫描</div><div id="jr-fast-scanner"></div></div></div><div class="jr-note">IEX 单交易所成交 · 对比上一交易日 IEX 收盘；行业相对 SPY，主题及扫描相对 QQQ。扫描仅限核心股票池，非全市场资金流；过期成交不参与计算。下方原有雷达及日周线仍为公开快照。</div>';
+ panel.innerHTML='<summary>LIVE RADAR · 私人高频行情</summary><div class="jr-note" id="jr-fast-status">等待本机采集</div><div class="jr-fast-grid"><div><div class="jr-sub">01 / 11行业ETF</div><div id="jr-fast-sectors"></div></div><div><div class="jr-sub">02 / 核心产业</div><div id="jr-fast-themes"></div></div><div><div class="jr-sub">03 / 相对强弱扫描</div><div id="jr-fast-scanner"></div></div></div><div class="jr-note">盘前：IEX 成交或延迟 SIP 分钟线（不混合）；盘中：IEX。各自对比同源上一交易日收盘；行业相对 SPY，主题及扫描相对 QQQ。扫描仅限核心股票池，非全市场资金流；过期成交不参与计算。下方原有雷达及日周线仍为公开快照。</div>';
  $('jr-status').after(panel);
  let fastBusy=false;
  const pctFast=v=>Number.isFinite(v)?(v>0?'+':'')+v.toFixed(2)+'%':'--';
@@ -272,10 +272,12 @@ if(privateLocalToken){
   try{
    const r=await fetch('/_private/radar',{headers:{'X-JT-Private-Token':privateLocalToken},cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
    if(!r.ok)throw Error('local radar unavailable');
-   const v=await r.json();if(v.schema!==1||v.feed!=='iex')throw Error('schema');
-   const age=Math.max(0,(Date.now()-Date.parse(v.asOf))/1000),fresh=Number.isFinite(age)&&age<=30;
-   const status=!fresh?'采集滞后':({observed:'盘中 IEX 快照',insufficient:'有效成交覆盖不足',outside_session:'非正常交易时段 · 未采集盘前盘后',unavailable:'接口暂不可用'}[v.status]||'等待采集');
-   $('jr-fast-status').textContent=status+' · 核心 '+v.coreCoverage+'/'+v.coreTotal+' · ETF '+v.sectorCoverage+'/'+v.sectorTotal+' · 目标 '+v.intervalSec+'秒 · 快照 '+(Number.isFinite(age)?Math.round(age)+'秒前':'--');
+   const v=await r.json();if(v.schema!==1||!['iex','sip_delayed'].includes(v.feed))throw Error('schema');
+   const age=Math.max(0,(Date.now()-Date.parse(v.asOf))/1000),fresh=Number.isFinite(age)&&age<=Math.max(30,Number(v.intervalSec||10)*2+10);
+   const phase=v.phase==='premarket'?'盘前':v.phase==='regular'?'盘中':'休市';
+   const source=v.feed==='sip_delayed'?'SIP 延迟≥15分钟 · 分钟线':'IEX 单交易所成交';
+   const status=!fresh?'采集滞后':({observed:phase+' · '+source,insufficient:phase+' · '+source+' · 覆盖不足',outside_session:'休市 · 保留公开收盘快照',unavailable:phase+' · 接口暂不可用'}[v.status]||'等待采集');
+   $('jr-fast-status').textContent=status+' · 核心 '+v.coreCoverage+'/'+v.coreTotal+' · ETF '+v.sectorCoverage+'/'+v.sectorTotal+' · 目标 '+v.intervalSec+'秒 · 快照 '+(Number.isFinite(age)?Math.round(age)+'秒前':'--')+(Number.isFinite(v.tradeAgeSec)?' · 最旧有效行情 '+Math.round(v.tradeAgeSec)+'秒前':'');
    const valid=fresh&&['observed','insufficient'].includes(v.status);
    fastRows('jr-fast-sectors',valid?v.sectors:[],x=>fastRow(x.name+' '+x.symbol,x.changePct,x.relativePct));
    fastRows('jr-fast-themes',valid?v.themes:[],x=>fastRow(x.name,x.changePct,x.relativePct,x.coverage+'/'+x.total));
