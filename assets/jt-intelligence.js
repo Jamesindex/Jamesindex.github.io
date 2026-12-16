@@ -38,6 +38,18 @@
  }
  function pipeline(){
    const host=$('jt-pipeline-health');if(!host)return;
+   const opt=$('jt-options-health');
+   if(opt){
+     const p=state.site?.options;
+     const status=p?.delivery==='local_only'?'本地导入 · 未开放自动行情':'状态待确认';
+     opt.innerHTML='<div class="jti-sub"><b>期权研究数据</b><span>'+esc(status)+'</span></div><div class="jt-v5-option-health">'+[['行情来源',p?.feed==='indicative'?'Alpaca Indicative':'待确认'],['公开自动更新',p?.delivery==='local_only'?'未启用':'待确认'],['计划调度',p?.plannedCadence==='session_15m'?'交易时段约15分钟（计划）':'待确认'],['IV / OI / 累计量','以授权快照实际字段为准']].map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="jti-footer">后台任务成功不等于实时行情可用。未开放公开分发，不在此处展示私有合约数据或任务日志。</p>';
+   }
+   const local=location.protocol==='http:'&&location.hostname==='127.0.0.1'?window.jtPrivateHealth:null;
+   if(opt&&local){
+     const rows=Array.isArray(local.rows)?local.rows:[],n=rows.filter(x=>x.available).length;
+     const syncLabel=({checked:'已检查 · 不代表所有源已更新',partial_or_failed:'部分失败 · 保留旧数据',not_checked:'等待检查',disabled:'未启用'})[local.publicSync]||'待确认';
+     opt.innerHTML+='<div class="jti-sub"><b>私人工作台 · 本机运行</b><span>'+esc(local.service||'待检查')+'</span></div><div class="jt-v5-option-health">'+[['私人服务',local.connected?'连接成功':'连接中断'],['已加载标的',n+'/'+rows.length],['公开行情同步',syncLabel],['最近同步检查',local.publicChecked?fmt(parse(local.publicChecked)/1000)+' 北京':'--']].map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><table><thead><tr><th>标的</th><th>快照时间（北京）</th><th>距当前</th></tr></thead><tbody>'+rows.map(x=>{const a=age(parse(x.asOf));return '<tr><td>'+esc(x.symbol)+'</td><td>'+esc(x.asOf?fmt(parse(x.asOf)/1000):'--')+'</td><td>'+esc(Number.isFinite(a)?Math.max(0,Math.floor(a))+' 分钟':'无快照')+'</td></tr>'}).join('')+'</tbody></table><p class="jti-footer">仅本机显示，采集时间不等于交易时间；休市保留旧快照，不标记为实时。</p>';
+   }
    const list=state.site?.rows||[];
    if(!list.length){host.textContent='等待首次公开数据健康清单。';return}
    const completed=(state.intel?.calendars?.XNYS?.sessions||[]).filter(s=>s.close+2700<=Date.now()/1000).sort((a,b)=>b.close-a.close)[0]?.date;
@@ -58,6 +70,7 @@
    }
    host.innerHTML='<div class="jti-sub"><b>公开快照 / 后台任务</b><span>'+list.length+' 个模块 · '+(state.site.workflowMetadataAvailable?'含发布时后台状态':'任务状态暂不可用')+'</span></div><table><thead><tr><th>模块</th><th>数据日期 / 采集时间</th><th>计划周期</th><th>最近后台任务</th><th>数据状态</th></tr></thead><tbody>'+list.map(r=>{const [label,tone]=assessment(r),task=r.task;return '<tr><td><b>'+esc(r.name)+'</b></td><td>'+esc(r.dataDate||'--')+'<small>'+esc(r.sourceTime?fmt(parse(r.sourceTime)/1000)+' 北京':'时间未提供')+'</small></td><td>'+esc(cadence[r.cadence]||'--')+'</td><td>'+esc(task?(task.conclusion||task.status):'未取得')+'<small>'+esc(task?.updatedAt?fmt(parse(task.updatedAt)/1000)+' 北京':'--')+'</small></td><td style="color:'+colors[tone]+'">'+esc(label)+(r.coverage?'<small>'+esc(r.coverage.join('/'))+'</small>':'')+'</td></tr>'}).join('')+'</tbody></table><p class="jti-footer">任务状态以最近一次更新为准。日线、月度及事件驱动资料按各自周期判断。</p>'+(state.site.workflowStats?'<p class="jti-footer">最近样本 '+esc(state.site.workflowStats.observedRuns)+' 次完成任务 · 累计墙钟 '+esc(state.site.workflowStats.elapsedMinutes)+' 分钟；不是计费额度。</p>':'');
  }
+ window.addEventListener('jt:private-health',pipeline);
  function render(){
    const d=state.intel,stale=age(parse(d?.updatedAt))>180;
    const rules=Array.isArray(d?.rules)?d.rules:[];
@@ -71,7 +84,7 @@
    clock();health();pipeline();
  }
  const paths={intel:'data/intelligence.json',mag:'data/mag7.json',cm:'crash_monitor.json',structure:'data/structure.json',events:'events.json',site:'data/site_health.json'};
- const snapshotTime=d=>{if(d?.schema===1&&Array.isArray(d.rows))return Math.max(-Infinity,...d.rows.map(r=>parse(r.sourceTime)).filter(Number.isFinite));const t=parse(d?.updatedAt||d?.updated||d?.marketDate);return Number.isFinite(t)?t:-Infinity;};
+ const snapshotTime=d=>{if(d?.schema===1&&Array.isArray(d.rows))return Math.max(-Infinity,...[parse(d.generatedAt),...d.rows.map(r=>parse(r.sourceTime))].filter(Number.isFinite));const t=parse(d?.updatedAt||d?.updated||d?.marketDate);return Number.isFinite(t)?t:-Infinity;};
  async function get(path){
    const token=Math.floor(Date.now()/60000);
    const urls=['./'+path,'https://raw.githubusercontent.com/Jamesindex/Jamesindex.github.io/main/'+path];

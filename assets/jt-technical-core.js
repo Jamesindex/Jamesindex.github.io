@@ -47,6 +47,97 @@ function labels(items,width,top,bottom){let used=[],out=[];for(const p of [...it
 function optionChain(raw){if(raw?.schema!==1||!Array.isArray(raw.contracts)||raw.contracts.length>20000||typeof raw.symbol!=='string'||!/^[A-Z][A-Z0-9.-]{0,9}$/.test(raw.symbol)||!f(raw.spot)||raw.spot<=0||!date(raw.marketDate)||!f(Date.parse(raw.asOf))||Date.parse(raw.asOf)>Date.now()+60000||typeof raw.source!=='string'||!raw.source.trim())throw Error('期权文件格式或日期不符合标准');let seen=new Set(),contracts=[];
 for(const x of raw.contracts){if(!date(x.expiry)||x.expiry<raw.marketDate||!['call','put'].includes(x.type)||!f(x.strike)||x.strike<=0||x.multiplier!==100)throw Error('期权合约字段无效或非标准100股合约');let key=[x.expiry,x.type,x.strike].join('|');if(seen.has(key))throw Error('合约重复');seen.add(key);let row={expiry:x.expiry,type:x.type,strike:x.strike};for(const k of ['bid','ask','iv','volume','oi']){let v=x[k];if(v!=null&&(!f(v)||v<0||(['volume','oi'].includes(k)&&!Number.isInteger(v))))throw Error('无效期权字段 '+k);row[k]=v??null}if(row.bid!=null&&row.ask!=null&&row.ask<row.bid)throw Error('盘口交叉');contracts.push(row)}
 if(!contracts.length)throw Error('无期权合约');return {symbol:raw.symbol,spot:raw.spot,marketDate:raw.marketDate,asOf:raw.asOf,source:raw.source.slice(0,120),oiDate:date(raw.oiDate)&&raw.oiDate<=raw.marketDate?raw.oiDate:null,scope:raw.scope==='full_expiry'?'full_expiry':'partial',contracts}}
-function optionSummary(c,expiry){let rows=c.contracts.filter(x=>x.expiry===expiry),calls=rows.filter(x=>x.type==='call'),puts=rows.filter(x=>x.type==='put'),sum=(a,k)=>a.length&&a.every(x=>f(x[k]))?a.reduce((s,x)=>s+x[k],0):null,cv=sum(calls,'volume'),pv=sum(puts,'volume'),co=sum(calls,'oi'),po=sum(puts,'oi'),oiMax=a=>a.length&&a.every(x=>f(x.oi))&&a.some(x=>x.oi>0)?[...a].sort((x,y)=>y.oi-x.oi)[0].strike:null,by=new Map();for(const x of rows){let z=by.get(x.strike)||{strike:x.strike};z[x.type]=x;by.set(x.strike,z)}let levels=[...by.values()].sort((a,b)=>a.strike-b.strike),atm=levels.filter(x=>x.call&&x.put).sort((a,b)=>Math.abs(a.strike-c.spot)-Math.abs(b.strike-c.spot))[0],mid=x=>f(x?.bid)&&f(x?.ask)&&x.bid>0?(x.bid+x.ask)/2:null,cm=mid(atm?.call),pm=mid(atm?.put);return {calls:cv,puts:pv,callOI:co,putOI:po,pcr:f(cv)&&cv>0&&f(pv)?pv/cv:null,callWall:oiMax(calls),putWall:oiMax(puts),atm:atm?.strike??null,iv:atm&&f(atm.call.iv)&&f(atm.put.iv)?(atm.call.iv+atm.put.iv)/2:null,straddle:f(cm)&&f(pm)?cm+pm:null,levels}}
-return {analyse,stats,structure,gaps,zones,series,nearest,confluence,mergeLevels,labels,distance,optionChain,optionSummary};
+// Read-only collector format: no inferred spot, multiplier or market session.
+function privateOptionChain(raw){
+ if(raw?.schema!==1||raw.source!=='Alpaca'||raw.feed!=='indicative'||!Array.isArray(raw.contracts)||!raw.contracts.length||raw.contracts.length>20000||typeof raw.symbol!=='string'||!/^[A-Z][A-Z0-9.-]{0,9}$/.test(raw.symbol)||!date(raw.collectionDateET)||!f(Date.parse(raw.asOf))||Date.parse(raw.asOf)>Date.now()+60000)throw Error('私有期权快照格式无效');
+ const seen=new Set(),contracts=[],ts=v=>typeof v==='string'&&/([zZ]|[+-]\d{2}:\d{2})$/.test(v)&&f(Date.parse(v))&&Date.parse(v)<=Date.parse(raw.asOf)+60000?v:null;
+ for(const x of raw.contracts){const m=typeof x?.contract==='string'&&x.contract.match(/^([A-Z0-9.]+)(\d{6})([CP])(\d{8})$/);if(!m||m[1]!==raw.symbol||!date(x.expiry)||x.expiry!=='20'+m[2].slice(0,2)+'-'+m[2].slice(2,4)+'-'+m[2].slice(4)||x.type!==(m[3]==='C'?'call':'put')||x.strike!==Number(m[4])/1000||x.strike<=0||seen.has(x.contract))throw Error('私有合约标识无效或重复');seen.add(x.contract);
+ const row={contract:x.contract,expiry:x.expiry,type:x.type,strike:x.strike,multiplier:null,quoteAt:ts(x.quoteAt),tradeAt:ts(x.tradeAt)};
+ for(const k of ['bid','ask','iv','lastTradePrice','lastTradeSize']){let v=x[k];if(v!=null&&(!f(v)||v<0||(k==='lastTradeSize'&&!Number.isInteger(v))))throw Error('无效快照字段 '+k);row[k]=v??null}
+ if(row.bid!=null&&row.ask!=null&&row.ask<row.bid)throw Error('盘口交叉');row.volume=null;row.oi=null;
+ const mdata=x.metadata,vd=x.dailyVolume,validD=d=>date(d)&&f(Date.parse(d))&&d<=raw.collectionDateET;
+ if(mdata?.source==='Alpaca contract metadata'){
+ row.datedOI=Number.isSafeInteger(mdata.oi)&&mdata.oi>=0&&validD(mdata.oiDate)?{value:mdata.oi,date:mdata.oiDate}:null;
+ row.multiplier=Number.isSafeInteger(mdata.multiplier)&&mdata.multiplier>0?mdata.multiplier:null;
+ }
+ if(vd?.source==='Alpaca historical option bars'&&validD(vd.date)&&vd.date<raw.collectionDateET&&Number.isSafeInteger(vd.value)&&vd.value>=0)row.dailyVolume={value:vd.value,date:vd.date};
+ contracts.push(row);
+ }
+ const u=raw.underlyingReference,t=Date.parse(u?.asOf),end=Date.parse(raw.asOf),valid=u?.symbol===raw.symbol&&u?.source==='Alpaca IEX latest trade'&&f(u.price)&&u.price>0&&f(t)&&t<=end&&end-t<=1800000&&u.sessionDate===raw.collectionDateET&&optionTradeDate(u.asOf)===u.sessionDate&&f(u.sessionOpen)&&f(u.sessionClose)&&u.sessionOpen<u.sessionClose&&t/1000>=u.sessionOpen&&t/1000<=u.sessionClose;
+ return {symbol:raw.symbol,spot:valid?u.price:null,underlyingReference:valid?{price:u.price,asOf:u.asOf,source:u.source,sessionDate:u.sessionDate,sessionOpen:u.sessionOpen,sessionClose:u.sessionClose}:null,marketDate:null,collectionDateET:raw.collectionDateET,asOf:raw.asOf,source:'Alpaca Indicative',feed:'indicative',oiDate:null,scope:'partial',contracts};
+}
+function optionCoverage(rows){const n=rows.length,count=k=>rows.filter(x=>x[k]!=null).length;return {n,quote:rows.filter(x=>f(x.bid)&&f(x.ask)).length,trade:count('tradeAt'),iv:count('iv'),volume:count('volume'),oi:count('oi')}}
+function optionExpiryDays(expiry,reference){return date(expiry)&&date(reference)?Math.round((Date.parse(expiry)-Date.parse(reference))/86400000):null}
+// Same-contract observations between two authorized snapshots, not trade flow.
+function optionChanges(previous,current){
+ if(!previous||!current||previous.symbol!==current.symbol||previous.feed!=='indicative'||current.feed!==previous.feed||!(Date.parse(previous.asOf)<Date.parse(current.asOf)))return null;
+ const old=new Map(previous.contracts.map(x=>[x.contract,x])),rows=[];
+ const mid=x=>f(x.bid)&&f(x.ask)&&x.bid>0&&x.ask>=x.bid?(x.bid+x.ask)/2:null;
+ let matched=0;
+ for(const x of current.contracts){const p=old.get(x.contract);if(!p)continue;matched++;
+ const freshTrade=!!(x.tradeAt&&p.tradeAt&&Date.parse(x.tradeAt)>Date.parse(p.tradeAt)&&Date.parse(x.tradeAt)>Date.parse(previous.asOf)&&Date.parse(x.tradeAt)<=Date.parse(current.asOf));
+ const a=mid(p),b=mid(x),quoteChanged=!!(p.quoteAt&&x.quoteAt&&Date.parse(x.quoteAt)>Date.parse(p.quoteAt)&&Date.parse(x.quoteAt)>Date.parse(previous.asOf)&&Date.parse(x.quoteAt)<=Date.parse(current.asOf));
+ const pct=quoteChanged&&f(a)&&a>0&&f(b)?(b/a-1)*100:null;
+ if(freshTrade||f(pct)&&Math.abs(pct)>=10)rows.push({...x,freshTrade,midChangePct:pct,flag:freshTrade?'new_latest_trade':'mid_change'});
+ }
+ return {previousAt:previous.asOf,currentAt:current.asOf,matched,previousCount:previous.contracts.length,currentCount:current.contracts.length,rows:rows.sort((a,b)=>Number(b.freshTrade)-Number(a.freshTrade)||Math.abs(b.midChangePct??0)-Math.abs(a.midChangePct??0))};
+}
+function optionTradeDate(ts){if(typeof ts!=='string'||!f(Date.parse(ts)))return null;try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ts)),get=k=>p.find(x=>x.type===k)?.value;return get('year')+'-'+get('month')+'-'+get('day')}catch{return null}}
+// Price geometry only: an observed contract strike close to an existing technical zone.
+// Not an independent confirmation of direction, positioning, or a historical signal.
+function optionZoneOverlap(changes,day,week,price,sessionDate){
+ if(!changes||!day||!date(sessionDate)||!date(day.date)||day.date>sessionDate||week&&(!date(week.date)||week.date>sessionDate)||optionTradeDate(changes.currentAt)!==sessionDate||!f(price)||price<=0||!f(day.ind?.atr)||day.ind.atr<=0)return [];
+ const zones=confluence(day,week,price),tol=day.ind.atr*.25,out=[];
+ for(const row of changes.rows){const ts=row.freshTrade?row.tradeAt:row.quoteAt;if(optionTradeDate(ts)!==sessionDate||!f(row.strike))continue;
+ const zone=zones.map(z=>({z,d:Math.max(z.low-row.strike,0,row.strike-z.high)})).sort((a,b)=>a.d-b.d)[0];
+ if(zone&&zone.d<=tol)out.push({contract:row.contract,expiry:row.expiry,type:row.type,strike:row.strike,tradeAt:row.freshTrade?row.tradeAt:null,observedAt:ts,flag:row.flag,zoneLow:zone.z.low,zoneHigh:zone.z.high,families:zone.z.families,labels:zone.z.labels,distanceATR:zone.d/day.ind.atr});
+ }
+ return out.sort((a,b)=>a.distanceATR-b.distanceATR);
+}
+// Indicative 30-day ATM variance interpolation, not VIX or an official IV index.
+// Requires a verified spot and two valid, nearby expiry ATM call/put pairs.
+function optionIV30(c){
+ if(!c||!f(c.spot)||c.spot<=0)return null;
+ const ref=c.marketDate||c.collectionDateET;
+ const points=[...new Set(c.contracts.map(x=>x.expiry))].map(expiry=>{
+ const days=optionExpiryDays(expiry,ref),z=optionSummary(c,expiry);
+ return {expiry,days,iv:z.iv,strike:z.atm};
+ }).filter(x=>f(x.days)&&x.days>=7&&x.days<=60&&f(x.iv)&&x.iv>0&&f(x.strike)&&Math.abs(x.strike/c.spot-1)<=.02).sort((a,b)=>a.days-b.days);
+ const exact=points.find(x=>x.days===30);
+ if(exact)return {iv:exact.iv,lower:exact.expiry,upper:exact.expiry,method:'exact_30d_atm'};
+ const lo=points.filter(x=>x.days<30).at(-1),hi=points.find(x=>x.days>30);
+ if(!lo||!hi)return null;
+ const w=(30-lo.days)/(hi.days-lo.days),variance=((1-w)*lo.iv**2*lo.days+w*hi.iv**2*hi.days)/30;
+ return {iv:Math.sqrt(variance),lower:lo.expiry,upper:hi.expiry,method:'atm_total_variance'};
+}
+function strategyOptionStats(c){
+ if(!c)return null;
+ const ref=c.collectionDateET||c.marketDate;
+ const expiry=[...new Set(c.contracts.map(x=>x.expiry))].map(e=>({e,n:optionExpiryDays(e,ref)})).filter(x=>x.n!=null&&x.n>=7&&x.n<=60).sort((a,b)=>Math.abs(a.n-30)-Math.abs(b.n-30)||a.n-b.n)[0];
+ if(!expiry)return {expiry:null,iv:null,cp:null,volOi:null,contracts:c.contracts.length};
+ const z=optionSummary(c,expiry.e),vol=f(z.calls)&&f(z.puts)?z.calls+z.puts:null,oi=f(z.callOI)&&f(z.putOI)?z.callOI+z.putOI:null;
+ return {expiry:expiry.e,dte:expiry.n,iv:z.iv,cp:f(z.calls)&&f(z.puts)&&z.puts>0?z.calls/z.puts:null,volOi:f(vol)&&f(oi)&&oi>0&&c.oiDate?vol/oi:null,contracts:c.contracts.filter(x=>x.expiry===expiry.e).length,oiDate:c.oiDate};
+}
+// Long-dated contract research, not a recommendation or liquidity guarantee.
+function leapsResearch(c,expiry,side='all'){
+ if(!c)return [];
+ const ref=c.collectionDateET||c.marketDate;
+ return c.contracts.filter(x=>x.expiry===expiry&&optionExpiryDays(x.expiry,ref)>=365&&(side==='all'||x.type===side)).map(x=>{
+ const mid=f(x.bid)&&f(x.ask)&&x.bid>0&&x.ask>=x.bid?(x.bid+x.ask)/2:null;
+ const spreadPct=f(mid)&&mid>0?(x.ask-x.bid)/mid*100:null;
+ const spot=f(c.spot)&&c.spot>0&&alignedOptionQuote(c,x)?c.spot:null;
+ const moneyness=f(spot)?(x.strike/spot-1)*100:null;
+ const intrinsic=f(spot)?Math.max(0,x.type==='call'?spot-x.strike:x.strike-spot):null;
+ const extrinsic=f(mid)&&f(intrinsic)&&mid>=intrinsic?mid-intrinsic:null;
+ return {...x,dte:optionExpiryDays(x.expiry,ref),mid,spreadPct,moneyness,intrinsic,extrinsic};
+ }).sort((a,b)=>a.strike-b.strike||a.type.localeCompare(b.type));
+}
+// Private snapshot calculations require option quotes in the same regular session and within 30 minutes of the IEX reference.
+function alignedOptionQuote(c,x){
+ if(c.feed!=='indicative')return true;
+ const u=c.underlyingReference,t=Date.parse(x?.quoteAt),ref=Date.parse(u?.asOf);
+ return !!u&&f(t)&&f(ref)&&t<=Date.parse(c.asOf)&&t/1000>=u.sessionOpen&&t/1000<=u.sessionClose&&Math.abs(t-ref)<=1800000;
+}
+function optionSummary(c,expiry){let rows=c.contracts.filter(x=>x.expiry===expiry),calls=rows.filter(x=>x.type==='call'),puts=rows.filter(x=>x.type==='put'),sum=(a,k)=>a.length&&a.every(x=>f(x[k]))?a.reduce((s,x)=>s+x[k],0):null,cv=sum(calls,'volume'),pv=sum(puts,'volume'),co=sum(calls,'oi'),po=sum(puts,'oi'),oiMax=a=>a.length&&a.every(x=>f(x.oi))&&a.some(x=>x.oi>0)?[...a].sort((x,y)=>y.oi-x.oi)[0].strike:null,by=new Map();for(const x of rows){let z=by.get(x.strike)||{strike:x.strike};z[x.type]=x;by.set(x.strike,z)}let levels=[...by.values()].sort((a,b)=>a.strike-b.strike),atm=f(c.spot)&&c.spot>0?levels.filter(x=>x.call&&x.put&&alignedOptionQuote(c,x.call)&&alignedOptionQuote(c,x.put)).sort((a,b)=>Math.abs(a.strike-c.spot)-Math.abs(b.strike-c.spot))[0]:null,mid=x=>f(x?.bid)&&f(x?.ask)&&x.bid>0?(x.bid+x.ask)/2:null,cm=mid(atm?.call),pm=mid(atm?.put);return {calls:cv,puts:pv,callOI:co,putOI:po,pcr:f(cv)&&cv>0&&f(pv)?pv/cv:null,callWall:oiMax(calls),putWall:oiMax(puts),atm:atm?.strike??null,iv:atm&&f(atm.call.iv)&&f(atm.put.iv)?(atm.call.iv+atm.put.iv)/2:null,straddle:f(cm)&&f(pm)?cm+pm:null,levels}}
+return {analyse,stats,structure,gaps,zones,series,nearest,confluence,mergeLevels,labels,distance,optionChain,optionSummary,privateOptionChain,optionCoverage,optionExpiryDays,optionChanges,optionTradeDate,optionZoneOverlap,strategyOptionStats,leapsResearch,optionIV30};
 });

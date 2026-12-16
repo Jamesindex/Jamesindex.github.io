@@ -41,3 +41,28 @@
 .jr-option-link{color:#8ac6ed;font-size:12px;text-decoration:underline;margin:3px 0;display:inline-block}
 .jr-file{position:absolute;width:1px;height:1px;opacity:0}.jr-btn:focus-within{outline:2px solid #d6b77c}
 .jr-chart-label:focus rect{stroke-opacity:1;stroke-width:1.5}
+
+/* Strategy watch: compact desktop rows, responsive mobile layout */
+.jr-strategy-title{color:#e8c183;background:#24231f;border-left:3px solid #d3ad69;padding:10px 12px;margin-top:12px;font-weight:700}.jr-strategy-row{display:grid;grid-template-columns:minmax(60px,.7fr) minmax(90px,1fr) minmax(86px,1fr) minmax(95px,1fr) minmax(100px,1.2fr) minmax(150px,1.4fr);align-items:center;gap:10px;padding:14px 12px;border-bottom:1px solid #283344;background:#121923;font-size:13px}.jr-strategy-row small{color:#95a8bb}.jr-strategy-row> b{font-size:17px}.jr-strategy-row button{border:1px solid #746345;border-radius:5px;color:#e8c183;padding:5px 8px;background:transparent;cursor:pointer}.jr-strategy-row button:focus-visible{outline:2px solid #8bc9f1}.jr-strategy-row button:hover{background:#322b20}@media(max-width:900px){.jr-strategy-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.jr-strategy-row>div:last-child{grid-column:span 2}}@media(max-width:480px){.jr-strategy-row{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 8px}.jr-strategy-row>div:last-child{grid-column:span 2}}
+
+/* Options workbench, coverage before analysis; preserve existing radar layout. */
+.jr-option-quality{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0}.jr-option-quality>div{background:#142332;border:1px solid #344a5e;padding:9px;border-radius:6px;min-width:0}.jr-option-quality small{display:block;color:#9bb0c3;font-size:11px}.jr-option-quality b{display:block;margin-top:4px;color:#e8c183;font-size:16px;font-variant-numeric:tabular-nums}.jr-table button[data-option-strike]{background:transparent;border:1px solid #6c604c;border-radius:4px;color:#efd09a;padding:4px 7px;cursor:pointer}.jr-table button[data-option-strike][aria-pressed=true]{background:#5a4529;color:#fff1d4}.jr-table button[data-option-strike]:focus-visible{outline:2px solid #8bc9f1}#js-options .jr-controls{flex-wrap:wrap}#js-options .jr-table td{white-space:nowrap;font-variant-numeric:tabular-nums}.jr-strategy-row>div:last-child{display:flex;flex-wrap:wrap;gap:5px}@media(max-width:850px){.jr-option-quality{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:420px){.jr-option-quality{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.jr-option-changes{margin-top:12px;border-top:1px solid #344a5e;padding-top:8px;min-width:0}.jr-option-changes .jr-tablewrap{max-height:280px}.jr-option-changes button[data-option-contract]{font-size:11px;white-space:nowrap}
+
+/* Strategy intelligence: compact information hierarchy and readable mobile cards. */
+.jr-strategy-title small{display:block;margin-top:4px;font-size:11px;color:#aeb8c1;font-weight:400}.jr-strategy-v5{grid-template-columns:minmax(70px,.8fr) minmax(96px,1fr) minmax(104px,1.1fr) minmax(108px,1.2fr) minmax(100px,1fr) minmax(100px,1fr) minmax(138px,1.2fr)}.jr-strategy-v5>div{min-width:0}.jr-strategy-v5>div:not(:last-child){display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}.jr-strategy-v5 b{font-variant-numeric:tabular-nums}.jr-strategy-symbol{font-size:18px;color:#f1e6d2}.jr-strategy-v5 small{font-size:11px;line-height:1.4}.jr-strategy-v5:hover{background:#172230}@media(max-width:1100px){.jr-strategy-v5{grid-template-columns:repeat(3,minmax(0,1fr))}.jr-strategy-v5>div:last-child{grid-column:1/-1}}@media(max-width:480px){.jr-strategy-v5{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px 9px}.jr-strategy-v5>div:last-child{grid-column:1/-1}.jr-strategy-v5 button{min-height:34px}}
+
+/* V5 terminal polish: keep radar scene and side metrics intact; simplify dense tables. */
+#sec-structure-intelligence .jr-chart,#sec-structure-intelligence .jr-detail-grid>div{min-width:0}
+#sec-structure-intelligence .jr-chart{border-color:#35516a}
+#js-options .jr-tablewrap{border:1px solid #2a4054;border-radius:7px;scrollbar-color:#496278 #101a28}
+#js-options .jr-table{font-variant-numeric:tabular-nums}
+#js-options .jr-table thead th{position:sticky;top:0;z-index:1;background:#192b3b;color:#c0d0df;font-size:11px}
+#js-options .jr-table tbody tr:nth-child(even){background:#14233466}
+#js-options .jr-table tbody tr:hover{background:#23364a}
+#js-options .jr-table tbody tr:focus-within{background:#273747}
+#js-options .jr-option-changes{background:#101b29;border:1px solid #2c4257;border-radius:8px;padding:9px;margin-top:10px}
+#js-options .jr-option-changes .jr-sub{margin:0 0 5px;font-size:12px;color:#dfc18b}
+#sec-market-radar button:focus-visible,#sec-structure-intelligence button:focus-visible,#sec-structure-intelligence select:focus-visible{outline:2px solid #8bc9f1;outline-offset:2px}
+@media(max-width:600px){#js-options .jr-controls select,#js-options .jr-controls button{min-height:42px;font-size:13px}#js-options .jr-table th,#js-options .jr-table td{padding:9px 7px}#js-options .jr-table button[data-option-strike]{min-height:34px}#sec-structure-intelligence .jr-tabbar button{min-height:40px}}

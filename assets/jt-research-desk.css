@@ -49,3 +49,14 @@
 #jtRecap #podSearch{box-sizing:border-box;width:100%;padding:8px 10px;border-radius:8px;color:var(--rd-text);font-size:13px}
 @media(max-width:600px){#jtRecap #podcastList>.jt-rd-episode{--rd-cover-size:64px;gap:9px;padding:9px}#jtRecap .jt-rd-audio{grid-template-columns:36px minmax(0,1fr);gap:6px}#jtRecap .jt-rd-play{width:36px;height:36px}#jtRecap .jt-rd-time{grid-column:2;justify-self:end}}
 @media(max-width:420px){#jtRecap #podcastList>.jt-rd-episode{grid-template-columns:minmax(0,1fr)}#jtRecap .jt-rd-cover{display:none}}
+
+/* V5 Research Desk: compact navigation, searchable archive, preserve player geometry. */
+#jtRecap .jt-rd-en{display:block;font-size:11px;letter-spacing:.13em;font-weight:650;color:var(--rd-gold);margin-top:7px}
+#jtRecap .jt-rd-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#jtRecap .jt-rd-nav button{background:#131d2c;border:1px solid #3b495b;border-radius:8px;min-height:38px;padding:8px 5px;color:#d8e1ec;font-size:12px;cursor:pointer}
+#jtRecap .jt-rd-archive-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 14px;color:var(--rd-muted);font-size:12px}
+#jtRecap .jt-rd-archive-tools input{flex:1;min-width:110px;background:#0b1421;border:1px solid #3d4d61;border-radius:7px;padding:8px;color:var(--rd-text);font-size:13px}
+#jtRecap .jt-rd-archive-date{color:var(--rd-gold);font-variant-numeric:tabular-nums}
+#jtRecap .jt-rd-past summary b{display:block;font-size:13px;line-height:1.6;color:#e1e8f1}
+#jtRecap .jt-rd-section p{max-width:96ch}
+@media(max-width:480px){#jtRecap .jt-rd-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#jtRecap .jt-rd-archive-tools label{flex-basis:100%}#jtRecap .jt-rd-header h2{font-size:24px}}
