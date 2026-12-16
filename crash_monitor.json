@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 09:17 北京时间",
+  "updatedAt": "2026-12-16 12:46 北京时间",
   "marketDate": "2026-12-15",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
@@ -30,13 +30,13 @@
     "极端估值红线托底（≥72）"
   ],
   "raw": {
-    "buffettRatio": 219.8,
+    "buffettRatio": 219.7,
     "shillerCape": 38.3,
     "hyOas": 3.85,
     "creditMidrankPct": 98.0,
     "creditSampleN": 784,
     "t10y2y": 0.17,
-    "vooDev200Pct": -5.82,
+    "vooDev200Pct": -6.38,
     "vix": 24.61
   },
   "voo": {
@@ -46,15 +46,15 @@
     "asOfDate": "2026-12-15",
     "barCount": 450,
     "has200Dma": true,
-    "close": 636.87,
-    "changePct": -0.65,
-    "ma50": 685.61,
-    "ma200": 676.2,
-    "dev200Pct": -5.82,
-    "volume": null,
-    "vol20Avg": 12214346,
-    "vol20AsOf": "2026-12-14",
-    "volRatio": null,
+    "close": 633.02,
+    "changePct": -1.25,
+    "ma50": 685.53,
+    "ma200": 676.18,
+    "dev200Pct": -6.38,
+    "volume": 14057920,
+    "vol20Avg": 12581907,
+    "vol20AsOf": "2026-12-15",
+    "volRatio": 1.12,
     "series15d": [
       {
         "date": "11-24",
@@ -128,11 +128,11 @@
       },
       {
         "date": "12-15",
-        "close": 636.87,
-        "volume": null
+        "close": 633.02,
+        "volume": 14057920
       }
     ],
-    "provisional": true,
+    "provisional": false,
     "staleDays": 1
   },
   "spx": {
@@ -150,7 +150,7 @@
       "id": "buffett",
       "title": "巴菲特指标",
       "subTitle": "SP500 / GDP 映射估值",
-      "value": "219.8%",
+      "value": "219.7%",
       "score": 100,
       "weight": 0.2,
       "effectiveWeight": 0.2,
@@ -206,14 +206,14 @@
       "id": "ma_dev",
       "title": "均线乖离",
       "subTitle": "VOO 相对 200 日均线偏离",
-      "value": "-5.82%",
-      "score": 51,
+      "value": "-6.38%",
+      "score": 52,
       "weight": 0.16,
       "effectiveWeight": 0.16,
-      "contribution": 8.2,
+      "contribution": 8.3,
       "dataState": "最新(2026-12-15)",
       "zeroWeightExcluded": false,
-      "note": "200-DMA $676.20 (450日)",
+      "note": "200-DMA $676.18 (450日)",
       "tvSymbol": "AMEX:VOO"
     },
     {
@@ -365,7 +365,7 @@
     },
     {
       "marketDate": "2026-12-15",
-      "recordedAt": "12/16 09:17",
+      "recordedAt": "12/16 12:46",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
@@ -382,7 +382,7 @@
         "cape": 83,
         "credit": 80,
         "curve": 66,
-        "ma_dev": 51,
+        "ma_dev": 52,
         "fg": 63
       },
       "score": 75,

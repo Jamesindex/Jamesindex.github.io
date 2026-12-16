@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 09:17 北京时间",
+  "updatedAt": "2026-12-16 12:46 北京时间",
   "baseDate": "2026-12-16",
   "macros": [
     {
@@ -41,102 +41,102 @@
   ],
   "news": [
     {
+      "id": "news-fb7c78",
+      "channel": "CNBC 科技",
+      "title": "Nvidia’s Huang admitted to affairs with more foreign nationals, sources say",
+      "summary": "Nvidia CEO Jensen Huang disclosed sexual relationships with at least two more women, one from Slovenia and at le...",
+      "link": "https://www.cnbc.com/2026/12/15/nvidia-jensen-huang-affairs-foreign-nationals-congress.html",
+      "displayTime": "12/16 12:13",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-11d6a5",
+      "channel": "CNBC 科技",
+      "title": "Trump says he spoke to Xi about allegations against Nvidia CEO Jensen Huang",
+      "summary": "Trump said he discussed the allegations against Nvidia CEO Jensen Huang with Xi Jinping and blamed the controver...",
+      "link": "https://www.cnbc.com/2026/12/16/trump-xi-nvidia-huang.html",
+      "displayTime": "12/16 10:54",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-561d9f",
+      "channel": "Yahoo 聚合",
+      "title": "NVDA Stock Drops To 20-Month Low: CEO Jensen Huang Reportedly Revealed More Affairs Than Previously Disclosed",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMk9CSmJzVWM2X0ZSRHR0b3dPYVUzNV96VXJxWnpFUTNqVnZZdEhWWU93ZXpScko4am8xNlBYOWJ1aDk1T1QwQjN5UVEzVUQ0dnF1aFpIbFcteTltVFRicXFPVlJVaC04QkxQVktTZHdVMHNKVndNY3ZYNVVxOFFrWmtMMlFFZVQzdndleVZaY0xHWXMz?oc=5",
+      "displayTime": "12/16 10:15",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-073e0f",
+      "channel": "Yahoo 聚合",
+      "title": "Cathie Wood’s ARK Sees Musk’s SpaceX Beat OpenAI, Anthropic And Google In 80 Of 81 AI Scenarios — SPCX Could Generate $42 Trillion In Sales",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWkNDaGU2UV9jXzgxNUJoYUdZVFNkY3N6SDZnTHVaQkpsR0xMR3JYY0ZDUEpLLUZySG9vUXUyQm0wMXprcGpYdm1aQXFnZVNGXzZVMG55NXRjM3NHTFVWNE15YTY5czhxQnk0SmNSRnpGcnd5cV91VlNOU3JOUVFweXJnV1JWUy1OMGlvZXJCcGZzRUk?oc=5",
+      "displayTime": "12/16 09:46",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-a6fc6e",
+      "channel": "Yahoo 聚合",
+      "title": "AI Agents Reach Customers Only Where Meta And Amazon Allow It",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPM0w2VnVtWVc3c1I4TmZtWGtTU3dLelNRNjUwcXl3SFZXOWpZeG1UMzdHQlEza3ZmWkl0MnpNWFh3WEEtcTBIblRJZ3ZlSkxQMWw5VmpSMl8zaFVNYUlyN05FYjh2OGNkV2xfRXBOOFQ5RGJ2WVFFbndUanR1YTN3M0NiWFBHb1p2c0lQb2lxSlNhNUp6VUluUzl3?oc=5",
+      "displayTime": "12/16 10:32",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-979a88",
       "channel": "CNBC 市场",
       "title": "Japan exports growth in November sharply misses estimates, imports overshoot expectations",
       "summary": "Japan's exports in November grew at their slowest pace since February at 11.5%, missing market expectations.",
       "link": "https://www.cnbc.com/2026/12/16/japan-exports-april-trade.html",
-      "displayTime": "12/16 09:02",
+      "displayTime": "12/16 09:30",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-ac139c",
-      "channel": "Yahoo 聚合",
-      "title": "Stocks fall with energy shares, US Treasury yields dip",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPRThwaGs0ODRVcTNxdXhnSnBrcHI2SGgwZGtrZ1oyYU9ZWlRveUN3djI4NGhqQ3lnemd3cVZhSVpLY3h0dzlXSHhWT25Gb2g4bHdKRzgtV05mcEZlZU1NcWZOZEN0b2NFckowTTh4Z0Rkb3Z2ZER2djVsN3EwZHBLRm0xVVZnYm45aEF4QThDWkd5OEY0VmU3VWphZw?oc=5",
-      "displayTime": "12/16 07:45",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-b85883",
-      "channel": "CNBC 科技",
-      "title": "OpenAI's Altman, Brockman try to shape DC's AI regulation push",
-      "summary": "OpenAI CEO Sam Altman and President Greg Brockman will share their vision for safety standards and float a poten...",
-      "link": "https://www.cnbc.com/2026/12/15/open-ai-altman-brockman-ai-regulation.html",
-      "displayTime": "12/16 07:41",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-8b9059",
-      "channel": "CNBC 科技",
-      "title": "Nvidia shares fall below $120 mark to lowest close since May 2025",
-      "summary": "Nvidia shares fell 3.1% to $123.62, their lowest close since May 2025, erasing all gains since the company annou...",
-      "link": "https://www.cnbc.com/2026/12/15/nvidia-stock-jensen-huang-return.html",
-      "displayTime": "12/16 07:16",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-1ac3ba",
-      "channel": "Yahoo 聚合",
-      "title": "Trump says he’s open to AI guardrail talks but rejects establishing broad global regulation - Yahoo! Finance Canada",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQN0FBbUVENS02bGYtX0VucVRheDNsSy02enNGZThfdUg1S0hVWVpwa1c2RlVQSlU4WVY3TXp4SFdic1NSTjkxelprdDlWeWtldU5Sd1d3akkzbzUwbFRXcHhuQVdaMlM1WFJySC1mRVlweXpqd29oZS1qbmw3bWFMeWdPNA?oc=5",
-      "displayTime": "12/16 08:42",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-194d9d",
-      "channel": "Yahoo 聚合",
-      "title": "AI Phase 2: Why the Smart Money Is Moving From Chipmakers to These 5 AI Adopters in 2027",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxObXVuWlZvSmY3S2gwVVR0Q1pydzhmSlNXUEppd2FDcnRFVlg0QVdmWTdMZThLUGZSRjZ2dm1kcFlQOHZYOS1aU1JCdG1IbFhFZjlzc1hEZ1N3S29TU1hOa2cwTzcyQS1mNzFPYXV5dXhGVnRGOG1VWW8xbmJJTndfTWNlUng4RUJIb0JoWA?oc=5",
-      "displayTime": "12/16 05:10",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-94bc93",
-      "source": "Investing.com",
-      "title": "Nvidia CEO Huang admitted to more extramarital affairs in Congress testimony- NYT",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOZ0ZLVDBRMHQ0SUMwbU1xQ2lmVVZwYThRU2JPVUlCYzdGX3RyV0l2VHhsU3VRUHNPaDZnUEI2RURMYTktaHJaQWg4V2RFaUVhYmtXTGMzdnVhNUI0c0JER25XTExraFlpVHpmZDNQNTBjeV9qSDFqVUx2YlhPM2RVbXctazVubzZ6WlJMc0FRcmlVREJGdEFCMXFHcFdfZ2d5SklxcW5HS1lINFJtYktiWkVIN3Z1cTg3dUp5aTNjenR5R0lxX2ZNYWVwZ1pTUGhyTGZV?oc=5",
-      "displayTime": "12/16 08:59"
+      "id": "wire-da9b5b",
+      "source": "Reuters",
+      "title": "Trump says Nvidia situation has hurt the economy",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1iVkRrN0pfQ1Q5VGlZM1J4WkF2aENzZFQxUE9OM0FvWFlLUGtpaER0dXF6TkdmcW5LNmZuS09yakZ2X2g4VzNXTmJCcTJVclE1d1h2bXB3Tmt6ZFNBUzhjTWJHWnhYd0FWamZaT0VubGtjMDBvWm4xTFBPd0pkdw?oc=5",
+      "displayTime": "12/16 12:44"
     },
     {
-      "id": "wire-ed61e5",
-      "source": "The Defiant",
-      "title": "Nvidia Gave Amazon Nearly a Year to Pay for Chips: Semafor",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQWloVk5sNmZydkF1TXFrbmN4WjUtRDhaRFpBWUFuaFZQcjB6QndrR0M3WDlYNXNTZmlnV0R4LTdndzkzU1ZyQTExN3pEVUVlbm9IQjk1eU9FMko4MlpRbmFXNmNQUmlTOGNJa3p0cVZSNnR6cFdDSnhiYlp6VDdQbnBrN2wtRFI1bEt4MWFPbXpiUHpXdWtHa25nOUFwYXdj?oc=5",
-      "displayTime": "12/16 08:46"
+      "id": "wire-9118da",
+      "source": "Barron's",
+      "title": "Nvidia Stock: Hold Your Breath and Sell. The Stock Could Drop to $100.",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMy1oaUFfZUxRYVN5VWxSNWtwY3l4bnltc2RsRWY4MWRZV1NRX016eEZ5V0NCWFVpdlAwVkpMcm54S21zbHM0YUdkUHJEdzVlaVBCdDYybDNrSklBc3pmMU4tb29IU2xqWUt3T2ZsRC1Fb1JRYTZIZzNmZDhHc2o1am00eHBEYVJtc3ZYSg?oc=5",
+      "displayTime": "12/16 12:30"
     },
     {
       "id": "wire-3f66a7",
-      "source": "U.S. News & World Report",
+      "source": "GV Wire",
       "title": "Nvidia CEO Huang Disclosed More Sexual Encounters With Foreign Nationals, NYT Reports",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQelRiYUJkeEdPTHQ4dExmNFRPMHV5SHptWkt3RzhxbG93cTBjVFNOSVFNQ19QYUJBLXgyV0c5Qm1zcl9teHVlZ0hNaF9GQjFhUDVmZEtEWkZYUThYNmxWSHlaUkY1aG1wNGFWVm9ZUmdXOWRxTFZsWHpyYzh0ZHNCSGNnN1RYbkZMdE1TblkxQVlpWDZSelRlUW1xUm5ualNXUmNNQUF0c1Q5ellldHBBREVmbUEtczBCNnQwSENGZXdMaFBqcWtENWZjejdKcmZiRUsxX2FZTWE?oc=5",
-      "displayTime": "12/16 08:45"
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPSFdrbTUwR1pwOVNJU0gwRV9YVV8wNlBCU1BPNHl3cUZqVzk4UHZ4Q0RQQURjdEtVdWE0MlI0cGIxS0hEdU42LWVHVmRoQ003dk5acTBMb1FLY0VMbTZwN1ZQcFIwUWFFaHBYYWVQVWFVWEo2bkhycF95OVBVdlFad3dOeUNXQ3VjVnpCdGVFU3VSRDV0cE5YSGZjVW1qR3dOLUdhc1duZ2FMNUNfVXNEenJrTXZ3dw?oc=5",
+      "displayTime": "12/16 12:18"
     },
     {
-      "id": "wire-3fd1c6",
-      "source": "ABC7 Los Angeles",
-      "title": "2 arrested after $200M of stolen Nvidia chips recovered from stolen tractor-trailers in Fontana",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdWZHOUpmRXpBcGVQZWxHMFYwXzk3azF0N0x2WVdfT1dTWjVBT0kwakJwS1BySlg2UDVqVWM0VDB4bWZkMUdGS2dKTVdRdTM3cTFQSjh1Uzg1QktIU0gtaDJzZzRGMm56b3pmNzVxYXg5d0VoY2U3UUo5bGstZ0FaQzBDLWVJaV9HQ2FEdldvSmJ5dWZ1VHN0cG50MU4xVzRpV213N3R3?oc=5",
-      "displayTime": "12/16 08:34"
+      "id": "wire-fb7c78",
+      "source": "CNBC",
+      "title": "Nvidia’s Huang admitted to affairs with more foreign nationals, sources say",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONVlZa0tDZFBrOTJqX0FnaE42dTdPSGFCQWxuWnNvMjRPNm8xVXRvM3I0TlM3RTRYUVBVZXpFSGhzTS14ZUl2cy1QNzNDSk1EUXp2SUsxWUN0NjJDWmZiOVlMaUlVeWhyXzBXdXN5NnVtNlJ6Z3hJZU9BcVk4bW9CZ1A0NUk5TUxPQ1VYNFViNXFJdkFXSFHSAZsBQVVfeXFMTlFYU3BPbTFzNVE3aGZsLWlUY2Q3LUplMXpxMDE5SHd4aHM2MUktUzNHb3FNelZiRGE0WFhoTTRoMGRaRTN3SzMxcEhnTW9mZThielN6MGY4NGVsaHNKMmpGYlc0bXBnOE1uNkcwRXhrMG9qSTI4aHRab1NZWXBzUHdsMUJfaENLaC02NUM4Z2xGRTRtdG81Rmt6V1U?oc=5",
+      "displayTime": "12/16 12:13"
     },
     {
-      "id": "wire-c83976",
-      "source": "ABC7 Los Angeles",
-      "title": "2 arrested after $200M of stolen Nvidia chips recovered in Fontana",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5lRW1Ja2tvQVNBQmcybERUSnFOVDREREFYbU5FQ1hOY1piaDktY2xlTkg5cy1hdnNveWpzUG1XeTJBM1ltOXo4R2pIb3c?oc=5",
-      "displayTime": "12/16 08:31"
+      "id": "wire-572e67",
+      "source": "Reuters",
+      "title": "New York AG probes Nvidia board's knowledge of Huang affairs, customer dealings, WSJ reports",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUUdabUtqMkh2d25Gam02X3oyX2pjaDhBdlNjYkhzM0JuenN6MHRRdXpwdkxUZ2E5alJkbkRzV2lxODNWYkcwOTgwN3lZNnhRRW1zUUFnYXgzaGdfY1k5ekxQaTVHNkRaOE9Mb3pIOEd3bmt5M1BvYVNQNU5TVzA4WU1EUlR0VTFyWkNNdm5PalY2cmpJbVhINElFODlEZE5Na3RJX3NDeHd5bnVRUjVqd0drdE5kYllTdGd5WDhBSm5jcmc?oc=5",
+      "displayTime": "12/16 12:10"
     },
     {
-      "id": "wire-9375d7",
-      "source": "Bloomberg",
-      "title": "Nvidia’s Huang Admitted to Sex With More Foreign Women, Report Says",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNF9LUy0zNjlDNE9NaDM3SnBPRVBFZjk1cS0zcUZtT0Vsa3lRZHROZDhjaGhKUTd0eVowTEpoM1EwUTdKRUhvemE3TjlMNzQ1eVJyaFJQWlY3NTVBUENhcFVUc1NTRVB0RVNDd1lReGNFem8xMjQ4dlRBUklMUHdXNlVkRVl1Z2UtMWhEN3REaXRmVV8tS2F3QnJJYVBrR0ZxQWVpZ0wtNFppNXRNWE01cnlsTlg?oc=5",
-      "displayTime": "12/16 08:31"
+      "id": "wire-85455a",
+      "source": "WSJ",
+      "title": "Exclusive | New York Attorney General Probes Nvidia Over Huang’s Affairs, Megaspeed Dealings",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWWZMSG11dkRZbWpvS0t0UnN4XzN3eWJNNVBidHFJSnUxc1BIeF84MmtSM0J2UVBIelVZaWNoMEtjSUd5em96SkpVVlR0SE1yWUpoRzQ2VC1mS1ppR2VoeUhHa1Rrb2ZrWk9ZMlUtV3dOMktxcGxoRnRybjJfR2JrTktPd1NXS1JnZjRxMm5iWEhnNUJIZ29oMFFFd1ZYekJyc2hlWE5hVTdzTS10UHBkYlFn?oc=5",
+      "displayTime": "12/16 11:53"
     }
   ]
 }
