@@ -39,14 +39,14 @@
   // One deterministic DOM move; retain original nodes, IDs, listeners and source fallbacks.
   const zone=(id,n,cn)=>{let el=$(id);if(!el){el=document.createElement('div');el.id=id;main.append(el)}el.className='jt-command-label jt-v4-zone';el.replaceChildren();const a=document.createElement('span'),b=document.createElement('span');a.textContent=n;b.textContent=cn;el.append(a,b);return el};
   zone('zone-risk','01 / MARKET OVERVIEW','市场总览');
-  zone('zone-radar','02 / MARKET RADAR','产业主线');
+  zone('zone-radar','02 / MARKET RADAR','主线 · 广度 · 共振');
   zone('zone-structure','03 / STRUCTURE INTELLIGENCE','量化结构');
   zone('zone-macro','04 / MACRO & RISK','宏观风险');
   zone('zone-cross','05 / CROSS ASSET','跨资产分析');
   zone('zone-assets','06 / CORE ASSETS','核心资产与交易工具');
   zone('zone-podcast','07 / RESEARCH DESK','研究中心');
   zone('zone-health','08 / DATA HEALTH','数据运维');
-  const order=['zone-risk','sec-live-quotes','sec-overview','jt-intelligence','zone-radar','sec-market-radar','zone-structure','sec-structure-intelligence','zone-macro','sec-crash-monitor','sec-treasury','sec-macro-anchor','sec-aaii','zone-cross','sec-global','sec-gold','sec-cross-detail','sec-breadth','sec-correlation','zone-assets','sec-mag7','watchStrip','zone-tools','sec-chart','sec-discipline','zone-podcast','inst','sec-podcast','zone-health','sec-data-health'];
+  const order=['zone-risk','sec-live-quotes','sec-overview','jt-intelligence','zone-radar','sec-market-radar','sec-breadth','zone-structure','sec-structure-intelligence','zone-macro','sec-crash-monitor','sec-treasury','sec-macro-anchor','sec-aaii','zone-cross','sec-global','sec-gold','sec-cross-detail','sec-correlation','zone-assets','sec-mag7','watchStrip','zone-tools','sec-chart','sec-discipline','zone-podcast','inst','sec-podcast','zone-health','sec-data-health'];
   const footer=main.querySelector(':scope > footer');
   for(const id of order){const el=$(id);if(el&&footer)main.insertBefore(el,footer)}
   const chart=$('sec-chart'),pod=$('sec-podcast'),discipline=$('sec-discipline');
