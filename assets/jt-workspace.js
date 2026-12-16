@@ -124,14 +124,40 @@
 
   async function loadCaps(items){try{const values={};await Promise.all(items.map(async x=>{try{const r=await fetch(`https://api.nasdaq.com/api/quote/${encodeURIComponent(x.ticker)}/summary?assetclass=stocks`);if(!r.ok)return;const d=await r.json();const raw=d?.data?.summaryData?.MarketCap?.value;const v=Number(String(raw??'').replace(/[$, ]/g,''));if(Number.isFinite(v)&&v>0)values[x.ticker]=v;}catch(e){}}));if(items.every(x=>values[x.ticker]>0)){caps={at:Date.now(),values};storage.set('caps',caps);}else{caps={at:Date.now(),values:{}};storage.set('caps',caps);}if(lastMag.length)renderMag(lastMag);}finally{capLoading=false;}}
   // Mini player controls the same audio node rather than opening a second stream.
-  const mini=document.createElement('div');mini.id='jtMiniPlayer';mini.className='jt-mini';mini.hidden=true;mini.innerHTML=`<button type="button" aria-label="播放或暂停" id="jtMiniPlay">Ⅱ</button><a href="#sec-podcast" data-jt-target="sec-podcast"><b id="jtMiniTitle">收盘播客</b><small id="jtMiniTime">0:00</small></a><input id="jtMiniSeek" type="range" min="0" max="1000" value="0" aria-label="播放进度"><button class="jt-mini-close" type="button" aria-label="关闭迷你播放器">×</button>`;document.body.append(mini);
+  const mini=document.createElement('div');mini.id='jtMiniPlayer';mini.className='jt-mini';mini.hidden=true;mini.innerHTML=`<button type="button" aria-label="播放或暂停" id="jtMiniPlay">${podcastPlayIcon('ready')}</button><a href="#sec-podcast" data-jt-target="sec-podcast"><b id="jtMiniTitle">收盘播客</b><small id="jtMiniTime">0:00</small></a><input id="jtMiniSeek" type="range" min="0" max="1000" value="0" aria-label="播放进度"><button class="jt-mini-close" type="button" aria-label="关闭迷你播放器">×</button>`;document.body.append(mini);
   let activeAudio=null,dismissed=false;const fmt=v=>`${Math.floor((Number(v)||0)/60)}:${String(Math.floor((Number(v)||0)%60)).padStart(2,'0')}`;
-  function syncMini(){if(!activeAudio||!activeAudio.isConnected||activeAudio.ended){mini.hidden=true;body.classList.remove('jt-has-mini');return;}const duration=activeAudio.duration;const ep=activeAudio.closest('[data-podcast-ep]');$('jtMiniTitle').textContent=ep?.querySelector('h4, summary > span, .leading-snug')?.textContent?.trim()||'收盘播客';$('jtMiniPlay').textContent=activeAudio.paused?'▶':'Ⅱ';$('jtMiniTime').textContent=`${fmt(activeAudio.currentTime)} / ${fmt(duration)}`;$('jtMiniSeek').value=Number.isFinite(duration)&&duration>0?Math.round(activeAudio.currentTime/duration*1000):0;const visible=pod?.getBoundingClientRect();mini.hidden=dismissed||Boolean(visible&&visible.top<window.innerHeight*.7&&visible.bottom>100);body.classList.toggle('jt-has-mini',!mini.hidden);}
-  document.addEventListener('play',e=>{const a=e.target;if(!(a instanceof HTMLAudioElement)||!a.closest('#jtRecap'))return;activeAudio=a;dismissed=false;document.querySelectorAll('#jtRecap audio').forEach(x=>{if(x!==a&&!x.paused)x.pause();});a.parentElement.classList.add('jt-audio-playing');const b=a.parentElement.querySelector('button');if(b)b.textContent='⏸';syncMini();},true);
-  for(const event of ['pause','ended','timeupdate'])document.addEventListener(event,e=>{const a=e.target;if(!(a instanceof HTMLAudioElement)||!a.closest('#jtRecap'))return;if(event!=='timeupdate'){a.parentElement.classList.remove('jt-audio-playing');const b=a.parentElement.querySelector('button');if(b)b.textContent='▶';}if(a===activeAudio)syncMini();},true);
+  function syncMini(){if(!activeAudio||!activeAudio.isConnected||activeAudio.ended){mini.hidden=true;body.classList.remove('jt-has-mini');return;}const duration=activeAudio.duration;const ep=activeAudio.closest('[data-podcast-ep]');$('jtMiniTitle').textContent=ep?.querySelector('h4, summary > span, .leading-snug')?.textContent?.trim()||'收盘播客';setPodcastPlayButton($('jtMiniPlay'),activeAudio.paused?'ready':'playing');$('jtMiniTime').textContent=`${fmt(activeAudio.currentTime)} / ${fmt(duration)}`;$('jtMiniSeek').value=Number.isFinite(duration)&&duration>0?Math.round(activeAudio.currentTime/duration*1000):0;const visible=pod?.getBoundingClientRect();mini.hidden=dismissed||Boolean(visible&&visible.top<window.innerHeight*.7&&visible.bottom>100);body.classList.toggle('jt-has-mini',!mini.hidden);}
+  document.addEventListener('play',e=>{const a=e.target;if(!(a instanceof HTMLAudioElement)||!a.closest('#jtRecap'))return;activeAudio=a;dismissed=false;document.querySelectorAll('#jtRecap audio').forEach(x=>{if(x!==a&&!x.paused)x.pause();});syncPodcastPlayer(a);syncMini();},true);
+  for(const event of ['pause','ended','timeupdate'])document.addEventListener(event,e=>{const a=e.target;if(!(a instanceof HTMLAudioElement)||!a.closest('#jtRecap'))return;if(event!=='timeupdate')syncPodcastPlayer(a);if(a===activeAudio)syncMini();},true);
   $('jtMiniPlay').onclick=()=>{if(!activeAudio)return;if(activeAudio.paused)activeAudio.play().catch(()=>{});else activeAudio.pause();};
   $('jtMiniSeek').oninput=e=>{if(activeAudio&&Number.isFinite(activeAudio.duration))activeAudio.currentTime=Number(e.target.value)/1000*activeAudio.duration;};
   mini.querySelector('.jt-mini-close').onclick=()=>{dismissed=true;syncMini();};window.addEventListener('scroll',syncMini,{passive:true});
+  // Keep a stable visible anchor on layout-only changes; never restore a stale
+  // scroll offset after a fetch or override explicit user scrolling/navigation.
+  let readingAnchor=null,lastIntent=0,anchorFrame=0;
+  function captureAnchor(){
+    anchorFrame=0;
+    const y=Math.min(window.innerHeight-1,Math.max(100,Math.round(window.innerHeight*.35)));
+    const x=Math.round(Math.min(window.innerWidth-1,Math.max(0,main.getBoundingClientRect().left+main.clientWidth*.5)));
+    const hit=document.elementFromPoint(x,y);
+    const el=hit?.closest('#jtRecap p,#jtRecap .podcast-cap-line,#jtRecap summary,#jtRecap .jt-rd-episode-main,#jtWorkspace>section,#jtWorkspace>.jt-v4-zone');
+    readingAnchor=el&&main.contains(el)?{el,top:el.getBoundingClientRect().top,scroll:window.scrollY}:null;
+  }
+  function queueAnchor(){if(!anchorFrame)anchorFrame=requestAnimationFrame(captureAnchor);}
+  for(const type of ['wheel','touchstart','touchmove','pointerdown','keydown','hashchange','resize'])window.addEventListener(type,()=>{lastIntent=performance.now();queueAnchor();},{passive:true});
+  window.addEventListener('scroll',queueAnchor,{passive:true});
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(()=>{
+      const a=readingAnchor;
+      if(a&&a.el.isConnected&&performance.now()-lastIntent>250&&Math.abs(window.scrollY-a.scroll)<3){
+        const delta=a.el.getBoundingClientRect().top-a.top;
+        if(Math.abs(delta)>3)window.scrollBy({top:delta,behavior:'instant'});
+      }
+      captureAnchor();
+    });
+    for(const el of main.children)observer.observe(el);
+  }
+  queueAnchor();
   window.jtWorkspace={saveSections,renderMag};
   if(typeof mag7Companies!=='undefined'){renderMag(mag7Companies);refreshMag(true);setInterval(()=>refreshMag(false),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMag(false);});}
   if('serviceWorker' in navigator)navigator.serviceWorker.register('./jt-sw.js').catch(()=>{});
