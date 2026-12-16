@@ -124,7 +124,7 @@ function renderStrategy(){
   const pinned=host.id==='js-option-strategy'&&selected&&stockRows()[selected]?[selected,stockRows()[selected]]:null;
   const categories=groupsForStrategy.map(([name,rule,tone,list])=>[name,rule,tone,list.filter(([k])=>k!==pinned?.[0])]);
   const tones=[...(pinned?['current']:[]),...categories.map(x=>x[2])],expanded=tones.some(tone=>!strategyClosed(host,tone));
-  host.innerHTML='<div class="jr-strategy-meta jr-note">'+esc(effective())+' · '+esc(d?.date||'--')+' · 正股指标来自公开快照；期权字段缺失显示 --。IV30为平值估算，非实时资金流。分组可重叠。</div><div class="jr-option-mode">'+esc(privateLocalToken?'本机自动同步 · 常规交易时段约15分钟采集，页面每分钟检查 · 成交延迟15分钟；参考报价非原始交易所报价。':'公开版：未接入自动期权行情；可选本地导入。导入数据按实际时间标记，不声称实时。')+'</div>'+
+  host.innerHTML='<div class="jr-strategy-meta jr-note">'+esc(effective())+' · '+esc(d?.date||'--')+'</div><div class="jr-note" style="padding:0 2px 6px;line-height:1.5">正股数据源于公开快照；期权缺失项以 -- 表示。IV30 为平值估算，非实时资金流。多维主题归类。</div><div class="jr-option-mode">'+esc(privateLocalToken?'本机自动同步 · 常规交易时段约15分钟采集，页面每分钟检查 · 成交延迟15分钟；参考报价非原始交易所报价。':'公开版：未接入自动期权行情；可选本地导入。导入数据按实际时间标记，不声称实时。')+'</div>'+
   '<div class="jr-strategy-toolbar"><span>策略分组 · '+tones.length+' 组</span><button type="button" data-strategy-collapse-all>'+ (expanded?'全部收起':'全部展开')+'</button></div>'+
   (pinned?strategyGroup(host,'current','当前研究 · '+pinned[0],'',row(pinned[0],pinned[1],'neutral','当前研究')):'')+
   categories.map(([name,rule,tone,list])=>strategyGroup(host,tone,name+'（'+list.length+' 只）',rule+(list.length>12?' · 展示前12只':''),list.slice(0,12).map(([k,x])=>row(k,x,tone,label[tone])).join('')||empty('暂无符合条件的标的'))).join('');
