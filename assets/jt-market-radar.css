@@ -66,3 +66,19 @@
 #js-options .jr-option-changes .jr-sub{margin:0 0 5px;font-size:12px;color:#dfc18b}
 #sec-market-radar button:focus-visible,#sec-structure-intelligence button:focus-visible,#sec-structure-intelligence select:focus-visible{outline:2px solid #8bc9f1;outline-offset:2px}
 @media(max-width:600px){#js-options .jr-controls select,#js-options .jr-controls button{min-height:42px;font-size:13px}#js-options .jr-table th,#js-options .jr-table td{padding:9px 7px}#js-options .jr-table button[data-option-strike]{min-height:34px}#sec-structure-intelligence .jr-tabbar button{min-height:40px}}
+
+/* V5.1 chart layout: expanded analysis must not create an empty left column. */
+#sec-structure-intelligence .jr-chart-side{min-width:0;position:relative;align-self:stretch}
+#sec-structure-intelligence .jr-chart-side-content{min-width:0;scrollbar-color:#456177 #101a28}
+#js-imbalance-detail{width:100%;box-sizing:border-box;margin-top:10px}
+#js-imbalance-detail .jr-tablewrap{border:1px solid #2a4054;border-radius:6px;scrollbar-color:#456177 #101a28}
+#js-imbalance-detail .jr-table{font-variant-numeric:tabular-nums}
+#js-imbalance-detail .jr-table thead th{position:sticky;top:0;background:#192b3b;z-index:1}
+#js-imbalance-detail .jr-table tbody tr:nth-child(even){background:#14233466}
+@media(min-width:851px){
+ #sec-structure-intelligence .jr-chart-side-content{position:absolute;inset:0;overflow:auto;padding-right:4px;overscroll-behavior:contain}
+ #sec-structure-intelligence .jr-chart-side .jr-metrics>div{padding:6px 8px}
+ #sec-structure-intelligence .jr-chart-side .jr-summary{margin:7px 0}
+}
+@media(min-width:1450px){#sec-structure-intelligence .jr-chart-side .jr-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){#sec-structure-intelligence .jr-chart-side-content{position:static;overflow:visible}#js-imbalance-detail .jr-tablewrap{max-height:320px}}
