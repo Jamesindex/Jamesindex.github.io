@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:39:22.508467+00:00",
+  "updatedAt": "2026-12-16T22:36:25.435384+00:00",
   "quotes": {
     "VOO": {
       "price": 641.51,
@@ -155,7 +155,7 @@
     "NDX": {
       "symbol": "NDX",
       "price": 26252.682,
-      "quoteTs": 1797457161,
+      "quoteTs": 1797459359,
       "asOfDate": "2026-12-16",
       "changePct": 2.0374,
       "changeBps": null,
@@ -177,7 +177,7 @@
     "RUT": {
       "symbol": "RUT",
       "price": 2606.771,
-      "quoteTs": 1797455034,
+      "quoteTs": 1797456722,
       "asOfDate": "2026-12-16",
       "changePct": 0.8208,
       "changeBps": null,
@@ -198,10 +198,10 @@
     },
     "DXY": {
       "symbol": "DXY",
-      "price": 106.585,
-      "quoteTs": 1797456559,
+      "price": 106.556,
+      "quoteTs": 1797459983,
       "asOfDate": "2026-12-16",
-      "changePct": 0.8182,
+      "changePct": 0.7908,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
