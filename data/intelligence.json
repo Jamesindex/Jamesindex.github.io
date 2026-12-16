@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T23:39:24.069891+00:00",
+  "updatedAt": "2026-12-16T00:43:23.503912+00:00",
   "metrics": {
     "score": {
       "value": 75,
@@ -20,9 +20,9 @@
       "valid": true
     },
     "breadth": {
-      "value": 2.61,
-      "asOf": "2026-12-11",
-      "source": "Nasdaq RSP/VOO",
+      "value": 1.6962,
+      "asOf": "2026-12-15",
+      "source": "行业广度日线",
       "valid": true
     },
     "real": {
@@ -111,9 +111,9 @@
     "breadth": {
       "active": false,
       "status": "normal",
-      "value": 2.61,
-      "asOf": "2026-12-11",
-      "lastValid": "2026-12-11"
+      "value": 1.6962,
+      "asOf": "2026-12-15",
+      "lastValid": "2026-12-15"
     }
   },
   "transitions": [],
@@ -160,9 +160,9 @@
       "kind": "quote"
     },
     "BTC": {
-      "price": 44220.79,
-      "changePct": -3.08,
-      "quoteTs": 1797377967,
+      "price": 44557.47,
+      "changePct": -2.5,
+      "quoteTs": 1797381807,
       "kind": "24h",
       "source": "Bitstamp"
     }
