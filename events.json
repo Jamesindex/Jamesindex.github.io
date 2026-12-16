@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 20:54 北京时间",
+  "updatedAt": "2026-12-17 00:43 北京时间",
   "baseDate": "2026-12-16",
   "macros": [
     {
@@ -41,102 +41,102 @@
   ],
   "news": [
     {
-      "id": "news-fb7c78",
-      "channel": "CNBC 科技",
-      "title": "Nvidia’s Huang admitted to affairs with more foreign nationals, sources say",
-      "summary": "Nvidia CEO Jensen Huang disclosed sexual relationships with at least two more women, one from Slovenia and at le...",
-      "link": "https://www.cnbc.com/2026/12/15/nvidia-jensen-huang-affairs-foreign-nationals-congress.html",
-      "displayTime": "12/16 20:09",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-b488d0",
+      "id": "news-9ff8a4",
       "channel": "Yahoo 聚合",
-      "title": "Trump on Nvidia and Jensen Huang: 'I don't want to preside over a depression'",
+      "title": "Fed's Bowman says any energy pullback, AI slowdown could shift rate path next year",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdkgzMDYwMTRQOHIwS2hMdzRkeVFSRVhpeGZJMVN6dWFTakZNU0RLckc0dlRHV05kMF9YVXB3eFJ4dmpqVVlqNF95Y3QyUE45S3lLOWw4TnNjOFRTd1JXajgwbTJETnNYU05FNzZtTzlkOEJfQVRYRXBndDNJV21QRmpfM2VuMDJSR0pvaWxXa3J3ZzVpaEROYTA4anFTNzBOZWFyeTgxbXpyTnFpN2JPbUJWOWU0ZC16eThzcEhGNTNYNERqVDg4NUtn?oc=5",
-      "displayTime": "12/16 19:50",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQSGFHb2Rxdkp6X1duSFJydDlVZDNuQ0EySUk5NWYtODNxaE5MenBmWVlRekNkbXpfalJ2TUExaDZLbXQyckFtSkdsTUx0S1Zzc19pTVRwdHk4c3FPMlVnM2hLaGRiODlFRDI4Z0lKTEdrM1lwQ29CLUhkOGtIdTVpUW0wdFFydmVZb2ZUVXptSldfejhYWjNTRzZJbXM2cnZGLXo2WTBrR1lqRFR3SGpNUmFMUnlZNnd6Ulkxeng1X084UnZFVktfNXpRSHRzLTE4WjFWY09pZ1RuRmVI?oc=5",
+      "displayTime": "12/16 23:49",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-38a378",
+      "id": "news-9d7d94",
       "channel": "CNBC 科技",
-      "title": "Wall Street under pressure as 2026 gains slip away",
-      "summary": "Wall Street is under pressure as the major averages are on the verge of losing their gains for the year.",
-      "link": "https://www.cnbc.com/2026/12/16/briefing-room-stock-markets-sell-off.html",
-      "displayTime": "12/16 20:10",
+      "title": "Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
+      "summary": "Google will limit access to Titanium to a small group of partners and will offer its capabilities to customers t...",
+      "link": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
+      "displayTime": "12/17 00:39",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-8a9f9b",
+      "id": "news-a3c1ea",
       "channel": "CNBC 科技",
-      "title": "Trump made a fortune in crypto. Now billions in family wealth are evaporating",
-      "summary": "As President Donald Trump champions crypto, his family's World Liberty Financial faces growing pressure from low...",
-      "link": "https://www.cnbc.com/2026/12/16/trump-crypto-world-liberty-financial-losses.html",
-      "displayTime": "12/16 20:44",
+      "title": "Samsung ups Texas investment to $133 billion, will build three more chip fabs",
+      "summary": "Samsung ups Texas spend to $133 billion for three new U.S. chip plants as Texas fab race heats up.",
+      "link": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+      "displayTime": "12/16 23:57",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-0fd1c6",
+      "id": "news-8258e3",
       "channel": "Yahoo 聚合",
-      "title": "Microsoft Corporation (MSFT) Stock Price, News, Quote & History",
+      "title": "Apple's lead over No. 2 Alphabet hits a record $1.7 trillion as AI giants stumble",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE02aDBpUWN4ZVp0ajliNXhvdWpuVWc1Z1B4eEVyUUFmN2RoazgzbUlUaU9kR1JTU2Q0bVR6ck45M2szN28wUWVmcmRoZlRnQQ?oc=5",
-      "displayTime": "12/16 19:07",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNzh6M0gtam40dEhCSjRfNHNKNGpRT0ctcUJfVElwVXpLVGlMdXV4S1hXdUhMSlk3M05SM0prUGwtazFZTURhaWxPbkFpTDc3ZDk3STZ2N2NEZGNGSm4xS0J0Y0JyZ3Q5bXprUmNOTEJic3ktZjNtSEFaT2FPbXdxeFo5dmprMVFQN19KRTR0dHFMUXBHWF9XQ1BQWmRVcGdFRElaajRvQUFiMk9lNzFSSTV1dC0zNGJsVDlJcFM1aTQ5eEpaUHgyaDZJLUpFRU0?oc=5",
+      "displayTime": "12/16 23:13",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-5f8616",
+      "id": "news-ad0237",
       "channel": "Yahoo 聚合",
-      "title": "Broadcom Inc. (AVGO) Stock Price, News, Quote & History",
+      "title": "Nvidia sheds 51% of market cap, Anthropic's massive cash burn estimates",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE0wbUFFTHVjY3Y2NnVfT0FyRU1lWnlWckdvZTdnRFVRWG5HSkk4cUpYWURXX2JWX0dWTktuUGFrVUU2Ty0xTEJKVlE5OW1QUQ?oc=5",
-      "displayTime": "12/16 19:21",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTGlOUmZsRzd2WlN2QVFQVTM3dE5WTHNmeThhdUhRcWZDSkJwOUNfRkJDWVZYSXNEaVpjbFAyWS1BS2pSTU1iSEdzdm5XYzFyVU5MVG9JQ2YwRmhEbkM5V3VSZXdXUGFpTV9zMFBRQWpNOW94TzVYWl9TT2NsUlNuR25iY1ZST0ZUWUZ2YUdwRWNLbnd4aXdSNUgxTmlMdERiVXhkVWdIcW1RNGZTUGdvTEctbER5Zw?oc=5",
+      "displayTime": "12/16 23:07",
       "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-ad059d",
+      "channel": "CNBC 科技",
+      "title": "Apple announces $8.5 billion deal with Micron for memory",
+      "summary": "Micron will manufacture specialty memory for Apple's cellular modems at its facility in Virginia.",
+      "link": "https://www.cnbc.com/2026/12/16/apple-micron-memory-deal.html",
+      "displayTime": "12/17 00:42",
+      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-80c7ca",
-      "source": "The Guardian",
-      "title": "Nvidia’s Jensen Huang ‘admits to more affairs with foreign nationals’",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTElmd19RRWx6eHZTYV9BdzczT2hweEtUS0tEYUdjOE9IRXBGeHFoOGlRMWpJVGFqUXRKTThqbEFwQU0yTDVGWXkycDZYam02VkprcjlVTlhZemw3aUJxelVVd09FdzVBd051cGM2TnkxSHNxTm5sZ3IxT1lwUjljdGtOT3RKZGRXYlhRQmRBOWFWOTY0Q1RyTHE3ZXpBbXZfdVN1aTlReGRBYVpPYjhzWlVDZlo4WW8?oc=5",
-      "displayTime": "12/16 20:39"
+      "id": "wire-8cd77f",
+      "source": "The Washington Post",
+      "title": "China’s military sought banned Nvidia chips for shadowy air base, records show",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOWnNoVnlTQ3ZMU1VNTV9aQXBreG9NRVdSNlhMd1hWOFowaDZKUXdWM3BjX09NSEZSMlg2ZEtqUW9WODExYW1nbjEzQUVMcEw5MF9CN0N0QV9jTlhkb1BjbGNYamlLOVpzN1p6X2lYTUtlODVBaDJsTGxWOGdkaWt6NkRwb2pIcGN3cDhTajdxcVZNQm81bUlGSTVHQXlPb2dadXpMcFFsb3AxU2duVko3cHBnZGZvZzVKZG1QWDl3?oc=5",
+      "displayTime": "12/17 00:37"
     },
     {
-      "id": "wire-7b6c62",
+      "id": "wire-1184c7",
+      "source": "The Washington Post",
+      "title": "Inside the Commerce Dept. as it fast-tracked Nvidia while delaying others",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOXdGcmRKNHFIcjFaUUxTdHFtOG03WEdzV1cyeElRWGw3YXhzMzMwZmtJRExVSWxDVGRhTlJ0dnhjclVKUmU0QXNSUjFkS2JvaTRKeVB3ZG93VXBHMVY2LUFJbXAyQ2lERnY2VHhBYjh3eThxaDZvZ1oyckxBVGhEZjhXb3VUc29XUXNDblF1WkJpTXlHbmJ3bGViTEJLWHp3dEhBeEUyYzE5WVU2SExRYWV3X1pEaGxG?oc=5",
+      "displayTime": "12/17 00:35"
+    },
+    {
+      "id": "wire-0e9550",
+      "source": "WSJ",
+      "title": "U.S. Treasury Yields Mixed After U.S. Economic Data; Eurozone Yields Fall",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSFdPcFl3UlZ2NmtySkx5M21RVlU1WDc5OFAxNUplVDZSRFkyeGIwOU9tVDktek9ya1dFU2F5cWVvclN5bjRIU1p2RkNtUVBjYTZjM3pnZmM1bGpJWEpnamVxR2FzRXpPWjFZNWU3bno4S2FsblQzUk5jR2ZqdDJwek9XY1Z2S2l5NWtQREtYcTBob1g2OVZ0TWxqSGJYWDdmU094TXlzLXdranNJalFDV2dUNUxHLUx4RTY0dzRodDQzM0stY213VG1UUUk?oc=5",
+      "displayTime": "12/17 00:28"
+    },
+    {
+      "id": "wire-ff308b",
+      "source": "The Motley Fool",
+      "title": "Broadcom CEO Hock Tan Just Shared Bad News for Nvidia and AMD Shareholders",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWS1IdVUwaExTbUNmdEJwZkVZWkFhZnBRNGJ4T1hXR3hYSWRZR0g5Smc0MVdFb0pzX05VbkVFM256M0tNZkk5Nk5fX09CMHpOUlY5Si1CRDVEeXBtQ1N5MVlDUzBMYk9KUFJaZHFYWWM0aWFKc3lOSm03M1QwQ2FsTzVlMmNVVE9adkI3R3NYSE5yNzktcmg1UXJRUU1xREo2bm5yaVpubFVNaTVDS0xCd29mUG81SVFK?oc=5",
+      "displayTime": "12/17 00:22"
+    },
+    {
+      "id": "wire-27b2b1",
+      "source": "Reuters",
+      "title": "Nvidia shifts some VP duties while Kimberly Powell is on leave, Bloomberg News reports",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNa3NmVzdUeXVhUWtuVDNGUHJpcGx5R2VBR25JeUFsZVQ2MVNqX21LWGhPTkd4NGtGLWoyc2hMaHpzU1pvUW1kMld6dHpFcHZMQzZLcXN2UHBVWkRLSnZKUUlCVWx1R0p4NFpzRXB3U2NpWmV3WXUtYXE5RnV0R1NpNmVrNUtIb05LMDdYQ29Ib0VSTUVEZERtT1Z0X2lVVzJmX0h4VUtveTZPQUtUazFoM25Uck1uNVhfbWhR?oc=5",
+      "displayTime": "12/17 00:19"
+    },
+    {
+      "id": "wire-1c993c",
       "source": "Bloomberg.com",
-      "title": "Watch Nvidia Plunges 50% From High, China Says Trump Vowed to ‘Cooperate’ on Chips",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPM0JXYkdUakNvanQ1R2RncmU2R1FsalowTDVIcW5jMnViZ0tQTE13OFpJbHdKSlJhSUgycjhvSTVrZ0E1bUFfR3VPbXQ0aXlVZXA2SGlqXzItLTBkXzJlLURzZE5VcFpGZXZub1A4dmthOFN1V2N0TnN2bFJ6QlNWaURtaFpTVHhYRDVZ?oc=5",
-      "displayTime": "12/16 20:24"
-    },
-    {
-      "id": "wire-ea6bf5",
-      "source": "Reuters",
-      "title": "CK Hutchison's AS Watson eyes dual listing filing by year-end, Bloomberg News reports",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPS21fRk9kd0hNUmRvdHc4Sjd6MTFDeTY3Y0J1YjNkNFN5SXpRcXh5c25iOGRZVTZzb211Q3VESFViRk9Xb1hqRXZRSXdYQXdIQzk3blZQWnJOc2kzX2RBVVYtNW83ZFRWWDBpT24tOHlHODN2aGlRYXhUcG03akwyS3JrdjdjUDl3RUVEVVZKLW9JUTNMOEpYWTRnR3VDTGNMQ3VlTHRuZUJvQnhpRVVtNnVxQ0IwaHdUZjJaSGRMcDB0QWtNUkU5enFiTEhIRXUxZklmNjlLUjg?oc=5",
-      "displayTime": "12/16 20:04"
-    },
-    {
-      "id": "wire-b488d0",
-      "source": "Yahoo Finance",
-      "title": "Trump on Nvidia and Jensen Huang: 'I don't want to preside over a depression'",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdkgzMDYwMTRQOHIwS2hMdzRkeVFSRVhpeGZJMVN6dWFTakZNU0RLckc0dlRHV05kMF9YVXB3eFJ4dmpqVVlqNF95Y3QyUE45S3lLOWw4TnNjOFRTd1JXajgwbTJETnNYU05FNzZtTzlkOEJfQVRYRXBndDNJV21QRmpfM2VuMDJSR0pvaWxXa3J3ZzVpaEROYTA4anFTNzBOZWFyeTgxbXpyTnFpN2JPbUJWOWU0ZC16eThzcEhGNTNYNERqVDg4NUtn?oc=5",
-      "displayTime": "12/16 19:50"
-    },
-    {
-      "id": "wire-32a24a",
-      "source": "Reuters",
-      "title": "Nvidia stocks slide as CEO Huang reportedly admits more affairs",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1kV0JLSXRoVmtEc3laS3NWQTlfckxaU0pJSlBUNWVqQkZ2MVBKbUF0ck16SFdqMDgxaDhpczlIT1JrRWtRTlBIbnRFR2QxSmlKeDRQdDlQNXpHRXFhQjNzNVJhS2V2WlE?oc=5",
-      "displayTime": "12/16 19:44"
-    },
-    {
-      "id": "wire-456a81",
-      "source": "Reuters",
-      "title": "COMMENTARY: Morning Bid: Nvidia halved",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSHEteWpJTlJleWdrNHc0OWJLRnk4Mi12MU9lYkpFbUJSaXc4S1UtMU5hbFNPWHNuLTcwMjZjbzhKZHFsX1hvMGFWeEpYUE1UdmVocnV6VVZsaDVZMDdKcUhycFVwRW1DTXQ1RlhQUjZ4OGZnanpralI3UEIzQ1VSU1k5Z0d4ZTA5NkhRVFhJX2dHSjZCdXQ0?oc=5",
-      "displayTime": "12/16 19:38"
+      "title": "US Treasuries Slip on Data as Yield Curve Extends Steepening",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNjh0U08tTkFzdmI0V2tTV3ZPZXhfTDh1NkJJbEVkcEhMTFZkbjVTSkFuR3lEb180d2ZfSEhBLW4wWmpLTndRZmtubC1JYy1FNUh3QmpXN09OOHJ5T1VJVjR1eHVJTklibFZFaFQ2eTc2R0VKeFpxME5ha1hMd081M05hQXBpOUhnLWlRZFJBSGZjRmpKQjNFX2JPR0lWZ2E0ZkZrRERUQ1RLMndZOFJ1VQ?oc=5",
+      "displayTime": "12/17 00:08"
     }
   ]
 }
