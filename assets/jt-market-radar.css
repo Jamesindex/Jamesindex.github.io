@@ -82,3 +82,77 @@
 }
 @media(min-width:1450px){#sec-structure-intelligence .jr-chart-side .jr-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){#sec-structure-intelligence .jr-chart-side-content{position:static;overflow:visible}#js-imbalance-detail .jr-tablewrap{max-height:320px}}
+
+/* V5.2: compact strategy research rows, shared by radar and options. */
+.jr-strategy-meta{padding:8px 2px}
+.jr-strategy-v6{grid-template-columns:minmax(64px,.72fr) minmax(70px,.8fr) minmax(90px,.95fr) minmax(80px,.86fr) minmax(72px,.75fr) minmax(84px,.9fr) minmax(150px,1.85fr) minmax(106px,1.1fr);gap:8px;padding:15px 10px;align-items:center}
+.jr-strategy-v6>div{min-width:0;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.jr-strategy-v6 b,.jr-strategy-v6 strong{font-variant-numeric:tabular-nums}
+.jr-strategy-v6 .jr-strategy-symbol{font-size:18px;letter-spacing:.025em}
+.jr-strategy-v6 small{font-size:11px;line-height:1.4}
+.jr-strategy-v6 .jr-st-price b,.jr-strategy-v6 .jr-st-iv b,.jr-strategy-v6 .jr-st-relative b{font-size:16px}
+.jr-strategy-v6 .jr-st-price strong{font-size:14px}
+.jr-strategy-tag{width:fit-content;border-radius:4px;padding:5px 6px;font-size:11px;font-weight:650;line-height:1.4}
+.jr-strategy-tag.bull{background:#14372f;color:#62d8ab}.jr-strategy-tag.bear{background:#3c2231;color:#ff8da1}.jr-strategy-tag.neutral{background:#353027;color:#d8ba87}
+.jr-st-meter{display:block;width:100%;max-width:100px;height:5px;background:#303c4a;border-radius:5px;overflow:hidden}
+.jr-st-meter i{display:block;height:100%;background:#5cb9e2;border-radius:5px}
+.jr-st-observation b{font-size:12px;line-height:1.5;color:#e8c183}
+.jr-strategy-v6 .jr-st-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:5px}
+.jr-st-actions button{white-space:nowrap;font-size:11px}
+.jr-option-research{border-top:1px solid #30475c;padding-top:12px;scroll-margin-top:90px}
+.jr-option-selected{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0;color:#a9bed1;font-size:12px}
+.jr-option-selected b{font-size:18px;color:#f1e6d2}
+.jr-option-selected a{margin-left:auto}
+.jr-option-import{margin:8px 0;border:1px solid #30475c;border-radius:6px;padding:8px 10px;background:#0d1723}
+.jr-option-import>summary{font-size:12px;color:#a8bfd0;cursor:pointer}
+#js-option-filters[hidden]{display:none!important}
+#js-option-strategy .jr-strategy-title{margin-top:9px}
+@media(max-width:1250px){.jr-strategy-v6{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.jr-strategy-v6 .jr-st-observation{grid-column:span 1}.jr-strategy-v6 .jr-st-actions{grid-column:span 1}}
+@media(max-width:650px){.jr-strategy-v6{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 8px}.jr-strategy-v6 .jr-st-observation,.jr-strategy-v6 .jr-st-actions{grid-column:1/-1}.jr-strategy-v6 .jr-st-actions button{min-height:38px}.jr-option-selected a{margin-left:0}}
+
+/* Reference layout: one continuous desktop row, two compact research actions.
+   Container width rather than viewport determines when the mobile layout is necessary. */
+#jr-strategy,#js-option-strategy{container-type:inline-size;min-width:0}
+#jr-strategy .jr-strategy-title,#js-option-strategy .jr-strategy-title{background:#222326;border-left:3px solid #c4a267;color:#e3c185;font-size:14px;line-height:1.45;padding:11px 12px;margin-top:8px}
+#jr-strategy .jr-strategy-title small,#js-option-strategy .jr-strategy-title small{display:inline;margin:0 0 0 10px;font-size:10px;color:#a5b0bb;font-weight:400}
+.jr-strategy-v6{background:#151922;border-bottom:1px solid #2b303b;grid-template-columns:minmax(52px,.9fr) minmax(68px,1.05fr) minmax(75px,.92fr) minmax(69px,.8fr) minmax(65px,.82fr) minmax(76px,.92fr) minmax(134px,2.6fr) minmax(132px,1.3fr);padding:15px 9px;gap:8px;min-height:96px}
+.jr-strategy-v6 .jr-strategy-symbol{font-size:18px;color:#f2f4f6;font-weight:800}
+.jr-strategy-v6 .jr-st-name small{font-size:12px;color:#8996a7}
+.jr-strategy-v6 .jr-st-price b{font-size:17px;font-weight:800;color:#f0f4f6}
+.jr-strategy-v6 .jr-st-price strong{font-size:15px;font-weight:750}
+.jr-strategy-v6 .jr-st-relative b{font-size:15px;color:#c7d0df}
+.jr-strategy-v6 .jr-st-iv b,.jr-strategy-v6 .jr-st-rsi b{font-size:15px}
+.jr-strategy-v6 .jr-st-iv small{color:#94a0b0}
+.jr-strategy-v6 .jr-st-observation b{color:#e9cf95;font-size:13px;font-weight:750}
+.jr-strategy-v6 .jr-st-observation small{color:#a5adbd;font-size:11px;line-height:1.45}
+.jr-strategy-v6 .jr-st-actions{flex-wrap:nowrap;justify-content:flex-end;gap:6px}
+.jr-strategy-v6 .jr-st-actions button{background:#191d25;border:1px solid #383e49;border-radius:5px;color:#d4dae6;font-size:12px;font-weight:650;padding:7px 6px;min-width:0}
+.jr-strategy-v6 .jr-st-actions button:first-child{background:#272723;border-color:#786a4e;color:#edd09a}
+@container (max-width:799px){
+ .jr-strategy-v6{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 8px;gap:10px}
+ .jr-strategy-v6 .jr-st-actions{justify-content:flex-start;flex-wrap:wrap}
+}
+@container (max-width:530px){
+ .jr-strategy-v6{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jr-strategy-v6 .jr-st-observation,.jr-strategy-v6 .jr-st-actions{grid-column:1/-1}
+ .jr-strategy-v6 .jr-st-actions button{min-height:38px}
+ #jr-strategy .jr-strategy-title small,#js-option-strategy .jr-strategy-title small{display:block;margin:4px 0 0}
+}
+
+/* Contract observation: measured event, not inferred money flow. Quiet rows never pulse. */
+.jr-event{position:relative;min-width:0;border-left:2px solid #374658;border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;background:#18202b}
+.jr-event-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:10px;line-height:1.4;color:#a4bbce}
+.jr-event-head i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7e98ac;flex:none}
+.jr-event-head .jr-event-delta{font-size:13px;color:#e7c68b;font-variant-numeric:tabular-nums}
+.jr-strategy-v6 .jr-event-contract{padding:0;border:0;background:transparent;text-align:left;width:fit-content;font-size:13px;line-height:1.45;font-weight:750;color:#ecd29d;overflow-wrap:anywhere}
+.jr-event-quiet{background:transparent;border-color:#303c4a;padding-left:6px}
+.jr-strategy-v6 .jr-event-quiet b{color:#a4b2c0;font-weight:500}
+.jr-event-history{border-color:#806d4b}
+.jr-event-fresh{border-color:#e4bd72;background:linear-gradient(110deg,#372b1d,#1b2735);box-shadow:0 0 12px #d0a05022;overflow:hidden}
+.jr-event-fresh[data-event-kind="trade"] .jr-event-head i{background:#62ddc2}
+.jr-event-fresh[data-event-kind="quote"] .jr-event-head i{background:#edbf74}
+.jr-event-fresh .jr-event-head i{animation:jr-event-beacon 2.4s ease-out infinite}
+.jr-event-fresh::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#efd29818 48%,transparent 72%);transform:translateX(-100%);animation:jr-event-sweep 5s ease-in-out infinite}
+@keyframes jr-event-beacon{0%{box-shadow:0 0 0 0 #e9c07870}70%,100%{box-shadow:0 0 0 7px #e9c07800}}
+@keyframes jr-event-sweep{0%,30%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.jr-event-fresh .jr-event-head i,.jr-event-fresh::after{animation:none!important}}
