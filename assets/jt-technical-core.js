@@ -75,8 +75,8 @@ function optionChanges(previous,current){
  const mid=x=>f(x.bid)&&f(x.ask)&&x.bid>0&&x.ask>=x.bid?(x.bid+x.ask)/2:null;
  let matched=0;
  for(const x of current.contracts){const p=old.get(x.contract);if(!p)continue;matched++;
- const freshTrade=!!(x.tradeAt&&p.tradeAt&&Date.parse(x.tradeAt)>Date.parse(p.tradeAt)&&Date.parse(x.tradeAt)>Date.parse(previous.asOf)&&Date.parse(x.tradeAt)<=Date.parse(current.asOf));
- const a=mid(p),b=mid(x),quoteChanged=!!(p.quoteAt&&x.quoteAt&&Date.parse(x.quoteAt)>Date.parse(p.quoteAt)&&Date.parse(x.quoteAt)>Date.parse(previous.asOf)&&Date.parse(x.quoteAt)<=Date.parse(current.asOf));
+ const freshTrade=!!(x.tradeAt&&p.tradeAt&&Date.parse(x.tradeAt)>Date.parse(p.tradeAt)&&Date.parse(x.tradeAt)>Date.parse(previous.asOf)-30*60000&&Date.parse(x.tradeAt)<=Date.parse(current.asOf)&&Date.parse(current.asOf)-Date.parse(x.tradeAt)<=45*60000&&optionTradeDate(x.tradeAt)===current.collectionDateET);
+ const a=mid(p),b=mid(x),quoteChanged=!!(p.quoteAt&&x.quoteAt&&Date.parse(x.quoteAt)>Date.parse(p.quoteAt)&&Date.parse(x.quoteAt)>Date.parse(previous.asOf)-30*60000&&Date.parse(x.quoteAt)<=Date.parse(current.asOf)&&Date.parse(current.asOf)-Date.parse(x.quoteAt)<=45*60000&&optionTradeDate(x.quoteAt)===current.collectionDateET);
  const pct=quoteChanged&&f(a)&&a>0&&f(b)?(b/a-1)*100:null;
  if(freshTrade||f(pct)&&Math.abs(pct)>=10)rows.push({...x,freshTrade,midChangePct:pct,flag:freshTrade?'new_latest_trade':'mid_change'});
  }
@@ -122,13 +122,27 @@ function contractVolOI(c,x){
  if(!date(ref)||c.oiDate!==ref||!Number.isSafeInteger(x.volume)||x.volume<0||!Number.isSafeInteger(x.oi)||x.oi<=0)return null;
  return {value:x.volume/x.oi,date:ref,kind:'dated_snapshot'};
 }
+function optionSampleStats(c){
+ const pairs=new Map();
+ for(const x of c.contracts){
+  const r=contractVolOI(c,x);if(!r)continue;
+  const key=x.expiry+'|'+x.strike+'|'+r.date,z=pairs.get(key)||{date:r.date};
+  z[x.type]=x;pairs.set(key,z);
+ }
+ const all=[...pairs.values()].filter(x=>x.call&&x.put),date=all.map(x=>x.date).sort().at(-1);
+ const same=all.filter(x=>x.date===date);if(!same.length)return null;
+ const cv=same.reduce((a,x)=>a+x.call.dailyVolume.value,0),pv=same.reduce((a,x)=>a+x.put.dailyVolume.value,0);
+ const oi=same.reduce((a,x)=>a+x.call.datedOI.value+x.put.datedOI.value,0);
+ return {date,pairs:same.length,cp:pv>0?cv/pv:null,volOi:oi>0?(cv+pv)/oi:null};
+}
 function strategyOptionStats(c){
  if(!c)return null;
  const ref=c.collectionDateET||c.marketDate;
  const expiry=[...new Set(c.contracts.map(x=>x.expiry))].map(e=>({e,n:optionExpiryDays(e,ref)})).filter(x=>x.n!=null&&x.n>=7&&x.n<=60).sort((a,b)=>Math.abs(a.n-30)-Math.abs(b.n-30)||a.n-b.n)[0];
  if(!expiry)return {expiry:null,iv:null,cp:null,volOi:null,contracts:c.contracts.length};
  const z=optionSummary(c,expiry.e),vol=f(z.calls)&&f(z.puts)?z.calls+z.puts:null,oi=f(z.callOI)&&f(z.putOI)?z.callOI+z.putOI:null;
- return {expiry:expiry.e,dte:expiry.n,iv:z.iv,cp:f(z.calls)&&f(z.puts)&&z.puts>0?z.calls/z.puts:null,volOi:f(vol)&&f(oi)&&oi>0&&c.oiDate?vol/oi:null,contracts:c.contracts.filter(x=>x.expiry===expiry.e).length,oiDate:c.oiDate};
+ const sample=c.feed==='indicative'?optionSampleStats(c):null;
+ return {expiry:expiry.e,dte:expiry.n,iv:z.iv,sample,cp:f(z.calls)&&f(z.puts)&&z.puts>0?z.calls/z.puts:null,volOi:f(vol)&&f(oi)&&oi>0&&c.oiDate?vol/oi:null,contracts:c.contracts.filter(x=>x.expiry===expiry.e).length,oiDate:c.oiDate};
 }
 // Long-dated contract research, not a recommendation or liquidity guarantee.
 function leapsResearch(c,expiry,side='all'){
