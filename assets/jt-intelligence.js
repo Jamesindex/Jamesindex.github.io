@@ -46,16 +46,17 @@
    function assessment(r){
      if(!r.available)return ['缺数据','bad'];
      if(r.task?.conclusion==='failure'||r.task?.conclusion==='timed_out')return ['最近任务异常','bad'];
-     if(r.task?.status==='queued'||r.task?.status==='in_progress')return ['后台排队/运行','warn'];
+     if(['queued','in_progress','pending','waiting','requested'].includes(r.task?.status))return ['后台排队/运行','warn'];
      if(r.cadence==='manual')return ['手工 / 事件更新','unknown'];
      if(r.cadence==='monthly')return ['月度数据','unknown'];
      if(r.coverage&&r.coverage[0]<r.coverage[1])return ['部分覆盖','warn'];
-     if(r.cadence==='daily'&&r.dataDate&&completed&&r.dataDate<completed)return ['等待本期 / 滞后','warn'];
+     if((r.cadence==='daily'||r.mode==='daily')&&r.dataDate&&(r.expectedDate||completed)&&r.dataDate<(r.expectedDate||completed))return ['等待本期 / 滞后','warn'];
+     if(r.cadence==='daily'&&!r.dataDate)return ['日期待确认','warn'];
      if(r.cadence==='hourly'&&!open)return ['休市 · 最近快照','unknown'];
      const a=age(parse(r.sourceTime)),limit=r.cadence==='hourly'?90:r.cadence==='2hour'?180:r.cadence==='4hour'?300:Infinity;
      return a>limit?['快照滞后','warn']:['数据可用','ok'];
    }
-   host.innerHTML='<div class="jti-sub"><b>公开快照 / 后台任务</b><span>'+list.length+' 个模块 · '+(state.site.workflowMetadataAvailable?'含发布时后台状态':'任务状态暂不可用')+'</span></div><table><thead><tr><th>模块</th><th>数据日期 / 采集时间</th><th>计划周期</th><th>最近后台任务</th><th>数据状态</th></tr></thead><tbody>'+list.map(r=>{const [label,tone]=assessment(r),task=r.task;return '<tr><td><b>'+esc(r.name)+'</b></td><td>'+esc(r.dataDate||'--')+'<small>'+esc(r.sourceTime?fmt(parse(r.sourceTime)/1000)+' 北京':'时间未提供')+'</small></td><td>'+esc(cadence[r.cadence]||'--')+'</td><td>'+esc(task?(task.conclusion||task.status):'未取得')+'<small>'+esc(task?.updatedAt?fmt(parse(task.updatedAt)/1000)+' 北京':'--')+'</small></td><td style="color:'+colors[tone]+'">'+esc(label)+(r.coverage?'<small>'+esc(r.coverage.join('/'))+'</small>':'')+'</td></tr>'}).join('')+'</tbody></table><p class="jti-footer">任务状态以最近一次更新为准。日线、月度及事件驱动资料按各自周期判断。</p>';
+   host.innerHTML='<div class="jti-sub"><b>公开快照 / 后台任务</b><span>'+list.length+' 个模块 · '+(state.site.workflowMetadataAvailable?'含发布时后台状态':'任务状态暂不可用')+'</span></div><table><thead><tr><th>模块</th><th>数据日期 / 采集时间</th><th>计划周期</th><th>最近后台任务</th><th>数据状态</th></tr></thead><tbody>'+list.map(r=>{const [label,tone]=assessment(r),task=r.task;return '<tr><td><b>'+esc(r.name)+'</b></td><td>'+esc(r.dataDate||'--')+'<small>'+esc(r.sourceTime?fmt(parse(r.sourceTime)/1000)+' 北京':'时间未提供')+'</small></td><td>'+esc(cadence[r.cadence]||'--')+'</td><td>'+esc(task?(task.conclusion||task.status):'未取得')+'<small>'+esc(task?.updatedAt?fmt(parse(task.updatedAt)/1000)+' 北京':'--')+'</small></td><td style="color:'+colors[tone]+'">'+esc(label)+(r.coverage?'<small>'+esc(r.coverage.join('/'))+'</small>':'')+'</td></tr>'}).join('')+'</tbody></table><p class="jti-footer">任务状态以最近一次更新为准。日线、月度及事件驱动资料按各自周期判断。</p>'+(state.site.workflowStats?'<p class="jti-footer">最近样本 '+esc(state.site.workflowStats.observedRuns)+' 次完成任务 · 累计墙钟 '+esc(state.site.workflowStats.elapsedMinutes)+' 分钟；不是计费额度。</p>':'');
  }
  function render(){
    const d=state.intel,stale=age(parse(d?.updatedAt))>180;
