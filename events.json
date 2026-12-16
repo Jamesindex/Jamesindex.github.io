@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 16:58 北京时间",
+  "updatedAt": "2026-12-16 20:54 北京时间",
   "baseDate": "2026-12-16",
   "macros": [
     {
@@ -41,102 +41,102 @@
   ],
   "news": [
     {
-      "id": "news-93947f",
-      "channel": "Yahoo 聚合",
-      "title": "NVDA, AVGO, MU, AMD Jump Overnight: China Reportedly Says Trump Is Open To More Chip Exports — Nvidia Misses BofA’s Top 5 For 2027",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTnNkVGpmZUhmNEpBNFluZC1DdUx3MjRHR3doYjdDX1g1dEc5NDR5R3l3alpPek5VbWJBNUZvN3M1MzlsOHd3QWtreVJ5UHBBN0ZNa2k2a1NLV3haWHdtMVBETmtqSFFDQlFOaHEwRFRzOUNHY0d1ZEpsZTI4LWZmVEhZNFJOdDhuaUw0Nl9Ydw?oc=5",
-      "displayTime": "12/16 15:44",
-      "tagClass": "text-emerald-300"
-    },
-    {
       "id": "news-fb7c78",
       "channel": "CNBC 科技",
       "title": "Nvidia’s Huang admitted to affairs with more foreign nationals, sources say",
       "summary": "Nvidia CEO Jensen Huang disclosed sexual relationships with at least two more women, one from Slovenia and at le...",
       "link": "https://www.cnbc.com/2026/12/15/nvidia-jensen-huang-affairs-foreign-nationals-congress.html",
-      "displayTime": "12/16 15:25",
+      "displayTime": "12/16 20:09",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-85a907",
+      "id": "news-b488d0",
       "channel": "Yahoo 聚合",
-      "title": "Nvidia Stock Must Double, and Retail Investors Expect a Long Wait",
+      "title": "Trump on Nvidia and Jensen Huang: 'I don't want to preside over a depression'",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUVZrZE1IRXZQM0dxbFI5ZVMzQ1BfMEUyTXZXMnVLLVNlNmVnaWNqQjNQMmxqZ0VSWUlIV1kxQlRmaFpLekllSzVxTV9NazlRNmdWRGRQWlRWR0xRRTJmWG5SdUZUOG9WWXM5aXFxS0tpeDF2TXQwQWlHcmFHNzZYZ29MVzlRaDE3Rk9XT1N3cW9Wa1pXVjExWENOcWw?oc=5",
-      "displayTime": "12/16 15:00",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdkgzMDYwMTRQOHIwS2hMdzRkeVFSRVhpeGZJMVN6dWFTakZNU0RLckc0dlRHV05kMF9YVXB3eFJ4dmpqVVlqNF95Y3QyUE45S3lLOWw4TnNjOFRTd1JXajgwbTJETnNYU05FNzZtTzlkOEJfQVRYRXBndDNJV21QRmpfM2VuMDJSR0pvaWxXa3J3ZzVpaEROYTA4anFTNzBOZWFyeTgxbXpyTnFpN2JPbUJWOWU0ZC16eThzcEhGNTNYNERqVDg4NUtn?oc=5",
+      "displayTime": "12/16 19:50",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-e77375",
+      "id": "news-38a378",
+      "channel": "CNBC 科技",
+      "title": "Wall Street under pressure as 2026 gains slip away",
+      "summary": "Wall Street is under pressure as the major averages are on the verge of losing their gains for the year.",
+      "link": "https://www.cnbc.com/2026/12/16/briefing-room-stock-markets-sell-off.html",
+      "displayTime": "12/16 20:10",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-8a9f9b",
+      "channel": "CNBC 科技",
+      "title": "Trump made a fortune in crypto. Now billions in family wealth are evaporating",
+      "summary": "As President Donald Trump champions crypto, his family's World Liberty Financial faces growing pressure from low...",
+      "link": "https://www.cnbc.com/2026/12/16/trump-crypto-world-liberty-financial-losses.html",
+      "displayTime": "12/16 20:44",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-0fd1c6",
       "channel": "Yahoo 聚合",
-      "title": "AI Bailout Is Unlikely if the Boom Breaks, Mohamed El-Erian Warns",
+      "title": "Microsoft Corporation (MSFT) Stock Price, News, Quote & History",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMzlmeEJ3TU93WTViTTg1dzJ3dGo1N0szM0ZENjRubmR1VXlVX2JNOW8yVFlSYWhrXzBmazQ1RS1CSkJPY2hucU5JdTYzS0QyY1dndDgxZnhHVDNaeFdvNnRESVNtWkprSkRwaThFdnJrclNLdGc2SmNmYzQ3RF9kd2JOcEtZWWRhWEpkejZwLUlHNmdVVGdmaFozLVc?oc=5",
-      "displayTime": "12/16 16:00",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE02aDBpUWN4ZVp0ajliNXhvdWpuVWc1Z1B4eEVyUUFmN2RoazgzbUlUaU9kR1JTU2Q0bVR6ck45M2szN28wUWVmcmRoZlRnQQ?oc=5",
+      "displayTime": "12/16 19:07",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-032ce1",
+      "id": "news-5f8616",
       "channel": "Yahoo 聚合",
-      "title": "Jensen Huang's Affairs With Foreign Women Spark 'Blackmail' Fears in Congress as Nvidia Defends His Testimony",
+      "title": "Broadcom Inc. (AVGO) Stock Price, News, Quote & History",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOWlRM0g1dkF5cDlZQWZQRkJub2F0bXBmZ19Fb3N3YWlvdDh6aDliUmtGMWp1UG1aZ0NWc0xYUXZETnI0NVJlOG5FOURzRGlacGNuTll0U1NZT2w4UzBPazg4VXBrUXNHZUFjTjZJMTh0cWZsb3pIMW9DeHh3YW1YRUFMbHNlQ1g1djItNjVVaHZKSk5oYU1La1ZEZGZmSXNZdFE?oc=5",
-      "displayTime": "12/16 13:43",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-e65b8e",
-      "channel": "Yahoo 聚合",
-      "title": "Trump open to AI guardrails, but only with China as other leaders voice concerns - Yahoo Finance UK",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOMXBfaFM2bnZQY3BtRmNwcUhzUWJKWTRFcDB4WUVFbUY5ZDJiZ0E2NzlxQmU0b2Z0b1lXdndYQWtITE9hcm9DRjNPeTdOUmFGenZfUFBYSWRNZmNsQ0U4eWlBSkFhbTdSZ2hrbU1zWlhxQ1loNmxLRGZZdDd4OWNpR0ZPLTk?oc=5",
-      "displayTime": "12/16 13:41",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE0wbUFFTHVjY3Y2NnVfT0FyRU1lWnlWckdvZTdnRFVRWG5HSkk4cUpYWURXX2JWX0dWTktuUGFrVUU2Ty0xTEJKVlE5OW1QUQ?oc=5",
+      "displayTime": "12/16 19:21",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-7ab7a0",
+      "id": "wire-80c7ca",
+      "source": "The Guardian",
+      "title": "Nvidia’s Jensen Huang ‘admits to more affairs with foreign nationals’",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTElmd19RRWx6eHZTYV9BdzczT2hweEtUS0tEYUdjOE9IRXBGeHFoOGlRMWpJVGFqUXRKTThqbEFwQU0yTDVGWXkycDZYam02VkprcjlVTlhZemw3aUJxelVVd09FdzVBd051cGM2TnkxSHNxTm5sZ3IxT1lwUjljdGtOT3RKZGRXYlhRQmRBOWFWOTY0Q1RyTHE3ZXpBbXZfdVN1aTlReGRBYVpPYjhzWlVDZlo4WW8?oc=5",
+      "displayTime": "12/16 20:39"
+    },
+    {
+      "id": "wire-7b6c62",
+      "source": "Bloomberg.com",
+      "title": "Watch Nvidia Plunges 50% From High, China Says Trump Vowed to ‘Cooperate’ on Chips",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPM0JXYkdUakNvanQ1R2RncmU2R1FsalowTDVIcW5jMnViZ0tQTE13OFpJbHdKSlJhSUgycjhvSTVrZ0E1bUFfR3VPbXQ0aXlVZXA2SGlqXzItLTBkXzJlLURzZE5VcFpGZXZub1A4dmthOFN1V2N0TnN2bFJ6QlNWaURtaFpTVHhYRDVZ?oc=5",
+      "displayTime": "12/16 20:24"
+    },
+    {
+      "id": "wire-ea6bf5",
       "source": "Reuters",
-      "title": "EU court backs Nvidia in fight against EU antitrust scrutiny of AI startup",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTXhrMEJJNDd3R0ozdEZYWWRZQUFkdUg5bzlPd2lyenlCaXBrY2hWNTlpX016akRKb2o3UDZveVpXNUNhd2xfRGxLZEFZaFFMWHBaLXNwN2xNd2JwUHNkand4Xzh4MUVLSldud051cExGcUV2MnE4angwUjFkNlJtaldPU1JNZDYta3pRck1WTUhmV0tjNEFwZXZmeENFSGRSbER4TFNkYnhXd1RQRS13?oc=5",
-      "displayTime": "12/16 16:45"
+      "title": "CK Hutchison's AS Watson eyes dual listing filing by year-end, Bloomberg News reports",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPS21fRk9kd0hNUmRvdHc4Sjd6MTFDeTY3Y0J1YjNkNFN5SXpRcXh5c25iOGRZVTZzb211Q3VESFViRk9Xb1hqRXZRSXdYQXdIQzk3blZQWnJOc2kzX2RBVVYtNW83ZFRWWDBpT24tOHlHODN2aGlRYXhUcG03akwyS3JrdjdjUDl3RUVEVVZKLW9JUTNMOEpYWTRnR3VDTGNMQ3VlTHRuZUJvQnhpRVVtNnVxQ0IwaHdUZjJaSGRMcDB0QWtNUkU5enFiTEhIRXUxZklmNjlLUjg?oc=5",
+      "displayTime": "12/16 20:04"
     },
     {
-      "id": "wire-1b9497",
-      "source": "Bloomberg.com",
-      "title": "Watch Trump-Xi Talks Yield Little Progress on Trade & AI",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaW1SWFAzLXRSdUJNLTJJSjA0WDVGRGZaZEFpS3draktybjA5LWpPdGNpa2UtTHVaUUQwZUhzWEVsdlgwQXJzYUM2ZWlLbk1xeWgyWHgzYzJ4eTEwNkRURVZ6R21NbHFYMDNQNVRzRjJYRFZDR29aWDN2M2wyeFJQS3Z3R1V4bGVKcWk3bHRGVXdWSHJX?oc=5",
-      "displayTime": "12/16 16:20"
+      "id": "wire-b488d0",
+      "source": "Yahoo Finance",
+      "title": "Trump on Nvidia and Jensen Huang: 'I don't want to preside over a depression'",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdkgzMDYwMTRQOHIwS2hMdzRkeVFSRVhpeGZJMVN6dWFTakZNU0RLckc0dlRHV05kMF9YVXB3eFJ4dmpqVVlqNF95Y3QyUE45S3lLOWw4TnNjOFRTd1JXajgwbTJETnNYU05FNzZtTzlkOEJfQVRYRXBndDNJV21QRmpfM2VuMDJSR0pvaWxXa3J3ZzVpaEROYTA4anFTNzBOZWFyeTgxbXpyTnFpN2JPbUJWOWU0ZC16eThzcEhGNTNYNERqVDg4NUtn?oc=5",
+      "displayTime": "12/16 19:50"
     },
     {
-      "id": "wire-b0b624",
-      "source": "Bloomberg.com",
-      "title": "Watch Nvidia Shares Plunge 50% From High Over Jensen Huang Scandals",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQZzJWVVpOU3dDYXpScmtzMzVoSENEdVJ3b1Z2VXZDUmk5Y1FHZG92TnFRSFN3UHl0bWpPaUtEWERtZWV0cjlXOThhU1FRMU1JbXpOWHc4aHNkRjJQbjA4SGtud2JUMEJmT09GeDBjaDJva2xCY2NPdzY4bFZPSTZGbVVUTXl1a19x?oc=5",
-      "displayTime": "12/16 16:16"
+      "id": "wire-32a24a",
+      "source": "Reuters",
+      "title": "Nvidia stocks slide as CEO Huang reportedly admits more affairs",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1kV0JLSXRoVmtEc3laS3NWQTlfckxaU0pJSlBUNWVqQkZ2MVBKbUF0ck16SFdqMDgxaDhpczlIT1JrRWtRTlBIbnRFR2QxSmlKeDRQdDlQNXpHRXFhQjNzNVJhS2V2WlE?oc=5",
+      "displayTime": "12/16 19:44"
     },
     {
-      "id": "wire-828471",
-      "source": "The Independent",
-      "title": "Nvidia’s Jensen Huang discloses more affairs with foreign nationals: report",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOGxDWi1JTFZWU1ptZ1NRVlcxRTR5MzhtaS1iRlc5ZmJJWjM5TU51ZHV6bWxySklLUmVadU5DN1lncUF0OXgzUUZpWmtMdkZNVk54LWQtVEVDM2Y3Q2xibEVBLVlRQjVxamlTOUNua1FHU0tndkRENXJmeXpya3pWZ25XNW1yUjVHSGV2Z0NaNGRqYkNkSXN3emp1WkNFVkticTdKVDFlcE4xanY3Z0EzbQ?oc=5",
-      "displayTime": "12/16 16:14"
-    },
-    {
-      "id": "wire-ca9f04",
-      "source": "The Motley Fool",
-      "title": "Where Will Nvidia Stock Be in 3 Years?",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOMndpeURHU3FoMm9ZUmN2ZkN4OWtESDJjczRBYXdnVUFGOE9rRmRWZ1hPblRaVHhlMkdPcWhtb0JWSmFXdkhQUVhmN1c5dUd3ZDdGUkpwS0lqQjNLbk8xWG1tSmtRVUNybEV0NzM2cFVRdFdRdnhPbWYxQzRhWnQ3TFBYTi1RNkE?oc=5",
-      "displayTime": "12/16 16:10"
-    },
-    {
-      "id": "wire-5f48fe",
-      "source": "Yahoo Finance UK",
-      "title": "Nvidia shares down 50% from peak as reports of further Huang affairs emerge",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeVNacm02Y01hdDlDVjRObzROLXh0TF9NRXlfT3ExeC1tQmQyVkNYdERjQU5NZ0NhdTNhUUtERU03U1prdTQ3ak1PZkI2bkZiclpteDBfVTBJTmtTQXBCWHpoSmVGRno3blNBR0s0X2JuU3pMWFJKcU41MmVDTDM1ZA?oc=5",
-      "displayTime": "12/16 16:06"
+      "id": "wire-456a81",
+      "source": "Reuters",
+      "title": "COMMENTARY: Morning Bid: Nvidia halved",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSHEteWpJTlJleWdrNHc0OWJLRnk4Mi12MU9lYkpFbUJSaXc4S1UtMU5hbFNPWHNuLTcwMjZjbzhKZHFsX1hvMGFWeEpYUE1UdmVocnV6VVZsaDVZMDdKcUhycFVwRW1DTXQ1RlhQUjZ4OGZnanpralI3UEIzQ1VSU1k5Z0d4ZTA5NkhRVFhJX2dHSjZCdXQ0?oc=5",
+      "displayTime": "12/16 19:38"
     }
   ]
 }
