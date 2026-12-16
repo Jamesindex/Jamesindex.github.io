@@ -156,3 +156,7 @@
 @keyframes jr-event-beacon{0%{box-shadow:0 0 0 0 #e9c07870}70%,100%{box-shadow:0 0 0 7px #e9c07800}}
 @keyframes jr-event-sweep{0%,30%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){.jr-event-fresh .jr-event-head i,.jr-event-fresh::after{animation:none!important}}
+
+/* Data timeliness: restrained amber label, not an alert or recommendation. */
+.jr-option-mode{margin:5px 0 9px;padding:6px 9px;border-left:2px solid #826f49;background:#201f20;color:#c5b38f;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.jr-option-age{color:#c1a975!important;font-size:11px;line-height:1.4}
