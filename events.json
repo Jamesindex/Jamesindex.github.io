@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 12:46 北京时间",
+  "updatedAt": "2026-12-16 16:58 北京时间",
   "baseDate": "2026-12-16",
   "macros": [
     {
@@ -41,102 +41,102 @@
   ],
   "news": [
     {
+      "id": "news-93947f",
+      "channel": "Yahoo 聚合",
+      "title": "NVDA, AVGO, MU, AMD Jump Overnight: China Reportedly Says Trump Is Open To More Chip Exports — Nvidia Misses BofA’s Top 5 For 2027",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTnNkVGpmZUhmNEpBNFluZC1DdUx3MjRHR3doYjdDX1g1dEc5NDR5R3l3alpPek5VbWJBNUZvN3M1MzlsOHd3QWtreVJ5UHBBN0ZNa2k2a1NLV3haWHdtMVBETmtqSFFDQlFOaHEwRFRzOUNHY0d1ZEpsZTI4LWZmVEhZNFJOdDhuaUw0Nl9Ydw?oc=5",
+      "displayTime": "12/16 15:44",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-fb7c78",
       "channel": "CNBC 科技",
       "title": "Nvidia’s Huang admitted to affairs with more foreign nationals, sources say",
       "summary": "Nvidia CEO Jensen Huang disclosed sexual relationships with at least two more women, one from Slovenia and at le...",
       "link": "https://www.cnbc.com/2026/12/15/nvidia-jensen-huang-affairs-foreign-nationals-congress.html",
-      "displayTime": "12/16 12:13",
+      "displayTime": "12/16 15:25",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-11d6a5",
-      "channel": "CNBC 科技",
-      "title": "Trump says he spoke to Xi about allegations against Nvidia CEO Jensen Huang",
-      "summary": "Trump said he discussed the allegations against Nvidia CEO Jensen Huang with Xi Jinping and blamed the controver...",
-      "link": "https://www.cnbc.com/2026/12/16/trump-xi-nvidia-huang.html",
-      "displayTime": "12/16 10:54",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-561d9f",
+      "id": "news-85a907",
       "channel": "Yahoo 聚合",
-      "title": "NVDA Stock Drops To 20-Month Low: CEO Jensen Huang Reportedly Revealed More Affairs Than Previously Disclosed",
+      "title": "Nvidia Stock Must Double, and Retail Investors Expect a Long Wait",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMk9CSmJzVWM2X0ZSRHR0b3dPYVUzNV96VXJxWnpFUTNqVnZZdEhWWU93ZXpScko4am8xNlBYOWJ1aDk1T1QwQjN5UVEzVUQ0dnF1aFpIbFcteTltVFRicXFPVlJVaC04QkxQVktTZHdVMHNKVndNY3ZYNVVxOFFrWmtMMlFFZVQzdndleVZaY0xHWXMz?oc=5",
-      "displayTime": "12/16 10:15",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUVZrZE1IRXZQM0dxbFI5ZVMzQ1BfMEUyTXZXMnVLLVNlNmVnaWNqQjNQMmxqZ0VSWUlIV1kxQlRmaFpLekllSzVxTV9NazlRNmdWRGRQWlRWR0xRRTJmWG5SdUZUOG9WWXM5aXFxS0tpeDF2TXQwQWlHcmFHNzZYZ29MVzlRaDE3Rk9XT1N3cW9Wa1pXVjExWENOcWw?oc=5",
+      "displayTime": "12/16 15:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-073e0f",
+      "id": "news-e77375",
       "channel": "Yahoo 聚合",
-      "title": "Cathie Wood’s ARK Sees Musk’s SpaceX Beat OpenAI, Anthropic And Google In 80 Of 81 AI Scenarios — SPCX Could Generate $42 Trillion In Sales",
+      "title": "AI Bailout Is Unlikely if the Boom Breaks, Mohamed El-Erian Warns",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWkNDaGU2UV9jXzgxNUJoYUdZVFNkY3N6SDZnTHVaQkpsR0xMR3JYY0ZDUEpLLUZySG9vUXUyQm0wMXprcGpYdm1aQXFnZVNGXzZVMG55NXRjM3NHTFVWNE15YTY5czhxQnk0SmNSRnpGcnd5cV91VlNOU3JOUVFweXJnV1JWUy1OMGlvZXJCcGZzRUk?oc=5",
-      "displayTime": "12/16 09:46",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMzlmeEJ3TU93WTViTTg1dzJ3dGo1N0szM0ZENjRubmR1VXlVX2JNOW8yVFlSYWhrXzBmazQ1RS1CSkJPY2hucU5JdTYzS0QyY1dndDgxZnhHVDNaeFdvNnRESVNtWkprSkRwaThFdnJrclNLdGc2SmNmYzQ3RF9kd2JOcEtZWWRhWEpkejZwLUlHNmdVVGdmaFozLVc?oc=5",
+      "displayTime": "12/16 16:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-a6fc6e",
+      "id": "news-032ce1",
       "channel": "Yahoo 聚合",
-      "title": "AI Agents Reach Customers Only Where Meta And Amazon Allow It",
+      "title": "Jensen Huang's Affairs With Foreign Women Spark 'Blackmail' Fears in Congress as Nvidia Defends His Testimony",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPM0w2VnVtWVc3c1I4TmZtWGtTU3dLelNRNjUwcXl3SFZXOWpZeG1UMzdHQlEza3ZmWkl0MnpNWFh3WEEtcTBIblRJZ3ZlSkxQMWw5VmpSMl8zaFVNYUlyN05FYjh2OGNkV2xfRXBOOFQ5RGJ2WVFFbndUanR1YTN3M0NiWFBHb1p2c0lQb2lxSlNhNUp6VUluUzl3?oc=5",
-      "displayTime": "12/16 10:32",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOWlRM0g1dkF5cDlZQWZQRkJub2F0bXBmZ19Fb3N3YWlvdDh6aDliUmtGMWp1UG1aZ0NWc0xYUXZETnI0NVJlOG5FOURzRGlacGNuTll0U1NZT2w4UzBPazg4VXBrUXNHZUFjTjZJMTh0cWZsb3pIMW9DeHh3YW1YRUFMbHNlQ1g1djItNjVVaHZKSk5oYU1La1ZEZGZmSXNZdFE?oc=5",
+      "displayTime": "12/16 13:43",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-979a88",
-      "channel": "CNBC 市场",
-      "title": "Japan exports growth in November sharply misses estimates, imports overshoot expectations",
-      "summary": "Japan's exports in November grew at their slowest pace since February at 11.5%, missing market expectations.",
-      "link": "https://www.cnbc.com/2026/12/16/japan-exports-april-trade.html",
-      "displayTime": "12/16 09:30",
-      "tagClass": "text-sky-300"
+      "id": "news-e65b8e",
+      "channel": "Yahoo 聚合",
+      "title": "Trump open to AI guardrails, but only with China as other leaders voice concerns - Yahoo Finance UK",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOMXBfaFM2bnZQY3BtRmNwcUhzUWJKWTRFcDB4WUVFbUY5ZDJiZ0E2NzlxQmU0b2Z0b1lXdndYQWtITE9hcm9DRjNPeTdOUmFGenZfUFBYSWRNZmNsQ0U4eWlBSkFhbTdSZ2hrbU1zWlhxQ1loNmxLRGZZdDd4OWNpR0ZPLTk?oc=5",
+      "displayTime": "12/16 13:41",
+      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-da9b5b",
+      "id": "wire-7ab7a0",
       "source": "Reuters",
-      "title": "Trump says Nvidia situation has hurt the economy",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1iVkRrN0pfQ1Q5VGlZM1J4WkF2aENzZFQxUE9OM0FvWFlLUGtpaER0dXF6TkdmcW5LNmZuS09yakZ2X2g4VzNXTmJCcTJVclE1d1h2bXB3Tmt6ZFNBUzhjTWJHWnhYd0FWamZaT0VubGtjMDBvWm4xTFBPd0pkdw?oc=5",
-      "displayTime": "12/16 12:44"
+      "title": "EU court backs Nvidia in fight against EU antitrust scrutiny of AI startup",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTXhrMEJJNDd3R0ozdEZYWWRZQUFkdUg5bzlPd2lyenlCaXBrY2hWNTlpX016akRKb2o3UDZveVpXNUNhd2xfRGxLZEFZaFFMWHBaLXNwN2xNd2JwUHNkand4Xzh4MUVLSldud051cExGcUV2MnE4angwUjFkNlJtaldPU1JNZDYta3pRck1WTUhmV0tjNEFwZXZmeENFSGRSbER4TFNkYnhXd1RQRS13?oc=5",
+      "displayTime": "12/16 16:45"
     },
     {
-      "id": "wire-9118da",
-      "source": "Barron's",
-      "title": "Nvidia Stock: Hold Your Breath and Sell. The Stock Could Drop to $100.",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMy1oaUFfZUxRYVN5VWxSNWtwY3l4bnltc2RsRWY4MWRZV1NRX016eEZ5V0NCWFVpdlAwVkpMcm54S21zbHM0YUdkUHJEdzVlaVBCdDYybDNrSklBc3pmMU4tb29IU2xqWUt3T2ZsRC1Fb1JRYTZIZzNmZDhHc2o1am00eHBEYVJtc3ZYSg?oc=5",
-      "displayTime": "12/16 12:30"
+      "id": "wire-1b9497",
+      "source": "Bloomberg.com",
+      "title": "Watch Trump-Xi Talks Yield Little Progress on Trade & AI",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaW1SWFAzLXRSdUJNLTJJSjA0WDVGRGZaZEFpS3draktybjA5LWpPdGNpa2UtTHVaUUQwZUhzWEVsdlgwQXJzYUM2ZWlLbk1xeWgyWHgzYzJ4eTEwNkRURVZ6R21NbHFYMDNQNVRzRjJYRFZDR29aWDN2M2wyeFJQS3Z3R1V4bGVKcWk3bHRGVXdWSHJX?oc=5",
+      "displayTime": "12/16 16:20"
     },
     {
-      "id": "wire-3f66a7",
-      "source": "GV Wire",
-      "title": "Nvidia CEO Huang Disclosed More Sexual Encounters With Foreign Nationals, NYT Reports",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPSFdrbTUwR1pwOVNJU0gwRV9YVV8wNlBCU1BPNHl3cUZqVzk4UHZ4Q0RQQURjdEtVdWE0MlI0cGIxS0hEdU42LWVHVmRoQ003dk5acTBMb1FLY0VMbTZwN1ZQcFIwUWFFaHBYYWVQVWFVWEo2bkhycF95OVBVdlFad3dOeUNXQ3VjVnpCdGVFU3VSRDV0cE5YSGZjVW1qR3dOLUdhc1duZ2FMNUNfVXNEenJrTXZ3dw?oc=5",
-      "displayTime": "12/16 12:18"
+      "id": "wire-b0b624",
+      "source": "Bloomberg.com",
+      "title": "Watch Nvidia Shares Plunge 50% From High Over Jensen Huang Scandals",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQZzJWVVpOU3dDYXpScmtzMzVoSENEdVJ3b1Z2VXZDUmk5Y1FHZG92TnFRSFN3UHl0bWpPaUtEWERtZWV0cjlXOThhU1FRMU1JbXpOWHc4aHNkRjJQbjA4SGtud2JUMEJmT09GeDBjaDJva2xCY2NPdzY4bFZPSTZGbVVUTXl1a19x?oc=5",
+      "displayTime": "12/16 16:16"
     },
     {
-      "id": "wire-fb7c78",
-      "source": "CNBC",
-      "title": "Nvidia’s Huang admitted to affairs with more foreign nationals, sources say",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONVlZa0tDZFBrOTJqX0FnaE42dTdPSGFCQWxuWnNvMjRPNm8xVXRvM3I0TlM3RTRYUVBVZXpFSGhzTS14ZUl2cy1QNzNDSk1EUXp2SUsxWUN0NjJDWmZiOVlMaUlVeWhyXzBXdXN5NnVtNlJ6Z3hJZU9BcVk4bW9CZ1A0NUk5TUxPQ1VYNFViNXFJdkFXSFHSAZsBQVVfeXFMTlFYU3BPbTFzNVE3aGZsLWlUY2Q3LUplMXpxMDE5SHd4aHM2MUktUzNHb3FNelZiRGE0WFhoTTRoMGRaRTN3SzMxcEhnTW9mZThielN6MGY4NGVsaHNKMmpGYlc0bXBnOE1uNkcwRXhrMG9qSTI4aHRab1NZWXBzUHdsMUJfaENLaC02NUM4Z2xGRTRtdG81Rmt6V1U?oc=5",
-      "displayTime": "12/16 12:13"
+      "id": "wire-828471",
+      "source": "The Independent",
+      "title": "Nvidia’s Jensen Huang discloses more affairs with foreign nationals: report",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOGxDWi1JTFZWU1ptZ1NRVlcxRTR5MzhtaS1iRlc5ZmJJWjM5TU51ZHV6bWxySklLUmVadU5DN1lncUF0OXgzUUZpWmtMdkZNVk54LWQtVEVDM2Y3Q2xibEVBLVlRQjVxamlTOUNua1FHU0tndkRENXJmeXpya3pWZ25XNW1yUjVHSGV2Z0NaNGRqYkNkSXN3emp1WkNFVkticTdKVDFlcE4xanY3Z0EzbQ?oc=5",
+      "displayTime": "12/16 16:14"
     },
     {
-      "id": "wire-572e67",
-      "source": "Reuters",
-      "title": "New York AG probes Nvidia board's knowledge of Huang affairs, customer dealings, WSJ reports",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUUdabUtqMkh2d25Gam02X3oyX2pjaDhBdlNjYkhzM0JuenN6MHRRdXpwdkxUZ2E5alJkbkRzV2lxODNWYkcwOTgwN3lZNnhRRW1zUUFnYXgzaGdfY1k5ekxQaTVHNkRaOE9Mb3pIOEd3bmt5M1BvYVNQNU5TVzA4WU1EUlR0VTFyWkNNdm5PalY2cmpJbVhINElFODlEZE5Na3RJX3NDeHd5bnVRUjVqd0drdE5kYllTdGd5WDhBSm5jcmc?oc=5",
-      "displayTime": "12/16 12:10"
+      "id": "wire-ca9f04",
+      "source": "The Motley Fool",
+      "title": "Where Will Nvidia Stock Be in 3 Years?",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOMndpeURHU3FoMm9ZUmN2ZkN4OWtESDJjczRBYXdnVUFGOE9rRmRWZ1hPblRaVHhlMkdPcWhtb0JWSmFXdkhQUVhmN1c5dUd3ZDdGUkpwS0lqQjNLbk8xWG1tSmtRVUNybEV0NzM2cFVRdFdRdnhPbWYxQzRhWnQ3TFBYTi1RNkE?oc=5",
+      "displayTime": "12/16 16:10"
     },
     {
-      "id": "wire-85455a",
-      "source": "WSJ",
-      "title": "Exclusive | New York Attorney General Probes Nvidia Over Huang’s Affairs, Megaspeed Dealings",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWWZMSG11dkRZbWpvS0t0UnN4XzN3eWJNNVBidHFJSnUxc1BIeF84MmtSM0J2UVBIelVZaWNoMEtjSUd5em96SkpVVlR0SE1yWUpoRzQ2VC1mS1ppR2VoeUhHa1Rrb2ZrWk9ZMlUtV3dOMktxcGxoRnRybjJfR2JrTktPd1NXS1JnZjRxMm5iWEhnNUJIZ29oMFFFd1ZYekJyc2hlWE5hVTdzTS10UHBkYlFn?oc=5",
-      "displayTime": "12/16 11:53"
+      "id": "wire-5f48fe",
+      "source": "Yahoo Finance UK",
+      "title": "Nvidia shares down 50% from peak as reports of further Huang affairs emerge",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeVNacm02Y01hdDlDVjRObzROLXh0TF9NRXlfT3ExeC1tQmQyVkNYdERjQU5NZ0NhdTNhUUtERU03U1prdTQ3ak1PZkI2bkZiclpteDBfVTBJTmtTQXBCWHpoSmVGRno3blNBR0s0X2JuU3pMWFJKcU41MmVDTDM1ZA?oc=5",
+      "displayTime": "12/16 16:06"
     }
   ]
 }
