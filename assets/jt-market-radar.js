@@ -60,13 +60,46 @@ function optionSnapshotLabel(c){
  if(!c)return privateLocalToken?'自动同步 · 等待快照':'公开版 · 未自动接入';
  return optionFeedLabel(c)+' · 快照 '+optionAgeLabel(c.asOf);
 }
+// Keep collapse preferences per board, including across data refreshes and reloads.
+const strategyCollapse=new Map();
+function strategyClosed(host,tone){
+ const key=host.id+':'+tone;
+ if(!strategyCollapse.has(key)){
+  let closed=false;try{closed=localStorage.getItem('jt.strategy.closed.'+key)==='1'}catch{}
+  strategyCollapse.set(key,closed);
+ }
+ return strategyCollapse.get(key);
+}
+function setStrategyClosed(host,tone,closed){
+ const key=host.id+':'+tone;strategyCollapse.set(key,closed);
+ try{localStorage.setItem('jt.strategy.closed.'+key,closed?'1':'0')}catch{}
+}
+function strategyGroup(host,tone,title,rule,body){
+ const id=host.id+'-group-'+tone,closed=strategyClosed(host,tone);
+ return '<div class="jr-strategy-group"><button type="button" class="jr-strategy-title jr-strategy-title-'+tone+'" data-strategy-collapse="'+tone+'" aria-controls="'+id+'" aria-expanded="'+(!closed)+'"><span class="jr-strategy-chevron" aria-hidden="true">▾</span><span class="jr-strategy-title-text">'+esc(title)+'</span>'+(rule?'<small>'+esc(rule)+'</small>':'')+'</button><div id="'+id+'" class="jr-strategy-group-body"'+(closed?' hidden':'')+'>'+body+'</div></div>';
+}
+function strategyCollapseClick(e){
+ const host=e.currentTarget,b=e.target.closest('[data-strategy-collapse],[data-strategy-collapse-all]');
+ if(!b||!host.contains(b))return;
+ const apply=(button,closed)=>{
+  setStrategyClosed(host,button.dataset.strategyCollapse,closed);
+  button.setAttribute('aria-expanded',String(!closed));
+  const body=$(button.getAttribute('aria-controls'));if(body)body.hidden=closed;
+ };
+ if(b.hasAttribute('data-strategy-collapse-all')){
+  const buttons=[...host.querySelectorAll('[data-strategy-collapse]')],closed=buttons.some(button=>button.getAttribute('aria-expanded')==='true');
+  buttons.forEach(button=>apply(button,closed));
+ }else apply(b,b.getAttribute('aria-expanded')==='true');
+ const all=host.querySelector('[data-strategy-collapse-all]');
+ if(all)all.textContent=host.querySelector('[data-strategy-collapse][aria-expanded="true"]')?'全部收起':'全部展开';
+}
 function renderStrategy(){
  const hosts=[$('jr-strategy'),$('js-option-strategy')].filter(Boolean);
  const rows=Object.entries(stockRows()).filter(([k,x])=>x.structureFresh&&ok(x.change)&&ok(x.price)&&ok(d?.qqq));
  const groupsForStrategy=[
- ['主线领涨 · 顺势强势观察','相对QQQ ≥2个百分点，正收益','bull',rows.filter(([k,x])=>x.change>0&&x.change-d.qqq>=2).sort((a,b)=>b[1].change-a[1].change)],
- ['回调 / 砸坑观察 · 基本面与 LEAPS','收益≤-1%，RSI≤45','bear',rows.filter(([k,x])=>x.change<=-1&&ok(x.rsi)&&x.rsi<=45).sort((a,b)=>a[1].rsi-b[1].rsi)],
- ['低位结构 · 风险观察','已确认低位结构标签，不代表底部','neutral',rows.filter(([k,x])=>x.lowWatch&&ok(x.lowWatch.rangePosition)).sort((a,b)=>a[1].lowWatch.rangePosition-b[1].lowWatch.rangePosition)]];
+ ['主线领涨 · 趋势跟踪','相对QQQ ≥2个百分点，正收益','bull',rows.filter(([k,x])=>x.change>0&&x.change-d.qqq>=2).sort((a,b)=>b[1].change-a[1].change)],
+ ['回调观察 · 结构修复','收益≤-1%，RSI≤45','bear',rows.filter(([k,x])=>x.change<=-1&&ok(x.rsi)&&x.rsi<=45).sort((a,b)=>a[1].rsi-b[1].rsi)],
+ ['低位观察 · 风险评估','已确认低位结构标签，不代表底部','neutral',rows.filter(([k,x])=>x.lowWatch&&ok(x.lowWatch.rangePosition)).sort((a,b)=>a[1].lowWatch.rangePosition-b[1].lowWatch.rangePosition)]];
  function row(k,x,tone,label){
   const c=optionCache.get(k),o=T?.strategyOptionStats(c),iv30=T?.optionIV30(c),changes=T?.optionChanges(optionPrevious.get(k),c),ref=c&&(c.collectionDateET||c.marketDate),current=ref&&ref===d?.date,tag=c?(current?'同日快照':'历史快照 '+ref):'期权数据未载入';
   const rsi=ok(x.rsi)?cl(x.rsi,0,100):null,relative=ok(x.change)&&ok(d?.qqq)?x.change-d.qqq:null;
@@ -75,20 +108,26 @@ function renderStrategy(){
   // Snapshot observations are not order-flow alerts. Only recent, verified timestamps receive motion.
   const eventTs=latest&&(latest.freshTrade?latest.tradeAt:latest.quoteAt),eventMs=Date.parse(eventTs),ageMs=Date.now()-eventMs;
   const recent=!!latest&&Number.isFinite(eventMs)&&ageMs>=0&&ageMs<=30*60000;
-  const changed=latest&&ok(latest.midChangePct)&&Math.abs(latest.midChangePct)>=10;
-  const stamp=Number.isFinite(eventMs)?new Intl.DateTimeFormat('zh-CN',{timeZone:'America/New_York',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(eventMs))+' ET':'';
+    const stamp=Number.isFinite(eventMs)?new Intl.DateTimeFormat('zh-CN',{timeZone:'America/New_York',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(eventMs))+' ET':'';
   const eventLabel=latest?(latest.freshTrade?'最近成交刷新':'报价变化'):'';
-  const eventMarkup=latest?'<div class="jr-event '+(recent?'jr-event-fresh':'jr-event-history')+'" data-event-kind="'+(latest.freshTrade?'trade':'quote')+'"><span class="jr-event-head"><i aria-hidden="true"></i><span>'+esc(recent?'近30分钟 · '+eventLabel:'历史 · '+eventLabel)+'</span>'+(changed?'<strong class="jr-event-delta">中价 '+(latest.midChangePct>0?'+':'')+fmt(latest.midChangePct,1)+'%</strong>':'')+'</span><button type="button" class="jr-event-contract" data-strategy-symbol="'+esc(k)+'" data-strategy-options="1" data-event-contract="'+esc(latest.contract)+'" title="在K线上定位所选合约">'+esc(observed)+'</button><small>'+esc(stamp)+' · '+esc(optionAgeLabel(eventTs))+(latest.freshTrade&&ok(latest.lastTradeSize)?' · 最近一笔 '+fmt(latest.lastTradeSize,0)+' 张':'')+'</small><small>'+changes.rows.length+' 份变化 / '+changes.matched+' 份匹配</small></div>':'<div class="jr-event jr-event-quiet"><b>'+esc(note)+'</b><small>'+esc(c?(changes?'未达到快照变化条件':'等待下一份可比快照'):'暂无期权快照')+'</small></div>';
+  const sizeKnown=latest?.freshTrade&&ok(latest.lastTradeSize)&&latest.lastTradeSize>0;
+  const ratio=T?.contractVolOI(c,latest);
+  const magnitude=ratio?fmt(ratio.value,2)+'x':'--';
+  const magnitudeMarkup='<div class="jr-event-magnitude '+(ratio?'trade':'muted')+'"><small>Vol/OI'+(ratio?.kind==='completed_day'?' · '+esc(ratio.date.slice(5)):'')+'</small><div class="jr-event-number"><span class="jr-event-reticle" aria-hidden="true"><i></i></span><strong title="'+esc(ratio?'该合约成交量 / 同日未平仓量 · '+ratio.date:'该合约缺少同日有效成交量或持仓量')+'">'+esc(magnitude)+'</strong></div></div>';
+  const eventMarkup='<div class="jr-event '+(latest?(recent?'jr-event-fresh':'jr-event-history'):'jr-event-quiet')+'" data-event-kind="'+(latest?(latest.freshTrade?'trade':'quote'):'none')+'"><div class="jr-event-content"><span class="jr-event-head"><i aria-hidden="true"></i><span>期权异动雷达</span></span>'+(latest?'<button type="button" class="jr-event-contract" data-strategy-symbol="'+esc(k)+'" data-strategy-options="1" data-event-contract="'+esc(latest.contract)+'" title="在K线上定位所选合约">'+esc(observed)+'</button><small class="jr-event-time">'+esc(recent?eventLabel:'历史 · '+eventLabel)+' · '+esc(stamp)+'</small><small>'+esc(optionAgeLabel(eventTs))+(sizeKnown?' · 最近一笔 '+fmt(latest.lastTradeSize,0)+' 张':'')+'</small>':'<b>'+esc(note)+'</b><small>'+esc(c?(changes?'未达到快照变化条件':'等待下一份可比快照'):'暂无期权快照')+'</small>')+'</div>'+magnitudeMarkup+'</div>';
+
   const desc=tone==='bull'?'相对QQQ '+(ok(relative)?fmt(relative)+' pp':'--')+' · 趋势观察':tone==='bear'?'回调观察 · RSI '+fmt(rsi,1)+' · 核查基本面与支撑':'结构观察 · RSI '+fmt(rsi,1);
-  return '<div class="jr-strategy-row jr-strategy-v6" data-strategy-row="'+esc(k)+'"><div class="jr-st-name"><b class="jr-strategy-symbol">'+esc(k)+'</b><small>'+esc(strategyNames[k]||'')+'</small></div><div class="jr-st-tag"><span class="jr-strategy-tag '+tone+'">'+esc(label)+'</span></div><div class="jr-st-price" aria-label="价格及涨跌"><b>'+ (ok(x.price)?'$'+fmt(x.price):'--')+'</b><strong class="'+color(x.change)+'">'+pct(x.change)+'</strong></div><div class="jr-st-relative" aria-label="相对QQQ"><b class="'+color(relative)+'">'+(ok(relative)?(relative>0?'+':'')+fmt(relative)+' pp':'--')+'</b><small>相对QQQ</small></div><div class="jr-st-rsi"><small>RSI</small><b>'+fmt(rsi,1)+'</b><span class="jr-st-meter" role="meter" aria-label="RSI" aria-valuemin="0" aria-valuemax="100" '+(rsi===null?'':'aria-valuenow="'+rsi+'"')+'><i style="width:'+(rsi??0)+'%"></i></span></div><div class="jr-st-iv"><small>IV30 · 估算</small><b>'+(ok(iv30?.iv)?fmt(iv30.iv*100)+'%':'--')+'</b><small>C/P '+(ok(o?.cp)?fmt(o.cp)+'x':'--')+'</small></div><div class="jr-st-observation">'+eventMarkup+'<small>Vol/OI '+(ok(o?.volOi)?fmt(o.volOi)+'x':'--')+' · '+esc(tag)+'</small><small class="jr-option-age">'+esc(optionSnapshotLabel(c))+'</small><small>'+esc(desc)+'</small></div><div class="jr-st-actions"><button type="button" data-strategy-symbol="'+esc(k)+'" data-strategy-options="1">工作台</button><button type="button" data-strategy-symbol="'+esc(k)+'" data-strategy-options="leaps">查LEAPS</button></div></div>'
+  return '<div class="jr-strategy-row jr-strategy-v6" data-strategy-row="'+esc(k)+'"><div class="jr-st-name"><b class="jr-strategy-symbol">'+esc(k)+'</b><small>'+esc(strategyNames[k]||'')+'</small></div><div class="jr-st-tag"><span class="jr-strategy-tag '+tone+'">'+esc(label)+'</span></div><div class="jr-st-price" aria-label="价格及涨跌"><b>'+ (ok(x.price)?'$'+fmt(x.price):'--')+'</b><strong class="'+color(x.change)+'">'+pct(x.change)+'</strong></div><div class="jr-st-relative" aria-label="相对QQQ"><b class="'+color(relative)+'">'+(ok(relative)?(relative>0?'+':'')+fmt(relative)+' pp':'--')+'</b><small>相对QQQ</small></div><div class="jr-st-rsi"><small>RSI</small><b>'+fmt(rsi,1)+'</b><span class="jr-st-meter" role="meter" aria-label="RSI" aria-valuemin="0" aria-valuemax="100" '+(rsi===null?'':'aria-valuenow="'+rsi+'"')+'><i style="width:'+(rsi??0)+'%"></i></span></div><div class="jr-st-iv"><small>IV30 · 估算</small><b>'+(ok(iv30?.iv)?fmt(iv30.iv*100)+'%':'--')+'</b><small>C/P '+(ok(o?.cp)?fmt(o.cp)+'x':'--')+'</small></div><div class="jr-st-observation">'+eventMarkup+'<small>'+esc(tag)+'</small><small class="jr-option-age">'+esc(optionSnapshotLabel(c))+'</small><small>'+esc(desc)+'</small></div><div class="jr-st-actions"><button type="button" data-strategy-symbol="'+esc(k)+'" data-strategy-options="1">工作台</button><button type="button" data-strategy-symbol="'+esc(k)+'" data-strategy-options="leaps">查LEAPS</button></div></div>'
  }
  const label={bull:'主线领涨',bear:'回调观察',neutral:'低位观察'};
  for(const host of hosts){
   const pinned=host.id==='js-option-strategy'&&selected&&stockRows()[selected]?[selected,stockRows()[selected]]:null;
   const categories=groupsForStrategy.map(([name,rule,tone,list])=>[name,rule,tone,list.filter(([k])=>k!==pinned?.[0])]);
+  const tones=[...(pinned?['current']:[]),...categories.map(x=>x[2])],expanded=tones.some(tone=>!strategyClosed(host,tone));
   host.innerHTML='<div class="jr-strategy-meta jr-note">'+esc(effective())+' · '+esc(d?.date||'--')+' · 正股指标来自公开快照；期权字段缺失显示 --。IV30为平值估算，非实时资金流。分组可重叠。</div><div class="jr-option-mode">'+esc(privateLocalToken?'本机自动同步 · 常规交易时段约15分钟采集，页面每分钟检查 · 成交延迟15分钟；参考报价非原始交易所报价。':'公开版：未接入自动期权行情；可选本地导入。导入数据按实际时间标记，不声称实时。')+'</div>'+
-  (pinned?'<div class="jr-strategy-title">当前研究 · '+esc(pinned[0])+'</div>'+row(pinned[0],pinned[1],'neutral','当前研究'):'')+
-  categories.map(([name,rule,tone,list])=>'<div class="jr-strategy-title">'+esc(name)+'（'+list.length+' 只）<small>'+esc(rule)+(list.length>12?' · 展示前12只':'')+'</small></div>'+(list.slice(0,12).map(([k,x])=>row(k,x,tone,label[tone])).join('')||empty('暂无符合条件的标的'))).join('');
+  '<div class="jr-strategy-toolbar"><span>策略分组 · '+tones.length+' 组</span><button type="button" data-strategy-collapse-all>'+ (expanded?'全部收起':'全部展开')+'</button></div>'+
+  (pinned?strategyGroup(host,'current','当前研究 · '+pinned[0],'',row(pinned[0],pinned[1],'neutral','当前研究')):'')+
+  categories.map(([name,rule,tone,list])=>strategyGroup(host,tone,name+'（'+list.length+' 只）',rule+(list.length>12?' · 展示前12只':''),list.slice(0,12).map(([k,x])=>row(k,x,tone,label[tone])).join('')||empty('暂无符合条件的标的'))).join('');
  }
 }
 function strategyClick(e){
@@ -106,6 +145,7 @@ function strategyClick(e){
 }
 root.addEventListener('click',strategyClick);
 $('js-option-strategy').addEventListener('click',strategyClick);
+for(const host of [$('jr-strategy'),$('js-option-strategy')].filter(Boolean))host.addEventListener('click',strategyCollapseClick);
 function renderMarket(){renderStrategy();
  const best=groups().find(g=>ok(g.score)),a=d?.coverage||0,vix=d?.vix;
  const f=freshness(),oldQuote=f.stale;

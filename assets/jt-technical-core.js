@@ -110,6 +110,18 @@ function optionIV30(c){
  const w=(30-lo.days)/(hi.days-lo.days),variance=((1-w)*lo.iv**2*lo.days+w*hi.iv**2*hi.days)/30;
  return {iv:Math.sqrt(variance),lower:lo.expiry,upper:hi.expiry,method:'atm_total_variance'};
 }
+// Contract-level completed daily volume and dated OI; never substitute a single print or another contract.
+function contractVolOI(c,x){
+ if(!c||!x||!c.contracts?.some(row=>row.contract===x.contract))return null;
+ const ref=c.collectionDateET||c.marketDate;
+ if(c.feed==='indicative'){
+  const v=x.dailyVolume,o=x.datedOI;
+  if(!date(ref)||!date(v?.date)||!date(o?.date)||v.date!==o.date||v.date>=ref||!Number.isSafeInteger(v.value)||v.value<0||!Number.isSafeInteger(o.value)||o.value<=0)return null;
+  return {value:v.value/o.value,date:v.date,kind:'completed_day'};
+ }
+ if(!date(ref)||c.oiDate!==ref||!Number.isSafeInteger(x.volume)||x.volume<0||!Number.isSafeInteger(x.oi)||x.oi<=0)return null;
+ return {value:x.volume/x.oi,date:ref,kind:'dated_snapshot'};
+}
 function strategyOptionStats(c){
  if(!c)return null;
  const ref=c.collectionDateET||c.marketDate;
@@ -139,5 +151,5 @@ function alignedOptionQuote(c,x){
  return !!u&&f(t)&&f(ref)&&t<=Date.parse(c.asOf)&&t/1000>=u.sessionOpen&&t/1000<=u.sessionClose&&Math.abs(t-ref)<=1800000;
 }
 function optionSummary(c,expiry){let rows=c.contracts.filter(x=>x.expiry===expiry),calls=rows.filter(x=>x.type==='call'),puts=rows.filter(x=>x.type==='put'),sum=(a,k)=>a.length&&a.every(x=>f(x[k]))?a.reduce((s,x)=>s+x[k],0):null,cv=sum(calls,'volume'),pv=sum(puts,'volume'),co=sum(calls,'oi'),po=sum(puts,'oi'),oiMax=a=>a.length&&a.every(x=>f(x.oi))&&a.some(x=>x.oi>0)?[...a].sort((x,y)=>y.oi-x.oi)[0].strike:null,by=new Map();for(const x of rows){let z=by.get(x.strike)||{strike:x.strike};z[x.type]=x;by.set(x.strike,z)}let levels=[...by.values()].sort((a,b)=>a.strike-b.strike),atm=f(c.spot)&&c.spot>0?levels.filter(x=>x.call&&x.put&&alignedOptionQuote(c,x.call)&&alignedOptionQuote(c,x.put)).sort((a,b)=>Math.abs(a.strike-c.spot)-Math.abs(b.strike-c.spot))[0]:null,mid=x=>f(x?.bid)&&f(x?.ask)&&x.bid>0?(x.bid+x.ask)/2:null,cm=mid(atm?.call),pm=mid(atm?.put);return {calls:cv,puts:pv,callOI:co,putOI:po,pcr:f(cv)&&cv>0&&f(pv)?pv/cv:null,callWall:oiMax(calls),putWall:oiMax(puts),atm:atm?.strike??null,iv:atm&&f(atm.call.iv)&&f(atm.put.iv)?(atm.call.iv+atm.put.iv)/2:null,straddle:f(cm)&&f(pm)?cm+pm:null,levels}}
-return {analyse,stats,structure,gaps,zones,series,nearest,confluence,mergeLevels,labels,distance,optionChain,optionSummary,privateOptionChain,optionCoverage,optionExpiryDays,optionChanges,optionTradeDate,optionZoneOverlap,strategyOptionStats,leapsResearch,optionIV30};
+return {analyse,stats,structure,gaps,zones,series,nearest,confluence,mergeLevels,labels,distance,optionChain,optionSummary,privateOptionChain,optionCoverage,optionExpiryDays,optionChanges,optionTradeDate,optionZoneOverlap,strategyOptionStats,contractVolOI,leapsResearch,optionIV30};
 });

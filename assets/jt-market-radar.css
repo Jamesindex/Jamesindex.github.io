@@ -140,23 +140,100 @@
 }
 
 /* Contract observation: measured event, not inferred money flow. Quiet rows never pulse. */
-.jr-event{position:relative;min-width:0;border-left:2px solid #374658;border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;background:#18202b}
+.jr-event{--jr-event-accent:#78c8e6;position:relative;min-width:0;border-left:2px solid #374658;border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;background:#18202b}
 .jr-event-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:10px;line-height:1.4;color:#a4bbce}
 .jr-event-head i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7e98ac;flex:none}
-.jr-event-head .jr-event-delta{font-size:13px;color:#e7c68b;font-variant-numeric:tabular-nums}
-.jr-strategy-v6 .jr-event-contract{padding:0;border:0;background:transparent;text-align:left;width:fit-content;font-size:13px;line-height:1.45;font-weight:750;color:#ecd29d;overflow-wrap:anywhere}
+.jr-event-head .jr-event-delta{font-size:13px;color:#78c8e6;font-variant-numeric:tabular-nums}
+.jr-strategy-v6 .jr-event-contract{padding:0;border:0;background:transparent;text-align:left;width:fit-content;font-size:13px;line-height:1.45;font-weight:750;color:#b9deef;overflow-wrap:anywhere}
 .jr-event-quiet{background:transparent;border-color:#303c4a;padding-left:6px}
 .jr-strategy-v6 .jr-event-quiet b{color:#a4b2c0;font-weight:500}
-.jr-event-history{border-color:#806d4b}
-.jr-event-fresh{border-color:#e4bd72;background:linear-gradient(110deg,#372b1d,#1b2735);box-shadow:0 0 12px #d0a05022;overflow:hidden}
-.jr-event-fresh[data-event-kind="trade"] .jr-event-head i{background:#62ddc2}
-.jr-event-fresh[data-event-kind="quote"] .jr-event-head i{background:#edbf74}
+.jr-event-history{border-color:#4b6376}
+.jr-event-fresh{border-color:var(--jr-event-accent);background:linear-gradient(105deg,#172735,#151922);box-shadow:inset 0 0 0 1px #78c8e612;overflow:hidden}
+.jr-event-fresh[data-event-kind="trade"] .jr-event-head i{background:var(--jr-event-accent)}
+.jr-event-fresh[data-event-kind="quote"] .jr-event-head i{background:var(--jr-event-accent)}
 .jr-event-fresh .jr-event-head i{animation:jr-event-beacon 2.4s ease-out infinite}
-.jr-event-fresh::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#efd29818 48%,transparent 72%);transform:translateX(-100%);animation:jr-event-sweep 5s ease-in-out infinite}
-@keyframes jr-event-beacon{0%{box-shadow:0 0 0 0 #e9c07870}70%,100%{box-shadow:0 0 0 7px #e9c07800}}
+.jr-event-fresh::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#78c8e60d 48%,transparent 72%);transform:translateX(-100%);animation:jr-event-sweep 5s ease-in-out infinite}
+@keyframes jr-event-beacon{0%{box-shadow:0 0 0 0 #78c8e644}70%,100%{box-shadow:0 0 0 7px #78c8e600}}
 @keyframes jr-event-sweep{0%,30%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){.jr-event-fresh .jr-event-head i,.jr-event-fresh::after{animation:none!important}}
 
 /* Data timeliness: restrained amber label, not an alert or recommendation. */
 .jr-option-mode{margin:5px 0 9px;padding:6px 9px;border-left:2px solid #826f49;background:#201f20;color:#c5b38f;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
 .jr-option-age{color:#c1a975!important;font-size:11px;line-height:1.4}
+
+/* V5.2.2: fill the observation column with a split event radar.
+   At narrow widths the metric stacks naturally instead of clipping. */
+.jr-strategy-v6 .jr-event{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,126px);gap:8px;align-items:center;padding:6px 8px}
+.jr-event-content{display:flex;flex-direction:column;gap:4px;min-width:0}
+.jr-event-content .jr-event-head{font-size:11px;font-weight:650;letter-spacing:.015em;color:var(--jr-event-accent)}
+.jr-event-magnitude{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;gap:4px;padding:5px 0 5px 9px;min-width:0;border-left:1px solid #3c506166;font-variant-numeric:tabular-nums}
+.jr-event-magnitude strong{font-size:clamp(16px,1.8cqw,22px);line-height:1.2;font-weight:800;letter-spacing:-.025em;overflow-wrap:anywhere}
+.jr-event-magnitude.up strong,.jr-event-magnitude.down strong,.jr-event-magnitude.trade strong{color:var(--jr-event-accent)}.jr-event-magnitude.muted strong{color:#8996a7}
+.jr-strategy-v6 .jr-event-magnitude small{font-size:10px;line-height:1.3;color:#a3afbd}
+.jr-event-quiet .jr-event-magnitude{border-color:#35435488}
+.jr-event-fresh .jr-event-magnitude strong{text-shadow:0 0 9px #78c8e620}
+.jr-event-history .jr-event-magnitude strong{text-shadow:none}
+.jr-strategy-v6 .jr-st-observation>small{line-height:1.3}
+@container (min-width:800px){
+ .jr-strategy-v6{grid-template-columns:minmax(48px,.8fr) minmax(62px,.9fr) minmax(70px,.85fr) minmax(64px,.75fr) minmax(58px,.7fr) minmax(68px,.8fr) minmax(212px,3fr) minmax(124px,1.2fr);gap:7px;padding:12px 8px}
+ .jr-strategy-v6 .jr-st-actions button{padding:7px 5px;font-size:11px}
+}
+@container (min-width:531px) and (max-width:799px){
+ .jr-strategy-v6 .jr-st-observation{grid-column:span 3}
+ .jr-strategy-v6 .jr-st-actions{grid-column:span 1}
+}
+@container (max-width:530px){
+ .jr-strategy-v6 .jr-event{grid-template-columns:minmax(0,1fr) minmax(92px,116px)}
+}
+
+/* Match reference palette: cool blue = observed option movement, not directional recommendation.
+   Positive/negative sign conveys quote direction; stock return colors remain unchanged. */
+.jr-strategy-v6 .jr-event{border-radius:4px}
+.jr-event-quiet .jr-event-head{color:#a0adbc}
+.jr-event-history .jr-event-head{color:#9db1bf}
+.jr-event-content .jr-event-head i{background:#586779}
+.jr-event-history .jr-event-head i{background:#6d8799}
+.jr-event-fresh .jr-event-content .jr-event-head i{background:var(--jr-event-accent)}
+.jr-event-magnitude{border-left-color:#303844}
+.jr-event-fresh .jr-event-magnitude{border-left-color:#78c8e630}
+
+/* Compact radar reticle: actual recent observation only, no invented signal. */
+.jr-event-content{gap:2px}
+.jr-event-magnitude{gap:5px;padding:3px 0 3px 7px}
+.jr-event-number{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-width:0;max-width:100%}
+.jr-event-number strong{min-width:0;overflow-wrap:anywhere}
+.jr-event-reticle{width:23px;height:23px;flex:0 0 23px;position:relative;border-radius:50%;border:1px solid #445363;background:linear-gradient(90deg,transparent 48%,#6f849333 49% 51%,transparent 52%),linear-gradient(0deg,transparent 48%,#6f849333 49% 51%,transparent 52%),radial-gradient(circle,transparent 26%,#8298a333 27% 31%,transparent 32% 56%,#8298a333 57% 61%,transparent 62%);overflow:hidden}
+.jr-event-reticle i{position:absolute;width:3px;height:3px;left:calc(50% - 1.5px);top:calc(50% - 1.5px);border-radius:50%;background:#677587}
+.jr-event-fresh .jr-event-reticle{border-color:#78c8e688;box-shadow:0 0 8px #78c8e624}
+.jr-event-fresh .jr-event-reticle::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg 245deg,#78c8e610 245deg,#78c8e6b0 357deg,#78c8e6 360deg);animation:jr-event-radar-spin 2.6s linear infinite}
+.jr-event-fresh .jr-event-reticle i{background:var(--jr-event-accent);box-shadow:0 0 5px var(--jr-event-accent);animation:jr-event-beacon 2.4s ease-out infinite}
+.jr-event-fresh .jr-event-number{position:relative}
+.jr-event-fresh .jr-event-number::after{content:"";position:absolute;bottom:-3px;right:0;left:0;height:1px;background:linear-gradient(90deg,transparent,var(--jr-event-accent),transparent);transform-origin:center;animation:jr-event-lock 2.6s ease-in-out infinite}
+@keyframes jr-event-radar-spin{to{transform:rotate(360deg)}}
+@keyframes jr-event-lock{0%,100%{transform:scaleX(.35);opacity:.3}50%{transform:scaleX(1);opacity:.85}}
+@container (min-width:800px){.jr-strategy-v6{padding-top:9px;padding-bottom:9px;min-height:88px}}
+@media(prefers-reduced-motion:reduce){.jr-event-fresh .jr-event-reticle::before,.jr-event-fresh .jr-event-reticle i,.jr-event-fresh .jr-event-number::after{animation:none!important}}
+
+/* Institutional terminal: restrained group accents; independent cyan option signals.
+   Group tone indicates classification only, never a trading recommendation. */
+#jr-strategy,#js-option-strategy{--jr-group-bull:#55c9a5;--jr-group-bear:#d19ba8;--jr-group-neutral:#92a9c2;--jr-group-current:#b8cadb}
+#jr-strategy .jr-strategy-title,#js-option-strategy .jr-strategy-title{--jr-group-tone:var(--jr-group-current);background:#1b2531;border-left-color:var(--jr-group-tone);color:var(--jr-group-tone);font-size:13px;font-weight:650;padding:9px 11px;letter-spacing:.015em}
+#jr-strategy .jr-strategy-title-bull,#js-option-strategy .jr-strategy-title-bull{--jr-group-tone:var(--jr-group-bull);background:#19272c}
+#jr-strategy .jr-strategy-title-bear,#js-option-strategy .jr-strategy-title-bear{--jr-group-tone:var(--jr-group-bear);background:#25232c}
+#jr-strategy .jr-strategy-title-neutral,#js-option-strategy .jr-strategy-title-neutral{--jr-group-tone:var(--jr-group-neutral)}
+#jr-strategy .jr-strategy-title small,#js-option-strategy .jr-strategy-title small{color:#9aabbc}
+.jr-strategy-v6 .jr-strategy-tag.bull{background:#55c9a514;color:var(--jr-group-bull);border:1px solid #55c9a52b}
+.jr-strategy-v6 .jr-strategy-tag.bear{background:#d19ba814;color:var(--jr-group-bear);border:1px solid #d19ba82b}
+.jr-strategy-v6 .jr-strategy-tag.neutral{background:#92a9c214;color:var(--jr-group-neutral);border:1px solid #92a9c22b}
+
+/* Per-board and per-group disclosure controls; collapsed bodies do not render animations. */
+.jr-strategy-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 3px;color:#9aabbc;font-size:11px}
+.jr-strategy-toolbar button{border:1px solid #344858;background:#172431;color:#b8cadb;border-radius:4px;padding:5px 9px;font-size:11px}
+#jr-strategy button.jr-strategy-title,#js-option-strategy button.jr-strategy-title{width:100%;display:flex;align-items:center;flex-wrap:wrap;text-align:left;gap:5px 8px;cursor:pointer;border-top:0;border-right:0;border-bottom:0}
+.jr-strategy-title-text{min-width:0}
+.jr-strategy-chevron{display:inline-block;flex:none;font-size:13px;transform:rotate(0deg);transition:transform .16s ease}
+.jr-strategy-title[aria-expanded="false"] .jr-strategy-chevron{transform:rotate(-90deg)}
+.jr-strategy-group-body[hidden]{display:none!important}
+.jr-strategy-toolbar button:hover,#jr-strategy button.jr-strategy-title:hover,#js-option-strategy button.jr-strategy-title:hover{filter:brightness(1.12)}
+@container (max-width:530px){#jr-strategy button.jr-strategy-title,#js-option-strategy button.jr-strategy-title{min-height:42px;gap:5px 7px}#jr-strategy button.jr-strategy-title small,#js-option-strategy button.jr-strategy-title small{flex-basis:100%;margin:0 0 0 16px}.jr-strategy-toolbar button{min-height:34px}}
+@media(prefers-reduced-motion:reduce){.jr-strategy-chevron{transition:none}}
