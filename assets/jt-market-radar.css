@@ -240,3 +240,6 @@
 
 /* Owner-only high frequency IEX view: independent from public snapshot. */
 .jr-fast-radar{margin:9px 0}.jr-fast-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.jr-fast-grid>div{min-width:0;padding:7px;border:1px solid #2b4255;border-radius:8px;background:#0c1928}.jr-fast-grid>div>div:last-child{max-height:260px;min-height:44px;overflow:auto;overscroll-behavior:contain}.jr-fast-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:7px;padding:5px 2px;border-bottom:1px solid #203242;font-size:11px;font-variant-numeric:tabular-nums}.jr-fast-row span{overflow-wrap:anywhere}.jr-fast-row small{font-size:10px;color:#91a9bb}.jr-fast-row small.jr-green{color:#42cbb5}.jr-fast-row small.jr-red{color:#e58483}@media(max-width:760px){.jr-fast-grid{grid-template-columns:minmax(0,1fr)}.jr-fast-grid>div>div:last-child{max-height:190px}}
+
+/* Live data only: keep existing canvas, motion and palette. */
+#sec-market-radar.jr-private-live .jr-ranks{max-height:520px;overflow:auto;overscroll-behavior:contain;align-content:start}#sec-market-radar .jr-bar i{transition:width .45s ease}@media(prefers-reduced-motion:reduce){#sec-market-radar .jr-bar i{transition:none}}
