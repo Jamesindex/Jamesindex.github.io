@@ -133,8 +133,8 @@ section{box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){#jtScoreArc{transition:none}.jt-target-track i{animation:none}}
 </style>
 
-<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=10">
-<link rel="stylesheet" href="./assets/jt-research-desk.css?v=1">
+<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=11">
+<link rel="stylesheet" href="./assets/jt-research-desk.css?v=2">
 <link rel="stylesheet" href="./assets/jt-intelligence.css?v=1">
 <link rel="stylesheet" href="./assets/jt-breadth.css?v=2">
 <link rel="stylesheet" href="./assets/jt-market-radar.css?v=3">
@@ -2595,7 +2595,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 
 
 
-<script>(function(){var el=document.getElementById('sec-discipline');if(el&&!document.getElementById('decisionLog')){var d=document.createElement('div');d.id='decisionLog';d.innerHTML='<div style="margin-top:12px;font-size:13px;font-weight:700">决策日志</div><div style="font-size:12px;color:#9ca3af;margin-top:6px">2026-12-13 · 75分高脆弱度 · 警戒状态，底仓持有不追高</div>';el.appendChild(d);}var pod=document.getElementById('sec-podcast');if(pod&&!document.getElementById('podSearch')){var i=document.createElement('input');i.id='podSearch';i.placeholder='搜索往期播客…';i.style.cssText='margin:10px 0;padding:8px 12px;border-radius:8px;background:#111827;color:#e5e7eb;border:1px solid #374151;width:100%';i.oninput=function(){var q=i.value;var h=document.getElementById('podcastHistory');if(h&&q)h.classList.remove('hidden');pod.querySelectorAll('[data-podcast-ep]').forEach(function(n){n.style.display=n.textContent.indexOf(q)>-1?'':'none';});};pod.insertBefore(i,pod.firstChild.nextSibling);}})();</script>
+<script>(function(){var el=document.getElementById('sec-discipline');if(el&&!document.getElementById('decisionLog')){var d=document.createElement('div');d.id='decisionLog';d.innerHTML='<div style="margin-top:12px;font-size:13px;font-weight:700">决策日志</div><div style="font-size:12px;color:#9ca3af;margin-top:6px">2026-12-13 · 75分高脆弱度 · 警戒状态，底仓持有不追高</div>';el.appendChild(d);}var archive=document.getElementById('jtPodcastArchive');if(archive&&!document.getElementById('podSearch')){var i=document.createElement('input');i.id='podSearch';i.placeholder='搜索往期播客…';i.setAttribute('aria-label','搜索往期播客');function filter(){var q=i.value.trim().toLowerCase();archive.querySelectorAll('[data-podcast-ep]').forEach(function(n){n.hidden=!!q&&!n.textContent.toLowerCase().includes(q);});}i.oninput=filter;window.addEventListener('jt:podcast-list',filter);archive.before(i);}})();</script>
 
 <script>
 function renderStreet(d){
@@ -2741,7 +2741,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <style>canvas{max-height:320px}#sec-market-radar canvas{max-height:none}</style>
 
-<script src="./assets/jt-workspace.js?v=10"></script>
+<script src="./assets/jt-workspace.js?v=11"></script>
 <script src="./assets/jt-intelligence.js?v=5"></script>
 <script src="./assets/jt-breadth.js?v=4"></script>
 <script src="./assets/jt-market-radar.js?v=6"></script>

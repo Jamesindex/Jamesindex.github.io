@@ -35,3 +35,17 @@
 @media(max-width:480px){#jtRecap.jt-rd{padding:12px;gap:12px;border-radius:13px}#jtRecap .jt-rd-stat{padding:9px}#jtRecap .jt-rd-listen{padding:10px}#jtRecap .jt-rd-episode{grid-template-columns:64px minmax(0,1fr);gap:9px}#jtRecap .jt-rd-cover-mark{font-size:18px}#jtRecap .jt-rd-cover-name{font-size:7px}#jtRecap .jt-rd-cover-date{display:none}#jtRecap .jt-rd-audio{gap:6px;flex-wrap:wrap}#jtRecap .jt-rd-play{width:36px;height:36px}#jtRecap .jt-rd-time{font-size:10px}}
 @media(max-width:320px){#jtRecap .jt-rd-grid{grid-template-columns:1fr}#jtRecap .jt-rd-episode{grid-template-columns:1fr}#jtRecap .jt-rd-cover{width:64px}}
 @media(prefers-reduced-motion:reduce){#jtRecap *{transition:none!important;animation:none!important}}
+
+/* v2: explicit cover box prevents legacy stretch/aspect-ratio overflow. */
+#jtRecap #podcastList>.jt-rd-episode{--rd-cover-size:96px;display:grid;grid-template-columns:var(--rd-cover-size) minmax(0,1fr);align-items:start;gap:14px;min-width:0;padding:12px;margin:0!important;border:1px solid #2b394e;border-radius:12px;background:#101825}
+#jtRecap .jt-rd-cover{box-sizing:border-box;width:var(--rd-cover-size);height:var(--rd-cover-size);min-width:0;min-height:0;max-width:100%;max-height:var(--rd-cover-size);aspect-ratio:auto;align-self:start;justify-self:start;pointer-events:none}
+#jtRecap .jt-rd-episode-main{min-width:0;width:100%;align-self:start}
+#jtRecap .jt-rd-audio{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0}
+#jtRecap .jt-rd-track{width:100%;min-width:0}
+#jtRecap .jt-rd-time{min-width:0}
+#jtRecap .jt-rd-rates,#jtRecap .jt-rd-chapters{min-width:0;flex-wrap:wrap}
+#jtRecap .jt-rd-chapters button{max-width:100%;overflow-wrap:anywhere}
+#jtRecap .jt-rd-captions .podcast-captions{min-height:0;max-height:180px!important;overflow:auto}
+#jtRecap #podSearch{box-sizing:border-box;width:100%;padding:8px 10px;border-radius:8px;color:var(--rd-text);font-size:13px}
+@media(max-width:600px){#jtRecap #podcastList>.jt-rd-episode{--rd-cover-size:64px;gap:9px;padding:9px}#jtRecap .jt-rd-audio{grid-template-columns:36px minmax(0,1fr);gap:6px}#jtRecap .jt-rd-play{width:36px;height:36px}#jtRecap .jt-rd-time{grid-column:2;justify-self:end}}
+@media(max-width:420px){#jtRecap #podcastList>.jt-rd-episode{grid-template-columns:minmax(0,1fr)}#jtRecap .jt-rd-cover{display:none}}

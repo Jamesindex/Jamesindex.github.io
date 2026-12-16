@@ -56,7 +56,7 @@ body.jt-dense #jtWorkspace{gap:9px}body.jt-dense #jtWorkspace>section>.section-b
 .jt-mag-tile b{font:700 15px 'JetBrains Mono',monospace}.jt-mag-tile strong{font:700 19px 'JetBrains Mono',monospace}.jt-mag-tile small{font-size:10px;color:#b2c4d3}
 .jt-mag-original{margin-top:10px}.jt-mag-original summary{font-size:11px;color:#9bb7c9;cursor:pointer;padding:5px}
 #sec-podcast #podSearch{background:#0a1521!important;border:1px solid #2b4456!important;margin:0!important}
-#podcastList>[data-podcast-ep]{padding:14px;background:radial-gradient(ellipse at 80% 10%,#17445166,transparent 60%),#0d1724;border:1px solid #345063;border-radius:12px;margin-top:12px!important}
+#podcastList>[data-podcast-ep]:not(.jt-rd-episode){padding:14px;background:radial-gradient(ellipse at 80% 10%,#17445166,transparent 60%),#0d1724;border:1px solid #345063;border-radius:12px;margin-top:12px!important}
 #podcastList [data-podcast-ep]>div.flex-1{min-width:0}
 #podcastHistory [data-podcast-ep]{border-left:2px solid #315a66}
 #podcastList .jt-audio-playing div.cursor-pointer>span{animation:jtWaveMotion 1.2s ease-in-out infinite;transform-origin:center}
@@ -96,9 +96,9 @@ body.jt-dense #jtWorkspace{gap:9px}body.jt-dense #jtWorkspace>section>.section-b
 #sec-cross-detail details{margin-top:8px;color:#9bb4c7;font-size:12px}
 #sec-cross-detail summary{cursor:pointer;padding:8px}
 #sec-podcast #jtRecap{margin-top:0!important}
-#sec-podcast #podcastList>[data-podcast-ep]{align-items:stretch}
+#sec-podcast #podcastList>[data-podcast-ep]:not(.jt-rd-episode){align-items:stretch}
 #sec-podcast #podcastList>[data-podcast-ep]>.flex-1{min-width:0}
-#sec-podcast #podcastList>[data-podcast-ep] .podcast-captions{min-height:180px;max-height:420px!important;overflow:auto}
+#sec-podcast #podcastList>[data-podcast-ep]:not(.jt-rd-episode) .podcast-captions{min-height:180px;max-height:420px!important;overflow:auto}
 @media(min-width:1100px){#sec-live-quotes #jtPodcastQuotes{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(min-width:1500px){#jtWorkspace #sec-treasury,#jtWorkspace #sec-macro-anchor{grid-column:span 6}}
 @media(max-width:759px){#sec-live-quotes #jtPodcastQuotes{grid-template-columns:repeat(2,minmax(0,1fr))}#jt-intelligence .jti-grid{grid-template-columns:1fr}#sec-correlation td{font-size:9px;padding:5px 2px!important}.jt-v4-panel{padding:10px}.jt-v4-zone{font-size:11px}.jt-v4-zone span:last-child{font-size:10px}}
