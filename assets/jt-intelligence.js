@@ -28,10 +28,10 @@
    const fresh=quotes.filter(q=>age(q.quoteTs*1000)<=90).length;
    rows.push({name:'MAG7 行情',detail:`${quotes.length}/7 有效 · ${fresh}/7 近90分钟 · 快照 ${elapsed(age(parse(x.mag?.updatedAt)))} 前`,tone:!quotes.length?'bad':open&&fresh<7?'warn':quotes.length<7?'warn':open?'ok':'unknown',status:!quotes.length?'缺失':open&&fresh<7?'报价滞后':quotes.length<7?'部分可用':open?'可用':'休市 / 非盘中'});
    add('六因子风险模型',x.cm,parse(x.cm?.updatedAt),300,`行情日 ${x.cm?.marketDate||'--'}`);
-   add('市场结构 Nasdaq/FRED',x.structure,parse(x.structure?.updated),5*1440,`数据日 ${x.structure?.updated||'--'}`);
+   add('市场结构',x.structure,parse(x.structure?.updated),5*1440,`数据日 ${x.structure?.updated||'--'}`);
    add('事件与新闻',x.events,parse(x.events?.updatedAt),300,'后台快照');
-   add('情报采集任务',x.intel,parse(x.intel?.updatedAt),180,'后台快照（非 Actions API 状态）');
-   const real=x.intel?.metrics?.real;rows.push({name:'FRED 实际利率',detail:`DFII10 · ${real?.asOf||'--'} · ${Number.isFinite(real?.value)?real.value+'%':'--'}`,tone:real?.valid?'ok':real?'warn':'unknown',status:real?.valid?'有效':real?'过期/缺失':'待检查'});
+   add('情报采集任务',x.intel,parse(x.intel?.updatedAt),180,'行情更新状态');
+   const real=x.intel?.metrics?.real;rows.push({name:'实际利率',detail:`DFII10 · ${real?.asOf||'--'} · ${Number.isFinite(real?.value)?real.value+'%':'--'}`,tone:real?.valid?'ok':real?'warn':'unknown',status:real?.valid?'有效':real?'过期/缺失':'待检查'});
    rows.push({name:'交易日历',detail:'NYSE / HKEX / SSE · 节假日与午休',tone:['XNYS','XHKG','XSHG'].every(k=>x.intel?.calendars?.[k]?.through>=day(k==='XNYS'?'America/New_York':'Asia/Shanghai'))?'ok':'warn',status:['XNYS','XHKG','XSHG'].every(k=>x.intel?.calendars?.[k]?.through>=day(k==='XNYS'?'America/New_York':'Asia/Shanghai'))?'可用':'待更新'});
    $('jti-health').innerHTML=rows.map(r=>row(r.name,r.detail,r.status,r.tone)).join('');$('jti-health-count').textContent=`${rows.filter(r=>r.tone==='ok').length}/${rows.length} 可用`;
    const chip=$('jti-header-chip');if(chip)chip.textContent=`数据 ${rows.filter(r=>r.tone==='ok').length}/${rows.length}`;
@@ -55,7 +55,7 @@
      const a=age(parse(r.sourceTime)),limit=r.cadence==='hourly'?90:r.cadence==='2hour'?180:r.cadence==='4hour'?300:Infinity;
      return a>limit?['快照滞后','warn']:['数据可用','ok'];
    }
-   host.innerHTML='<div class="jti-sub"><b>公开快照 / 后台任务</b><span>'+list.length+' 个模块 · '+(state.site.workflowMetadataAvailable?'含发布时后台状态':'任务状态暂不可用')+'</span></div><table><thead><tr><th>模块</th><th>数据日期 / 采集时间</th><th>计划周期</th><th>最近后台任务</th><th>数据状态</th></tr></thead><tbody>'+list.map(r=>{const [label,tone]=assessment(r),task=r.task;return '<tr><td><b>'+esc(r.name)+'</b></td><td>'+esc(r.dataDate||'--')+'<small>'+esc(r.sourceTime?fmt(parse(r.sourceTime)/1000)+' 北京':'时间未提供')+'</small></td><td>'+esc(cadence[r.cadence]||'--')+'</td><td>'+esc(task?(task.conclusion||task.status):'未取得')+'<small>'+esc(task?.updatedAt?fmt(parse(task.updatedAt)/1000)+' 北京':'--')+'</small></td><td style="color:'+colors[tone]+'">'+esc(label)+(r.coverage?'<small>'+esc(r.coverage.join('/'))+'</small>':'')+'</td></tr>'}).join('')+'</tbody></table><p class="jti-footer">任务状态是生成公开快照时的观察结果，非实时 Actions 查询。日线、月度与手工数据按不同周期判断。</p>';
+   host.innerHTML='<div class="jti-sub"><b>公开快照 / 后台任务</b><span>'+list.length+' 个模块 · '+(state.site.workflowMetadataAvailable?'含发布时后台状态':'任务状态暂不可用')+'</span></div><table><thead><tr><th>模块</th><th>数据日期 / 采集时间</th><th>计划周期</th><th>最近后台任务</th><th>数据状态</th></tr></thead><tbody>'+list.map(r=>{const [label,tone]=assessment(r),task=r.task;return '<tr><td><b>'+esc(r.name)+'</b></td><td>'+esc(r.dataDate||'--')+'<small>'+esc(r.sourceTime?fmt(parse(r.sourceTime)/1000)+' 北京':'时间未提供')+'</small></td><td>'+esc(cadence[r.cadence]||'--')+'</td><td>'+esc(task?(task.conclusion||task.status):'未取得')+'<small>'+esc(task?.updatedAt?fmt(parse(task.updatedAt)/1000)+' 北京':'--')+'</small></td><td style="color:'+colors[tone]+'">'+esc(label)+(r.coverage?'<small>'+esc(r.coverage.join('/'))+'</small>':'')+'</td></tr>'}).join('')+'</tbody></table><p class="jti-footer">任务状态以最近一次更新为准。日线、月度及事件驱动资料按各自周期判断。</p>';
  }
  function render(){
    const d=state.intel,stale=age(parse(d?.updatedAt))>180;
@@ -65,8 +65,8 @@
    $('jti-count').textContent=stale?'待确认':`${rules.filter(r=>d.states?.[r.id]?.status==='active').length} 项触发`;
    $('jti-history').innerHTML=rules.map(r=>`<p>${esc(r.label)}：触发 ${r.direction==='above'?'≥':'≤'}${r.trigger}${esc(r.unit)}，恢复 ${r.direction==='above'?'≤':'≥'}${r.recover}${esc(r.unit)}</p>`).join('')+'<p>初次有效状态静默；P1/P2 变化通知飞书，P3 仅面板。缺失数据不触发、不恢复。</p>'+((d?.history||[]).slice(-8).reverse().map(r=>`<p>${esc(fmt(Date.parse(r.at)/1000))} · ${esc(r.label)} · ${r.state==='trigger'?'触发':'恢复'} · ${esc(r.value)}${esc(r.unit)}</p>`).join(''));
    const a=d?.assets||{},names={VOO:'美股 VOO',TLT:'长债 TLT',GLD:'黄金 GLD',USO:'原油 USO',UUP:'美元 UUP',BTC:'BTC 24h'};
-   $('jti-regime').innerHTML=`<div class="jti-regime-title">${esc(stale?'状态待更新':d?.regime?.label||'数据不足')}</div><div class="jti-footer">${esc(stale?'情报快照超过180分钟或缺失，不展示有效判定':d?.regime?.reason||'等待同日 ETF 行情')} · ${esc(d?.regime?.asOf||'--')}</div><div class="jti-assets">${Object.entries(names).map(([k,n])=>{const q=a[k],v=q?.changePct,valid=Number.isFinite(v);return `<div class="jti-asset" style="--jti-tone:${!valid?colors.unknown:v>=0?colors.ok:colors.bad}"><b>${n}</b><strong>${valid?(v>=0?'+':'')+v.toFixed(2)+'%':'--'}</strong><small>${esc(q?.source||'待采集')} · ${esc(fmt(q?.quoteTs))}</small></div>`}).join('')}</div>`;
-   $('jti-status').innerHTML=`后台快照 ${esc(d?.updatedAt?fmt(parse(d.updatedAt)/1000):'未生成')} 北京时间 · 浏览器检查 ${esc(checkedAt?fmt(checkedAt/1000):'待检查')} · ${stale?'后台快照滞后，手动刷新不能代替采集':'后台快照可用'}${failedSources.length?' · 请求异常（保留旧快照）：'+esc(failedSources.join(' / ')):''} · <a href="https://github.com/Jamesindex/James-Terminal-Core/actions/workflows/update-intelligence.yml" target="_blank" rel="noopener" style="color:#83d7cc">后台任务</a><br>ETF 涨跌非资金净流入 · 盘前/盘后为常规时段提示`;
+   $('jti-regime').innerHTML=`<div class="jti-regime-title">${esc(stale?'状态待更新':d?.regime?.label||'数据不足')}</div><div class="jti-footer">${esc(stale?'情报快照超过180分钟或缺失，不展示有效判定':d?.regime?.reason||'等待同日 ETF 行情')} · ${esc(d?.regime?.asOf||'--')}</div><div class="jti-assets">${Object.entries(names).map(([k,n])=>{const q=a[k],v=q?.changePct,valid=Number.isFinite(v);return `<div class="jti-asset" style="--jti-tone:${!valid?colors.unknown:v>=0?colors.ok:colors.bad}"><b>${n}</b><strong>${valid?(v>=0?'+':'')+v.toFixed(2)+'%':'--'}</strong><small>${esc(fmt(q?.quoteTs))}</small></div>`}).join('')}</div>`;
+   $('jti-status').innerHTML=`后台快照 ${esc(d?.updatedAt?fmt(parse(d.updatedAt)/1000):'未生成')} 北京时间 · 浏览器检查 ${esc(checkedAt?fmt(checkedAt/1000):'待检查')} · ${stale?'后台快照滞后，手动刷新不能代替采集':'后台快照可用'}${failedSources.length?' · 请求异常（保留旧快照）：'+esc(failedSources.join(' / ')):''}<br>ETF 涨跌非资金净流入 · 盘前/盘后为常规时段提示`;
    clock();health();pipeline();
  }
  const paths={intel:'data/intelligence.json',mag:'data/mag7.json',cm:'crash_monitor.json',structure:'data/structure.json',events:'events.json',site:'data/site_health.json'};
@@ -88,7 +88,7 @@
      failedSources=[];const names={intel:'情报',mag:'MAG7',cm:'风险模型',structure:'市场结构',events:'新闻',site:'全站健康清单'};
      for(const [k,d] of results){if(!d){failedSources.push(names[k]);continue;}if(!state[k]||snapshotTime(d)>=snapshotTime(state[k]))state[k]=d;}
      checkedAt=Date.now();render();
-   }catch(e){$('jti-status').textContent='状态渲染异常，请检查浏览器控制台。时钟独立运行。';console.error('[JAMES Intelligence]',e);}
+   }catch(e){$('jti-status').textContent='市场状态暂不可用，请稍后刷新。';console.error('[JAMES Intelligence]',e);}
    finally{busy=false;button.disabled=false;button.textContent='↻ 更新状态';}
  }
  const h=document.querySelector('header>div>div:last-child');if(h){const chip=document.createElement('a');chip.id='jti-header-chip';chip.href='#jt-data-health';chip.className='jti-status-chip';chip.textContent='数据 --';h.prepend(chip);}

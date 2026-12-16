@@ -103,3 +103,12 @@ body.jt-dense #jtWorkspace{gap:9px}body.jt-dense #jtWorkspace>section>.section-b
 @media(min-width:1500px){#jtWorkspace #sec-treasury,#jtWorkspace #sec-macro-anchor{grid-column:span 6}}
 @media(max-width:759px){#sec-live-quotes #jtPodcastQuotes{grid-template-columns:repeat(2,minmax(0,1fr))}#jt-intelligence .jti-grid{grid-template-columns:1fr}#sec-correlation td{font-size:9px;padding:5px 2px!important}.jt-v4-panel{padding:10px}.jt-v4-zone{font-size:11px}.jt-v4-zone span:last-child{font-size:10px}}
 @media(max-width:420px){#sec-live-quotes [data-jt-quote]{font-size:13px}#sec-live-quotes [data-jt-meta]{font-size:9px}.jt-v4-health table{min-width:620px}}
+
+/* Business-facing display: keep timestamps and status, hide implementation-only metadata. */
+[data-quote-source][hidden]{display:none!important}
+.jt-data-details,.jt-research-references{margin-top:10px;border:1px solid #2c4152;border-radius:8px;background:#111d29;padding:9px 12px;color:#a5baca;font-size:11px;line-height:1.65}
+.jt-data-details summary,.jt-research-references summary{cursor:pointer;color:#c2d6e3;font-size:12px}
+.jt-data-details p{margin-top:8px}
+.jt-data-settings,.jt-data-source-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.jt-data-settings button{border:1px solid #395b70;border-radius:6px;padding:6px 10px;background:#152a38;color:#c4e1e7}
+.jt-data-source-links a{color:#89c9d9}
