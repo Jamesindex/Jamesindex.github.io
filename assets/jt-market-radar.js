@@ -85,8 +85,10 @@ function freshness(){
 function effective(){const f=freshness();return f.label+(f.age===null?'':' · 报价距今 '+f.age+' 分钟')}
 function groups(){return d?.groups||[]}
 function stockRows(){return d?.stocks||{}}
-function chooseSector(name){if(privateView()&&name&&!groups().some(x=>x.name===name)){selectedSector=name;renderMarket(true);return}if(activeTab!=='overview')showTab('overview');selectedSector=name;const g=groups().find(x=>x.name===name);if(g&&!g.members.includes(selected)){selected=g.leader||g.members[0]||'';offset=0;optionStrike=null;optionEvent=null}renderAll()}
-function chooseSymbol(s){if(!stockRows()[s])return;const g=groups().find(x=>x.name===selectedSector);if(g&&!g.members.includes(s))selectedSector='';if(selected!==s){optionStrike=null;optionEvent=null;}selected=s;offset=0;if(privateCloud)$('js-options').open=true;showTab('chart');renderMarket();requestSelectedOption()}
+function chooseSector(name){if(privateView()&&name&&!groups().some(x=>x.name===name)){selectedSector=name;renderMarket(true);return}if(activeTab!=='overview')showTab('overview');selectedSector=name;const g=groups().find(x=>x.name===name);if(g&&!g.members.includes(selected)){selected=g.leader||g.members[0]||'';offset=0;optionStrike=null;optionEvent=null;announceSymbol('sector')}renderAll()}
+function announceSymbol(source){if(selected)window.dispatchEvent(new CustomEvent('jt:symbol-selected',{detail:{symbol:selected,source}}))}
+function chooseSymbol(s){if(!stockRows()[s])return;const g=groups().find(x=>x.name===selectedSector);if(g&&!g.members.includes(s))selectedSector='';if(selected!==s){optionStrike=null;optionEvent=null;}selected=s;offset=0;if(privateCloud)$('js-options').open=true;showTab('chart');renderMarket();announceSymbol('radar');requestSelectedOption()}
+window.addEventListener('jt:tv-symbol-selected',e=>{const s=e.detail?.symbol;if(s&&s!==selected&&stockRows()[s])chooseSymbol(s)});
 const strategyNames={TSLA:'特斯拉',AAPL:'苹果',MSFT:'微软',NVDA:'英伟达',GOOGL:'谷歌',GOOG:'谷歌',AMZN:'亚马逊',META:'Meta',AVGO:'博通',AMD:'AMD',SPY:'标普500ETF',QQQ:'纳斯达克100ETF',MU:'美光科技',ORCL:'甲骨文',PLTR:'Palantir',TSM:'台积电'};
 // Age is time since provider timestamp/snapshot, not measured transport latency.
 function optionAgeLabel(ts){
@@ -267,6 +269,40 @@ function renderFeatures(){
 const NS='http://www.w3.org/2000/svg';
 
 const T=window.JTTechnical,techCache=new WeakMap(),optionCache=new Map(),optionPrevious=new Map();
+// P1 snapshot observation: keep the last two indicative snapshots per symbol in
+// sessionStorage so a refresh does not erase the comparison baseline. Compact
+// rows only; quota/parse failures degrade to in-memory comparison.
+const OPTION_STORE_KEY='jt.options.snapshots.v1';
+function compactChain(c){return c?{symbol:c.symbol,feed:c.feed,asOf:c.asOf,collectionDateET:c.collectionDateET||null,marketDate:c.marketDate||null,source:c.source,truncated:!!c.truncated,contracts:c.contracts.map(x=>({contract:x.contract,expiry:x.expiry,type:x.type,strike:x.strike,bid:x.bid??null,ask:x.ask??null,iv:x.iv??null,quoteAt:x.quoteAt||null,tradeAt:x.tradeAt||null,lastTradePrice:x.lastTradePrice??null,lastTradeSize:x.lastTradeSize??null,volume:null,oi:null}))}:null}
+function readOptionStore(){try{const v=JSON.parse(sessionStorage.getItem(OPTION_STORE_KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return{}}}
+function storedPair(symbol){const v=readOptionStore()[symbol];return v&&v.current?.symbol===symbol?v:null}
+function saveOptionPair(symbol,previous,current){
+ try{const store=readOptionStore();store[symbol]={previous:compactChain(previous),current:compactChain(current),savedAt:Date.now()};
+ const keys=Object.keys(store).sort((a,b)=>(store[b].savedAt||0)-(store[a].savedAt||0));
+ for(const k of keys.slice(3))delete store[k];
+ sessionStorage.setItem(OPTION_STORE_KEY,JSON.stringify(store));}catch{}
+}
+function announceOptionHealth(chain,error){
+ const quoteTimes=(chain?.contracts||[]).map(x=>Date.parse(x.quoteAt)).filter(Number.isFinite);
+ window.dispatchEvent(new CustomEvent('jt:options-health',{detail:{state:error?'error':'ok',symbol:chain?.symbol||selected||null,
+  count:chain?.contracts?.length??null,asOf:chain?.asOf||null,
+  quoteAt:quoteTimes.length?new Date(Math.max(...quoteTimes)).toISOString():null,
+  truncated:chain?!!chain.truncated:null,error:error||null}}));
+}
+function ingestOptionChain(symbol,chain){
+ if(!chain||chain.symbol!==symbol)return false;
+ const memory=optionCache.get(symbol);
+ if(memory&&Date.parse(chain.asOf)<=Date.parse(memory.asOf)){
+  const stored=storedPair(symbol);
+  if(!optionPrevious.has(symbol)&&stored?.previous&&Date.parse(stored.previous.asOf)<Date.parse(memory.asOf))optionPrevious.set(symbol,stored.previous);
+  return false;
+ }
+ const stored=storedPair(symbol);
+ const previous=memory||(stored?.current&&Date.parse(stored.current.asOf)<Date.parse(chain.asOf)?stored.current:null);
+ if(previous)optionPrevious.set(symbol,previous);else optionPrevious.delete(symbol);
+ optionCache.set(symbol,chain);saveOptionPair(symbol,previous,chain);announceOptionHealth(chain);
+ return true;
+}
 function tech(v,kind,asOf=null){
  if(!T||!v)return null;const b=(kind==='1W'?v.weekBars:v.bars)||[],ref=(kind==='1W'?detail?.stocks?.QQQ?.weekBars:detail?.stocks?.QQQ?.bars)||[];
  if(!b.length||!ref.length)return null;
@@ -377,14 +413,10 @@ async function syncCloudOptions(){
   }
   const chain=T.privateOptionChain(await r.json());
   if(chain.symbol!==symbol)throw Error('返回的期权标的不匹配');
-  const old=optionCache.get(symbol);
-  if(!old||Date.parse(chain.asOf)>Date.parse(old.asOf)){
-   if(old)optionPrevious.set(symbol,old);
-   const latest=Math.max(0,...chain.contracts.flatMap(c=>[Date.parse(c.quoteAt)||0,Date.parse(c.tradeAt)||0]));
-   chain.cloudMarketAt=latest;optionCache.set(symbol,chain);
-  }
+  const latest=Math.max(0,...chain.contracts.flatMap(c=>[Date.parse(c.quoteAt)||0,Date.parse(c.tradeAt)||0]));
+  chain.cloudMarketAt=latest;ingestOptionChain(symbol,chain);
   optionDemandStatus.delete(symbol);
- }catch(e){optionDemandStatus.set(symbol,e.message==='Failed to fetch'?'云端期权连接失败':e.message)}
+ }catch(e){optionDemandStatus.set(symbol,e.message==='Failed to fetch'?'云端期权连接失败':e.message);announceOptionHealth(optionCache.get(symbol)||{symbol,contracts:[]},e.message)}
  finally{cloudOptionBusy.delete(symbol);if(symbol===selected){renderOptions();renderStrategy()}}
 }
 if(privateCloud)setInterval(syncCloudOptions,60000);
@@ -426,8 +458,7 @@ async function syncPrivateOptions(){
    const resp=await fetch('/_private/options/'+encodeURIComponent(symbol),{headers,cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
    if(!resp.ok){missed++;optionProgress.set(symbol,'本机读取失败 · HTTP '+resp.status);continue}
    const c=T.privateOptionChain(await resp.json());if(c.symbol!==symbol){missed++;continue}
-   const old=optionCache.get(symbol);if(old&&Date.parse(c.asOf)<=Date.parse(old.asOf))continue;
-   if(old)optionPrevious.set(symbol,old);optionCache.set(symbol,c);changed=true;
+   if(ingestOptionChain(symbol,c))changed=true;
    }catch(e){missed++;optionProgress.set(symbol,'期权快照读取或校验失败')}
   }
   privateStatus=({collected:'私人快照已采集',outside_session:'非交易时段 · 保留最近快照',partial_or_failed:'部分采集失败 · 保留最近有效快照',not_collected:'等待首次采集'})[status.status]||'私人服务状态未知';
@@ -483,13 +514,16 @@ function renderOptions(){if(!$('js-options').open)return;const c=optionCache.get
  const shown=overlaps.filter(x=>x.expiry===exp.value&&(side==='all'||side===x.type));
  res.innerHTML+='<details class="jr-fold jr-option-detail"><summary>行权价与技术区域观察</summary><div class="jr-option-changes"><div class="jr-sub">TECHNICAL OVERLAP · 行权价与技术区域观察</div><div class="jr-note">同日期快照、有效日线；变化合约行权价距已有多类技术区≤0.25×日ATR。仅价格位置重合，不是资金方向或预测信号。参考 '+esc(rp.label)+'</div>'+(!shown.length?empty('暂无符合条件的区域重合，或缺少同日期有效数据'):'<div class="jr-tablewrap"><table class="jr-table"><thead><tr><th>合约</th><th>技术区域</th><th>距离 ATR</th><th>依据</th></tr></thead><tbody>'+shown.slice(0,20).map(x=>'<tr><td><button type="button" data-option-strike="'+String(x.strike)+'" data-option-contract="'+esc(x.contract)+'" data-option-trade-at="'+esc(x.tradeAt||'')+'">'+esc(x.contract)+'</button></td><td>'+fmt(x.zoneLow)+'–'+fmt(x.zoneHigh)+'</td><td>'+fmt(x.distanceATR)+'</td><td>'+esc(x.labels.join(' / '))+'</td></tr>').join('')+'</tbody></table></div>')+'</div>';
 
- res.innerHTML+='</details><details class="jr-fold jr-option-detail"><summary>快照变化观察</summary><div class="jr-option-changes"><div class="jr-sub">SNAPSHOT CHANGES · 快照变化观察</div>'+(!changes?empty('连续导入同一标的两份时间递增的 Indicative 快照后启用'):'<div class="jr-note">'+esc(changes.previousAt)+' → '+esc(changes.currentAt)+' · 匹配 '+changes.matched+'/'+changes.currentCount+' 份 · 仅最新成交刷新或中价变化≥10%，不是累计成交量、资金流或扫单。</div><div class="jr-tablewrap"><table class="jr-table"><thead><tr><th>合约</th><th>变化</th><th>中价变化</th><th>最近成交时间</th></tr></thead><tbody>'+changes.rows.filter(x=>x.expiry===exp.value&&(side==='all'||side===x.type)).slice(0,30).map(x=>'<tr><td><button type="button" data-option-strike="'+String(x.strike)+'" data-option-contract="'+esc(x.contract)+'" data-option-trade-at="'+esc(x.freshTrade?x.tradeAt||'':'')+'">'+esc(x.contract)+'</button></td><td>'+ (x.freshTrade?'最新成交刷新':'报价变化')+'</td><td>'+pct(x.midChangePct)+'</td><td>'+esc(x.freshTrade?x.tradeAt||'--':'--')+'</td></tr>').join('')+'</tbody></table></div>')+'</div></details>';
+ const flagLabel={new_latest_trade:'最新成交刷新',mid_change:'中价变化',iv_change:'IV 变化',spread_widening:'价差变宽'};
+ const changeRows=changes?changes.rows.filter(x=>x.expiry===exp.value&&(side==='all'||side===x.type)):[];
+ const pp=v=>ok(v)?(v>0?'+':'')+fmt(v,1)+' 个百分点':'--';
+ res.innerHTML+='</details><details class="jr-fold jr-option-detail"><summary>快照变化观察'+(changes?' · '+changeRows.length+' 份':'')+'</summary><div class="jr-option-changes"><div class="jr-sub">SNAPSHOT CHANGES · 快照变化观察</div>'+(!changes?empty('等待同一标的下一份时间递增的 Indicative 快照；上一份已保留在本会话，刷新不丢'):'<div class="jr-note">'+esc(changes.previousAt)+' → '+esc(changes.currentAt)+' · 匹配 '+changes.matched+'/'+changes.currentCount+' 份 · 只观察 IV / 价差 / 中价 / 最新成交刷新，不是累计成交量、资金流、扫单或开平仓推断；量/OI 未采集。</div>'+(!changeRows.length?empty('本到期范围内暂无达到观察阈值的变化（IV ≥2 个百分点、价差变宽 ≥10 个百分点、中价 ≥10%）'):'<div class="jr-tablewrap jr-option-scroll"><table class="jr-table"><thead><tr><th>合约</th><th>观察</th><th>中价变化</th><th>IV 变化</th><th>价差变化</th></tr></thead><tbody>'+changeRows.slice(0,30).map(x=>'<tr><td><button type="button" data-option-strike="'+String(x.strike)+'" data-option-contract="'+esc(x.contract)+'" data-option-trade-at="'+esc(x.freshTrade?x.tradeAt||'':'')+'">'+esc(x.contract)+'</button></td><td>'+esc((x.flags||[x.flag]).map(f=>flagLabel[f]||f).join(' · '))+'</td><td>'+pct(x.midChangePct)+'</td><td>'+pp(x.ivChangePp)+'</td><td>'+pp(x.spreadChangePp)+'</td></tr>').join('')+'</tbody></table></div>'))+'</div></details>';
 }
 $('js-imbalance-detail').addEventListener('toggle',()=>{if($('js-imbalance-detail').open)drawChart()});
 $('js-scanner').addEventListener('toggle',renderScanner);$('js-scan-filter').onchange=renderScanner;
 $('js-options').addEventListener('toggle',()=>{renderOptions();requestSelectedOption()});$('js-option-expiry').onchange=()=>{optionStrike=null;optionEvent=null;drawChart()};$('js-option-horizon').onchange=()=>{optionStrike=null;optionEvent=null;drawChart()};$('js-option-side').onchange=()=>{optionShowAll=false;renderOptions()};
 $('js-option-result').addEventListener('click',e=>{if(e.target.closest('[data-option-showall]')){optionShowAll=!optionShowAll;renderOptions();return}const b=e.target.closest('[data-option-strike]');if(!b)return;const v=Number(b.dataset.optionStrike);const contract=b.dataset.optionContract,ts=b.dataset.optionTradeAt;const same=optionStrike===v&&((!contract&&!optionEvent)||(contract&&optionEvent?.contract===contract));optionStrike=same?null:v;optionEvent=!same&&contract&&ts?{contract,ts,date:T.optionTradeDate(ts)}:null;drawChart()});
-$('js-option-clear').onclick=()=>{optionCache.delete(selected);optionPrevious.delete(selected);optionStrike=null;optionEvent=null;$('js-option-error').textContent='';drawChart();renderMarket()};
+$('js-option-clear').onclick=()=>{optionCache.delete(selected);optionPrevious.delete(selected);try{const store=readOptionStore();delete store[selected];sessionStorage.setItem(OPTION_STORE_KEY,JSON.stringify(store))}catch{};optionStrike=null;optionEvent=null;$('js-option-error').textContent='';drawChart();renderMarket()};
 async function exportOptionBundle(){
  if(!privateLocalToken)return;
  const note=$('js-option-error');
@@ -513,16 +547,13 @@ $('js-option-file').onchange=async e=>{
   const valid=rows.filter(c=>stockRows()[c.symbol]),imported=new Set();
   if(!valid.length)throw Error('不在当前股票池');
   for(const c of valid){
-   const old=optionCache.get(c.symbol);
-   if(old&&Date.parse(c.asOf)<=Date.parse(old.asOf))continue;
-   if(old)optionPrevious.set(c.symbol,old);
-   optionCache.set(c.symbol,c);imported.add(c.symbol);
+   if(ingestOptionChain(c.symbol,c))imported.add(c.symbol);
   }
   if(!imported.size)throw Error('没有更新的期权快照');
   optionStrike=null;optionEvent=null;
   if(!batch){chooseSymbol(valid[0].symbol);$('js-options').open=true}
   renderMarket();renderOptions();
-  $('js-option-error').textContent='已导入 '+imported.size+' 只股票期权快照'+(rows.length!==valid.length?' · 跳过股票池外快照':'')+' · 刷新后需重新导入';
+  $('js-option-error').textContent='已导入 '+imported.size+' 只股票期权快照'+(rows.length!==valid.length?' · 跳过股票池外快照':'')+' · 本会话保留上一份作变化观察';
  }catch(err){$('js-option-error').textContent=String(err.message||err);$('js-options').open=true}
  finally{e.target.value=''}
 };
@@ -591,10 +622,7 @@ async function syncPublicOptions(){
   const rows=T.optionImportBatch({schema:'jt-options-bundle-v1',scope:'personal_import',snapshots:p.snapshots});
   for(const c of rows){
    if(!stockRows()[c.symbol])continue;
-   const old=optionCache.get(c.symbol);
-   if(old&&Date.parse(c.asOf)<=Date.parse(old.asOf))continue;
-   if(old)optionPrevious.set(c.symbol,old);
-   optionCache.set(c.symbol,c);
+   ingestOptionChain(c.symbol,c);
   }
  }catch{publicOptionStatus='unavailable'}
 }

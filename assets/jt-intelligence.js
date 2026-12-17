@@ -2,7 +2,7 @@
  const $=x=>document.getElementById(x),root=$('jt-intelligence');if(!root)return;
  const esc=x=>String(x??'--').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const colors={ok:'#42dfc7',warn:'#fbbf24',bad:'#fb7185',unknown:'#8ba1b6'};
- let state={},busy=false,checkedAt=null,failedSources=[];
+ let state={},busy=false,checkedAt=null,failedSources=[],cloudOptions=null;
  const fmt=(t,tz='Asia/Shanghai')=>Number.isFinite(t)?new Intl.DateTimeFormat('zh-CN',{timeZone:tz,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t*1000)):'--';
  const parse=t=>{if(typeof t!=='string')return NaN;const bj=t.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})(?::(\d{2}))? 北京时间$/);return bj?Date.parse(`${bj[1]}T${bj[2]}:${bj[3]||'00'}+08:00`):Date.parse(t);};
  const age=t=>Number.isFinite(t)?Math.max(0,(Date.now()-t)/60000):Infinity;
@@ -44,8 +44,16 @@
    if(opt){
      const p=state.site?.options;
      const cloud=document.querySelector('meta[name="jt-private-cloud"]')?.content==='1';
-     const status=cloud?'私人云 · Alpaca indicative':p?.delivery==='local_only'?'本地导入 · 未开放自动行情':'状态待确认';
-     opt.innerHTML='<div class="jti-sub"><b>期权研究数据</b><span>'+esc(status)+'</span></div><div class="jt-v5-option-health">'+(cloud?[['数据模式','云端按需采集'],['行情口径','indicative · 非 OPRA'],['量 / OI','未采集']]:[['数据模式',p?.delivery==='local_only'?'本地导入':'待确认'],['自动更新',p?.delivery==='local_only'?'未启用':'待确认'],['IV / OI / 累计量','以实际导入字段为准']]).map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="jti-footer">'+(cloud?'私有云端期权仅供本人研究观察；成交延迟，报价年龄见工作台标识条。':'公开页面不提供自动期权行情；导入仅在当前浏览器使用。')+'</p>';
+     const o=cloudOptions;
+     const stateLabel=!cloud?'':!o?'等待状态':({ok:'接口可用',empty:'本次无合约',error:'接口异常',never:'本实例尚无记录',not_configured:'未配置'}[o.state]||'状态待确认');
+     const status=cloud?'私人云 · Alpaca indicative · '+stateLabel:p?.delivery==='local_only'?'本地导入 · 未开放自动行情':'状态待确认';
+     const quoteAge=o?.quoteAt?age(parse(o.quoteAt)):null;
+     const cloudCells=[['结论',o?.lastSymbol?o.lastSymbol+' · '+(o.lastCount??'--')+' 合约':'--'],
+       ['采集时间',o?.lastAsOf?fmt(parse(o.lastAsOf)/1000)+' 北京':'--'],
+       ['报价年龄',Number.isFinite(quoteAge)?elapsed(quoteAge):'--'],
+       ['抽样',o?(o.truncated?'部分抽样（已截断）':'部分抽样'):'--'],
+       ['行情口径','indicative · 非 OPRA'],['量 / OI','未采集']];
+     opt.innerHTML='<div class="jti-sub"><b>期权研究数据</b><span>'+esc(status)+'</span></div><div class="jt-v5-option-health">'+(cloud?cloudCells:[['数据模式',p?.delivery==='local_only'?'本地导入':'待确认'],['自动更新',p?.delivery==='local_only'?'未启用':'待确认'],['IV / OI / 累计量','以实际导入字段为准']]).map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="jti-footer">'+(cloud?'私有云端期权仅供本人研究观察；成交延迟，采集时间不等于报价时间。状态为 Worker 实例内存记录，重启后重新累计；最近错误 '+(o?.lastError||'无')+'。':'公开页面不提供自动期权行情；导入仅在当前浏览器使用。')+'</p>';
    }
    const local=window.jtPrivateHealth||null;
    if(opt&&local){
@@ -109,6 +117,16 @@
      +(state.site.workflowStats?'<p class="jti-footer">最近样本 '+esc(state.site.workflowStats.observedRuns)+' 次完成任务 · 累计墙钟 '+esc(state.site.workflowStats.elapsedMinutes)+' 分钟；不是计费额度。</p>':'');
  }
  window.addEventListener('jt:private-health',pipeline);
+ window.addEventListener('jt:options-health',e=>{const d=e.detail||{};
+   cloudOptions={state:d.state,lastSymbol:d.symbol,lastCount:d.count,lastAsOf:d.asOf,lastQuoteAt:d.quoteAt,quoteAt:d.quoteAt,truncated:d.truncated,lastError:d.error};
+   pipeline();});
+ async function refreshCloudOptions(){
+   if(document.querySelector('meta[name="jt-private-cloud"]')?.content!=='1')return;
+   try{const r=await fetch('/_private/status',{credentials:'same-origin',cache:'no-store'});
+     if(!r.ok)throw Error('status');const v=await r.json(),o=v?.options;
+     if(o)cloudOptions={...o,quoteAt:o.lastQuoteAt};
+   }catch{if(!cloudOptions)cloudOptions={state:'error',lastError:'status_unavailable'}}
+ }
  function render(){
    const d=state.intel,stale=age(parse(d?.updatedAt))>180;
    const rules=Array.isArray(d?.rules)?d.rules:[];
@@ -139,7 +157,7 @@
      const results=await Promise.all(Object.entries(paths).map(async ([k,p])=>[k,await get(p)]));
      failedSources=[];const names={intel:'情报',mag:'MAG7',cm:'风险模型',structure:'市场结构',events:'新闻',site:'全站健康清单'};
      for(const [k,d] of results){if(!d){failedSources.push(names[k]);continue;}if(!state[k]||snapshotTime(d)>=snapshotTime(state[k]))state[k]=d;}
-     checkedAt=Date.now();render();
+     await refreshCloudOptions();checkedAt=Date.now();render();
    }catch(e){$('jti-status').textContent='市场状态暂不可用，请稍后刷新。';console.error('[JAMES Intelligence]',e);}
    finally{busy=false;button.disabled=false;button.textContent='↻ 更新状态';}
  }

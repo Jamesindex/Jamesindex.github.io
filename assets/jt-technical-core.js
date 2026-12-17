@@ -79,9 +79,16 @@ function optionChanges(previous,current){
  const freshTrade=!!(x.tradeAt&&p.tradeAt&&Date.parse(x.tradeAt)>Date.parse(p.tradeAt)&&Date.parse(x.tradeAt)>Date.parse(previous.asOf)-30*60000&&Date.parse(x.tradeAt)<=Date.parse(current.asOf)&&Date.parse(current.asOf)-Date.parse(x.tradeAt)<=45*60000&&optionTradeDate(x.tradeAt)===current.collectionDateET);
  const a=mid(p),b=mid(x),quoteChanged=!!(p.quoteAt&&x.quoteAt&&Date.parse(x.quoteAt)>Date.parse(p.quoteAt)&&Date.parse(x.quoteAt)>Date.parse(previous.asOf)-30*60000&&Date.parse(x.quoteAt)<=Date.parse(current.asOf)&&Date.parse(current.asOf)-Date.parse(x.quoteAt)<=45*60000&&optionTradeDate(x.quoteAt)===current.collectionDateET);
  const pct=quoteChanged&&f(a)&&a>0&&f(b)?(b/a-1)*100:null;
- if(freshTrade||f(pct)&&Math.abs(pct)>=10)rows.push({...x,freshTrade,midChangePct:pct,flag:freshTrade?'new_latest_trade':'mid_change'});
+ const spread=z=>{const m=mid(z);return f(m)&&m>0?(z.ask-z.bid)/m*100:null};
+ const spreadBefore=spread(p),spreadAfter=spread(x);
+ const ivChangePp=quoteChanged&&f(p.iv)&&f(x.iv)?(x.iv-p.iv)*100:null;
+ const spreadChangePp=quoteChanged&&f(spreadBefore)&&f(spreadAfter)?spreadAfter-spreadBefore:null;
+ const flags=[freshTrade?'new_latest_trade':null,f(pct)&&Math.abs(pct)>=10?'mid_change':null,
+  f(ivChangePp)&&Math.abs(ivChangePp)>=2?'iv_change':null,
+  f(spreadChangePp)&&spreadChangePp>=10?'spread_widening':null].filter(Boolean);
+ if(flags.length)rows.push({...x,freshTrade,midChangePct:pct,ivChangePp,spreadBeforePct:spreadBefore,spreadAfterPct:spreadAfter,spreadChangePp,flags,flag:flags[0]});
  }
- return {previousAt:previous.asOf,currentAt:current.asOf,matched,previousCount:previous.contracts.length,currentCount:current.contracts.length,rows:rows.sort((a,b)=>Number(b.freshTrade)-Number(a.freshTrade)||Math.abs(b.midChangePct??0)-Math.abs(a.midChangePct??0))};
+ return {previousAt:previous.asOf,currentAt:current.asOf,matched,previousCount:previous.contracts.length,currentCount:current.contracts.length,rows:rows.sort((a,b)=>Number(b.freshTrade)-Number(a.freshTrade)||Math.abs(b.ivChangePp??0)-Math.abs(a.ivChangePp??0)||Math.abs(b.midChangePct??0)-Math.abs(a.midChangePct??0))};
 }
 function optionTradeDate(ts){if(typeof ts!=='string'||!f(Date.parse(ts)))return null;try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ts)),get=k=>p.find(x=>x.type===k)?.value;return get('year')+'-'+get('month')+'-'+get('day')}catch{return null}}
 // Price geometry only: an observed contract strike close to an existing technical zone.
