@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 16:54 北京时间",
+  "updatedAt": "2026-12-17 20:53 北京时间",
   "baseDate": "2026-12-17",
   "macros": [
     {
@@ -41,102 +41,102 @@
   ],
   "news": [
     {
-      "id": "news-5db38f",
+      "id": "news-0f6c6b",
       "channel": "CNBC 科技",
-      "title": "Wall Street is growing wary of AI debt. Here’s what it will still finance",
-      "summary": "With AI demand showing no signs of slowing, customers are assessing how to ensure data centers get built amid th...",
-      "link": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
-      "displayTime": "12/17 14:00",
+      "title": "Chip stocks rally ahead of Lutnick's Nvidia grilling",
+      "summary": "Commerce Secretary Howard Lutnick is due to provide his public testimony on his department's enforcement of chip...",
+      "link": "https://www.cnbc.com/2026/12/17/nvidia-lutnick-testimony-chips-tech-rebound.html",
+      "displayTime": "12/17 20:43",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-5cb73f",
+      "id": "news-3ddb5b",
+      "channel": "CNBC 科技",
+      "title": "Senate Banking chair Tim Scott to ask Lutnick if U.S. was too slow to stop advanced Nvidia chips from reaching China",
+      "summary": "Sen. Tim Scott is set to ask Commerce Secretary Howard Lutnick if the U.S. acted fast enough to stop advanced Nv...",
+      "link": "https://www.cnbc.com/2026/12/17/tim-scott-lutnick-chip-exports-china.html",
+      "displayTime": "12/17 20:40",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-862491",
+      "channel": "Yahoo 聚合",
+      "title": "Lutnick hearing live updates: Commerce Secretary to face bipartisan grilling over Nvidia chip scandal",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOYklPN3hyX2pLVkEzamNFZWxQREJtNWxTWE9CSjVNTTc1MjFwc1lLWlVxTk9NSjh3Uk00aUx6eEF4MG1OVVJFYVBSMFNHQ1dSMHNuOWRsVExMTnF3VkhYTFp4NzFqdWI5TTl2Ymo0dHFIbmladDh3cWV3TG9GbmZOWUJEOTVjUk1CbnlRR3B5WlhmdnVQMEJ0NlhXMkl1R1pweUxFOHRQdGJKeFZBT0lpR0h5WEFjNTNsdzFZdU9hUDgwSG8yaG43SGl1emxDUjRyYWNTWWxYUENjQ3plT2FlZlBFcEJKOFRXT1NURTlB?oc=5",
+      "displayTime": "12/17 20:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-0c5338",
       "channel": "CNBC 财经",
-      "title": "Small businesses are betting against their own losses. Here’s how it could pay off",
-      "summary": "Source: CNBC 财经 · Click card to open full article.",
-      "link": "https://www.cnbc.com/2026/12/17/prediction-market-small-business-hedges-risk-loss.html",
-      "displayTime": "12/17 13:07",
+      "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
+      "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrast...",
+      "link": "https://www.cnbc.com/2026/12/17/ai-cyberattacks-up-and-coming-cybersecurity-firms-may-help-win-fight.html",
+      "displayTime": "12/17 20:00",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-195b78",
-      "channel": "Yahoo 聚合",
-      "title": "SK hynix Inc. (SKHY) Stock Price, News, Quote & History",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBqMlJFOVVWU19ReVN1Y1ZqcDlvaEx3dmhZZmt6Q1RFcUluTXdxWWNJVTJrT2MzNW41UVlRVTg2Ty1aVTVJaE9GVThKSUhLUQ?oc=5",
-      "displayTime": "12/17 14:04",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-045d4c",
-      "channel": "Yahoo 聚合",
-      "title": "Prediction: This Will Be the Worst-Performing Magnificent Seven Stock in 2027",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPN2ZWVENjeFlkdUlIdi1nZ3l6YTNWbjRvanAzczBua0gzZ25LSDh3aGdTQkplSmtRenA4VGNPa3d4dkxfc1NWZlFzWk8wdzhOU1pRUlFJV3luUWU0RGN6Umw1VF9yU201TWpNakpERVVzc21CcEZKdFdMX0lPYVhQV3M4dmd2UTN2OXIwbHU3QjB4dzc2dHdyeVNISTltekVmQVQxY1JBWVNyVmc2ODZ3?oc=5",
-      "displayTime": "12/17 13:50",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-6d7b05",
-      "channel": "Yahoo 聚合",
-      "title": "Tesla Shareholders Allege Musk Diverted $500 Million of Nvidia Chips to X and xAI. Now SpaceX Has an AI Unit That Brought In $7.56 Billion in the Third Quarter",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQRW95T2l2ejNha00tX2N1ZkF0RTBPeVdmblVxZVM4czBHVzlIdGdsd0dKWmpfVl9TbXhpNXRKUm1XTXZuS0VCejZoQUx2MHAxdm84ZFhsZk1iZlNPRVpVeUVnUlFHNGt3VGFud19oVEo4M25jRGdNWktnUkIyb2pVanFiR3l1RlhmaVVKUE9pWG5iOFh0WnM0dm9QdThRM215Q2h0S2JR?oc=5",
-      "displayTime": "12/17 11:24",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-839398",
+      "id": "news-98e1eb",
       "channel": "CNBC 市场",
-      "title": "Singapore non-oil exports growth plunges in November, missing expectations by a wide margin",
-      "summary": "The increase missed median expectations of 51.1% from economists polled by Reuters, and was down from the multi-...",
-      "link": "https://www.cnbc.com/2026/12/17/singapore-nodx-exports-trade.html",
-      "displayTime": "12/17 11:52",
+      "title": "Bank of England holds interest rates at 4%, against expectations",
+      "summary": "The Bank of England surprised markets on Thursday by holding interest rates steady, defying expectations it woul...",
+      "link": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+      "displayTime": "12/17 20:34",
       "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-4f4d05",
+      "channel": "Yahoo 聚合",
+      "title": "AI spending could keep growing and stocks could still get crushed, Goldman Sachs warns",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNN3VmcjBVZ1l0VkZKeHpnZHZHMzhJTVRQc2ZrQjltS3BJdHFCdjgyLTNyZk5vM3l4cmxJR1BleGVyM1huWFFxZ2xOQjZteUhPY0xrb3ZfVkdHVnZpM1NhSVQ2dmI1LVQwOEZnSDRFcGZnY3N6TmdZME50UU1mazlKY2tIQTRzX1NFc0ZwZW1SM2RFaEhDRHdPbXJXdy1YSmhZekVha081NUxsUmFWZkotSUtQSFNfODdUQkt4Wkwxa2I1c2dMVFR1OWxBcUdyVnpaUzNJQmtVYnhQUQ?oc=5",
+      "displayTime": "12/17 19:43",
+      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-f2676f",
-      "source": "Dallas News",
-      "title": "The New York attorney general is investigating Nvidia, a source tells AP",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQY0k5QlI3aW4tNUlQZFQ0NWFKNVVUejZxeFBMQl9zMjlJQWZqaVFHOTQ2V3Azd1docm1fem9NN3N2ZG80S1VUdUxvVndsOHdCNE5Mcjh6ZWZ1NFBsY1YyRy1jRUQwMU1XaWw3NS1laVd6OUtldERsM3EzY1VtdG9TcTdDaWR3Rk0xV2xqeUl1RUdqeDd3MDBUUUZXRG5Odjk0LXZtTnpn?oc=5",
-      "displayTime": "12/17 16:36"
+      "id": "wire-248eb7",
+      "source": "Bloomberg.com",
+      "title": "Watch Trump Vetoes Epstein Files Bill, Lutnick Faces Nvidia Grilling",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWEkwZ2hhNzh4c05ab2VuZUZDNkpoYXBCazM2U082bHR0QmpkcXhYWEM4VklIZlNBb0RvWkZ0NmJXSGFpZXlMYW9XQ3Y2RURUcGxfLWhvTUdFYTdFbWRMREl0Nm5fQmpYdndwLU9xaGZrczVoTWZtb0JiOUpvMjdacg?oc=5",
+      "displayTime": "12/17 20:18"
     },
     {
-      "id": "wire-6763d2",
-      "source": "Sky News",
-      "title": "Nvidia boss Jensen Huang admits having more affairs - as shares fall further",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQa3FhUnhvV1FQdUlORnRFSjRUeS1pZUxYV3A3eFVoLXU0bnpvOHZsenRrb1g0OUQ4T1hkZ3BycWdqcHJyd09wdlUyTU9rU0ZZd21KVGRVSGgxdjBHMkpGS0lMMjJmX3JHTnVldlQ3bHFJRzlWLW4tRjJ3ZTBVYndNMFl4MVJRQ0l6dmxCUUFRSk1JdHpTZGFSV1RDNjBoUW9QLTBVLXJRX29sdXo5aUJN?oc=5",
-      "displayTime": "12/17 16:30"
-    },
-    {
-      "id": "wire-500b05",
-      "source": "Cato Institute",
-      "title": "Treasury’s Financial Surveillance Dragnet Just Hit a Wall",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxONHI1dXdfelREU0ZFdkt3SHJKN05lSGtTMWo5MGpnWFlyR19pT2RSRUtqYVhlOXkyNVRTdUtBQ2JPV2pPZmxfLV9vbVhwZTlONHFGQkFDeV9iZDQ5b3ROY3FjX3JJTTJWdEMzUFRSUTF6WDZ2c2NrV04ybkVfcFZ3VTZiYlhSZFlxdUNMODZXVQ?oc=5",
-      "displayTime": "12/17 16:05"
-    },
-    {
-      "id": "wire-161bec",
+      "id": "wire-36fde6",
       "source": "Reuters",
-      "title": "Trump tells Reuters he is open to AI safeguards if China agrees; trade truce uncertain",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPY194WGZXYklnU2dUekwzNWZhSHc2RlN5cFdHbXYxOTcwMFNJR0RDbnBSSkd0dXpmdnIyZWcza1A4MEFSRmxjdHFqNWItSFhMQ2phZFNKNXg3ZGhKZTlSeGRVN2tYT3REU3JtUUJMUFVzVDk0Zy16WU8yUHJ3ZElPQkM2Y01sQXp6RnhlWVVObzR3eWpGYkR3Y2NNLWQ?oc=5",
-      "displayTime": "12/17 15:23"
+      "title": "EXCLUSIVE: US Senate panel to seek testimony from Nvidia board chair, directors, aide says",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdzdJaUdCUWV3VDJLTjQ3NVFTZGh6MGd0S2gwX2F6ejlDbUk3RzB0bS1fQ0NsNzhLT3RyTlREeG1qZ0Z4WktIc25lcFNqemh0SU0yWUpIWXF3RG5nYW50aGVWdHZ4ZFpxS3F1TWtfUkJ6V25wb0lYVEhWWHdJMlRQbXdDWHRQdzI2Zk1kOEpBZWFXVkNsRC1kNzFYTkNIWG95UEV4SDBVMEt4YUNJUll6LWdkX0s?oc=5",
+      "displayTime": "12/17 20:12"
     },
     {
-      "id": "wire-59dcaa",
-      "source": "Bloomberg",
-      "title": "Watch Anthropic Seeks $17B Financing Deal for Nvidia Chips",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcUc1V3gtalRSN3FjY0RKbEZvYnkwemRyVnBhMEk0VEY0dzUtX28tcjRYTWdXeFAtSEdNTV9pcG5EakhBekwtX1I4bU5iR21leDB1SmIxUldNYWczSUJKNWg4akF5R0RXZjgwb09qeFdYT2RtMUlkcWNrVVVRRFl3TmFFZERGVW8?oc=5",
-      "displayTime": "12/17 15:20"
+      "id": "wire-5082cd",
+      "source": "Axios",
+      "title": "Howard Lutnick faces Congress over Nvidia Ai-chip smuggling allegations",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5EMFJoZDlVZll4a1ZWTktrbmdJbFZYR0hQOWl2WHVITTBFTFNSQTh0amFmaFdtUklWcjY5dGlabnFPUTExcWw5WlllX2RGeGF5LXp0T3MtdGM3RzEtelRvME15bDFnUEc2QVBMMU5vNW1CeEZDQjlHVklMRng?oc=5",
+      "displayTime": "12/17 20:01"
     },
     {
-      "id": "wire-659fbb",
-      "source": "The Washington Post",
-      "title": "Stolen Nvidia chips worth $200M recovered in California cargo-theft bust",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVF9HeFVPTlFXRmtOWWZrMTFITjZFWnpEbmdrYmcyZEFnLXpDMm1Pb2VCZUEwdW4zX3JJQUVLOTdYR2NBV2JHRWJHTm44S2wwbHRzTDh0WmhHaFVRdTQ0dzBFMy1NX2k5X2xRenpHbWhFRXpnalkyRExDUkR5aFlJNlRIMGxDckZlSW1NX3EwVlYwblRtcmJ4RzhmM2lKWXd2d29WMnhuYW1XWUY1QXNXaEVnaGxOQlBG?oc=5",
-      "displayTime": "12/17 15:14"
+      "id": "wire-c5c113",
+      "source": "Fortune",
+      "title": "Is Nvidia shielding executives from its recent stock price decline with one-time equity grants?",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNDhfZ2ZnOUo0RXZXWGUwNW02UnFzRzY4bFh2d2JlWlc4VFBYY3RsckpCd09zZ2ZXejhTbVBvVEhMSXFSSDdtcG9ZemdZRTJxODJSLU9YU1NZdjdDRlVGNGU2VmQ3dnBFTE1IQnBicEpPdUdVZTFDekZaanMtc1o5TjExZmtZSWM0UFJMVzhrZGFscVBu?oc=5",
+      "displayTime": "12/17 20:00"
+    },
+    {
+      "id": "wire-862491",
+      "source": "Yahoo Finance",
+      "title": "Lutnick hearing live updates: Commerce Secretary to face bipartisan grilling over Nvidia chip scandal",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOYklPN3hyX2pLVkEzamNFZWxQREJtNWxTWE9CSjVNTTc1MjFwc1lLWlVxTk9NSjh3Uk00aUx6eEF4MG1OVVJFYVBSMFNHQ1dSMHNuOWRsVExMTnF3VkhYTFp4NzFqdWI5TTl2Ymo0dHFIbmladDh3cWV3TG9GbmZOWUJEOTVjUk1CbnlRR3B5WlhmdnVQMEJ0NlhXMkl1R1pweUxFOHRQdGJKeFZBT0lpR0h5WEFjNTNsdzFZdU9hUDgwSG8yaG43SGl1emxDUjRyYWNTWWxYUENjQ3plT2FlZlBFcEJKOFRXT1NURTlB?oc=5",
+      "displayTime": "12/17 20:00"
+    },
+    {
+      "id": "wire-d3a5d4",
+      "source": "Nasdaq",
+      "title": "Nvidia's $118 Billion Backstop Says a Lot About Who's Really Paying for AI",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQT2VFeGM4U1dzUWZrVGpHV2pEaUlEWTZmSElQelFDY3dOaGp1bWR6ZWRVNHE0bWdfdUVBUWpDbHpMb2JMc2xWQ2RMbXhwXzRLOGttWVBacU1QSjk0TzhyQTY0N3ZybEgwN1VER3ptaDFkOTRSeGZYUXh6dlJOdjhjQkl6ZjZRMUFfUEVJU3pFN2JwTU5FbmVRTHJ5akFvQQ?oc=5",
+      "displayTime": "12/17 19:52"
     }
   ]
 }
