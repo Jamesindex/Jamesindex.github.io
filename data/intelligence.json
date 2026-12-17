@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-17T19:06:10.686932+00:00",
+  "updatedAt": "2026-12-17T20:57:17.587370+00:00",
   "metrics": {
     "score": {
-      "value": 74,
+      "value": 73,
       "asOf": "2026-12-17",
       "source": "六因子模型",
       "valid": true
@@ -83,7 +83,7 @@
     "score": {
       "active": false,
       "status": "normal",
-      "value": 74,
+      "value": 73,
       "asOf": "2026-12-17",
       "lastValid": "2026-12-17"
     },
@@ -120,49 +120,49 @@
   "history": [],
   "assets": {
     "VOO": {
-      "price": 658.54,
+      "price": 660.1,
       "previousClose": 639.83,
-      "changePct": 2.9242,
-      "quoteTs": 1797534346,
+      "changePct": 3.168,
+      "quoteTs": 1797541018,
       "source": "Finnhub",
       "kind": "quote"
     },
     "TLT": {
-      "price": 80.72,
+      "price": 80.63,
       "previousClose": 81.64,
-      "changePct": -1.1269,
-      "quoteTs": 1797534346,
+      "changePct": -1.2371,
+      "quoteTs": 1797541018,
       "source": "Finnhub",
       "kind": "quote"
     },
     "GLD": {
-      "price": 339.35,
+      "price": 339.33,
       "previousClose": 335.09,
-      "changePct": 1.2713,
-      "quoteTs": 1797534336,
+      "changePct": 1.2653,
+      "quoteTs": 1797541018,
       "source": "Finnhub",
       "kind": "quote"
     },
     "USO": {
-      "price": 136.17,
+      "price": 136.1,
       "previousClose": 132.34,
-      "changePct": 2.8941,
-      "quoteTs": 1797534339,
+      "changePct": 2.8412,
+      "quoteTs": 1797541017,
       "source": "Finnhub",
       "kind": "quote"
     },
     "UUP": {
-      "price": 30.4,
+      "price": 30.35,
       "previousClose": 30.5,
-      "changePct": -0.3279,
-      "quoteTs": 1797534290,
+      "changePct": -0.4918,
+      "quoteTs": 1797541009,
       "source": "Finnhub",
       "kind": "quote"
     },
     "BTC": {
-      "price": 46138.85,
-      "changePct": 6.11,
-      "quoteTs": 1797534372,
+      "price": 46058.68,
+      "changePct": 5.16,
+      "quoteTs": 1797541039,
       "kind": "24h",
       "source": "Bitstamp"
     }
