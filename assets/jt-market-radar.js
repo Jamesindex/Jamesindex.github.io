@@ -293,6 +293,7 @@ function ingestOptionChain(symbol,chain){
  if(!chain||chain.symbol!==symbol)return false;
  const memory=optionCache.get(symbol);
  if(memory&&Date.parse(chain.asOf)<=Date.parse(memory.asOf)){
+  if(Date.parse(chain.asOf)===Date.parse(memory.asOf)&&chain.cache)memory.cache=chain.cache;
   const stored=storedPair(symbol);
   if(!optionPrevious.has(symbol)&&stored?.previous&&Date.parse(stored.previous.asOf)<Date.parse(memory.asOf))optionPrevious.set(symbol,stored.previous);
   return false;
@@ -402,7 +403,7 @@ const cloudOptionBusy=new Set();
 async function syncCloudOptions(){
  const symbol=selected;
  if(!privateCloud||document.hidden||!symbol||cloudOptionBusy.has(symbol))return;
- if(Date.now()-(optionDemandAttempt.get(symbol)||0)<60000)return;
+ if(Date.now()-(optionDemandAttempt.get(symbol)||0)<30000)return;
  optionDemandAttempt.set(symbol,Date.now());cloudOptionBusy.add(symbol);
  optionDemandStatus.set(symbol,'正在读取云端期权');renderOptions();
  try{
@@ -419,7 +420,7 @@ async function syncCloudOptions(){
  }catch(e){optionDemandStatus.set(symbol,e.message==='Failed to fetch'?'云端期权连接失败':e.message);announceOptionHealth(optionCache.get(symbol)||{symbol,contracts:[]},e.message)}
  finally{cloudOptionBusy.delete(symbol);if(symbol===selected){renderOptions();renderStrategy()}}
 }
-if(privateCloud)setInterval(syncCloudOptions,60000);
+if(privateCloud)setInterval(syncCloudOptions,30000);
 async function requestSelectedOption(){
  if(privateCloud)return syncCloudOptions();
  if(!privateLocalToken||!selected||optionCache.has(selected)||!$('js-options').open)return;
