@@ -1,59 +1,59 @@
 {
-  "updatedAt": "2026-12-17T19:41:10.025486+00:00",
+  "updatedAt": "2026-12-17T20:39:01.438811+00:00",
   "quotes": {
     "NVDA": {
-      "price": 137.55,
+      "price": 137.9,
       "previousClose": 123.28,
-      "changePct": 11.5753,
-      "quoteTs": 1797536440,
+      "changePct": 11.8592,
+      "quoteTs": 1797539919,
       "source": "Finnhub",
       "kind": "quote"
     },
     "MSFT": {
-      "price": 439.49,
+      "price": 439.5,
       "previousClose": 422.29,
-      "changePct": 4.073,
-      "quoteTs": 1797536440,
+      "changePct": 4.0754,
+      "quoteTs": 1797539919,
       "source": "Finnhub",
       "kind": "quote"
     },
     "GOOGL": {
-      "price": 280.03,
+      "price": 279.67,
       "previousClose": 266.0,
-      "changePct": 5.2744,
-      "quoteTs": 1797536440,
+      "changePct": 5.1391,
+      "quoteTs": 1797539919,
       "source": "Finnhub",
       "kind": "quote"
     },
     "AMZN": {
-      "price": 259.24,
+      "price": 259.6,
       "previousClose": 250.29,
-      "changePct": 3.5759,
-      "quoteTs": 1797536440,
+      "changePct": 3.7197,
+      "quoteTs": 1797539920,
       "source": "Finnhub",
       "kind": "quote"
     },
     "META": {
-      "price": 706.25,
+      "price": 703.67,
       "previousClose": 677.91,
-      "changePct": 4.1805,
-      "quoteTs": 1797536440,
+      "changePct": 3.7999,
+      "quoteTs": 1797539920,
       "source": "Finnhub",
       "kind": "quote"
     },
     "AAPL": {
-      "price": 328.77,
+      "price": 328.32,
       "previousClose": 326.57,
-      "changePct": 0.6737,
-      "quoteTs": 1797536440,
+      "changePct": 0.5359,
+      "quoteTs": 1797539920,
       "source": "Finnhub",
       "kind": "quote"
     },
     "TSLA": {
-      "price": 373.24,
+      "price": 376.24,
       "previousClose": 363.56,
-      "changePct": 2.6626,
-      "quoteTs": 1797536440,
+      "changePct": 3.4877,
+      "quoteTs": 1797539920,
       "source": "Finnhub",
       "kind": "quote"
     }
