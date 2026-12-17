@@ -403,7 +403,7 @@ const cloudOptionBusy=new Set();
 async function syncCloudOptions(){
  const symbol=selected;
  if(!privateCloud||document.hidden||!symbol||cloudOptionBusy.has(symbol))return;
- if(Date.now()-(optionDemandAttempt.get(symbol)||0)<30000)return;
+ if(Date.now()-(optionDemandAttempt.get(symbol)||0)<25000)return;
  optionDemandAttempt.set(symbol,Date.now());cloudOptionBusy.add(symbol);
  optionDemandStatus.set(symbol,'正在读取云端期权');renderOptions();
  try{

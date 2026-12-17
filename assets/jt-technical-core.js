@@ -64,8 +64,9 @@ function privateOptionChain(raw){
  contracts.push(row);
  }
  const u=raw.underlyingReference,t=Date.parse(u?.asOf),end=Date.parse(raw.asOf),valid=u?.symbol===raw.symbol&&u?.source==='Alpaca IEX latest trade'&&f(u.price)&&u.price>0&&f(t)&&t<=end&&end-t<=1800000&&u.sessionDate===raw.collectionDateET&&optionTradeDate(u.asOf)===u.sessionDate&&f(u.sessionOpen)&&f(u.sessionClose)&&u.sessionOpen<u.sessionClose&&t/1000>=u.sessionOpen&&t/1000<=u.sessionClose;
+ const rc=raw.cache,cache=(rc&&(rc.state==='hit'||rc.state==='miss')&&f(rc.ttlSec)&&rc.ttlSec>0&&f(rc.ageSec)&&rc.ageSec>=0)?{state:rc.state,ttlSec:rc.ttlSec,ageSec:rc.ageSec}:null;
  const windows=Array.isArray(raw.windows)?raw.windows.filter(w=>w&&f(w.startDays)&&f(w.endDays)).map(w=>({startDays:w.startDays,endDays:w.endDays,capPerSide:f(w.capPerSide)?w.capPerSide:null,call:f(w.call)?w.call:null,put:f(w.put)?w.put:null,truncated:!!w.truncated})):[];
- return {symbol:raw.symbol,spot:valid?u.price:null,underlyingReference:valid?{price:u.price,asOf:u.asOf,source:u.source,sessionDate:u.sessionDate,sessionOpen:u.sessionOpen,sessionClose:u.sessionClose}:null,marketDate:null,collectionDateET:raw.collectionDateET,asOf:raw.asOf,source:'Alpaca Indicative',feed:'indicative',oiDate:null,scope:'partial',truncated:!!raw.truncated||windows.some(w=>w.truncated),windows,contracts};
+ return {symbol:raw.symbol,spot:valid?u.price:null,underlyingReference:valid?{price:u.price,asOf:u.asOf,source:u.source,sessionDate:u.sessionDate,sessionOpen:u.sessionOpen,sessionClose:u.sessionClose}:null,marketDate:null,collectionDateET:raw.collectionDateET,asOf:raw.asOf,source:'Alpaca Indicative',feed:'indicative',oiDate:null,scope:'partial',truncated:!!raw.truncated||windows.some(w=>w.truncated),windows,cache,contracts};
 }
 function optionCoverage(rows){const n=rows.length,count=k=>rows.filter(x=>x[k]!=null).length;return {n,quote:rows.filter(x=>f(x.bid)&&f(x.ask)).length,trade:count('tradeAt'),iv:count('iv'),volume:count('volume'),oi:count('oi')}}
 function optionExpiryDays(expiry,reference){return date(expiry)&&date(reference)?Math.round((Date.parse(expiry)-Date.parse(reference))/86400000):null}
