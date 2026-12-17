@@ -413,10 +413,10 @@ function queueSummary(symbol){
 function pumpSummaries(){
  while(summaryActive<3&&summaryQueue.length){
   const symbol=summaryQueue.shift();summaryActive++;summaryAttempt.set(symbol,Date.now());summaryStatus.set(symbol,'loading');
-  fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(25000)})
+  fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(45000)})
    .then(async r=>{if(!r.ok)throw Error((await r.json().catch(()=>({}))).status||'unavailable');return r.json()})
    .then(v=>{if(v.symbol!==symbol||v.feed!=='indicative')throw Error('mismatch');summaryCache.set(symbol,v);summaryStatus.delete(symbol)})
-   .catch(e=>{summaryAttempt.set(symbol,Date.now()-255000);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 45秒后重试':'摘要暂不可用 · 45秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},45000)})
+   .catch(e=>{summaryAttempt.set(symbol,Date.now()-255000);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 45秒后重试':e.message==='timeout'?'摘要超时 · 45秒后重试':e.message==='provider_denied'?'摘要被拒绝 · 45秒后重试':'摘要暂不可用 · 45秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},45000)})
    .finally(()=>{summaryActive--;clearTimeout(summaryRenderTimer);summaryRenderTimer=setTimeout(renderStrategy,250);pumpSummaries()});
  }
 }
