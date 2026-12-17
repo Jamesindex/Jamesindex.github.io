@@ -67,7 +67,7 @@ function kpi(n,v,cls=''){return '<div class="jr-kpi"><small>'+esc(n)+'</small><b
 function liveValid(){const stamps=Object.values(d?.stocks||{}).map(x=>x.quoteTs).filter(ok);return d?.mode==='intraday'&&d?.session&&stamps.length>0&&Date.now()/1000<=d.session.close+900&&Date.now()/1000>=d.session.open&&Date.now()/1000-Math.min(...stamps)<=5400}
 function freshness(){
  const now=Date.now()/1000,ss=d?.sessions||[d?.session].filter(Boolean),cur=ss.find(s=>s.open<=now&&now<=s.close),last=ss.filter(s=>s.close<=now).sort((a,b)=>b.close-a.close)[0];
- const stamps=Object.values(d?.stocks||{}).map(s=>s.quoteTs).filter(ok),age=stamps.length?Math.max(0,Math.floor((now-Math.min(...stamps))/60)):null;
+ const stamps=Object.values(d?.stocks||{}).map(s=>s.quoteTs).filter(ok),age=stamps.length?Math.max(0,Math.floor((now-Math.max(...stamps))/60)):null;
  const pre=ss.find(s=>s.open-19800<=now&&now<s.open);
  if(pre)return {label:'盘前 · 今日快照未就绪 · '+(d?.date||'--')+' 历史参考',age:null,stale:true,regime:'盘前待更新'};
  if(d?.mode==='intraday'){
@@ -87,10 +87,10 @@ function groups(){return d?.groups||[]}
 function stockRows(){return d?.stocks||{}}
 function chooseSector(name){if(privateView()&&name&&!groups().some(x=>x.name===name)){selectedSector=name;renderMarket(true);return}if(activeTab!=='overview')showTab('overview');selectedSector=name;const g=groups().find(x=>x.name===name);if(g&&!g.members.includes(selected)){selected=g.leader||g.members[0]||'';offset=0;optionStrike=null;optionEvent=null;announceSymbol('sector')}renderAll()}
 let lastAnnounce={symbol:'',prev:'',at:0};function announceSymbol(source,prev=''){if(selected){lastAnnounce={symbol:selected,prev,at:Date.now()};window.dispatchEvent(new CustomEvent('jt:symbol-selected',{detail:{symbol:selected,source}}))}}
-function chooseSymbol(s){if(!s||(!stockRows()[s]&&!privateView()?.quotes?.[s]&&!detail?.stocks?.[s]))return;const g=groups().find(x=>x.name===selectedSector);if(g&&!g.members.includes(s))selectedSector='';if(selected!==s){optionStrike=null;optionEvent=null;}const prev=selected;selected=s;offset=0;if(privateCloud)$('js-options').open=true;showTab('chart');renderMarket();announceSymbol('radar',prev);requestSelectedOption(true)}
+function chooseSymbol(s){if(!s||(!stockRows()[s]&&!privateView()?.quotes?.[s]&&!detail?.stocks?.[s]&&!(privateCloud&&/^[A-Z][A-Z0-9.-]{0,9}$/.test(s))))return;const g=groups().find(x=>x.name===selectedSector);if(g&&!g.members.includes(s))selectedSector='';if(selected!==s){optionStrike=null;optionEvent=null;}const prev=selected;selected=s;offset=0;if(privateCloud)$('js-options').open=true;showTab('chart');renderMarket();announceSymbol('radar',prev);requestSelectedOption(true)}
 window.addEventListener('jt:tv-symbol-selected',e=>{const s=e.detail?.symbol;if(!s||s===selected)return;// Only an echo of the previous symbol right after our own announce is
  // suppressed; an explicit user pick (source:'user') always syncs back.
- if(e.detail?.source!=='user'&&Date.now()-lastAnnounce.at<3000&&lastAnnounce.symbol===selected&&s===lastAnnounce.prev)return;if(stockRows()[s]||privateView()?.quotes?.[s]||detail?.stocks?.[s])chooseSymbol(s)});
+ if(e.detail?.source!=='user'&&Date.now()-lastAnnounce.at<3000&&lastAnnounce.symbol===selected&&s===lastAnnounce.prev)return;chooseSymbol(s)});
 const strategyNames={TSLA:'特斯拉',AAPL:'苹果',MSFT:'微软',NVDA:'英伟达',GOOGL:'谷歌',GOOG:'谷歌',AMZN:'亚马逊',META:'Meta',AVGO:'博通',AMD:'AMD',SPY:'标普500ETF',QQQ:'纳斯达克100ETF',MU:'美光科技',ORCL:'甲骨文',PLTR:'Palantir',TSM:'台积电'};
 // Age is time since provider timestamp/snapshot, not measured transport latency.
 function optionAgeLabel(ts){
@@ -158,7 +158,7 @@ function renderStrategyBase(onlyMarket=false){
   const c=optionCache.get(k),sum=summaryCache.get(k),o=T?.strategyOptionStats(c),iv30=T?.optionIV30(c)||(sum&&Number.isFinite(sum.iv30)?{iv:sum.iv30}:null),changes=T?.optionChanges(optionPrevious.get(k),c),ref=c&&(c.collectionDateET||c.marketDate),current=ref&&ref===view?.date,tag=c?(current?'同日快照':'历史快照 '+ref):sum?'云端摘要 '+sum.collectionDateET:privateCloud?'摘要排队加载':'私有期权未在正式网页展示';
   const rsi=ok(x.rsi)?cl(x.rsi,0,100):null,relative=ok(x.change)&&ok(view?.qqq)?x.change-view.qqq:null;
   const latest=changes?.rows?.[0],observed=latest?latest.expiry.slice(2)+' $'+fmt(latest.strike,2)+(latest.type==='call'?'C':'P'):null;
-  const note=latest?(latest.freshTrade?'最近成交刷新':'报价变化')+' · '+observed:c?'已接云端快照 · '+c.contracts.length+' 份合约':sum?'云端摘要 · '+sum.contracts+' 份合约 · 报价年龄 '+(sum.quoteAgeSec==null?'--':Math.round(sum.quoteAgeSec/60)+'分钟'):privateCloud?(summaryStatus.get(k)==='loading'?'摘要加载中':'等待摘要加载'):'私有云查看期权摘要';
+  const note=latest?(latest.freshTrade?'最近成交刷新':'报价变化')+' · '+observed:c?'已接云端快照 · '+c.contracts.length+' 份合约':sum?'云端摘要 · '+sum.contracts+' 份合约 · 报价年龄 '+(sum.quoteAgeSec==null?'--':Math.round(sum.quoteAgeSec/60)+'分钟'):privateCloud?(summaryStatus.get(k)==='loading'?'摘要加载中':summaryStatus.get(k)||'等待摘要加载'):'私有云查看期权摘要';
   // Snapshot observations are not order-flow alerts. Only recent, verified timestamps receive motion.
   const eventTs=latest&&(latest.freshTrade?latest.tradeAt:latest.quoteAt),eventMs=Date.parse(eventTs),ageMs=Date.now()-eventMs;
   const recent=!!latest&&Number.isFinite(eventMs)&&ageMs>=0&&ageMs<=30*60000;
@@ -411,12 +411,12 @@ function queueSummary(symbol){
  pumpSummaries();
 }
 function pumpSummaries(){
- while(summaryActive<8&&summaryQueue.length){
+ while(summaryActive<3&&summaryQueue.length){
   const symbol=summaryQueue.shift();summaryActive++;summaryAttempt.set(symbol,Date.now());summaryStatus.set(symbol,'loading');
   fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(25000)})
    .then(async r=>{if(!r.ok)throw Error((await r.json().catch(()=>({}))).status||'unavailable');return r.json()})
    .then(v=>{if(v.symbol!==symbol||v.feed!=='indicative')throw Error('mismatch');summaryCache.set(symbol,v);summaryStatus.delete(symbol)})
-   .catch(e=>{summaryAttempt.set(symbol,Date.now()-255000);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 稍后重试':'摘要暂不可用 · 45秒后重试')})
+   .catch(e=>{summaryAttempt.set(symbol,Date.now()-255000);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 45秒后重试':'摘要暂不可用 · 45秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},45000)})
    .finally(()=>{summaryActive--;clearTimeout(summaryRenderTimer);summaryRenderTimer=setTimeout(renderStrategy,250);pumpSummaries()});
  }
 }
