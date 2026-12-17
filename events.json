@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 12:48 北京时间",
+  "updatedAt": "2026-12-17 16:54 北京时间",
   "baseDate": "2026-12-17",
   "macros": [
     {
@@ -41,6 +41,42 @@
   ],
   "news": [
     {
+      "id": "news-5db38f",
+      "channel": "CNBC 科技",
+      "title": "Wall Street is growing wary of AI debt. Here’s what it will still finance",
+      "summary": "With AI demand showing no signs of slowing, customers are assessing how to ensure data centers get built amid th...",
+      "link": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
+      "displayTime": "12/17 14:00",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-5cb73f",
+      "channel": "CNBC 财经",
+      "title": "Small businesses are betting against their own losses. Here’s how it could pay off",
+      "summary": "Source: CNBC 财经 · Click card to open full article.",
+      "link": "https://www.cnbc.com/2026/12/17/prediction-market-small-business-hedges-risk-loss.html",
+      "displayTime": "12/17 13:07",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-195b78",
+      "channel": "Yahoo 聚合",
+      "title": "SK hynix Inc. (SKHY) Stock Price, News, Quote & History",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBqMlJFOVVWU19ReVN1Y1ZqcDlvaEx3dmhZZmt6Q1RFcUluTXdxWWNJVTJrT2MzNW41UVlRVTg2Ty1aVTVJaE9GVThKSUhLUQ?oc=5",
+      "displayTime": "12/17 14:04",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-045d4c",
+      "channel": "Yahoo 聚合",
+      "title": "Prediction: This Will Be the Worst-Performing Magnificent Seven Stock in 2027",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPN2ZWVENjeFlkdUlIdi1nZ3l6YTNWbjRvanAzczBua0gzZ25LSDh3aGdTQkplSmtRenA4VGNPa3d4dkxfc1NWZlFzWk8wdzhOU1pRUlFJV3luUWU0RGN6Umw1VF9yU201TWpNakpERVVzc21CcEZKdFdMX0lPYVhQV3M4dmd2UTN2OXIwbHU3QjB4dzc2dHdyeVNISTltekVmQVQxY1JBWVNyVmc2ODZ3?oc=5",
+      "displayTime": "12/17 13:50",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-6d7b05",
       "channel": "Yahoo 聚合",
       "title": "Tesla Shareholders Allege Musk Diverted $500 Million of Nvidia Chips to X and xAI. Now SpaceX Has an AI Unit That Brought In $7.56 Billion in the Third Quarter",
@@ -57,86 +93,50 @@
       "link": "https://www.cnbc.com/2026/12/17/singapore-nodx-exports-trade.html",
       "displayTime": "12/17 11:52",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-3f5f05",
-      "channel": "CNBC 科技",
-      "title": "Microsoft and Amazon join Trump's voluntary AI safety pact",
-      "summary": "Amazon and Microsoft joined six other tech companies in a White House pact that calls for internal AI safety tea...",
-      "link": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
-      "displayTime": "12/17 09:22",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-70f9e8",
-      "channel": "Yahoo 聚合",
-      "title": "Jim Cramer Says ‘Get Out Of Nvidia, Get Out Of Micron’ — Picks Elon Musk’s SpaceX As Stock To Own For The Next 10 Years",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNaGNKVHNsSlBhWDBGUXlkU3FjQV94ajFrbV9ucExDSkFDYWIxN3NYb2Nkc0pnRUNNeXh3a203Z2kzeVJhckdzZE9fN2NOdXc1T0hrQzBBNmpuRmNNMFlqSTY0X0hsNlhZb0lKQjdJem0tSm9lYjUxT1RtRk15YXlqOU1FaThySEl6Q2FNNWNsWElnX0N0UWJmRlRR?oc=5",
-      "displayTime": "12/17 09:57",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-fb8cf3",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia's secret weapon, ASML, is suddenly in trouble",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNT1FwNzc0OEY0a0Y2eGFKODJlVld5NkdpVmpQOVZwY1lxT0NnbDBCdGJUVEdZOUZPZ1NxUDQ2dTVDbWYzZlRtRmxZTzBKVldqeHJHc0txN3pvOS1KdzlMR0RjazRPcVk0X3VYYUs5VkdEVDBwMnlSS0k2UURaTzFQV1Y1amg0NkZLUklGRDI1UXliUW1KRXIwMTA5d1k?oc=5",
-      "displayTime": "12/17 10:17",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-2c3e80",
-      "channel": "CNBC 科技",
-      "title": "$200 million worth of Nvidia chips found in stolen tractor-trailers in California",
-      "summary": "Nvidia is already facing questions from Congress about the distribution and sales of its AI chips in the wake of...",
-      "link": "https://www.cnbc.com/2026/12/16/nvidia-chips-stolen-tractor-trailers.html",
-      "displayTime": "12/17 07:11",
-      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-d0b8b5",
-      "source": "The Motley Fool",
-      "title": "Nvidia Stock Has Dropped 48%. Is it Time to Buy?",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNQkI0aFYzdU1hTmlRWFFKNmcxTkswNkhqUURCeUVPNHEwbkNnQmpjRUl2UXVpY1Ywc1c4UVJva2dQVlExSXpQd2diWHZta2ZQSlp2SWstLUo2QlFEZ2pKQmpkcnR2UWsxaWxMYWVtOHZRTXhrdVRCR09neTBZVURGWjVreGtCTkV0Y0NCZnVRVHNsdw?oc=5",
-      "displayTime": "12/17 12:30"
+      "id": "wire-f2676f",
+      "source": "Dallas News",
+      "title": "The New York attorney general is investigating Nvidia, a source tells AP",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQY0k5QlI3aW4tNUlQZFQ0NWFKNVVUejZxeFBMQl9zMjlJQWZqaVFHOTQ2V3Azd1docm1fem9NN3N2ZG80S1VUdUxvVndsOHdCNE5Mcjh6ZWZ1NFBsY1YyRy1jRUQwMU1XaWw3NS1laVd6OUtldERsM3EzY1VtdG9TcTdDaWR3Rk0xV2xqeUl1RUdqeDd3MDBUUUZXRG5Odjk0LXZtTnpn?oc=5",
+      "displayTime": "12/17 16:36"
     },
     {
-      "id": "wire-c3a152",
-      "source": "CBS News",
-      "title": "Nvidia under more scrutiny over CEO's affairs",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQM1ZRdzhZNlBCX2xHNV9hWTRndXk2cHhSWGNkNG5rR1BSY3JvNHZvVlkxWTJveG15REJWQVlreVcwSXpYa21UeHZvRUV0MkhsSlFCbUozeHhJNklMNTVBbFlqS1QwRlF3STY5bDFoNVhQNi1MTWlYRE1DWGhLcmlidTdWSnUyX0NGVFdv?oc=5",
-      "displayTime": "12/17 12:26"
+      "id": "wire-6763d2",
+      "source": "Sky News",
+      "title": "Nvidia boss Jensen Huang admits having more affairs - as shares fall further",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQa3FhUnhvV1FQdUlORnRFSjRUeS1pZUxYV3A3eFVoLXU0bnpvOHZsenRrb1g0OUQ4T1hkZ3BycWdqcHJyd09wdlUyTU9rU0ZZd21KVGRVSGgxdjBHMkpGS0lMMjJmX3JHTnVldlQ3bHFJRzlWLW4tRjJ3ZTBVYndNMFl4MVJRQ0l6dmxCUUFRSk1JdHpTZGFSV1RDNjBoUW9QLTBVLXJRX29sdXo5aUJN?oc=5",
+      "displayTime": "12/17 16:30"
     },
     {
-      "id": "wire-9a6be5",
-      "source": "news8000.com",
-      "title": "Nvidia Faces New York Probe as Chip Export Questions Grow",
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWTRleFlta3pFM0ZDdm9wbHBjNHpkczNvRlZLM1hmcjBxQ3ZlR2hXMjZKV1Q3X1FqWHFkVzNhS3hjaFgwMzBEU09FMXZPLVpuX08zbXVza0xaU3Y4aFZuaUF1TmZtd2pJNThSUmJFMHFxSXlMdmdwR2F5M2haZzZTcTlaSXpzay1zR0YtRktneXNOYUlGQUNuV0tzQkdSYUExQVNkZHF5cXZ6NTBuMXhsVXp2MC1lVU9PR1pzcHluUll3M1REWWNvdDc1ckEybDQx?oc=5",
-      "displayTime": "12/17 12:20"
+      "id": "wire-500b05",
+      "source": "Cato Institute",
+      "title": "Treasury’s Financial Surveillance Dragnet Just Hit a Wall",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxONHI1dXdfelREU0ZFdkt3SHJKN05lSGtTMWo5MGpnWFlyR19pT2RSRUtqYVhlOXkyNVRTdUtBQ2JPV2pPZmxfLV9vbVhwZTlONHFGQkFDeV9iZDQ5b3ROY3FjX3JJTTJWdEMzUFRSUTF6WDZ2c2NrV04ybkVfcFZ3VTZiYlhSZFlxdUNMODZXVQ?oc=5",
+      "displayTime": "12/17 16:05"
     },
     {
-      "id": "wire-f37404",
-      "source": "Le Monde.fr",
-      "title": "US Commerce Secretary Howard Lutnick caught up in the Nvidia storm",
-      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOOVRyMi0taHlrSF8wd0FXRHNPM3g4Mm5DUDhsN2p6eG9YMlBXSnVFVVEydzZDZ0NOREhFbTN4ZUhQZFdlNXEtc0ZFNDBoSG5rbnE0SWtUT0ZMRWpXa0txZzVaYkp5bkhoc0dPbXpDQ0pKS0s1V1lMU2JiVDM0RGM1dzBkaUxoNnh1TGJGRDlTN3Y0U3FXcFhNX2NacEp6emR0R1NiQkdXajhVanZfRXNMLVg0SXlYUnJhQm9FLU5ibi0wR1hrSlNsdG85N3AzLS1qWWNkTFZ2VQ?oc=5",
-      "displayTime": "12/17 12:19"
-    },
-    {
-      "id": "wire-466ae0",
+      "id": "wire-161bec",
       "source": "Reuters",
-      "title": "Japan's FY 2027 new debt issuance seen around 40 trillion yen, Bloomberg reports",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNY1ktUGNkdWRlVGx2TDhUTllILURmc3hIa1BHYTZjSVFhNERsSzIzcGlsTi1kMXBMY3lFNVRzcTRUX18tU0I1RWRTUDdaNWVUSU13MmU0VUx1R0g4dkwxd1kxdzBmb1UwR1dEbjZGQTJYQ0RJREFZY1RveGN5WXlGTDBHLV85NTgwRW5sc21KZ204RndpdDFjRjhnT3hET2tzSTFjcFR2djlsVU5nMDlFd0hwcUEyd2lDdV9hQlRvNmpYV1dpZEE?oc=5",
-      "displayTime": "12/17 12:15"
+      "title": "Trump tells Reuters he is open to AI safeguards if China agrees; trade truce uncertain",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPY194WGZXYklnU2dUekwzNWZhSHc2RlN5cFdHbXYxOTcwMFNJR0RDbnBSSkd0dXpmdnIyZWcza1A4MEFSRmxjdHFqNWItSFhMQ2phZFNKNXg3ZGhKZTlSeGRVN2tYT3REU3JtUUJMUFVzVDk0Zy16WU8yUHJ3ZElPQkM2Y01sQXp6RnhlWVVObzR3eWpGYkR3Y2NNLWQ?oc=5",
+      "displayTime": "12/17 15:23"
     },
     {
-      "id": "wire-741f41",
-      "source": "DW.com",
-      "title": "Two arrests as California police seize Nvidia chips worth over $200 million after freeway chase",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZ2hhd1FIanBEakRtb0E5cy1mWWVvVWhlUlJxLWp1bzVXbng5UGFyUVV1bnpxM2p3WHl4akxiOWcxeTBGUXZwVm1TTnB5MGM0Nlo0VTBTcUhES1ZnUmhmRUlqSjMxcEE1NndTMl82N0phZ1pIMEZPREkxNm8wVktpZUVuRV96ZXM4ZmdVdE1FNHVueEFHcHcxcEZjNHhmZ9IBngFBVV95cUxOcm1Cb252d3dub1BMbi1GOUpVVncwQ1RwYmktUDk2Q2JNSXVUb1BCeEdrT0E4M25XbS1fM3NwWXVlNUMyb3RPZ0pUYjdia2QtbVZ0UTJzVU1MelZNV2d4eTk1aE5oM0xndWM2UW5OdzJoYmRvRFMxdG13VlIxeHExVkhkMWlmWTdDMGRhX2F0MHZweG1faC16bXY1eXI0Zw?oc=5",
-      "displayTime": "12/17 12:11"
+      "id": "wire-59dcaa",
+      "source": "Bloomberg",
+      "title": "Watch Anthropic Seeks $17B Financing Deal for Nvidia Chips",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcUc1V3gtalRSN3FjY0RKbEZvYnkwemRyVnBhMEk0VEY0dzUtX28tcjRYTWdXeFAtSEdNTV9pcG5EakhBekwtX1I4bU5iR21leDB1SmIxUldNYWczSUJKNWg4akF5R0RXZjgwb09qeFdYT2RtMUlkcWNrVVVRRFl3TmFFZERGVW8?oc=5",
+      "displayTime": "12/17 15:20"
+    },
+    {
+      "id": "wire-659fbb",
+      "source": "The Washington Post",
+      "title": "Stolen Nvidia chips worth $200M recovered in California cargo-theft bust",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVF9HeFVPTlFXRmtOWWZrMTFITjZFWnpEbmdrYmcyZEFnLXpDMm1Pb2VCZUEwdW4zX3JJQUVLOTdYR2NBV2JHRWJHTm44S2wwbHRzTDh0WmhHaFVRdTQ0dzBFMy1NX2k5X2xRenpHbWhFRXpnalkyRExDUkR5aFlJNlRIMGxDckZlSW1NX3EwVlYwblRtcmJ4RzhmM2lKWXd2d29WMnhuYW1XWUY1QXNXaEVnaGxOQlBG?oc=5",
+      "displayTime": "12/17 15:14"
     }
   ]
 }
