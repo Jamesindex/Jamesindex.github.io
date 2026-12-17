@@ -54,7 +54,13 @@ function privateOptionChain(raw){
  for(const x of raw.contracts){const m=typeof x?.contract==='string'&&x.contract.match(/^([A-Z0-9.]+)(\d{6})([CP])(\d{8})$/);if(!m||m[1]!==raw.symbol||!date(x.expiry)||x.expiry!=='20'+m[2].slice(0,2)+'-'+m[2].slice(2,4)+'-'+m[2].slice(4)||x.type!==(m[3]==='C'?'call':'put')||x.strike!==Number(m[4])/1000||x.strike<=0||seen.has(x.contract))throw Error('私有合约标识无效或重复');seen.add(x.contract);
  const row={contract:x.contract,expiry:x.expiry,type:x.type,strike:x.strike,multiplier:null,quoteAt:ts(x.quoteAt),tradeAt:ts(x.tradeAt)};
  for(const k of ['bid','ask','iv','lastTradePrice','lastTradeSize']){let v=x[k];if(v!=null&&(!f(v)||v<0||(k==='lastTradeSize'&&!Number.isInteger(v))))throw Error('无效快照字段 '+k);row[k]=v??null}
- if(row.bid!=null&&row.ask!=null&&row.ask<row.bid)throw Error('盘口交叉');row.volume=null;row.oi=null;
+ if(row.bid!=null&&row.ask!=null&&row.ask<row.bid)throw Error('盘口交叉');
+ for(const k of ['volume','prevVolume','volumeTradeCount','oi']){let v=x[k];if(v!=null&&(!Number.isSafeInteger(v)||v<0))throw Error('无效量OI字段 '+k);row[k]=v??null}
+ row.volumeDate=date(x.volumeDate)&&x.volumeDate<=raw.collectionDateET?x.volumeDate:null;
+ row.prevVolumeDate=date(x.prevVolumeDate)&&x.prevVolumeDate<=raw.collectionDateET?x.prevVolumeDate:null;
+ row.oiDate=date(x.oiDate)&&x.oiDate<=raw.collectionDateET?x.oiDate:null;
+ row.volumeVwap=f(x.volumeVwap)&&x.volumeVwap>0?x.volumeVwap:null;
+ if(row.volume===null)row.volumeDate=null; if(row.oi===null)row.oiDate=null;
  const mdata=x.metadata,vd=x.dailyVolume,validD=d=>date(d)&&f(Date.parse(d))&&d<=raw.collectionDateET;
  if(mdata?.source==='Alpaca contract metadata'){
  row.datedOI=Number.isSafeInteger(mdata.oi)&&mdata.oi>=0&&validD(mdata.oiDate)?{value:mdata.oi,date:mdata.oiDate}:null;
@@ -66,7 +72,10 @@ function privateOptionChain(raw){
  const u=raw.underlyingReference,t=Date.parse(u?.asOf),end=Date.parse(raw.asOf),valid=u?.symbol===raw.symbol&&u?.source==='Alpaca IEX latest trade'&&f(u.price)&&u.price>0&&f(t)&&t<=end&&end-t<=1800000&&u.sessionDate===raw.collectionDateET&&optionTradeDate(u.asOf)===u.sessionDate&&f(u.sessionOpen)&&f(u.sessionClose)&&u.sessionOpen<u.sessionClose&&t/1000>=u.sessionOpen&&t/1000<=u.sessionClose;
  const rc=raw.cache,cache=(rc&&(rc.state==='hit'||rc.state==='miss')&&f(rc.ttlSec)&&rc.ttlSec>0&&f(rc.ageSec)&&rc.ageSec>=0)?{state:rc.state,ttlSec:rc.ttlSec,ageSec:rc.ageSec}:null;
  const windows=Array.isArray(raw.windows)?raw.windows.filter(w=>w&&f(w.startDays)&&f(w.endDays)).map(w=>({startDays:w.startDays,endDays:w.endDays,capPerSide:f(w.capPerSide)?w.capPerSide:null,call:f(w.call)?w.call:null,put:f(w.put)?w.put:null,truncated:!!w.truncated})):[];
- return {symbol:raw.symbol,spot:valid?u.price:null,underlyingReference:valid?{price:u.price,asOf:u.asOf,source:u.source,sessionDate:u.sessionDate,sessionOpen:u.sessionOpen,sessionClose:u.sessionClose}:null,marketDate:null,collectionDateET:raw.collectionDateET,asOf:raw.asOf,source:'Alpaca Indicative',feed:'indicative',oiDate:null,scope:'partial',truncated:!!raw.truncated||windows.some(w=>w.truncated),windows,cache,contracts};
+ return {symbol:raw.symbol,spot:valid?u.price:null,underlyingReference:valid?{price:u.price,asOf:u.asOf,source:u.source,sessionDate:u.sessionDate,sessionOpen:u.sessionOpen,sessionClose:u.sessionClose}:null,marketDate:null,collectionDateET:raw.collectionDateET,asOf:raw.asOf,source:'Alpaca Indicative',feed:'indicative',oiDate:null,scope:'partial',truncated:!!raw.truncated||windows.some(w=>w.truncated),windows,cache,contracts,
+ anomalies:Array.isArray(raw.anomalies)?raw.anomalies.filter(a=>a&&typeof a.contract==='string'&&seen.has(a.contract)&&Number.isSafeInteger(a.volume)).slice(0,30):[],
+ anomalyCount:Number.isSafeInteger(raw.anomalyCount)?raw.anomalyCount:0,
+ volumeOi:raw.volumeOi&&typeof raw.volumeOi==='object'?{status:String(raw.volumeOi.status||'unavailable'),tradeDelayMin:15,oiDate:date(raw.volumeOi.oiDate)?raw.volumeOi.oiDate:null,totalVolume:Number.isSafeInteger(raw.volumeOi.totalVolume)?raw.volumeOi.totalVolume:null,volumeCoverage:Number.isSafeInteger(raw.volumeOi.volumeCoverage)?raw.volumeOi.volumeCoverage:null,oiCoverage:Number.isSafeInteger(raw.volumeOi.oiCoverage)?raw.volumeOi.oiCoverage:null}:null};
 }
 function optionCoverage(rows){const n=rows.length,count=k=>rows.filter(x=>x[k]!=null).length;return {n,quote:rows.filter(x=>f(x.bid)&&f(x.ask)).length,trade:count('tradeAt'),iv:count('iv'),volume:count('volume'),oi:count('oi')}}
 function optionExpiryDays(expiry,reference){return date(expiry)&&date(reference)?Math.round((Date.parse(expiry)-Date.parse(reference))/86400000):null}
@@ -124,6 +133,8 @@ function contractVolOI(c,x){
  if(!c||!x||!c.contracts?.some(row=>row.contract===x.contract))return null;
  const ref=c.collectionDateET||c.marketDate;
  if(c.feed==='indicative'){
+  if(Number.isSafeInteger(x.volume)&&x.volume>=0&&Number.isSafeInteger(x.oi)&&x.oi>0&&date(x.oiDate))
+   return {value:x.volume/x.oi,date:x.oiDate,kind:'delayed_volume_dated_oi'};
   const v=x.dailyVolume,o=x.datedOI;
   if(!date(ref)||!date(v?.date)||!date(o?.date)||v.date!==o.date||v.date>=ref||!Number.isSafeInteger(v.value)||v.value<0||!Number.isSafeInteger(o.value)||o.value<=0)return null;
   return {value:v.value/o.value,date:v.date,kind:'completed_day'};
