@@ -9,13 +9,15 @@ const etdate=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',yea
 const status=t=>t===1?'多头':t===-1?'空头':t===0?'未确认':'缺数据';
 let d=null,detail=null,busy=false,failed=false,selectedSector='',selected='',filter='all',period='1D',span=100,offset=0,layers={BOS:true,MSS:true,MA:true,BOLL:false,levels:true,GAP:true,FVG:true,'供需区':false,'共振区':false,volume:true,RSI:true,MACD:false};
 let lastDetail=null,chartState=null,visible=true,manualPause=false,optionStrike=null,optionEvent=null;
-let fastView=null,fastRankPrior=null,fastRankMoves=new Map(),fastLeaderNote='',refreshFast=()=>{},publicRadarStatus='not_configured';
+let fastView=null,fastRankPrior=null,fastRankMoves=new Map(),fastLeaderNote='',refreshFast=()=>{},publicRadarStatus='not_configured',privateCloudPhase='unknown';
 function privateView(){return fastView&&Date.now()<=fastView.validUntil?fastView:null}
-function marketView(){return privateView()||d}
+// Never promote static daily leaders to a live intraday ranking in the private cloud.
+// Only a verified outside-session response may restore the historical view.
+function marketView(){return privateView()||(privateCloud&&privateCloudPhase!=='closed'?null:d)}
 function marketGroups(){return marketView()?.groups||[]}
 function marketValid(g){return privateView()?ok(g.change):ok(g.score)}
 function marketRankValue(g){return privateView()?g.breadth:g.score}
-function marketFreshness(){const v=privateView();return v?{regime:v.state,stale:false,label:v.label}:freshness()}
+function marketFreshness(){const v=privateView();return v?{regime:v.state,stale:false,label:v.label}:privateCloud&&privateCloudPhase!=='closed'?{regime:'私人行情待更新',stale:true,label:'私人云实时行情未就绪'}:freshness()}
 function clearFast(){fastView=null;fastRankPrior=null;fastRankMoves.clear();fastLeaderNote=''}
 function ingestFast(v){
  const age=Date.now()-Date.parse(v.asOf),phaseEnd=Number(v.phaseEnd)*1000,publicFeed=v.scope==='public_authorized',maxAge=publicFeed?4500:Math.max(30,v.intervalSec*2+10);
@@ -134,10 +136,10 @@ function strategyCollapseClick(e){
 function renderStrategy(onlyMarket=false){
  const hosts=[$('jr-strategy'),...(!onlyMarket?[$('js-option-strategy')]:[])].filter(Boolean);
  for(const host of hosts){
- const live=host.id==='jr-strategy'?privateView():null,view=live||d;
+ const live=host.id==='jr-strategy'?privateView():null,view=host.id==='jr-strategy'?marketView():d;
  // For existing research symbols, merge live quotes with confirmed daily structure.
  // Expanded symbols remain available in the rank and scanner until chart history exists.
- const stocks=live?Object.fromEntries(Object.entries(stockRows()).filter(([k])=>live.quotes[k]).map(([k,x])=>[k,{...x,price:live.quotes[k].price,change:live.quotes[k].changePct}])):stockRows();
+ const stocks=live?Object.fromEntries(Object.entries(stockRows()).filter(([k])=>live.quotes[k]).map(([k,x])=>[k,{...x,price:live.quotes[k].price,change:live.quotes[k].changePct}])):view?stockRows():{};
  const rows=Object.entries(stocks).filter(([k,x])=>x.structureFresh&&ok(x.change)&&ok(x.price)&&ok(view?.qqq));
  const groupsForStrategy=[
  ['主线领涨 · 趋势跟踪','相对QQQ ≥2个百分点，正收益','bull',rows.filter(([k,x])=>x.change>0&&x.change-view.qqq>=2).sort((a,b)=>b[1].change-a[1].change)],
@@ -195,10 +197,10 @@ function renderMarket(onlyMarket=false){renderStrategy(onlyMarket);
  const v=marketView(),live=privateView(),gs=marketGroups(),best=gs.find(marketValid),a=v?.coverage||0,vix=d?.vix;
  const f=marketFreshness(),oldQuote=f.stale;
  const stamps=live?Object.values(live.quotes).map(x=>Date.parse(x.tradeAt)/1000).filter(ok):Object.values(stockRows()).map(x=>x.quoteTs).filter(ok);
- $('jr-status').textContent=(live?live.label:effective())+' · 数据日期 '+(v?.date||'--')+' · 计算 '+(v?.updatedAt?time(Date.parse(v.updatedAt)/1000):'--')+' · 覆盖 '+a+'/'+(v?.universe||'--')+' · 预计日线 '+(d?.expectedDate||'--')+(stamps.length?' · 行情 '+time(Math.min(...stamps))+' 至 '+time(Math.max(...stamps)):'')+(live?(live.scope==='public_authorized'?' · 授权公开快照 · 采集距今 '+Math.max(0,Math.floor((Date.now()-Date.parse(live.updatedAt))/60000))+'分钟':' · 私人高频'): ' · 公开快照 · 非实时行情')+(!live&&failed?' · 获取失败，保留上次快照':'');
+ $('jr-status').textContent=(live?live.label:privateCloud&&privateCloudPhase!=='closed'?'私人云行情暂不可用':effective())+' · 数据日期 '+(v?.date||'--')+' · 计算 '+(v?.updatedAt?time(Date.parse(v.updatedAt)/1000):'--')+' · 覆盖 '+a+'/'+(v?.universe||'--')+' · 预计日线 '+(d?.expectedDate||'--')+(stamps.length?' · 行情 '+time(Math.min(...stamps))+' 至 '+time(Math.max(...stamps)):'')+(live?(live.scope==='public_authorized'?' · 授权公开快照 · 采集距今 '+Math.max(0,Math.floor((Date.now()-Date.parse(live.updatedAt))/60000))+'分钟':' · 私人高频'):(privateCloud&&privateCloudPhase!=='closed'?' · 盘中排行隐藏，等待合格行情':' · 公开快照 · 非实时行情'))+(!live&&failed?' · 获取失败，保留上次快照':'');
  patchMarkup($('jr-kpis'),kpi('QQQ 同口径收益',pct(v?.qqq),color(v?.qqq))+kpi(live?'VIX 公开参考':'VIX 最近报价',fmt(vix?.price)+' · '+time(vix?.quoteTs))+kpi('股票池上涨广度',a?fmt(v.up/a*100,1)+'%':'--')+kpi('市场状态',f.regime||v?.state||'待采集','jr-gold')+kpi(live?'领先产业涨幅':'主线强度',best?(live?pct(best.change):fmt(best.score,1)+' /100'):'--','jr-gold'));
  $('jr-up').textContent=a?v.up:'--';$('jr-down').textContent=a?v.down:'--';$('jr-breadth').textContent=a?'平盘 '+v.flat+' · 覆盖 '+a+'/'+v.universe:'等待真实数据';
- $('jr-summary').textContent=(oldQuote?'历史参考，不作为当前盘面：':'')+(v?.summary||'等待首次真实行情采集')+(!live&&!privateRadarEnabled&&f.regime==='盘前待更新'?(publicRadarStatus==='not_configured'?' · 公开盘前数据待授权':' · 公开盘前数据尚未达到有效覆盖'):'');
+ $('jr-summary').textContent=(oldQuote?'历史参考，不作为当前盘面：':'')+(v?.summary||(privateCloud&&privateCloudPhase!=='closed'?'私人云行情尚未通过新鲜度与覆盖校验，暂不展示盘中主线排名':'等待首次真实行情采集'))+(!live&&!privateRadarEnabled&&f.regime==='盘前待更新'?(publicRadarStatus==='not_configured'?' · 公开盘前数据待授权':' · 公开盘前数据尚未达到有效覆盖'):'');
  $('jr-premarket-link').hidden=privateRadarEnabled||!!live||f.regime!=='盘前待更新';
  $('jr-rank-title').textContent=live?'产业平均涨跌幅排名 · 全部'+gs.length+'个方向':'产业相对强度 · 全部15个方向';
  $('jr-market-foot').textContent=live?'动效表达有效股票涨跌参与度；主线按同源平均涨跌幅排名，进度条为产业上涨广度；不代表实际资金流。新增产业的完整日周线研究待接入。':'动效独立于行情；粒子和连线表达参与度及选中关系，不代表可观测资金流。评分为等权、相对收益、广度、RVOL、持续性与5日趋势的可用因子加权；缺因子降级，不作完整分数比较。数据非交易指令。';
@@ -331,11 +333,13 @@ if(privateRadarEnabled){
    const r=await fetch('/_private/radar',{headers:privateLocalToken?{'X-JT-Private-Token':privateLocalToken}:{},cache:'no-store',credentials:privateCloud?'same-origin':'omit',signal:AbortSignal.timeout(privateCloud?20000:8000)});
    if(!r.ok)throw Error('local radar unavailable');
    const v=await r.json();if(v.schema!==1||!['iex','sip_delayed'].includes(v.feed))throw Error('schema');
+    // An unavailable response claiming phase=closed is NOT proof the market is closed.
+    if(privateCloud)privateCloudPhase=v.status==='outside_session'&&v.phase==='closed'?'closed':'active';
    if(privateCloud)cloudNextPoll=Date.now()+1000*Math.max(10,Math.min(900,v.retryAfterSec||v.intervalSec||60));
    const age=Math.max(0,(Date.now()-Date.parse(v.asOf))/1000),fresh=Number.isFinite(age)&&age<=Math.max(30,Number(v.intervalSec||10)*2+10);
    const phase=v.phase==='premarket'?'盘前':v.phase==='regular'?'盘中':'休市';
    const source=v.feed==='sip_delayed'?'SIP 延迟≥15分钟 · 分钟线':'IEX 单交易所成交';
-   const status=!fresh?'采集滞后':({observed:phase+' · '+source,insufficient:phase+' · '+source+' · 覆盖不足',outside_session:'休市 · 保留公开收盘快照',unavailable:phase+' · 接口暂不可用',rate_limited:phase+' · API限流 · 自动退避 '+(v.retryAfterSec||0)+'秒'}[v.status]||'等待采集');
+   const status=!fresh?'采集滞后':({observed:phase+' · '+source,insufficient:phase+' · '+source+' · 覆盖不足',outside_session:'休市 · 历史收盘快照',unavailable:phase+' · 接口暂不可用',rate_limited:phase+' · API限流 · 自动退避 '+(v.retryAfterSec||0)+'秒'}[v.status]||'等待采集');
    $('jr-fast-status').textContent=status+' · 核心 '+v.coreCoverage+'/'+v.coreTotal+' · ETF '+v.sectorCoverage+'/'+v.sectorTotal+' · 目标 '+v.intervalSec+'秒 · 快照 '+(Number.isFinite(age)?Math.round(age)+'秒前':'--')+(Number.isFinite(v.tradeAgeSec)?' · 最旧有效行情 '+Math.round(v.tradeAgeSec)+'秒前':'');
    ingestFast(v);renderMarket(true);if(!raf)scene(lastFrame/1000);
    const valid=fresh&&['observed','insufficient'].includes(v.status);
