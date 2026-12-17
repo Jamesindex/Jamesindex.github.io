@@ -113,14 +113,15 @@ function optionZoneOverlap(changes,day,week,price,sessionDate){
  return out.sort((a,b)=>a.distanceATR-b.distanceATR);
 }
 // Indicative 30-day ATM variance interpolation, not VIX or an official IV index.
-// Requires a verified spot and two valid, nearby expiry ATM call/put pairs.
+// Requires a verified spot; interpolates between nearby ATM expiries when
+// bracketed, otherwise falls back to the nearest ATM expiry as a labelled estimate.
 function optionIV30(c){
  if(!c||!f(c.spot)||c.spot<=0)return null;
  const ref=c.marketDate||c.collectionDateET;
  const points=[...new Set(c.contracts.map(x=>x.expiry))].map(expiry=>{
  const days=optionExpiryDays(expiry,ref),z=optionSummary(c,expiry);
  return {expiry,days,iv:z.iv,strike:z.atm};
- }).filter(x=>f(x.days)&&x.days>=7&&x.days<=60&&f(x.iv)&&x.iv>0&&f(x.strike)&&Math.abs(x.strike/c.spot-1)<=.02).sort((a,b)=>a.days-b.days);
+ }).filter(x=>f(x.days)&&x.days>=3&&x.days<=75&&f(x.iv)&&x.iv>0&&f(x.strike)&&Math.abs(x.strike/c.spot-1)<=.06).sort((a,b)=>a.days-b.days);
  const exact=points.find(x=>x.days===30);
  if(exact)return {iv:exact.iv,lower:exact.expiry,upper:exact.expiry,method:'exact_30d_atm'};
  const lo=points.filter(x=>x.days<30).at(-1),hi=points.find(x=>x.days>30);
@@ -184,7 +185,7 @@ function alignedOptionQuote(c,x){
  const u=c.underlyingReference,t=Date.parse(x?.quoteAt),ref=Date.parse(u?.asOf);
  return !!u&&f(t)&&f(ref)&&t<=Date.parse(c.asOf)&&t/1000>=u.sessionOpen&&t/1000<=u.sessionClose&&Math.abs(t-ref)<=1800000;
 }
-function optionSummary(c,expiry){let rows=c.contracts.filter(x=>x.expiry===expiry),calls=rows.filter(x=>x.type==='call'),puts=rows.filter(x=>x.type==='put'),sum=(a,k)=>{const v=a.filter(x=>f(x[k]));return v.length?v.reduce((s,x)=>s+x[k],0):null},cv=sum(calls,'volume'),pv=sum(puts,'volume'),co=sum(calls,'oi'),po=sum(puts,'oi'),oiMax=a=>{const v=a.filter(x=>f(x.oi)&&x.oi>0);return v.length?[...v].sort((x,y)=>y.oi-x.oi)[0].strike:null},by=new Map();for(const x of rows){let z=by.get(x.strike)||{strike:x.strike};z[x.type]=x;by.set(x.strike,z)}let levels=[...by.values()].sort((a,b)=>a.strike-b.strike),atm=f(c.spot)&&c.spot>0?levels.filter(x=>x.call&&x.put&&alignedOptionQuote(c,x.call)&&alignedOptionQuote(c,x.put)).sort((a,b)=>Math.abs(a.strike-c.spot)-Math.abs(b.strike-c.spot))[0]:null,mid=x=>f(x?.bid)&&f(x?.ask)&&x.bid>0?(x.bid+x.ask)/2:null,cm=mid(atm?.call),pm=mid(atm?.put);return {calls:cv,puts:pv,callOI:co,putOI:po,pcr:f(cv)&&cv>0&&f(pv)?pv/cv:null,callWall:oiMax(calls),putWall:oiMax(puts),atm:atm?.strike??null,iv:atm&&f(atm.call.iv)&&f(atm.put.iv)?(atm.call.iv+atm.put.iv)/2:null,straddle:f(cm)&&f(pm)?cm+pm:null,levels}}
+function optionSummary(c,expiry){let rows=c.contracts.filter(x=>x.expiry===expiry),calls=rows.filter(x=>x.type==='call'),puts=rows.filter(x=>x.type==='put'),sum=(a,k)=>{const v=a.filter(x=>f(x[k]));return v.length?v.reduce((s,x)=>s+x[k],0):null},cv=sum(calls,'volume'),pv=sum(puts,'volume'),co=sum(calls,'oi'),po=sum(puts,'oi'),oiMax=a=>{const v=a.filter(x=>f(x.oi)&&x.oi>0);return v.length?[...v].sort((x,y)=>y.oi-x.oi)[0].strike:null},by=new Map();for(const x of rows){let z=by.get(x.strike)||{strike:x.strike};z[x.type]=x;by.set(x.strike,z)}let levels=[...by.values()].sort((a,b)=>a.strike-b.strike),atm=f(c.spot)&&c.spot>0?levels.filter(x=>(x.call&&alignedOptionQuote(c,x.call))||(x.put&&alignedOptionQuote(c,x.put))).sort((a,b)=>Math.abs(a.strike-c.spot)-Math.abs(b.strike-c.spot))[0]:null,mid=x=>f(x?.bid)&&f(x?.ask)&&x.bid>0?(x.bid+x.ask)/2:null,cm=mid(atm?.call),pm=mid(atm?.put);return {calls:cv,puts:pv,callOI:co,putOI:po,pcr:f(cv)&&cv>0&&f(pv)?pv/cv:null,callWall:oiMax(calls),putWall:oiMax(puts),atm:atm?.strike??null,iv:atm?(()=>{const v=[atm.call?.iv,atm.put?.iv].filter(x=>f(x)&&x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})():null,straddle:f(cm)&&f(pm)?cm+pm:null,levels}}
 function optionImportBatch(raw){
  const batch=raw?.schema==='jt-options-bundle-v1';
  if(batch&&(raw.scope!=='personal_import'||!Array.isArray(raw.snapshots)||!raw.snapshots.length||raw.snapshots.length>32))throw Error('批量快照格式无效或为空');
