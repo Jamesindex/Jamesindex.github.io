@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18 00:46 北京时间",
+  "updatedAt": "2026-12-18 04:42 北京时间",
   "marketDate": "2026-12-17",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
   "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
   "allZeroWeightFallback": false,
-  "compositeScore": 74,
-  "linearScore": 74,
+  "compositeScore": 73,
+  "linearScore": 73,
   "nonlinearAdj": 0,
   "weightCoverage": 100.0,
   "riskLevel": "警戒积聚",
@@ -30,13 +30,13 @@
     "极端估值红线托底（≥72）"
   ],
   "raw": {
-    "buffettRatio": 223.0,
+    "buffettRatio": 223.1,
     "shillerCape": 38.3,
     "hyOas": 3.89,
     "creditMidrankPct": 97.9,
     "creditSampleN": 786,
     "t10y2y": 0.19,
-    "vooDev200Pct": -2.75,
+    "vooDev200Pct": -2.47,
     "vix": 23.77
   },
   "voo": {
@@ -46,11 +46,11 @@
     "asOfDate": "2026-12-17",
     "barCount": 450,
     "has200Dma": true,
-    "close": 657.81,
-    "changePct": 2.81,
-    "ma50": 682.88,
-    "ma200": 676.39,
-    "dev200Pct": -2.75,
+    "close": 659.68,
+    "changePct": 3.1,
+    "ma50": 682.91,
+    "ma200": 676.4,
+    "dev200Pct": -2.47,
     "volume": null,
     "vol20Avg": 13256697,
     "vol20AsOf": "2026-12-16",
@@ -128,7 +128,7 @@
       },
       {
         "date": "12-17",
-        "close": 657.81,
+        "close": 659.68,
         "volume": null
       }
     ],
@@ -150,7 +150,7 @@
       "id": "buffett",
       "title": "巴菲特指标",
       "subTitle": "SP500 / GDP 映射估值",
-      "value": "223.0%",
+      "value": "223.1%",
       "score": 100,
       "weight": 0.2,
       "effectiveWeight": 0.2,
@@ -206,14 +206,14 @@
       "id": "ma_dev",
       "title": "均线乖离",
       "subTitle": "VOO 相对 200 日均线偏离",
-      "value": "-2.75%",
-      "score": 44,
+      "value": "-2.47%",
+      "score": 43,
       "weight": 0.16,
       "effectiveWeight": 0.16,
-      "contribution": 7.0,
+      "contribution": 6.9,
       "dataState": "最新(2026-12-17)",
       "zeroWeightExcluded": false,
-      "note": "200-DMA $676.39 (450日)",
+      "note": "200-DMA $676.40 (450日)",
       "tvSymbol": "AMEX:VOO"
     },
     {
@@ -417,7 +417,7 @@
     },
     {
       "marketDate": "2026-12-17",
-      "recordedAt": "12/18 00:46",
+      "recordedAt": "12/18 04:42",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
@@ -434,11 +434,11 @@
         "cape": 83,
         "credit": 81,
         "curve": 65,
-        "ma_dev": 44,
+        "ma_dev": 43,
         "fg": 60
       },
-      "score": 74,
-      "linearScore": 74,
+      "score": 73,
+      "linearScore": 73,
       "nonlinearAdj": 0
     }
   ],
