@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T21:39:00.148663+00:00",
+  "updatedAt": "2026-12-17T22:36:55.372257+00:00",
   "quotes": {
     "VOO": {
       "price": 660.1,
@@ -133,7 +133,7 @@
     "SPX": {
       "symbol": "SPX",
       "price": 7196.6,
-      "quoteTs": 1797542400,
+      "quoteTs": 1797545094,
       "asOfDate": "2026-12-17",
       "changePct": 3.1907,
       "changeBps": null,
@@ -155,7 +155,7 @@
     "NDX": {
       "symbol": "NDX",
       "price": 27406.295,
-      "quoteTs": 1797543536,
+      "quoteTs": 1797545759,
       "asOfDate": "2026-12-17",
       "changePct": 4.3943,
       "changeBps": null,
@@ -166,7 +166,7 @@
     "DJI": {
       "symbol": "DJI",
       "price": 48973.79,
-      "quoteTs": 1797542400,
+      "quoteTs": 1797545098,
       "asOfDate": "2026-12-17",
       "changePct": 2.2067,
       "changeBps": null,
@@ -177,7 +177,7 @@
     "RUT": {
       "symbol": "RUT",
       "price": 2667.863,
-      "quoteTs": 1797541394,
+      "quoteTs": 1797543007,
       "asOfDate": "2026-12-17",
       "changePct": 2.3436,
       "changeBps": null,
@@ -198,10 +198,10 @@
     },
     "DXY": {
       "symbol": "DXY",
-      "price": 106.056,
-      "quoteTs": 1797542936,
+      "price": 106.05,
+      "quoteTs": 1797546406,
       "asOfDate": "2026-12-17",
-      "changePct": -0.529,
+      "changePct": -0.5346,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
