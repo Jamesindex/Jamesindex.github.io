@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-17 08:58 北京时间",
+  "updatedAt": "2026-12-17 12:49 北京时间",
   "marketDate": "2026-12-16",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
   "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
   "allZeroWeightFallback": false,
-  "compositeScore": 76,
-  "linearScore": 76,
+  "compositeScore": 75,
+  "linearScore": 75,
   "nonlinearAdj": 0,
   "weightCoverage": 100.0,
   "riskLevel": "高脆弱度",
@@ -30,13 +30,13 @@
     "极端估值红线托底（≥72）"
   ],
   "raw": {
-    "buffettRatio": 220.0,
+    "buffettRatio": 222.7,
     "shillerCape": 38.3,
     "hyOas": 3.91,
     "creditMidrankPct": 98.0,
     "creditSampleN": 785,
     "t10y2y": 0.19,
-    "vooDev200Pct": -6.18,
+    "vooDev200Pct": -5.39,
     "vix": 25.4
   },
   "voo": {
@@ -46,15 +46,15 @@
     "asOfDate": "2026-12-16",
     "barCount": 450,
     "has200Dma": true,
-    "close": 634.46,
-    "changePct": 0.23,
-    "ma50": 683.9,
-    "ma200": 676.23,
-    "dev200Pct": -6.18,
-    "volume": null,
-    "vol20Avg": 12581907,
-    "vol20AsOf": "2026-12-15",
-    "volRatio": null,
+    "close": 639.83,
+    "changePct": 1.08,
+    "ma50": 684.01,
+    "ma200": 676.25,
+    "dev200Pct": -5.39,
+    "volume": 23535530,
+    "vol20Avg": 13256697,
+    "vol20AsOf": "2026-12-16",
+    "volRatio": 1.78,
     "series15d": [
       {
         "date": "11-25",
@@ -128,29 +128,29 @@
       },
       {
         "date": "12-16",
-        "close": 634.46,
-        "volume": null
+        "close": 639.83,
+        "volume": 23535530
       }
     ],
-    "provisional": true,
+    "provisional": false,
     "staleDays": 1
   },
   "spx": {
     "symbol": "SPX",
     "source": "FRED SP500（日收盘）",
-    "asOfDate": "2026-12-15",
-    "close": 6893.46,
-    "changePct": -1.3,
-    "ma50": 7477.3,
-    "ma200": 7374.64,
-    "dev200Pct": -6.52
+    "asOfDate": "2026-12-16",
+    "close": 6974.08,
+    "changePct": 1.17,
+    "ma50": 7460.41,
+    "ma200": 7375.43,
+    "dev200Pct": -5.44
   },
   "factors": [
     {
       "id": "buffett",
       "title": "巴菲特指标",
       "subTitle": "SP500 / GDP 映射估值",
-      "value": "220.0%",
+      "value": "222.7%",
       "score": 100,
       "weight": 0.2,
       "effectiveWeight": 0.2,
@@ -206,14 +206,14 @@
       "id": "ma_dev",
       "title": "均线乖离",
       "subTitle": "VOO 相对 200 日均线偏离",
-      "value": "-6.18%",
-      "score": 52,
+      "value": "-5.39%",
+      "score": 50,
       "weight": 0.16,
       "effectiveWeight": 0.16,
-      "contribution": 8.3,
+      "contribution": 8.0,
       "dataState": "最新(2026-12-16)",
       "zeroWeightExcluded": false,
-      "note": "200-DMA $676.23 (450日)",
+      "note": "200-DMA $676.25 (450日)",
       "tvSymbol": "AMEX:VOO"
     },
     {
@@ -391,7 +391,7 @@
     },
     {
       "marketDate": "2026-12-16",
-      "recordedAt": "12/17 08:58",
+      "recordedAt": "12/17 12:49",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
@@ -408,11 +408,11 @@
         "cape": 83,
         "credit": 81,
         "curve": 65,
-        "ma_dev": 52,
+        "ma_dev": 50,
         "fg": 64
       },
-      "score": 76,
-      "linearScore": 76,
+      "score": 75,
+      "linearScore": 75,
       "nonlinearAdj": 0
     }
   ],
