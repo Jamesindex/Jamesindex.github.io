@@ -243,3 +243,16 @@
 
 /* Live data only: keep existing canvas, motion and palette. */
 #sec-market-radar.jr-private-live .jr-ranks{max-height:520px;overflow:auto;overscroll-behavior:contain;align-content:start}#sec-market-radar .jr-bar i{transition:width .45s ease}@media(prefers-reduced-motion:reduce){#sec-market-radar .jr-bar i{transition:none}}
+
+/* P0 options: conclusion-first, core fields, details folded (not a dense trading terminal). */
+.jr-option-banner{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 10px;margin:8px 0;border:1px solid #6b5836;border-radius:8px;background:#17150f;color:#d8c9a3;font-size:12px}
+.jr-option-banner b{color:#e8c183}.jr-option-warn{color:#e5b567;font-weight:600}
+.jr-option-conclusion{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;padding:10px;margin:8px 0;border:1px solid #2b4255;border-radius:8px;background:#0c1928}
+.jr-option-conclusion small{display:block;color:#91a9bb;font-size:11px}.jr-option-conclusion b{font-size:16px}
+.jr-option-conclusion span{color:#b7c9d6;font-size:12px}
+.jr-option-core-metrics{display:flex;gap:18px;flex-wrap:wrap}.jr-option-core-metrics b{font-size:14px}
+.jr-option-scroll{max-height:460px;overflow:auto;overscroll-behavior:contain}
+.jr-option-core td,.jr-option-core th{text-align:right;white-space:nowrap}
+.jr-option-atm td{background:rgba(232,193,131,.12);font-weight:600}
+.jr-option-detail{margin:8px 0}
+@media(max-width:760px){.jr-option-scroll{max-height:380px}.jr-option-conclusion b{font-size:14px}}
