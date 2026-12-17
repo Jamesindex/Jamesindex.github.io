@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-16T22:52:01.049985+00:00",
+  "updatedAt": "2026-12-17T15:03:33.320637+00:00",
   "metrics": {
     "score": {
-      "value": 76,
+      "value": 75,
       "asOf": "2026-12-16",
       "source": "六因子模型",
       "valid": true
@@ -83,7 +83,7 @@
     "score": {
       "active": false,
       "status": "normal",
-      "value": 76,
+      "value": 75,
       "asOf": "2026-12-16",
       "lastValid": "2026-12-16"
     },
@@ -120,49 +120,49 @@
   "history": [],
   "assets": {
     "VOO": {
-      "price": 639.83,
-      "previousClose": 633.02,
-      "changePct": 1.0758,
-      "quoteTs": 1797454800,
+      "price": 653.96,
+      "previousClose": 639.83,
+      "changePct": 2.2084,
+      "quoteTs": 1797519784,
       "source": "Finnhub",
       "kind": "quote"
     },
     "TLT": {
-      "price": 81.64,
-      "previousClose": 82.33,
-      "changePct": -0.8381,
-      "quoteTs": 1797454800,
+      "price": 80.74,
+      "previousClose": 81.64,
+      "changePct": -1.1024,
+      "quoteTs": 1797519781,
       "source": "Finnhub",
       "kind": "quote"
     },
     "GLD": {
-      "price": 335.09,
-      "previousClose": 339.13,
-      "changePct": -1.1913,
-      "quoteTs": 1797454800,
+      "price": 335.43,
+      "previousClose": 335.09,
+      "changePct": 0.1015,
+      "quoteTs": 1797519784,
       "source": "Finnhub",
       "kind": "quote"
     },
     "USO": {
-      "price": 132.34,
-      "previousClose": 127.39,
-      "changePct": 3.8857,
-      "quoteTs": 1797454800,
+      "price": 135.79,
+      "previousClose": 132.34,
+      "changePct": 2.6069,
+      "quoteTs": 1797519780,
       "source": "Finnhub",
       "kind": "quote"
     },
     "UUP": {
-      "price": 30.5,
-      "previousClose": 30.26,
-      "changePct": 0.7931,
-      "quoteTs": 1797454800,
+      "price": 30.46,
+      "previousClose": 30.5,
+      "changePct": -0.1311,
+      "quoteTs": 1797519778,
       "source": "Finnhub",
       "kind": "quote"
     },
     "BTC": {
-      "price": 43747.76,
-      "changePct": -2.79,
-      "quoteTs": 1797461526,
+      "price": 46102.51,
+      "changePct": 6.75,
+      "quoteTs": 1797519813,
       "kind": "24h",
       "source": "Bitstamp"
     }
@@ -170,11 +170,11 @@
   "regime": {
     "label": "通胀压力信号",
     "reason": "原油 ETF 上涨，长债 ETF 下跌",
-    "asOf": "2026-12-16"
+    "asOf": "2026-12-17"
   },
   "calendars": {
     "XNYS": {
-      "through": "2026-12-30",
+      "through": "2026-12-31",
       "sessions": [
         {
           "date": "2026-12-14",
@@ -259,11 +259,18 @@
           "close": 1798664400,
           "breakStart": null,
           "breakEnd": null
+        },
+        {
+          "date": "2026-12-31",
+          "open": 1798727400,
+          "close": 1798750800,
+          "breakStart": null,
+          "breakEnd": null
         }
       ]
     },
     "XHKG": {
-      "through": "2026-12-30",
+      "through": "2026-12-31",
       "sessions": [
         {
           "date": "2026-12-14",
@@ -348,11 +355,18 @@
           "close": 1798617600,
           "breakStart": 1798603200,
           "breakEnd": 1798606800
+        },
+        {
+          "date": "2026-12-31",
+          "open": 1798680600,
+          "close": 1798689600,
+          "breakStart": null,
+          "breakEnd": null
         }
       ]
     },
     "XSHG": {
-      "through": "2026-12-30",
+      "through": "2026-12-31",
       "sessions": [
         {
           "date": "2026-12-14",
@@ -444,6 +458,13 @@
           "close": 1798614000,
           "breakStart": 1798601400,
           "breakEnd": 1798606800
+        },
+        {
+          "date": "2026-12-31",
+          "open": 1798680600,
+          "close": 1798700400,
+          "breakStart": 1798687800,
+          "breakEnd": 1798693200
         }
       ]
     }
