@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17 04:44 北京时间",
-  "baseDate": "2026-12-16",
+  "updatedAt": "2026-12-17 08:58 北京时间",
+  "baseDate": "2026-12-17",
   "macros": [
     {
       "id": "pce-2026-11",
@@ -41,102 +41,102 @@
   ],
   "news": [
     {
+      "id": "news-2c3e80",
+      "channel": "CNBC 科技",
+      "title": "$200 million worth of Nvidia chips found in stolen tractor-trailers in California",
+      "summary": "Nvidia is already facing questions from Congress about the distribution and sales of its AI chips in the wake of...",
+      "link": "https://www.cnbc.com/2026/12/16/nvidia-chips-stolen-tractor-trailers.html",
+      "displayTime": "12/17 07:11",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-30572f",
+      "channel": "Yahoo 聚合",
+      "title": "SpaceX And Broadcom Are Reportedly Building AI Chip That Could Arrive As Early As 2028 In Fresh Blow To Nvidia",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOeGwtVE1lVFVaNkJ4cFZyVU5sSEk1cTVmV19xRl9lWEh6T01rcjdqbDRyQzlPWEJmWU9uczB6NmVOWGJaU2Y2c181TVJGMTNqWVhFSC11aTBoWHBIR2hKTnM0MWhueFpyNnN2S1drN0ZpRUY0a1ZVeG4zTEZFeXg2a1NZZE9NNnZJNUJ6bU5FRjI1a2hTYWlwT2xzMDZqdnBGbEFRRg?oc=5",
+      "displayTime": "12/17 07:24",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-c13e1f",
+      "channel": "CNBC 市场",
+      "title": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
+      "summary": "Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking their key rates to 4.25%...",
+      "link": "https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html",
+      "displayTime": "12/17 08:01",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-62942f",
+      "channel": "Yahoo 聚合",
+      "title": "History favors Nvidia bulls: The stock's past 50% drops all ended in recovery",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxORk1FZm5WbmdkWGRaUnk0Y2dzSFpUMVBrOWZ4d0c5S3dNdUZ5X3Z3enFHRkZJek5xSno3WUhkaEFYVTVoazhveVRLbGVkdmFNSUtCRjE3STdmUjZ1VDNQZWJhcXpVTkVPcjRKcF9FeHphZUlKMXpxUGZaZG50M3pCdUo4bEpSZlFmSWFqR1lQcm1wRWFKaC1nNFFhODhxdkNKeU1LY0Z5OU9pRlRDbi1tYjhvbjZtaGhHVlNOdjFERV9ZU19KN3MxMDg2dkltSXRFN1RpUQ?oc=5",
+      "displayTime": "12/17 07:21",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-ebc850",
+      "channel": "CNBC 科技",
+      "title": "Gov. Abbott looks to cement his legacy with TSMC’s $22 billion Texas buildout plan",
+      "summary": "TSMC confirmed on Wednesday that it plans to spend $22.6 billion to expand in Texas.",
+      "link": "https://www.cnbc.com/2026/12/16/abbott-cements-legacy-with-tsmcs-22-billion-texas-expansion-plan.html",
+      "displayTime": "12/17 07:18",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-7792e1",
       "channel": "CNBC 财经",
       "title": "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
       "summary": "Two bank ETFs fell for 12 straight sessions through Tuesday’s close as investors weighed a flattening Treasury y...",
       "link": "https://www.cnbc.com/2026/12/16/bank-stocks-fall-for-12-days-as-yield-and-cyber-risks-mount.html",
-      "displayTime": "12/17 03:37",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-d69aa3",
-      "channel": "CNBC 科技",
-      "title": "Jeffries releases AI 'bill of rights,' laying out Democrats' plan to regulate the technology",
-      "summary": "Democrats have vowed when they take majorities in the House and Senate in January to prioritize regulating AI.",
-      "link": "https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html",
-      "displayTime": "12/17 03:46",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-d6320e",
-      "channel": "Yahoo 聚合",
-      "title": "Google to pay $1 billion, let schools opt out of AI mode in FTC settlement",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQaWowZDEyLXlpcDJHUXhLdmFNUTViVUlxdmlodlBoR21ETTNmc0k5ZmVlRVVNY2E4M2hqMVpEcFpLU3NHbzdhR0luRDQ5V2JjaFhELUFvT19YTDZGQmM1N1g3WU9NbFZZNTdfa0xIWnA0Nmd5amlzd0ltdW1BdTFHbVNrcFF3Uzg4VzBJUzkwVHNKV1FmM2lRNFB3?oc=5",
-      "displayTime": "12/17 03:11",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-265e6b",
-      "channel": "CNBC 科技",
-      "title": "Micron's big Apple memory deal is the latest in a string of wins. Now comes the big test",
-      "summary": "A lot is going right for Micron and its stock lately. Thursday night's earnings will determine whether the strea...",
-      "link": "https://www.cnbc.com/investingclub/2026/12/16/microns-apple-deal-is-the-latest-in-a-string-of-wins-now-the-big-test.html",
-      "displayTime": "12/17 03:42",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-b9a81b",
-      "channel": "CNBC 科技",
-      "title": "Anthropic, OpenAI, Meta, SpaceX, Alphabet sued by four states over safety concerns",
-      "summary": "The AGs are seeking mandatory independent safety oversight and protections for whistleblowers, among other safet...",
-      "link": "https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html",
-      "displayTime": "12/17 03:15",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-38a378",
-      "channel": "CNBC 科技",
-      "title": "Wall Street under pressure as 2026 gains slip away",
-      "summary": "Wall Street is under pressure as the major averages are on the verge of losing their gains for the year.",
-      "link": "https://www.cnbc.com/2026/12/16/briefing-room-stock-markets-sell-off.html",
-      "displayTime": "12/17 03:06",
+      "displayTime": "12/17 06:44",
       "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-92a166",
-      "source": "Gibson Dunn",
-      "title": "Webcast: The SEC’s Proposed New Executive Compensation Disclosure Rules: Implications for 2027 Compensation Decisions",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQTG5ULUJLSHhDZWJZVFgxOXRFVTV1a1A2VWNaX2NNTGIzQlQxODdXdEdPYzNWUDVWT0ZvaGM5RG81aEFkeTNkdGZmS3hiTGNVa0ZKalU1Q1RxRHBKOEM1M3lFMUtYbndSWDFPOUJuQkhqbDRhbUd2NU9JZjVhZDhITjVPdW5wb0VFdzBUSDVCcW0yRFZyanIycVAxVGpoQmRqN1RoWGJMcGV5WlNBbVFOa1BVcFV5SElLakJ5Yl9NMUZlOV9rTk16cEhwSmtlelJEeWMtUTFyU3E5Zw?oc=5",
-      "displayTime": "12/17 04:30"
+      "id": "wire-bf21b6",
+      "source": "The Washington Post",
+      "title": "New York’s attorney general opens investigation into Nvidia",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTjREMlFNLXA4WTNjcGhTcnRlVXVvdWJMUGJrQlFlakFLaWEyRnpldWpIc3FzWFlTeXkxMk5FWndMeVVpclB1WFQyQ1VSMk81YXB2eldRS2g5NjNQNnlwa25DYlJPQVNBUGpkeHd2MFBpNlhWVUU2REY0aHB2MkhkQTFfUHowMTcyV1M1d0x5anpyYjNqSW96S1VVaWUtRmZiZThmSFFGdUo1SHNQbTBZ?oc=5",
+      "displayTime": "12/17 08:49"
     },
     {
-      "id": "wire-484786",
-      "source": "Bloomberg.com",
-      "title": "New York AG James Launches Probe of Nvidia and Huang Scandal",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQUY0TVBBelo4WXBwU09BN2ZBUk1oN09mdk5sNDFiRUhBVGh6VkZGMG9pV09LSlY4UTZTSm8wYUJySDNialZhQUcwQ1dkQjMxS0VuWGNlWmcxMlQwRi03S21feFlhLUY3QjNEckhmSDR5OEVLbVBiOUUzVEdwM3NpZjUyMS1RVlV6WmtEWkhHazEyMzE5SlZQS1F2dWY1ZThwQ2ZDQlp4VjBOdGxhN09aWA?oc=5",
-      "displayTime": "12/17 04:29"
+      "id": "wire-6fd392",
+      "source": "NBC News",
+      "title": "Lutnick to face tough questions as Nvidia scandal threatens Trump’s second term agenda",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQY3VqNXBiVTIxR0tBQWExX3R3N1BkSXhLeWFVbmg0em5XTjN6cndGclVYYXFCQXlScF9WNXRlUkhSN0t6M29MenA2aFk0ZS1BcllLQVZrOVBkMlB3czdtN3V3aVM0NVNuNTcycGNUdWRObnY2b2QzQjQ3QXVhQ1hXenB1SnJWUlNReGh1QXB1QW9BUjRSRUdZakhKNmxKQ2c?oc=5",
+      "displayTime": "12/17 08:37"
     },
     {
-      "id": "wire-2ed5a5",
-      "source": "Forbes",
-      "title": "Stolen Nvidia Chips Worth $200 Million Recovered From California Truck—Here’s What We Know",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPdFZWNm1NemRicjBwd1pmSzhJaE40RnBZOGtwNjBXcDdza1hPQWt3S0NaNVkyRk9RSjVCNGw0Wll1Y0J5VGw1MUhZbHliaUpqVEJWMkdvbG51dDZBT184LTRXdlhmYThtMXZhLTNWdzJZcHVWYUpqcHQ2dU5DLUVwZl82alp5b3hVdl9YUk10NXljZXMxMF92WG1yMWR0Q2Fxal9ySlNRYTZtbjdncFpqSU53RWRjTDh5dUhmakNqSUItbThodTZEYWJKaHh4MW8xUjNlbG1qNjU?oc=5",
-      "displayTime": "12/17 04:18"
+      "id": "wire-8cd77f",
+      "source": "The Washington Post",
+      "title": "China’s military sought banned Nvidia chips for shadowy air base, records show",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOWnNoVnlTQ3ZMU1VNTV9aQXBreG9NRVdSNlhMd1hWOFowaDZKUXdWM3BjX09NSEZSMlg2ZEtqUW9WODExYW1nbjEzQUVMcEw5MF9CN0N0QV9jTlhkb1BjbGNYamlLOVpzN1p6X2lYTUtlODVBaDJsTGxWOGdkaWt6NkRwb2pIcGN3cDhTajdxcVZNQm81bUlGSTVHQXlPb2dadXpMcFFsb3AxU2duVko3cHBnZGZvZzVKZG1QWDl3?oc=5",
+      "displayTime": "12/17 08:18"
     },
     {
-      "id": "wire-74edc9",
-      "source": "Mashable",
-      "title": "Jensen Huang’s alleged affair count rises, Nvidia stock falls",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAxaWdOQU9tZG85cWhUcXZCSkdoOGpUZERUX1ZqaWJvZk4zSjlMVjJ2YXNjY3cxM2FtWENaTk5FOHVIN1JIWTU5T3F4eXkybDNGU0ZEZUtCQ0RISkJUckZDZU83amwtdVU5M1NYb2kzemRnbGVabldSZ3ln?oc=5",
-      "displayTime": "12/17 04:17"
+      "id": "wire-161bec",
+      "source": "Reuters",
+      "title": "Trump tells Reuters he is open to AI safeguards if China agrees; trade truce uncertain",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPY194WGZXYklnU2dUekwzNWZhSHc2RlN5cFdHbXYxOTcwMFNJR0RDbnBSSkd0dXpmdnIyZWcza1A4MEFSRmxjdHFqNWItSFhMQ2phZFNKNXg3ZGhKZTlSeGRVN2tYT3REU3JtUUJMUFVzVDk0Zy16WU8yUHJ3ZElPQkM2Y01sQXp6RnhlWVVObzR3eWpGYkR3Y2NNLWQ?oc=5",
+      "displayTime": "12/17 08:15"
     },
     {
-      "id": "wire-1fa406",
-      "source": "WRAL",
-      "title": "California police chase uncovers more than $200M worth of stolen Nvidia chips",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNXzFjUEZQdVN0NGNGR3FBenhjM2VfM0pfN3padFVMTkEyLTMtY3FuNk9sY2R6eWhmVC1SQk1IcmxjOFFIMGtMYWQ2WXM4a3hlTG1xcUJabzB2VjRfVWRmd1RkZ1BscHRpS1BROVRGbklveHU2TXB4R2gySHVfUkUwYjlRTHlfR3RsLS1aTU5ZSjRiSFpkN2UyamJoQ3Bka3lkcGpFc0JGVExTYld4c0FvcU5EQWZKTWZBeGZSc2VNam80SUp5WlJBblJNZVA?oc=5",
-      "displayTime": "12/17 04:04"
+      "id": "wire-67924a",
+      "source": "Yahoo",
+      "title": "Trump tells Reuters he and Xi discussed AI safeguards, chip cooperation",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQeWgzNEFNeUpmUjRvVU13UHdvaU9tNEs1Z2pwbW4tMldkYTFOdEd3akZwTm90aDMtNWtQZ05aWm0wOFh2NmlYZTdlU0xEQTliRDBYUmNmdmdpLVMxZWw5ekdVVTdaY2MzODRoUy1aYzg0bjktMVhINGZNSU1jdFQ4S0dhb0RrcUs0eWN3czNYWlpuWm5vYVlR?oc=5",
+      "displayTime": "12/17 08:15"
     },
     {
-      "id": "wire-61c51e",
-      "source": "Bloomberg.com",
-      "title": "Nvidia Chip Smuggling May Have Been Broader Problem, Warner Says",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTXh0TXZMM1FEdDE5RkdCYTN6azQ4ZEdsaUdlSDRNakhzbk9iSWFtcWRXemZmbi1ocExwNHZhVWJyN0JIZ2VuNHFaRFV3U2ExdXlvb0tjeDhDOTFaejgzOGxrSnNkU2NvdkZidUdnblJHY0lMWVJCREg0aU5SYmxadnE5T1VSelJnc1NxV29EbXZWWGVJQWFYaEhGRmN4VzNLVmd0eHp4R0NPTVpPc3NDQ0NrU1M?oc=5",
-      "displayTime": "12/17 04:00"
+      "id": "wire-5de7eb",
+      "source": "NBC News",
+      "title": "Nvidia CEO discloses more extramarital affairs",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNzdoTkpFRzlJbFNBcnZYTzBwRTMzYTY1MEY4Z1hGZ2ptT1k3WlNHS0lpS3MzOG9FVDlZVThDMHI5VFhBUS1UU0FKWlk0azlKM1B4NW5NcTdWXzNTd3p6V3VtVFY5SElRcmRMLWlHWG1wNjlaTll0TlprMnlWSWFtanpIQmRxXzdqNjY3dVRpSFhLcFhGdmxieFlMeHlVYVlwRFg5cg?oc=5",
+      "displayTime": "12/17 08:02"
     }
   ]
 }

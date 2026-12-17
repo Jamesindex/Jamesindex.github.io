@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 04:44 北京时间",
+  "updatedAt": "2026-12-17 08:58 北京时间",
   "marketDate": "2026-12-16",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
@@ -35,7 +35,7 @@
     "hyOas": 3.91,
     "creditMidrankPct": 98.0,
     "creditSampleN": 785,
-    "t10y2y": 0.17,
+    "t10y2y": 0.19,
     "vooDev200Pct": -6.18,
     "vix": 25.4
   },
@@ -133,7 +133,7 @@
       }
     ],
     "provisional": true,
-    "staleDays": 0
+    "staleDays": 1
   },
   "spx": {
     "symbol": "SPX",
@@ -192,12 +192,12 @@
       "id": "curve",
       "title": "美债利差",
       "subTitle": "10Y–2Y 期限利差",
-      "value": "+0.17%",
-      "score": 66,
+      "value": "+0.19%",
+      "score": 65,
       "weight": 0.14,
       "effectiveWeight": 0.14,
-      "contribution": 9.2,
-      "dataState": "最新(2026-12-15)",
+      "contribution": 9.1,
+      "dataState": "最新(2026-12-16)",
       "zeroWeightExcluded": false,
       "note": "FRED T10Y2Y",
       "tvSymbol": "TVC:US10Y-TVC:US02Y"
@@ -391,7 +391,7 @@
     },
     {
       "marketDate": "2026-12-16",
-      "recordedAt": "12/17 04:44",
+      "recordedAt": "12/17 08:58",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
@@ -407,7 +407,7 @@
         "buffett": 100,
         "cape": 83,
         "credit": 81,
-        "curve": 66,
+        "curve": 65,
         "ma_dev": 52,
         "fg": 64
       },
