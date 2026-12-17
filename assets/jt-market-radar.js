@@ -86,9 +86,9 @@ function effective(){const f=freshness();return f.label+(f.age===null?'':' · �
 function groups(){return d?.groups||[]}
 function stockRows(){return d?.stocks||{}}
 function chooseSector(name){if(privateView()&&name&&!groups().some(x=>x.name===name)){selectedSector=name;renderMarket(true);return}if(activeTab!=='overview')showTab('overview');selectedSector=name;const g=groups().find(x=>x.name===name);if(g&&!g.members.includes(selected)){selected=g.leader||g.members[0]||'';offset=0;optionStrike=null;optionEvent=null;announceSymbol('sector')}renderAll()}
-function announceSymbol(source){if(selected)window.dispatchEvent(new CustomEvent('jt:symbol-selected',{detail:{symbol:selected,source}}))}
-function chooseSymbol(s){if(!stockRows()[s])return;const g=groups().find(x=>x.name===selectedSector);if(g&&!g.members.includes(s))selectedSector='';if(selected!==s){optionStrike=null;optionEvent=null;}selected=s;offset=0;if(privateCloud)$('js-options').open=true;showTab('chart');renderMarket();announceSymbol('radar');requestSelectedOption()}
-window.addEventListener('jt:tv-symbol-selected',e=>{const s=e.detail?.symbol;if(s&&s!==selected&&stockRows()[s])chooseSymbol(s)});
+let lastAnnounce={symbol:'',at:0};function announceSymbol(source){if(selected){lastAnnounce={symbol:selected,at:Date.now()};window.dispatchEvent(new CustomEvent('jt:symbol-selected',{detail:{symbol:selected,source}}))}}
+function chooseSymbol(s){if(!s||(!stockRows()[s]&&!privateView()?.quotes?.[s]&&!detail?.stocks?.[s]))return;const g=groups().find(x=>x.name===selectedSector);if(g&&!g.members.includes(s))selectedSector='';if(selected!==s){optionStrike=null;optionEvent=null;}selected=s;offset=0;if(privateCloud)$('js-options').open=true;showTab('chart');renderMarket();announceSymbol('radar');requestSelectedOption()}
+window.addEventListener('jt:tv-symbol-selected',e=>{const s=e.detail?.symbol;if(!s||s===selected)return;if(Date.now()-lastAnnounce.at<3000&&lastAnnounce.symbol===selected)return;if(stockRows()[s]||privateView()?.quotes?.[s])chooseSymbol(s)});
 const strategyNames={TSLA:'特斯拉',AAPL:'苹果',MSFT:'微软',NVDA:'英伟达',GOOGL:'谷歌',GOOG:'谷歌',AMZN:'亚马逊',META:'Meta',AVGO:'博通',AMD:'AMD',SPY:'标普500ETF',QQQ:'纳斯达克100ETF',MU:'美光科技',ORCL:'甲骨文',PLTR:'Palantir',TSM:'台积电'};
 // Age is time since provider timestamp/snapshot, not measured transport latency.
 function optionAgeLabel(ts){
@@ -172,7 +172,7 @@ function renderStrategyBase(onlyMarket=false){
   return '<div class="jr-strategy-row jr-strategy-v6" data-strategy-row="'+esc(k)+'"><div class="jr-st-name"><b class="jr-strategy-symbol">'+esc(k)+'</b><small>'+esc(strategyNames[k]||'')+'</small></div><div class="jr-st-tag"><span class="jr-strategy-tag '+tone+'">'+esc(label)+'</span></div><div class="jr-st-price" aria-label="价格及涨跌"><b>'+ (ok(x.price)?'$'+fmt(x.price):'--')+'</b><strong class="'+color(x.change)+'">'+pct(x.change)+'</strong></div><div class="jr-st-relative" aria-label="相对QQQ"><b class="'+color(relative)+'">'+(ok(relative)?(relative>0?'+':'')+fmt(relative)+' pp':'--')+'</b><small>相对QQQ</small></div><div class="jr-st-rsi"><small>RSI</small><b>'+fmt(rsi,1)+'</b><span class="jr-st-meter" role="meter" aria-label="RSI" aria-valuemin="0" aria-valuemax="100" '+(rsi===null?'':'aria-valuenow="'+rsi+'"')+'><i style="width:'+(rsi??0)+'%"></i></span></div><div class="jr-st-iv"><small>IV30 · 估算</small><b>'+(ok(iv30?.iv)?fmt(iv30.iv*100)+'%':'--')+'</b><small>'+(c?('C/P '+(ok(o?.cp)?fmt(o.cp)+'x':ok(o?.sample?.cp)?fmt(o.sample.cp)+'x · 样本':'--')):sum?('ATM IV '+(ok(sum.atmIv)?fmt(sum.atmIv*100)+'%':'--')+' · 价差 '+(ok(sum.atmSpreadPct)?fmt(sum.atmSpreadPct,1)+'%':'--')):'ATM --')+'</small></div><div class="jr-st-observation">'+eventMarkup+'<small>'+esc(tag)+'</small><small class="jr-option-age">'+esc(optionSnapshotLabel(c,k))+'</small><small>'+esc(desc)+'</small></div><div class="jr-st-actions"><button type="button" data-strategy-symbol="'+esc(k)+'" data-strategy-options="1">工作台</button><button type="button" data-strategy-symbol="'+esc(k)+'" data-strategy-options="leaps">查LEAPS</button></div></div>'
  }
  const label={bull:'主线领涨',bear:'回调观察',neutral:'低位观察'};
-  const pinned=host.id==='js-option-strategy'&&selected&&stockRows()[selected]?[selected,stockRows()[selected]]:null;
+  const pinned=host.id==='js-option-strategy'&&selected?[selected,stockRows()[selected]||{price:privateView()?.quotes?.[selected]?.price??null,change:privateView()?.quotes?.[selected]?.changePct??null,rsi:null,structureFresh:false}]:null;
   const categories=groupsForStrategy.map(([name,rule,tone,list])=>[name,rule,tone,list.filter(([k])=>k!==pinned?.[0])]);
   const tones=[...(pinned?['current']:[]),...categories.map(x=>x[2])],expanded=tones.some(tone=>!strategyClosed(host,tone));
   const markup='<div class="jr-strategy-meta jr-note">'+esc(live?live.label:effective())+' · '+esc(view?.date||'--')+'</div><div class="jr-note" style="padding:0 2px 6px;line-height:1.5">'+(live?(live.scope==='public_authorized'?'正股：授权公开定时快照；':'正股：私人高频行情；')+'RSI及低位标签：确认日线；策略仅限已有结构的标的。':'正股数据源于公开快照；')+'期权缺失项以 -- 表示。IV30 为平值估算，非实时资金流。多维主题归类。</div><div class="jr-option-mode">'+esc(privateCloud?'私人云 · 按标的采集 Alpaca Indicative 期权，每分钟检查 · 参考报价及延迟成交。':privateLocalToken?'本机自动同步 · 常规交易时段约15分钟采集，页面每分钟检查 · 成交延迟15分钟；参考报价非原始交易所报价。':(publicOptionStatus==='observed'||publicOptionStatus==='partial_or_failed'?'授权公开期权 · 15分钟目标采集 · 参考报价及延迟成交 · 按实际时间与样本覆盖展示。':'正式网页不展示私有期权数据；IV30/ATM 等摘要请在私人云查看。'))+'</div>'+
@@ -274,7 +274,7 @@ const T=window.JTTechnical,techCache=new WeakMap(),optionCache=new Map(),optionP
 // sessionStorage so a refresh does not erase the comparison baseline. Compact
 // rows only; quota/parse failures degrade to in-memory comparison.
 const OPTION_STORE_KEY='jt.options.snapshots.v1';
-function compactChain(c){return c?{symbol:c.symbol,feed:c.feed,asOf:c.asOf,collectionDateET:c.collectionDateET||null,marketDate:c.marketDate||null,source:c.source,truncated:!!c.truncated,contracts:c.contracts.map(x=>({contract:x.contract,expiry:x.expiry,type:x.type,strike:x.strike,bid:x.bid??null,ask:x.ask??null,iv:x.iv??null,quoteAt:x.quoteAt||null,tradeAt:x.tradeAt||null,lastTradePrice:x.lastTradePrice??null,lastTradeSize:x.lastTradeSize??null,volume:null,oi:null}))}:null}
+function compactChain(c){return c?{symbol:c.symbol,feed:c.feed,asOf:c.asOf,collectionDateET:c.collectionDateET||null,marketDate:c.marketDate||null,source:c.source,truncated:!!c.truncated,spot:c.spot??null,underlyingReference:c.underlyingReference||null,anomalies:c.anomalies||[],anomalyCount:c.anomalyCount||0,volumeOi:c.volumeOi||null,cache:c.cache||null,contracts:c.contracts.map(x=>({contract:x.contract,expiry:x.expiry,type:x.type,strike:x.strike,bid:x.bid??null,ask:x.ask??null,iv:x.iv??null,quoteAt:x.quoteAt||null,tradeAt:x.tradeAt||null,lastTradePrice:x.lastTradePrice??null,lastTradeSize:x.lastTradeSize??null,volume:x.volume??null,volumeDate:x.volumeDate||null,prevVolume:x.prevVolume??null,prevVolumeDate:x.prevVolumeDate||null,oi:x.oi??null,oiDate:x.oiDate||null}))}:null}
 function readOptionStore(){try{const v=JSON.parse(sessionStorage.getItem(OPTION_STORE_KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return{}}}
 function storedPair(symbol){const v=readOptionStore()[symbol];return v&&v.current?.symbol===symbol?v:null}
 function saveOptionPair(symbol,previous,current){
@@ -409,12 +409,12 @@ function queueSummary(symbol){
  pumpSummaries();
 }
 function pumpSummaries(){
- while(summaryActive<2&&summaryQueue.length){
+ while(summaryActive<4&&summaryQueue.length){
   const symbol=summaryQueue.shift();summaryActive++;summaryAttempt.set(symbol,Date.now());summaryStatus.set(symbol,'loading');
-  fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(16000)})
+  fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(25000)})
    .then(async r=>{if(!r.ok)throw Error((await r.json().catch(()=>({}))).status||'unavailable');return r.json()})
    .then(v=>{if(v.symbol!==symbol||v.feed!=='indicative')throw Error('mismatch');summaryCache.set(symbol,v);summaryStatus.delete(symbol)})
-   .catch(e=>summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 稍后重试':'摘要暂不可用'))
+   .catch(e=>{summaryAttempt.set(symbol,Date.now()-255000);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 稍后重试':'摘要暂不可用 · 45秒后重试')})
    .finally(()=>{summaryActive--;renderStrategy();pumpSummaries()});
  }
 }
@@ -422,7 +422,7 @@ function observeSummaryRows(){
  if(!privateCloud||typeof IntersectionObserver==='undefined')return;
  summaryObserver?.disconnect();
  summaryObserver=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){queueSummary(e.target.dataset.strategyRow);summaryObserver.unobserve(e.target)}},{rootMargin:'240px'});
- document.querySelectorAll('[data-strategy-row]').forEach(el=>{if(!optionCache.has(el.dataset.strategyRow)&&!summaryCache.has(el.dataset.strategyRow))summaryObserver.observe(el)});
+ document.querySelectorAll('[data-strategy-row]').forEach(el=>{const s=el.dataset.strategyRow;if(optionCache.has(s)||summaryCache.has(s))return;const r=el.getBoundingClientRect();if(r.bottom>-240&&r.top<innerHeight+240)queueSummary(s);else summaryObserver.observe(el)});
 }
 async function syncCloudOptions(){
  const symbol=selected;
