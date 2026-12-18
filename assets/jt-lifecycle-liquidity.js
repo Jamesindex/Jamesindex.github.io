@@ -63,7 +63,10 @@ style.textContent=`
 .jtll-kpis b{color:#e8eef2;font-family:ui-monospace,monospace}
 .jtll-dbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .jtll-dbtns a,.jtll-dbtns button{background:linear-gradient(180deg,#2ddbf5,#12b5d6);color:#06222b;border:none;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
-.jtll-dbtns button{background:#17303c;color:#bfeaf2;border:1px solid #4d93a6}`;
+.jtll-dbtns button{background:#17303c;color:#bfeaf2;border:1px solid #4d93a6}
+.jtll-dbtns .jtll-workbench{background:linear-gradient(180deg,#2ddbf5,#12b5d6);color:#06222b;border:1px solid transparent;border-radius:999px;padding:9px 18px;min-height:40px;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;font-family:inherit;box-shadow:0 0 12px rgba(34,211,238,.4);display:inline-flex;align-items:center}
+.jtll-dbtns .jtll-workbench:hover{filter:brightness(1.1)}
+.jtll-dbtns .jtll-workbench:focus-visible{outline:2px solid #7df9ff;outline-offset:2px}`;
 document.head.appendChild(style);
 
 // 持续性 0–100（渐近式，Jen 2026-12-18 批准预览）：50 + 符号一致性(5/10/20日权重15/10/5)
@@ -88,6 +91,8 @@ function stage(g){
 const lifeState={open:false,filter:null,group:null,ticker:null,showAll:false};
 let lastRadar=null;
 if(lifeEl)lifeEl.addEventListener('click',e=>{
+  const wb=e.target.closest('[data-jtll-workbench]');
+  if(wb){window.dispatchEvent(new CustomEvent('jt:open-workbench',{detail:{symbol:wb.getAttribute('data-jtll-workbench')}}));return;}
   const st=e.target.closest('[data-jtll-stage]'),tg=e.target.closest('[data-jtll-toggle]'),
     mb=e.target.closest('[data-jtll-members]'),chip=e.target.closest('[data-jtll-ticker]'),lead=e.target.closest('[data-jtll-leader]'),
     more=e.target.closest('[data-jtll-more]'),close=e.target.closest('[data-jtll-close]');
@@ -142,8 +147,8 @@ function stocksPanel(g,st,radar){
     h+='<div class="jtll-detail"><h4>'+esc(sel.t)+' <small>'+esc(g.name)+' · '+sel.role+' · 阶段 '+esc(st||'--')+' · 数据日 '+esc(d.date||radar.date||'--')+'</small></h4>'
       +'<div class="jtll-kpis"><span>现价 <b>'+(ok(d.price)?d.price.toFixed(2):'--')+'</b></span><span>当日 '+pct(d.change)+'</span>'
       +'<span>5日 '+pct(d.ret5)+'</span><span>RSI <b>'+(ok(d.rsi)?d.rsi.toFixed(0):'--')+'</b></span>'
-      +'<span>量比 <b>'+(ok(d.rvol)?d.rvol.toFixed(2)+'x':'--')+'</b></span><span>期权 IV30 <b>'+(priv?'下方工作台':'私人云查看')+'</b></span></div>'
-      +'<div class="jtll-dbtns">'+(priv?'':'<a href="https://james-terminal-private.ifidanakifi59.workers.dev/#sec-market-radar" target="_blank" rel="noopener">私人云工作台 ↗</a>')
+      +'<span>量比 <b>'+(ok(d.rvol)?d.rvol.toFixed(2)+'x':'--')+'</b></span><span title="52周区间位置：0=52周低点，100=52周高点；按确认日线收盘计算，盘中不乱跳">52周分 <b>'+(ok(d.week52Position)?Math.round(d.week52Position):'--')+'</b></span><span>期权 IV30 <b>'+(priv?'点下方工作台按钮':'私人云查看')+'</b></span></div>'
+      +'<div class="jtll-dbtns">'+(priv?'<button type="button" class="jtll-workbench" data-jtll-workbench="'+esc(sel.t)+'" title="打开 '+esc(sel.t)+' 期权工作台">期权工作台 ↓</button>':'<a class="jtll-workbench" href="https://james-terminal-private.ifidanakifi59.workers.dev/?symbol='+encodeURIComponent(sel.t)+'&workbench=1#sec-structure-intelligence" target="_blank" rel="noopener" title="在私人云打开 '+esc(sel.t)+' 期权工作台">私人云工作台 ↗</a>')
       +'<button type="button" data-jtll-close>收起详情</button></div></div>';}
   return h+'</div>';
 }
