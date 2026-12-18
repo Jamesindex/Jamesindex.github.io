@@ -186,6 +186,15 @@ function renderStrategyBase(onlyMarket=false){
 }
 function renderStrategy(onlyMarket=false){renderStrategyBase(onlyMarket);observeSummaryRows()}
 function strategyClick(e){
+ const optBtn=e.target.closest('[data-strategy-options]');
+ if(optBtn&&!privateCloud&&!privateLocalToken){
+  // Formal page: never jump to the empty contract area; prompt in place.
+  const host=optBtn.closest('#jr-strategy,#js-option-strategy')||optBtn.parentElement;
+  let note=host.querySelector('.jr-private-prompt');
+  if(!note){note=document.createElement('div');note.className='jr-note jr-private-prompt';note.setAttribute('role','status');host.prepend(note)}
+  note.textContent='正式网页不展示私有期权数据；请在私人云查看工作台。';
+  note.scrollIntoView({block:'nearest'});return;
+ }
  const transfer=e.target.closest('[data-option-transfer]');
  if(transfer){if(privateCloud){requestSelectedOption();return}if(privateLocalToken)exportOptionBundle();else $('js-option-file').click();return}
  const b=e.target.closest('[data-strategy-symbol]');if(!b)return;
@@ -196,7 +205,8 @@ function strategyClick(e){
    const c=optionCache.get(selected),row=T?.optionChanges(optionPrevious.get(selected),c)?.rows.find(x=>x.contract===b.dataset.eventContract);
    if(row){$('js-option-expiry').value=row.expiry;$('js-option-side').value='all';optionStrike=row.strike;optionEvent=row.freshTrade&&row.tradeAt?{contract:row.contract,ts:row.tradeAt,date:T.optionTradeDate(row.tradeAt)}:null;drawChart();sr.scrollIntoView({block:'start'});return}
   }
-  $('js-option-research').scrollIntoView({block:'start'})
+  queueSummary(selected);
+  requestAnimationFrame(()=>{$('js-options').open=true;$('js-option-research').scrollIntoView({block:'start'})});
  }
  else sr.scrollIntoView({block:'start'});
 }
@@ -411,12 +421,12 @@ function queueSummary(symbol){
  pumpSummaries();
 }
 function pumpSummaries(){
- while(summaryActive<2&&summaryQueue.length&&!cloudOptionBusy.size){
+ while(summaryActive<6&&summaryQueue.length){
   const symbol=summaryQueue.shift();summaryActive++;summaryAttempt.set(symbol,Date.now());summaryStatus.set(symbol,'loading');
-  fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(45000)})
+  fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(25000)})
    .then(async r=>{if(!r.ok)throw Error((await r.json().catch(()=>({}))).status||'unavailable');return r.json()})
    .then(v=>{if(v.symbol!==symbol||v.feed!=='indicative')throw Error('mismatch');summaryCache.set(symbol,v);summaryStatus.delete(symbol)})
-   .catch(e=>{summaryAttempt.set(symbol,Date.now()-255000);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 45秒后重试':(e.message==='timeout'||e.name==='TimeoutError'||e.name==='AbortError')?'摘要超时 · 45秒后重试':e.message==='provider_denied'?'摘要被拒绝 · 45秒后重试':'摘要暂不可用 · 45秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},45000+([...symbol].reduce((a,c)=>a+c.charCodeAt(0),0)%30)*1000)})
+   .catch(e=>{summaryAttempt.set(symbol,Date.now()-285000);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 15秒后重试':(e.message==='timeout'||e.name==='TimeoutError'||e.name==='AbortError')?'摘要超时 · 15秒后重试':e.message==='provider_denied'?'摘要被拒绝 · 15秒后重试':'摘要暂不可用 · 15秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},15000+([...symbol].reduce((a,c)=>a+c.charCodeAt(0),0)%10)*1000)})
    .finally(()=>{summaryActive--;clearTimeout(summaryRenderTimer);summaryRenderTimer=setTimeout(renderStrategy,250);pumpSummaries()});
  }
 }
@@ -503,7 +513,7 @@ if(privateLocalToken){setInterval(syncPrivateOptions,60000);setInterval(()=>{if(
 function renderOptions(){if(!$('js-options').open)return;const c=optionCache.get(selected),head=$('js-options-body'),res=$('js-option-result'),exp=$('js-option-expiry'),prior=exp.value;renderStrategy();head.innerHTML='<div class="jr-option-selected"><b>'+esc(selected||'选择股票')+'</b><span>'+esc(privateCloud?(optionDemandStatus.get(selected)||(c?.cloudMarketAt!=null?'云端期权':'期权快照')):privateLocalToken?privateStatus:c?'已载入本地合约快照':'暂无期权快照')+'</span><span class="jr-option-age">'+esc(optionSnapshotLabel(c))+'</span>'+(selected?'<a class="jr-option-link" target="_blank" rel="noopener" href="https://www.cboe.com/data/quotes/'+encodeURIComponent(selected)+'/options/">查看外部期权链 ↗</a>':'')+'</div>';
  $('js-option-filters').hidden=false;
 
- if(!c){const sum=summaryCache.get(selected);exp.innerHTML=sum?.atmExpiry?option(sum.atmExpiry,sum.atmExpiry+' · 摘要'):option('','等待云端采集');res.innerHTML=empty(privateRadarEnabled?optionSnapshotLabel(null):'请在上方导入期权链 JSON · 仅在本页读取');return}
+ if(!c){const sum=summaryCache.get(selected);exp.innerHTML=sum?.atmExpiry?option(sum.atmExpiry,sum.atmExpiry+' · 摘要'):option('',privateCloud?'到期日加载中 · 正在采集':'等待云端采集');res.innerHTML=empty(privateRadarEnabled?optionSnapshotLabel(null):'请在上方导入期权链 JSON · 仅在本页读取');return}
  const ref=c.collectionDateET||c.marketDate,h=$('js-option-horizon').value,side=$('js-option-side').value;let dates=[...new Set(c.contracts.map(x=>x.expiry))].sort().filter(x=>{const n=T.optionExpiryDays(x,ref);return h==='all'||(n!=null&&(h==='near'?n>=0&&n<=30:h==='mid'?n>30&&n<365:n>=365))});if(!dates.length){dates=[...new Set(c.contracts.map(x=>x.expiry))].sort();if(dates.length)$('js-option-horizon').value='all'}if(!dates.length){exp.innerHTML=option('','无可用到期日');res.innerHTML=empty('该到期范围暂无已采集的合约；不代表市场没有合约');return}exp.innerHTML=dates.map(x=>option(x,x)).join('');exp.value=dates.includes(prior)?prior:dates[0];let z=T.optionSummary(c,exp.value),stale=ref!==d?.expectedDate&&ref!==d?.session?.date,rows=c.contracts.filter(x=>x.expiry===exp.value&&(side==='all'||side===x.type)),cov=T.optionCoverage(rows);
  const val=(x,n=2)=>ok(x)?fmt(x,n):'--';
  const midOf=x=>ok(x?.bid)&&ok(x?.ask)&&x.bid>0&&x.ask>=x.bid?(x.bid+x.ask)/2:null;
