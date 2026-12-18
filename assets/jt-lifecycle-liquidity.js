@@ -1,0 +1,140 @@
+(()=>{'use strict';
+// 主线生命周期 + 流动性层（Jen 2026-12-18 批准预览后上线）
+// 数据：data/market_radar.json（groups[].lifecycle 相对强度 5/10/20 日均值、score、breadth）
+//       data/market_quotes.json（HYOAS / DXY / VIX，含 asOfDate 与 52 周位置）
+// 缺失项显示 -- 并降权，不填模拟值；日频项标注数据日期，不冒充实时。
+const lifeEl=document.getElementById('jt-lifecycle'),liqEl=document.getElementById('jt-liquidity');
+if(!lifeEl&&!liqEl)return;
+const ok=Number.isFinite,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const esc=x=>String(x??'--').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sgn=x=>!ok(x)?'--':(x>0?'+':'')+x.toFixed(2);
+const style=document.createElement('style');
+style.textContent=`
+.jtll-card{background:#161d25;border:1px solid #2a3642;border-radius:12px;padding:16px;color:#e8eef2}
+.jtll-en{color:#63b3c2;font-size:11px;letter-spacing:.12em}
+.jtll-card h3{font-size:16px;margin:2px 0 0;font-weight:700}
+.jtll-meta{color:#8fa3b0;font-size:11px;margin-top:4px}
+.jtll-concl{border-left:3px solid #63b3c2;background:#18222c;padding:10px 12px;border-radius:6px;margin:12px 0;font-size:14px;line-height:1.6}
+.jtll-stages{display:flex;gap:6px;margin:10px 0}
+.jtll-stages span{flex:1;text-align:center;padding:6px 0;border:1px solid #2a3642;border-radius:20px;font-size:12px;color:#8fa3b0}
+.jtll-stages .on{color:#0e141a;background:#63b3c2;font-weight:700;border-color:#63b3c2}
+.jtll-row{display:grid;grid-template-columns:150px 52px 1fr 34px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #232e39}
+@media(max-width:560px){.jtll-row{grid-template-columns:110px 46px 1fr 30px}}
+.jtll-name{font-size:14px}.jtll-name small{display:block;color:#8fa3b0;font-size:11px;margin-top:2px}
+.jtll-pill{text-align:center;font-size:12px;padding:3px 0;border-radius:12px;border:1px solid}
+.jtll-good{color:#3ddc84;border-color:#3ddc84}.jtll-hot{color:#ffb454;border-color:#ffb454}
+.jtll-mid{color:#63b3c2;border-color:#63b3c2}.jtll-bad{color:#ff6b6b;border-color:#ff6b6b}
+.jtll-bar{height:6px;background:#232e39;border-radius:3px}.jtll-bar i{display:block;height:100%;background:#63b3c2;border-radius:3px}
+.jtll-rel{grid-column:1/-1;color:#8fa3b0;font-size:11px;font-family:ui-monospace,monospace}
+.jtll-big{font-size:40px;font-family:ui-monospace,monospace}.jtll-big small{font-size:13px;color:#8fa3b0}
+.jtll-meter{height:8px;border-radius:4px;background:linear-gradient(90deg,#ff6b6b,#ffb454,#3ddc84);position:relative;margin:10px 0 4px}
+.jtll-meter i{position:absolute;top:-4px;width:3px;height:16px;background:#fff}
+.jtll-ind{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #232e39;font-size:13px}
+.jtll-ind small{display:block;color:#8fa3b0;font-size:11px;margin-top:2px}
+.jtll-val{font-family:ui-monospace,monospace;text-align:right;white-space:nowrap}
+.jtll-up{color:#3ddc84}.jtll-down{color:#ff6b6b}.jtll-warn{color:#ffb454}
+.jtll-card details{margin-top:14px;color:#8fa3b0;font-size:12px;line-height:1.7}
+.jtll-card summary{cursor:pointer;color:#63b3c2}
+.jtll-fail{color:#ff6b6b;font-size:13px;padding:12px 0}`;
+document.head.appendChild(style);
+
+// 持续性 0–100：50 + 符号一致性(5/10/20日权重15/10/5) + 5日相对强度幅度(每1点5分，上限±15)
+function persistence(lc){
+  if(!lc||!ok(lc.relativeMean5)||!ok(lc.relativeMean10)||!ok(lc.relativeMean20))return null;
+  const s=x=>x>0?1:x<0?-1:0;
+  return Math.round(cl(50+15*s(lc.relativeMean5)+10*s(lc.relativeMean10)+5*s(lc.relativeMean20)
+    +cl(lc.relativeMean5*5,-15,15),0,100));
+}
+// 阶段：高潮=强度≥89且5日相对强度>2；退潮=5/10日同负（或5日转负）；扩散=5日相对强度≥0.5；启动=5日刚转正
+function stage(g){
+  const lc=g.lifecycle;if(!lc||!ok(lc.relativeMean5)||!ok(lc.relativeMean10))return null;
+  if(ok(g.score)&&g.score>=89&&lc.relativeMean5>2)return'高潮';
+  if(lc.relativeMean5<0)return'退潮';
+  if(lc.relativeMean5>=0.5)return'扩散';
+  return'启动';
+}
+const pillCls={'高潮':'jtll-hot','扩散':'jtll-good','启动':'jtll-mid','退潮':'jtll-bad'};
+
+function renderLifecycle(radar){
+  if(!lifeEl)return;
+  const groups=(radar.groups||[]).filter(g=>ok(g.score)).slice().sort((a,b)=>b.score-a.score).slice(0,8);
+  if(!groups.length){lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-fail">数据拉取失败 · 主线生命周期暂无可用雷达数据</div></div>';return;}
+  const rows=groups.map(g=>({g,st:stage(g),p:persistence(g.lifecycle)}));
+  const counts={};rows.forEach(r=>{if(r.st)counts[r.st]=(counts[r.st]||0)+1;});
+  const order=['启动','扩散','高潮','退潮'];
+  const dominant=order.slice().sort((a,b)=>(counts[b]||0)-(counts[a]||0)||order.indexOf(b)-order.indexOf(a))[0];
+  const hot=rows.filter(r=>r.st==='高潮').map(r=>r.g.name);
+  const ebb=rows.filter(r=>r.st==='退潮').map(r=>r.g.name);
+  let concl='结论：前 '+rows.length+' 条主线以<b>'+esc(dominant)+'</b>为主';
+  if(hot.length)concl+='；'+esc(hot.join('/'))+' 已进入高潮区（强度≥89、5日相对强度陡峭），后续看持续性分数是否回落——回落先于价格转弱，是退潮预警';
+  if(ebb.length)concl+='；'+esc(ebb.join('/'))+' 5日相对强度转负，处退潮观察';
+  concl+='。';
+  lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-en">MAINLINE LIFECYCLE</div><h3>主线生命周期</h3>'
+    +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 按主线强度前 '+rows.length+' 条 · 持续性为当日口径</div>'
+    +'<div class="jtll-concl">'+concl+'</div>'
+    +'<div class="jtll-stages">'+order.map(s=>'<span'+(s===dominant?' class="on"':'')+'>'+s+'</span>').join('')+'</div>'
+    +rows.map(({g,st,p})=>{
+      const lc=g.lifecycle||{};
+      return '<div class="jtll-row"><div class="jtll-name">'+esc(g.name)+'<small>龙头 '+esc(g.leader||'--')+' · 强度 '+Math.round(g.score)+'</small></div>'
+        +'<span class="jtll-pill '+(pillCls[st]||'jtll-mid')+'">'+esc(st||'--')+'</span>'
+        +'<div class="jtll-bar"><i style="width:'+(p??0)+'%"></i></div><b>'+(p??'--')+'</b>'
+        +'<div class="jtll-rel">相对强度 5日 '+sgn(lc.relativeMean5)+' · 10日 '+sgn(lc.relativeMean10)+' · 20日 '+sgn(lc.relativeMean20)+'</div></div>';
+    }).join('')
+    +'<details><summary>阶段与持续性口径</summary>阶段由相对强度 5/10/20 日均值与主线强度判定：启动＝5日相对强度刚转正（&lt;0.5）；扩散＝5日相对强度≥0.5；高潮＝强度≥89 且5日相对强度&gt;2（拥挤）；退潮＝5日相对强度转负。持续性 0–100：50 + 5/10/20 日相对强度符号一致性（权重 15/10/5）+ 5日相对强度幅度（每 1 点 5 分，上限 ±15）。数据缺失显示 --，不填模拟值。</details></div>';
+}
+
+function renderLiquidity(radar,quotes){
+  if(!liqEl)return;
+  const q=quotes.quotes||{},hy=q.HYOAS,dxy=q.DXY,vix=q.VIX;
+  const breadth=(ok(radar.up)&&ok(radar.coverage)&&radar.coverage>0)?radar.up/radar.coverage*100:null;
+  // 五项等权，缺失降权：信用(利差水平反向) / 美元(52周位置反向) / VIX(水平反向) / 参与度(上涨广度) / 成交参与(待接入)
+  const parts=[];
+  if(hy&&ok(hy.price))parts.push(cl(100-(hy.price-2.5)/(6-2.5)*100,0,100));
+  if(dxy&&ok(dxy.week52Position))parts.push(cl(100-dxy.week52Position,0,100));
+  if(vix&&ok(vix.price))parts.push(cl((40-vix.price)/(40-12)*100,0,100));
+  if(ok(breadth))parts.push(cl(breadth,0,100));
+  const score=parts.length?Math.round(parts.reduce((a,b)=>a+b,0)/parts.length):null;
+  const label=score==null?'--':score<40?'偏紧':score<=60?'中性':'偏宽松';
+  const bits=[];
+  if(hy&&ok(hy.changeBps))bits.push('信用利差'+(hy.changeBps<0?'边际放松':hy.changeBps>0?'边际走阔':'持平'));
+  if(ok(breadth))bits.push('参与度'+(breadth>=80?'极强':breadth>=55?'偏强':breadth>=45?'中性':'偏弱'));
+  if(dxy&&ok(dxy.week52Position)&&dxy.week52Position>=85)bits.push('美元处 52 周高位');
+  if(vix&&ok(vix.price)&&vix.price>=20)bits.push('VIX 仍在 20 上方');
+  const concl='结论：流动性<b>'+label+'</b>'+(bits.length?'——'+bits.join('、'):'')
+    +(score!=null&&score<=60?'，金融条件并未全面宽松。':'。');
+  const ind=(name,sub,val)=>'<div class="jtll-ind"><div>'+name+'<small>'+sub+'</small></div><div class="jtll-val">'+val+'</div></div>';
+  liqEl.innerHTML='<div class="jtll-card"><div class="jtll-en">LIQUIDITY</div><h3>流动性层</h3>'
+    +'<div class="jtll-meta">综合分由下方指标等权计算 · 已接入 '+parts.length+'/5 项 · 缺失项降权不补模拟值</div>'
+    +'<div class="jtll-concl">'+concl+'</div>'
+    +'<div class="jtll-big">'+(score??'--')+'<small> /100 '+label+'</small></div>'
+    +'<div class="jtll-meter"><i style="left:'+(score??0)+'%"></i></div><div class="jtll-meta">0 紧缩 — 100 宽松</div>'
+    +ind('信用利差','高收益债 OAS · 日频 · '+esc(hy?.asOfDate||'--'),
+      hy&&ok(hy.price)?hy.price.toFixed(2)+'% '+(ok(hy.changeBps)?'<span class="'+(hy.changeBps<=0?'jtll-up':'jtll-down')+'">'+sgn(hy.changeBps)+'bp '+(hy.changeBps<0?'放松':hy.changeBps>0?'走阔':'持平')+'</span>':''):'--')
+    +ind('美元指数','DXY · 52周区间位置 '+(dxy&&ok(dxy.week52Position)?Math.round(dxy.week52Position):'--')+'（高位=偏紧）· '+esc(dxy?.asOfDate||'--'),
+      dxy&&ok(dxy.price)?dxy.price.toFixed(2)+' '+(ok(dxy.changePct)?'<span class="'+(dxy.changePct>=0?'jtll-up':'jtll-down')+'">'+sgn(dxy.changePct)+'%</span>':''):'--')
+    +ind('波动率','VIX · '+esc(vix?.asOfDate||'--'),
+      vix&&ok(vix.price)?vix.price.toFixed(2)+(vix.price>=20?' <span class="jtll-warn">仍偏高</span>':''):'--')
+    +ind('参与度','雷达股票池上涨 '+(ok(radar.up)?radar.up:'--')+'/'+(ok(radar.coverage)?radar.coverage:'--')+' · '+esc(radar.date||'--'),
+      ok(breadth)?'<span class="'+(breadth>=55?'jtll-up':breadth<45?'jtll-down':'')+'">广度 '+breadth.toFixed(1)+'%</span>':'--')
+    +ind('成交参与','量比/换手综合 · 待接入真实量能序列','-- 待接入')
+    +'<details><summary>综合分口径</summary>五项等权：信用利差水平（2.5%→100 分、6%→0 分，反向）、美元 52 周区间位置（反向）、VIX 水平（12→100 分、40→0 分，反向）、市场参与度（雷达股票池上涨广度）、成交参与（待接入）。任一项缺失则标注缺失并降权，不用模拟值补齐；日频项标注数据日期，不冒充实时。下方 17 张卡为证据层。</details></div>';
+}
+
+async function load(path){
+  const r=await fetch('./data/'+path+'?v='+Math.floor(Date.now()/60000),{cache:'no-cache'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return r.json();
+}
+async function refresh(){
+  try{
+    const [radar,quotes]=await Promise.all([load('market_radar.json'),load('market_quotes.json')]);
+    renderLifecycle(radar);renderLiquidity(radar,quotes);
+  }catch(e){
+    const fail='<div class="jtll-card"><div class="jtll-fail">数据拉取失败 · 生命周期/流动性数据暂不可用</div></div>';
+    if(lifeEl)lifeEl.innerHTML=fail;
+    if(liqEl)liqEl.innerHTML=fail;
+  }
+}
+refresh();
+setInterval(refresh,5*60*1000);
+})();
