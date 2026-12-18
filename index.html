@@ -1009,7 +1009,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     }
 
     const globalMarkets = [
-      { finnhub: 'SPY', badge: '标普', title: '美股大盘', subTitle: '标普500', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'SP:SPX', tag: '原生' },
+      { finnhub: 'SPY', badge: '标普', title: '标普500', subTitle: 'S&P 500', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'SP:SPX', tag: '原生' },
       { finnhub: 'QQQ', badge: '纳指', title: '纳斯达克', subTitle: '纳指100', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'NASDAQ:NDX', tag: '科技' },
       { finnhub: 'DIA', badge: '道指', title: '道琼斯', subTitle: '道指 DJI', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Yahoo Finance', tvSymbol: 'DJ:DJI', tag: '蓝筹' },
       { finnhub: null, badge: '加密', title: '加密货币', subTitle: 'BTC', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: 'Alternative.me', source: 'Alternative.me', tvSymbol: 'BINANCE:BTCUSDT', tag: '实时' },
