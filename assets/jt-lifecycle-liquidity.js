@@ -22,7 +22,7 @@ style.textContent=`
 .jtll-toggle{flex:none;background:none;border:1px solid #63b3c2;color:#63b3c2;border-radius:16px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:inherit}
 .jtll-empty{color:#8fa3b0;font-size:13px;padding:12px 0;border-top:1px solid #232e39}
 .jtll-stages .on{color:#0e141a;background:#63b3c2;font-weight:700;border-color:#63b3c2}
-.jtll-stages .dom{color:#63b3c2;border-color:#63b3c2}
+.jtll-stages button small{display:block;font-size:10px;margin-top:1px;opacity:.85}
 .jtll-stages button:focus-visible,.jtll-toggle:focus-visible{outline:2px solid #63b3c2;outline-offset:2px}
 .jtll-toggle.on{background:#63b3c2;color:#0e141a;font-weight:700}
 .jtll-status{color:#8fa3b0;font-size:11px;margin:-2px 0 8px}
@@ -92,9 +92,10 @@ if(lifeEl)lifeEl.addEventListener('click',e=>{
     mb=e.target.closest('[data-jtll-members]'),chip=e.target.closest('[data-jtll-ticker]'),
     more=e.target.closest('[data-jtll-more]'),close=e.target.closest('[data-jtll-close]');
   if(st){const v=st.getAttribute('data-jtll-stage');
-    lifeState.filter=lifeState.filter===v?null:v;lifeState.open=true;}
-  else if(tg){lifeState.open=!lifeState.open;
-    if(!lifeState.open){lifeState.filter=null;lifeState.group=null;lifeState.ticker=null;}}
+    // 点谁看谁（Jen 2026-12-19）：再点同一阶段不回全部，保持该阶段展开
+    if(lifeState.filter!==v){lifeState.filter=v;lifeState.group=null;lifeState.ticker=null;lifeState.showAll=false;}
+    lifeState.open=true;}
+  else if(tg){lifeState.open=!lifeState.open;}
   else if(mb){const v=mb.getAttribute('data-jtll-members');
     lifeState.group=lifeState.group===v?null:v;lifeState.ticker=null;lifeState.showAll=false;}
   else if(chip){lifeState.group=chip.getAttribute('data-jtll-group');
@@ -108,7 +109,9 @@ if(lifeEl)lifeEl.addEventListener('click',e=>{
 // 星系点跳生命周期（Jen 2026-12-19）：展开该主线成分股并滚动到生命周期
 window.addEventListener('jt:open-mainline',e=>{
   const name=e.detail?.name;if(!name||!lifeEl)return;
-  lifeState.open=true;lifeState.filter=null;lifeState.group=name;lifeState.ticker=null;lifeState.showAll=false;
+  lifeState.open=true;lifeState.group=name;lifeState.ticker=null;lifeState.showAll=false;
+  const gg=lastRadar&&(lastRadar.groups||[]).find(g=>g.name===name);
+  if(gg&&stage(gg))lifeState.filter=stage(gg);
   if(lastRadar)renderLifecycle(lastRadar);
   lifeEl.scrollIntoView({behavior:'smooth',block:'start'});
 });
@@ -158,17 +161,17 @@ function renderLifecycle(radar){
   if(hot.length)concl+='；'+esc(hot.join('/'))+' 已进入高潮区（强度≥89、5日相对强度陡峭），后续看持续性分数是否回落——回落先于价格转弱，是退潮预警';
   if(ebb.length)concl+='；'+esc(ebb.join('/'))+' 5日相对强度转负，处退潮观察';
   concl+='。';
-  const shown=lifeState.filter?rows.filter(r=>r.st===lifeState.filter):rows;
-  // 实心蓝只标当前筛选（Jen 2026-12-19：再点取消后全显示，蓝色不能还停在该阶段冒充筛选）；
-  // 未筛选时多数阶段仅描边提示，状态行明说全部显示/已筛选/已折叠
-  const status=!lifeState.open?'已折叠 · 点阶段只看该阶段，或点「展开详情」看全部'
-    :lifeState.filter?'已筛选「'+lifeState.filter+'」'+shown.length+' 条 · 再点一次「'+lifeState.filter+'」看全部'
-    :'全部 '+rows.length+' 条显示中 · 点阶段只看该阶段';
+  // 始终只展开一个阶段（Jen 2026-12-19：点谁看谁、不显示全部）；首次默认多数阶段
+  if(!lifeState.filter)lifeState.filter=dominant;
+  const shown=rows.filter(r=>r.st===lifeState.filter);
+  const status=!lifeState.open?'已折叠 · 当前选中「'+lifeState.filter+'」· 点阶段展开该阶段'
+    :'已展开「'+lifeState.filter+'」'+shown.length+' 条 · 点其他阶段切换';
   lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-head"><div><div class="jtll-en">MAINLINE LIFECYCLE</div><h3>主线生命周期</h3>'
-    +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 按主线强度前 '+rows.length+' 条 · 持续性为当日口径 · 点阶段筛选</div></div>'
+    +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 按主线强度前 '+rows.length+' 条 · 持续性为当日口径 · 点阶段只看该阶段</div></div>'
     +'<button type="button" class="jtll-toggle'+(lifeState.open?' on':'')+'" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起 ▴':'展开详情 ▾')+'</button></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
-    +'<div class="jtll-stages">'+order.map(s=>'<button type="button" data-jtll-stage="'+s+'" aria-pressed="'+(lifeState.filter===s)+'" class="'+(lifeState.filter===s?'on':(!lifeState.filter&&s===dominant?'dom':''))+'" title="'+(lifeState.filter===s?'再点一次看全部':(!lifeState.filter&&s===dominant?'多数阶段 · 点此只看该阶段':'点此只看该阶段'))+'">'+s+' '+(counts[s]||0)+(lifeState.filter===s?' ▴':'')+'</button>').join('')+'</div>'
+    +'<div class="jtll-stages">'+order.map(s=>{const sel=lifeState.filter===s;
+      return '<button type="button" data-jtll-stage="'+s+'" aria-pressed="'+sel+'" aria-expanded="'+(sel&&lifeState.open)+'" class="'+(sel?'on':'')+'" title="'+(sel?'当前展开「'+s+'」':'点此展开「'+s+'」')+'">'+s+' '+(counts[s]||0)+'<small>'+(sel?(lifeState.open?'已展开 ▴':'已选中 · 已折叠'):'展开 ▾')+'</small></button>';}).join('')+'</div>'
     +'<div class="jtll-status" aria-live="polite">'+status+'</div>'
     +(lifeState.open?(shown.length?shown.map(({g,st,p})=>{
       const lc=g.lifecycle||{};
@@ -178,7 +181,7 @@ function renderLifecycle(radar){
         +'<div class="jtll-rel"><span>相对强度 5日 '+sgn(lc.relativeMean5)+' · 10日 '+sgn(lc.relativeMean10)+' · 20日 '+sgn(lc.relativeMean20)+'</span>'
         +'<button type="button" class="jtll-mbtn'+(lifeState.group===g.name?' on':'')+'" data-jtll-members="'+esc(g.name)+'" aria-expanded="'+(lifeState.group===g.name)+'">成分股 '+(g.members||[]).length+'只 '+(lifeState.group===g.name?'▴':'▾')+'</button></div>'
         +(lifeState.group===g.name?stocksPanel(g,st,radar):'')+'</div>';
-    }).join(''):'<div class="jtll-empty">前 '+rows.length+' 条主线中暂无「'+esc(lifeState.filter)+'」阶段 · 再点一次该阶段看全部</div>')
+    }).join(''):'<div class="jtll-empty">前 '+rows.length+' 条主线中暂无「'+esc(lifeState.filter)+'」阶段主线 · 点其他阶段查看</div>')
     +'<details><summary>阶段与持续性口径</summary>阶段由相对强度 5/10/20 日均值与主线强度判定：启动＝5日相对强度刚转正（&lt;0.5）；扩散＝5日相对强度≥0.5；高潮＝强度≥89 且5日相对强度&gt;2（拥挤）；退潮＝5日相对强度转负。持续性 0–100（渐近式）：50 + 5/10/20 日相对强度符号一致性（权重 15/10/5）+ 5日幅度渐近项（上限 ±20，越强越接近 100 但不硬封顶，强弱仍可分辨；到顶不等于价格到顶、更不是必跌，只是趋势一致性接近量满）。数据缺失显示 --，不填模拟值。</details>':'')+'</div>';
 }
 
