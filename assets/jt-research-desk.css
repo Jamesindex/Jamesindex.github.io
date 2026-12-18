@@ -109,6 +109,16 @@
 #jtRecap .jt-rd-brief h4{margin:0 0 7px;font-family:var(--rd-mono);font-size:12px;font-weight:700;color:#63b3c2;letter-spacing:.06em}
 #jtRecap .jt-rd-brief ul{margin:0;padding-left:16px;color:#d6e2e9;font-size:12.5px;line-height:1.75;overflow-wrap:anywhere}
 #jtRecap .jt-rd-brief li::marker{color:#7e919e}
+#jtRecap .jt-rd-brief ul.jt-rd-key{padding-left:0;list-style:none;display:grid;gap:10px}
+#jtRecap .jt-rd-key-group{list-style:none}
+#jtRecap .jt-rd-key-head{display:flex;justify-content:space-between;align-items:baseline;color:#8fd0dc;font-size:11px;font-weight:700;letter-spacing:.05em;margin-bottom:3px}
+#jtRecap .jt-rd-key-date{color:#7e919e;font-family:var(--rd-mono);font-size:10.5px;font-weight:400;letter-spacing:0}
+#jtRecap .jt-rd-key-rows{list-style:none;margin:0;padding:0}
+#jtRecap .jt-rd-key-row{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:8px;align-items:baseline;padding:3px 0;border-top:1px solid #2b353e;font-size:12.5px}
+#jtRecap .jt-rd-key-name{color:#a7b8c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#jtRecap .jt-rd-key-value{color:#fff;font-family:var(--rd-mono);font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+#jtRecap .jt-rd-key-change{font-family:var(--rd-mono);font-variant-numeric:tabular-nums;text-align:right}
+#jtRecap .jt-rd-key-change.up{color:#4cc38a}#jtRecap .jt-rd-key-change.down{color:#e07a7a}#jtRecap .jt-rd-key-change.blue{color:#63b3c2}#jtRecap .jt-rd-key-change.missing{color:#7e919e}
 #jtRecap .jt-rd-stat{background:linear-gradient(145deg,#202a32,#182128);border-color:#45535e}
 #jtRecap .jt-rd-stat-label{color:#b8c9d3;font-weight:600}
 #jtRecap .jt-rd-value{font-family:var(--rd-mono);font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em;color:#63b3c2}

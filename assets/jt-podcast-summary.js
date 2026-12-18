@@ -23,12 +23,16 @@
   const marker=$('jtRdRiskMarker'),label=$('jtRdRiskLabel');
   if(marker){marker.hidden=score==null;marker.style.left=score==null?'':'calc('+score+'% - 2px)';}
   if(label)label.textContent=score==null?'风险评分 -- · '+a.marketDate:'风险评分 '+score+' / 100'+(r.level?' · '+r.level:'')+' · '+a.marketDate;
-  fillList('jtRdBriefKey',[
-   ['SPX','NDX','DJI'].map(k=>desc(q[k],k)).join('；')+'（'+a.marketDate+'）',
-   ['VIX','DXY','US10Y'].map(k=>desc(q[k],k)).join('；')+'（'+a.marketDate+'）',
-   b&&b.date===a.marketDate?'市场广度：MA50 上方 '+b.above50+'/11；MA200 上方 '+b.above200+'/11（'+b.date+'）':'市场广度：--（当日广度待更新'+(a.breadthLastDate?'，最近 '+a.breadthLastDate:'')+'）',
-   credit?'高收益债利差 '+credit.value.toFixed(2)+'%（'+credit.asOf+(credit.source?' · '+credit.source:'')+'）':'高收益债利差：--（正式利差待更新）'
-  ]);
+  const keyEl=$('jtRdBriefKey');
+  if(keyEl){keyEl.replaceChildren();keyEl.classList.add('jt-rd-key');
+   const row=(name,value,change)=>{const li=node('li','jt-rd-key-row');li.append(node('span','jt-rd-key-name',name),node('span','jt-rd-key-value',value),node('span','jt-rd-key-change '+(change==null?'missing':tone(change)),change==null?'':pct(change)));return li;};
+   const group=(title,date,rows)=>{const li=node('li','jt-rd-key-group');const head=node('div','jt-rd-key-head');head.append(node('span','',title),node('span','jt-rd-key-date',date));const ul=node('ul','jt-rd-key-rows');for(const r of rows)ul.append(r);li.append(head,ul);keyEl.append(li);};
+   const qrow=k=>{const x=q[k];return x&&f(x.price)?row(names[k],x.price.toLocaleString('en-US',{maximumFractionDigits:x.unit==='percent'?3:2})+(x.unit==='percent'?'%':''),f(x.changePct)?x.changePct:null):row(names[k],'待更新',null);};
+   group('指数',a.marketDate,['SPX','NDX','DJI'].map(qrow));
+   group('波动与美元',a.marketDate,['VIX','DXY','US10Y'].map(qrow));
+   group('市场广度',b&&b.date===a.marketDate?b.date:(a.breadthLastDate?'最近 '+a.breadthLastDate:'待更新'),b&&b.date===a.marketDate?[row('MA50 上方',b.above50+' / 11',null),row('MA200 上方',b.above200+' / 11',null)]:[row('当日广度','待更新',null)]);
+   group('信用',credit?credit.asOf:'待更新',[credit?row('高收益债利差',credit.value.toFixed(2)+'%',null):row('高收益债利差','待更新',null)]);
+  }
   const prev=(d.history||[]).filter(x=>x?.marketDate&&x.marketDate<a.marketDate&&f(x.risk?.score)).sort((x,y)=>String(y.marketDate).localeCompare(String(x.marketDate)))[0];
   const riskItems=[score==null?'风险评分：--（'+a.marketDate+' 待更新）':'风险评分 '+score+'/100'+(r.level?'（'+r.level+'）':'')+(f(r.coverage)?'，覆盖率 '+r.coverage+'%':'')+' · '+a.marketDate,
    score!=null&&prev?'较前日 '+(score-prev.risk.score>0?'+':'')+(score-prev.risk.score)+'（'+prev.marketDate+'：'+prev.risk.score+'）':'较前日：--（无可比前日评分）'];
