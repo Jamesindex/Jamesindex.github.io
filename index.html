@@ -1804,6 +1804,20 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         if (quotes[item.ticker]) applyQuote(item, quotes[item.ticker], '');
         else if (item.price === '--') item.rangeText = '⚠ 数据拉取失败';
       }
+      // Treasury gauges: score is the real 52-week range position of the
+      // FRED daily yield (spread: aligned DGS30-DGS10). Price/change/date
+      // are painted by jt-market-quotes.js; without week52Position the
+      // score stays null and the card honestly shows 分数待接入.
+      const treasuryMap = { '10Y': 'DGS10', '20Y': 'US20Y', '30Y': 'US30Y', '利差': 'CURVE30Y10Y' };
+      for (const item of treasuryCurve) {
+        const q = quotes[treasuryMap[item.badge]];
+        if (q && Number.isFinite(q.week52Position)) {
+          item.score = Math.round(Math.max(0, Math.min(100, q.week52Position)));
+          item.rangeText = item.badge === '利差'
+            ? `52周 ${Number(q.week52Low).toFixed(0)}–${Number(q.week52High).toFixed(0)} bp · 截至 ${q.week52AsOf || q.asOfDate || ''}`
+            : `52周 ${Number(q.week52Low).toFixed(2)}%–${Number(q.week52High).toFixed(2)}% · 截至 ${q.week52AsOf || q.asOfDate || ''}`;
+        }
+      }
     }
 
     async function fetchNasdaqCards() {
