@@ -43,7 +43,27 @@ style.textContent=`
 .jtll-up{color:#3ddc84}.jtll-down{color:#ff6b6b}.jtll-warn{color:#ffb454}
 .jtll-card details{margin-top:14px;color:#8fa3b0;font-size:12px;line-height:1.7}
 .jtll-card summary{cursor:pointer;color:#63b3c2}
-.jtll-fail{color:#ff6b6b;font-size:13px;padding:12px 0}`;
+.jtll-fail{color:#ff6b6b;font-size:13px;padding:12px 0}
+.jtll-rel{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.jtll-mbtn{flex:none;background:#17303c;border:1px solid #4d93a6;color:#bfeaf2;border-radius:999px;padding:3px 10px;font-size:11px;cursor:pointer;font-family:inherit}
+.jtll-mbtn.on{background:linear-gradient(180deg,#2ddbf5,#12b5d6);color:#06222b;font-weight:700;border-color:transparent}
+.jtll-stocks{grid-column:1/-1;background:#0e1620;border:1px solid #22384c;border-left:3px solid #22d3ee;border-radius:10px;padding:10px}
+.jtll-cap{color:#8fa3b0;font-size:11px;margin-bottom:8px}
+.jtll-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+@media(max-width:560px){.jtll-chips{grid-template-columns:repeat(2,1fr)}}
+.jtll-chip{text-align:left;background:#141e2a;border:1px solid #2c4356;border-radius:9px;padding:7px 9px;color:#e8eef2;cursor:pointer;font-family:inherit}
+.jtll-chip:hover,.jtll-chip.sel{border-color:#22d3ee;box-shadow:0 0 0 1px rgba(34,211,238,.35)}
+.jtll-chip b{font-size:13px}.jtll-chip em{font-style:normal;font-size:10px;color:#9fd3de;border:1px solid #2c4a5a;border-radius:4px;padding:0 4px;margin-left:4px}
+.jtll-chip small{display:block;color:#8fa3b0;font-size:11px;margin-top:2px;font-family:ui-monospace,monospace}
+.jtll-more{margin-top:8px;background:none;border:1px solid #2c4356;color:#9fd3de;border-radius:999px;padding:4px 12px;font-size:11px;cursor:pointer;font-family:inherit}
+.jtll-detail{margin-top:10px;background:#101a26;border:1px solid #2c4356;border-radius:10px;padding:11px}
+.jtll-row.flash{outline:1px solid #22d3ee;outline-offset:-1px;border-radius:8px}
+.jtll-detail h4{margin:0 0 8px;font-size:16px}.jtll-detail h4 small{color:#8fa3b0;font-size:11px;font-weight:400}
+.jtll-kpis{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#8fa3b0}
+.jtll-kpis b{color:#e8eef2;font-family:ui-monospace,monospace}
+.jtll-dbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.jtll-dbtns a,.jtll-dbtns button{background:linear-gradient(180deg,#2ddbf5,#12b5d6);color:#06222b;border:none;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
+.jtll-dbtns button{background:#17303c;color:#bfeaf2;border:1px solid #4d93a6}`;
 document.head.appendChild(style);
 
 // 持续性 0–100（渐近式，Jen 2026-12-18 批准预览）：50 + 符号一致性(5/10/20日权重15/10/5)
@@ -65,22 +85,68 @@ function stage(g){
   return'启动';
 }
 // 折叠与阶段筛选状态（Jen 2026-12-18：生命周期可折叠、阶段条可点筛选）；刷新重渲染不重置
-const lifeState={open:false,filter:null};
+const lifeState={open:false,filter:null,group:null,ticker:null,showAll:false};
 let lastRadar=null;
 if(lifeEl)lifeEl.addEventListener('click',e=>{
-  const st=e.target.closest('[data-jtll-stage]'),tg=e.target.closest('[data-jtll-toggle]');
+  const st=e.target.closest('[data-jtll-stage]'),tg=e.target.closest('[data-jtll-toggle]'),
+    mb=e.target.closest('[data-jtll-members]'),chip=e.target.closest('[data-jtll-ticker]'),
+    more=e.target.closest('[data-jtll-more]'),close=e.target.closest('[data-jtll-close]');
   if(st){const v=st.getAttribute('data-jtll-stage');
     lifeState.filter=lifeState.filter===v?null:v;lifeState.open=true;}
-  else if(tg){lifeState.open=!lifeState.open;if(!lifeState.open)lifeState.filter=null;}
+  else if(tg){lifeState.open=!lifeState.open;
+    if(!lifeState.open){lifeState.filter=null;lifeState.group=null;lifeState.ticker=null;}}
+  else if(mb){const v=mb.getAttribute('data-jtll-members');
+    lifeState.group=lifeState.group===v?null:v;lifeState.ticker=null;lifeState.showAll=false;}
+  else if(chip){lifeState.group=chip.getAttribute('data-jtll-group');
+    const v=chip.getAttribute('data-jtll-ticker');
+    lifeState.ticker=lifeState.ticker===v?null:v;}
+  else if(more){lifeState.showAll=!lifeState.showAll;}
+  else if(close){lifeState.ticker=null;}
   else return;
   if(lastRadar)renderLifecycle(lastRadar);
 });
+// 星系点跳生命周期（Jen 2026-12-19）：展开该主线成分股并滚动到生命周期
+window.addEventListener('jt:open-mainline',e=>{
+  const name=e.detail?.name;if(!name||!lifeEl)return;
+  lifeState.open=true;lifeState.filter=null;lifeState.group=name;lifeState.ticker=null;lifeState.showAll=false;
+  if(lastRadar)renderLifecycle(lastRadar);
+  lifeEl.scrollIntoView({behavior:'smooth',block:'start'});
+});
 const pillCls={'高潮':'jtll-hot','扩散':'jtll-good','启动':'jtll-mid','退潮':'jtll-bad'};
 
+// 成分股三层（Jen 2026-12-19 批准：原地展开，默认 8 只、可展开全部，第三层才跳私人云）
+// 排序：龙头（雷达 leader）第一，其余按 5 日收益降序；跟随=其后 2 只，补涨=其余（观察标签，非推荐）
+function memberRows(g,stocks){
+  const ms=(g.members||[]).map(t=>({t,d:(stocks||{})[t]||{}}));
+  ms.sort((a,b)=>(b.t===g.leader)-(a.t===g.leader)||((b.d.ret5??-999)-(a.d.ret5??-999)));
+  return ms.map((m,i)=>({...m,role:m.t===g.leader?'龙头':i<=2?'跟随':'补涨'}));
+}
+function pct(x){return ok(x)?'<span class="'+(x>=0?'jtll-up':'jtll-down')+'">'+sgn(x)+'%</span>':'--';}
+function stocksPanel(g,st,radar){
+  const all=memberRows(g,radar.stocks),shown=lifeState.showAll?all:all.slice(0,8);
+  const sel=all.find(m=>m.t===lifeState.ticker);
+  let h='<div class="jtll-stocks"><div class="jtll-cap">成分股 '+all.length+' 只 · 龙头第一、其余按 5 日收益排 · 数据日 '+esc(radar.date||'--')+' · 点代码看详情</div>'
+    +'<div class="jtll-chips">'+shown.map(m=>'<button type="button" class="jtll-chip'+(lifeState.ticker===m.t?' sel':'')
+      +'" data-jtll-group="'+esc(g.name)+'" data-jtll-ticker="'+esc(m.t)+'" aria-expanded="'+(lifeState.ticker===m.t)+'"><b>'+esc(m.t)+'</b><em>'+m.role+'</em>'
+      +'<small>'+(ok(m.d.price)?m.d.price.toFixed(2):'--')+' '+pct(m.d.change)+' · 5日 '+pct(m.d.ret5)+'</small></button>').join('')+'</div>';
+  if(all.length>8)h+='<button type="button" class="jtll-more" data-jtll-more>'+(lifeState.showAll?'收起至 8 只 ▴':'展开全部 '+all.length+' 只 ▾')+'</button>';
+  if(sel){const d=sel.d,priv=location.hostname.endsWith('workers.dev');
+    h+='<div class="jtll-detail"><h4>'+esc(sel.t)+' <small>'+esc(g.name)+' · '+sel.role+' · 阶段 '+esc(st||'--')+' · 数据日 '+esc(d.date||radar.date||'--')+'</small></h4>'
+      +'<div class="jtll-kpis"><span>现价 <b>'+(ok(d.price)?d.price.toFixed(2):'--')+'</b></span><span>当日 '+pct(d.change)+'</span>'
+      +'<span>5日 '+pct(d.ret5)+'</span><span>RSI <b>'+(ok(d.rsi)?d.rsi.toFixed(0):'--')+'</b></span>'
+      +'<span>量比 <b>'+(ok(d.rvol)?d.rvol.toFixed(2)+'x':'--')+'</b></span><span>期权 IV30 <b>'+(priv?'下方工作台':'私人云查看')+'</b></span></div>'
+      +'<div class="jtll-dbtns">'+(priv?'':'<a href="https://james-terminal-private.ifidanakifi59.workers.dev/#sec-market-radar" target="_blank" rel="noopener">私人云工作台 ↗</a>')
+      +'<button type="button" data-jtll-close>收起详情</button></div></div>';}
+  return h+'</div>';
+}
 function renderLifecycle(radar){
   if(!lifeEl)return;
   lastRadar=radar;
-  const groups=(radar.groups||[]).filter(g=>ok(g.score)).slice().sort((a,b)=>b.score-a.score).slice(0,8);
+  const sorted=(radar.groups||[]).filter(g=>ok(g.score)).slice().sort((a,b)=>b.score-a.score);
+  const groups=sorted.slice(0,8);
+  // 星系跳来的主线若不在前8，追加一行保证落点有成分股可看
+  if(lifeState.group&&!groups.some(g=>g.name===lifeState.group)){
+    const extra=sorted.find(g=>g.name===lifeState.group);if(extra)groups.push(extra);}
   if(!groups.length){lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-fail">数据拉取失败 · 主线生命周期暂无可用雷达数据</div></div>';return;}
   const rows=groups.map(g=>({g,st:stage(g),p:persistence(g.lifecycle)}));
   const counts={};rows.forEach(r=>{if(r.st)counts[r.st]=(counts[r.st]||0)+1;});
@@ -106,10 +172,12 @@ function renderLifecycle(radar){
     +'<div class="jtll-status" aria-live="polite">'+status+'</div>'
     +(lifeState.open?(shown.length?shown.map(({g,st,p})=>{
       const lc=g.lifecycle||{};
-      return '<div class="jtll-row"><div class="jtll-name">'+esc(g.name)+'<small>龙头 '+esc(g.leader||'--')+' · 强度 '+Math.round(g.score)+'</small></div>'
+      return '<div class="jtll-row'+(lifeState.group===g.name?' flash':'')+'"><div class="jtll-name">'+esc(g.name)+'<small>龙头 '+esc(g.leader||'--')+' · 强度 '+Math.round(g.score)+'</small></div>'
         +'<span class="jtll-pill '+(pillCls[st]||'jtll-mid')+'">'+esc(st||'--')+'</span>'
         +'<div class="jtll-bar"><i style="width:'+(p??0)+'%"></i></div><b>'+(p??'--')+'</b>'
-        +'<div class="jtll-rel">相对强度 5日 '+sgn(lc.relativeMean5)+' · 10日 '+sgn(lc.relativeMean10)+' · 20日 '+sgn(lc.relativeMean20)+'</div></div>';
+        +'<div class="jtll-rel"><span>相对强度 5日 '+sgn(lc.relativeMean5)+' · 10日 '+sgn(lc.relativeMean10)+' · 20日 '+sgn(lc.relativeMean20)+'</span>'
+        +'<button type="button" class="jtll-mbtn'+(lifeState.group===g.name?' on':'')+'" data-jtll-members="'+esc(g.name)+'" aria-expanded="'+(lifeState.group===g.name)+'">成分股 '+(g.members||[]).length+'只 '+(lifeState.group===g.name?'▴':'▾')+'</button></div>'
+        +(lifeState.group===g.name?stocksPanel(g,st,radar):'')+'</div>';
     }).join(''):'<div class="jtll-empty">前 '+rows.length+' 条主线中暂无「'+esc(lifeState.filter)+'」阶段 · 再点一次该阶段看全部</div>')
     +'<details><summary>阶段与持续性口径</summary>阶段由相对强度 5/10/20 日均值与主线强度判定：启动＝5日相对强度刚转正（&lt;0.5）；扩散＝5日相对强度≥0.5；高潮＝强度≥89 且5日相对强度&gt;2（拥挤）；退潮＝5日相对强度转负。持续性 0–100（渐近式）：50 + 5/10/20 日相对强度符号一致性（权重 15/10/5）+ 5日幅度渐近项（上限 ±20，越强越接近 100 但不硬封顶，强弱仍可分辨；到顶不等于价格到顶、更不是必跌，只是趋势一致性接近量满）。数据缺失显示 --，不填模拟值。</details>':'')+'</div>';
 }
