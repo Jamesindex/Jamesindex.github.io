@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T07:17:13.267952+00:00",
+  "updatedAt": "2026-12-18T15:00:36.597690+00:00",
   "metrics": {
     "score": {
       "value": 73,
@@ -120,57 +120,57 @@
   "history": [],
   "assets": {
     "VOO": {
-      "price": 660.95,
-      "previousClose": 639.83,
-      "changePct": 3.3009,
-      "quoteTs": 1797541200,
+      "price": 662.4,
+      "previousClose": 660.95,
+      "changePct": 0.2194,
+      "quoteTs": 1797606026,
       "source": "Finnhub",
       "kind": "quote"
     },
     "TLT": {
-      "price": 80.58,
-      "previousClose": 81.64,
-      "changePct": -1.2984,
-      "quoteTs": 1797541200,
+      "price": 80.32,
+      "previousClose": 80.58,
+      "changePct": -0.3227,
+      "quoteTs": 1797606027,
       "source": "Finnhub",
       "kind": "quote"
     },
     "GLD": {
-      "price": 339.19,
-      "previousClose": 335.09,
-      "changePct": 1.2236,
-      "quoteTs": 1797541200,
+      "price": 332.75,
+      "previousClose": 339.19,
+      "changePct": -1.8986,
+      "quoteTs": 1797606025,
       "source": "Finnhub",
       "kind": "quote"
     },
     "USO": {
-      "price": 136.02,
-      "previousClose": 132.34,
-      "changePct": 2.7807,
-      "quoteTs": 1797541200,
+      "price": 136.8,
+      "previousClose": 136.02,
+      "changePct": 0.5734,
+      "quoteTs": 1797606024,
       "source": "Finnhub",
       "kind": "quote"
     },
     "UUP": {
-      "price": 30.34,
-      "previousClose": 30.5,
-      "changePct": -0.5246,
-      "quoteTs": 1797541200,
+      "price": 30.45,
+      "previousClose": 30.34,
+      "changePct": 0.3626,
+      "quoteTs": 1797606022,
       "source": "Finnhub",
       "kind": "quote"
     },
     "BTC": {
-      "price": 44785.32,
-      "changePct": -0.72,
-      "quoteTs": 1797578254,
+      "price": 44787.85,
+      "changePct": -2.44,
+      "quoteTs": 1797606037,
       "kind": "24h",
       "source": "Bitstamp"
     }
   },
   "regime": {
-    "label": "Risk ON · 通胀压力并存",
-    "reason": "股票 ETF 上涨、美元 ETF 下跌；同时原油 ETF 上涨、长债 ETF 下跌（单日信号）",
-    "asOf": "2026-12-17"
+    "label": "混合 / 中性",
+    "reason": "尚未满足预设跨资产组合条件",
+    "asOf": "2026-12-18"
   },
   "calendars": {
     "XNYS": {
