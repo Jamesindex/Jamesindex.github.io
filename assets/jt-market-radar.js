@@ -188,12 +188,17 @@ function renderStrategy(onlyMarket=false){observeSummaryRows();renderStrategyBas
 function strategyClick(e){
  const optBtn=e.target.closest('[data-strategy-options]');
  if(optBtn&&!privateCloud&&!privateLocalToken){
-  // Formal page: never jump to the empty contract area; prompt in place.
-  const host=optBtn.closest('#jr-strategy,#js-option-strategy')||optBtn.parentElement;
-  let note=host.querySelector('.jr-private-prompt');
-  if(!note){note=document.createElement('div');note.className='jr-note jr-private-prompt';note.setAttribute('role','status');host.prepend(note)}
-  note.textContent='正式网页不展示私有期权数据；请在私人云查看工作台。';
-  note.scrollIntoView({block:'nearest'});return;
+  // Formal page: never jump to the empty contract area; small toast under the button.
+  document.querySelectorAll('.jr-private-toast').forEach(n=>n.remove());
+  const host=optBtn.parentElement;host.style.position='relative';
+  const toast=document.createElement('div');toast.className='jr-private-toast jr-private-prompt';toast.setAttribute('role','status');
+  toast.style.cssText='position:absolute;top:calc(100% + 8px);left:0;width:min(248px,calc(100vw - 32px));background:#062a33;border:1.5px solid #00e5ff;border-radius:9px;padding:9px 11px;box-shadow:0 0 16px rgba(0,229,255,.35),0 10px 24px rgba(0,0,0,.5);z-index:50;text-align:left';
+  toast.innerHTML='<span style="position:absolute;top:-6px;left:22px;width:9px;height:9px;background:#062a33;border-left:1.5px solid #00e5ff;border-top:1.5px solid #00e5ff;transform:rotate(45deg)"></span><b style="color:#7df9ff;font-size:12.5px">私有期权在私人云查看</b><span style="display:block;color:#d6fbff;font-size:12px;line-height:1.55;margin-top:2px">正式网页不展示私有期权数据；请在私人云查看工作台。</span><a href="https://james-terminal-private.ifidanakifi59.workers.dev/" target="_blank" rel="noopener" style="color:#00e5ff;font-weight:700;text-decoration:none;font-size:12px">打开私人云 →</a>';
+  host.appendChild(toast);
+  const close=()=>toast.remove();
+  setTimeout(close,4000);
+  document.addEventListener('click',function h(ev){if(!toast.contains(ev.target)){close();document.removeEventListener('click',h)}},true);
+  return;
  }
  const transfer=e.target.closest('[data-option-transfer]');
  if(transfer){if(privateCloud){requestSelectedOption();return}if(privateLocalToken)exportOptionBundle();else $('js-option-file').click();return}
