@@ -174,7 +174,7 @@ function renderStrategyBase(onlyMarket=false){
   return '<div class="jr-strategy-row jr-strategy-v6" data-strategy-row="'+esc(k)+'"><div class="jr-st-name"><b class="jr-strategy-symbol">'+esc(k)+'</b><small>'+esc(strategyNames[k]||'')+'</small></div><div class="jr-st-tag"><span class="jr-strategy-tag '+tone+'">'+esc(label)+'</span></div><div class="jr-st-price" aria-label="价格及涨跌"><b>'+ (ok(x.price)?'$'+fmt(x.price):'--')+'</b><strong class="'+color(x.change)+'">'+pct(x.change)+'</strong></div><div class="jr-st-relative" aria-label="相对QQQ"><b class="'+color(relative)+'">'+(ok(relative)?(relative>0?'+':'')+fmt(relative)+' pp':'--')+'</b><small>相对QQQ</small></div><div class="jr-st-rsi"><small>RSI</small><b>'+fmt(rsi,1)+'</b><span class="jr-st-meter" role="meter" aria-label="RSI" aria-valuemin="0" aria-valuemax="100" '+(rsi===null?'':'aria-valuenow="'+rsi+'"')+'><i style="width:'+(rsi??0)+'%"></i></span></div><div class="jr-st-iv"><small>IV30 · 估算</small><b>'+(ok(iv30?.iv)?fmt(iv30.iv*100)+'%':'--')+'</b><small>'+(c?('C/P '+(ok(o?.cp)?fmt(o.cp)+'x':ok(o?.sample?.cp)?fmt(o.sample.cp)+'x · 样本':'--')):sum?('ATM IV '+(ok(sum.atmIv)?fmt(sum.atmIv*100)+'%':'--')+' · 价差 '+(ok(sum.atmSpreadPct)?fmt(sum.atmSpreadPct,1)+'%':'--')):'ATM --')+'</small></div><div class="jr-st-observation">'+eventMarkup+'<small>'+esc(tag)+'</small><small class="jr-option-age">'+esc(optionSnapshotLabel(c,k))+'</small><small>'+esc(desc)+'</small></div><div class="jr-st-actions"><button type="button" data-strategy-symbol="'+esc(k)+'" data-strategy-options="1">工作台</button><button type="button" data-strategy-symbol="'+esc(k)+'" data-strategy-options="leaps">查LEAPS</button></div></div>'
  }
  const label={bull:'主线领涨',bear:'回调观察',neutral:'低位观察'};
-  const pinned=host.id==='js-option-strategy'&&selected?[selected,stockRows()[selected]||{price:privateView()?.quotes?.[selected]?.price??null,change:privateView()?.quotes?.[selected]?.changePct??null,rsi:null,structureFresh:false}]:null;
+  const pinned=selected?[selected,stockRows()[selected]||{price:privateView()?.quotes?.[selected]?.price??null,change:privateView()?.quotes?.[selected]?.changePct??null,rsi:null,structureFresh:false}]:null;
   const categories=groupsForStrategy.map(([name,rule,tone,list])=>[name,rule,tone,list.filter(([k])=>k!==pinned?.[0])]);
   const tones=[...(pinned?['current']:[]),...categories.map(x=>x[2])],expanded=tones.some(tone=>!strategyClosed(host,tone));
   const markup='<div class="jr-strategy-meta jr-note">'+esc(live?live.label:effective())+' · '+esc(view?.date||'--')+'</div><div class="jr-note" style="padding:0 2px 6px;line-height:1.5">'+(live?(live.scope==='public_authorized'?'正股：授权公开定时快照；':'正股：私人高频行情；')+'RSI及低位标签：确认日线；策略仅限已有结构的标的。':'正股数据源于公开快照；')+'期权缺失项以 -- 表示。IV30 为平值估算，非实时资金流。多维主题归类。</div><div class="jr-option-mode">'+esc(privateCloud?'私人云 · 按标的采集 Alpaca Indicative 期权，每分钟检查 · 参考报价及延迟成交。':privateLocalToken?'本机自动同步 · 常规交易时段约15分钟采集，页面每分钟检查 · 成交延迟15分钟；参考报价非原始交易所报价。':(publicOptionStatus==='observed'||publicOptionStatus==='partial_or_failed'?'授权公开期权 · 15分钟目标采集 · 参考报价及延迟成交 · 按实际时间与样本覆盖展示。':'正式网页不展示私有期权数据；IV30/ATM 等摘要请在私人云查看。'))+'</div>'+
@@ -420,7 +420,7 @@ let privateBusy=false,privateStatus='等待私人数据服务';
 const optionProgress=new Map(),privateConfigured=new Set(),optionDemandStatus=new Map(),optionDemandAttempt=new Map();
 const cloudOptionBusy=new Set();
 const summaryCache=new Map(),summaryStatus=new Map(),summaryAttempt=new Map(),summaryFailures=new Map(),summaryQueue=[];let summaryActive=0,summaryObserver=null,summaryRenderTimer=null;const summaryDiag={queued:0,started:0,ok:0,failed:0,lastStatus:null,lastError:null};window.jtSummaryDiag=summaryDiag;
-function summaryDiagText(){return ' · 摘要诊断 v43 排队'+summaryDiag.queued+' 启动'+summaryDiag.started+' 成功'+summaryDiag.ok+' 失败'+summaryDiag.failed+(summaryDiag.lastStatus?' HTTP'+summaryDiag.lastStatus:'')+(summaryDiag.lastError?' '+summaryDiag.lastError:'')}
+function summaryDiagText(){return ' · 摘要诊断 v44 已填'+summaryCache.size+'只 排队'+summaryDiag.queued+' 启动'+summaryDiag.started+' 成功'+summaryDiag.ok+' 失败'+summaryDiag.failed+(summaryDiag.lastStatus?' HTTP'+summaryDiag.lastStatus:'')+(summaryDiag.lastError?' '+summaryDiag.lastError:'')}
 // Toolbar markup is built before observeSummaryRows queues in the same render,
 // so counters on screen lagged one render (read as all-zero). Push updates
 // straight to the diag spans on every queue/start/settle transition.
@@ -432,13 +432,14 @@ function queueSummary(symbol){
  pumpSummaries();
 }
 function fetchTimeout(ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return{signal:c.signal,done:()=>clearTimeout(t)}}
+function patchSummaryRow(symbol,v){document.querySelectorAll('[data-strategy-row="'+symbol+'"]').forEach(rowEl=>{const iv=rowEl.querySelector('.jr-st-iv b');if(iv&&Number.isFinite(v.iv30))iv.textContent=fmt(v.iv30*100)+'%';const sub=rowEl.querySelector('.jr-st-iv small:last-child');if(sub)sub.textContent='ATM IV '+(ok(v.atmIv)?fmt(v.atmIv*100)+'%':'--')+' · 价差 '+(ok(v.atmSpreadPct)?fmt(v.atmSpreadPct,1)+'%':'--');const note=rowEl.querySelector('.jr-event-content b');if(note)note.textContent='云端摘要 · '+v.contracts+' 份合约'})}
 function pumpSummaries(){
  while(summaryActive<(cloudOptionBusy.size?1:3)&&summaryQueue.length){ // workbench chain first: summaries must not starve it
 
   const symbol=summaryQueue.shift();summaryActive++;summaryDiag.started++;updateSummaryDiag();summaryAttempt.set(symbol,Date.now());summaryStatus.set(symbol,'loading');
   const ft=fetchTimeout(60000);fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:ft.signal})
    .then(async r=>{summaryDiag.lastStatus=r.status;const ct=r.headers.get('content-type')||'';if(!ct.includes('json'))throw Error('session_expired');if(!r.ok)throw Error((await r.json().catch(()=>({}))).status||'unavailable');return r.json()})
-   .then(v=>{if(v.symbol!==symbol||v.feed!=='indicative')throw Error('mismatch');summaryFailures.delete(symbol);summaryCache.set(symbol,v);summaryStatus.delete(symbol);summaryDiag.ok++;updateSummaryDiag()})
+   .then(v=>{if(v.symbol!==symbol||v.feed!=='indicative')throw Error('mismatch');summaryFailures.delete(symbol);summaryCache.set(symbol,v);summaryStatus.delete(symbol);summaryDiag.ok++;updateSummaryDiag();patchSummaryRow(symbol,v)})
    .catch(e=>{summaryDiag.failed++;updateSummaryDiag();summaryDiag.lastError=e.message||e.name;summaryAttempt.delete(symbol);const fails=(summaryFailures.get(symbol)||0)+1;summaryFailures.set(symbol,fails);const delay=Math.min(120000,30000*2**(fails-1))+([...symbol].reduce((a,c)=>a+c.charCodeAt(0),0)%10)*1000;const secs=Math.round(delay/1000);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · '+secs+'秒后重试':(e.message==='timeout'||e.name==='TimeoutError'||e.name==='AbortError')?'摘要超时 · '+secs+'秒后重试':e.message==='provider_denied'?'摘要被拒绝 · '+secs+'秒后重试':e.message==='session_expired'?'登录过期 · 请刷新页面':'摘要暂不可用 · '+secs+'秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},delay)})
    .finally(()=>{ft.done();summaryActive--;clearTimeout(summaryRenderTimer);summaryRenderTimer=setTimeout(()=>{renderStrategy();renderOptions()},250);pumpSummaries()});
  }
@@ -460,7 +461,7 @@ async function syncCloudOptions(force=false){
  // A fresh user selection must not be blocked by the 25s poll guard;
  // that left the contract table empty after switching symbols.
  if(!force&&Date.now()-(optionDemandAttempt.get(symbol)||0)<25000)return;
- optionDemandAttempt.set(symbol,Date.now());cloudOptionBusy.add(symbol);
+ optionDemandAttempt.set(symbol,Date.now());cloudOptionBusy.add(symbol);queueSummary(symbol);
  optionDemandStatus.set(symbol,'正在读取云端期权');renderOptions();
  try{
   const r=await fetch('/_private/options/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(60000)});
@@ -531,7 +532,7 @@ if(privateLocalToken){setInterval(syncPrivateOptions,60000);setInterval(()=>{if(
 function renderOptions(){if(!$('js-options').open)return;const c=optionCache.get(selected),head=$('js-options-body'),res=$('js-option-result'),exp=$('js-option-expiry'),prior=exp.value;renderStrategy();head.innerHTML='<div class="jr-option-selected"><b>'+esc(selected||'选择股票')+'</b><span>'+esc(privateCloud?(optionDemandStatus.get(selected)||(c?.cloudMarketAt!=null?'云端期权':'期权快照')):privateLocalToken?privateStatus:c?'已载入本地合约快照':'暂无期权快照')+'</span><span class="jr-option-age">'+esc(optionSnapshotLabel(c))+'</span>'+(selected?'<a class="jr-option-link" target="_blank" rel="noopener" href="https://www.cboe.com/data/quotes/'+encodeURIComponent(selected)+'/options/">查看外部期权链 ↗</a>':'')+'</div>';
  $('js-option-filters').hidden=false;
 
- if(!c){const sum=summaryCache.get(selected);exp.innerHTML=sum?.atmExpiry?option(sum.atmExpiry,sum.atmExpiry+' · 摘要'):option('',privateCloud?'到期日加载中 · 正在采集':'等待云端采集');res.innerHTML=empty(privateRadarEnabled?optionSnapshotLabel(null):'请在上方导入期权链 JSON · 仅在本页读取');return}
+ if(!c){const sum=summaryCache.get(selected);exp.innerHTML=(sum?.expiries?.length?sum.expiries.map(x=>option(x,x+(x===sum.atmExpiry?' · 摘要':''))).join(''):sum?.atmExpiry?option(sum.atmExpiry,sum.atmExpiry+' · 摘要'):option('',privateCloud?'到期日加载中 · 正在采集':'等待云端采集'));res.innerHTML=empty(privateRadarEnabled?optionSnapshotLabel(null):'请在上方导入期权链 JSON · 仅在本页读取');return}
  const ref=c.collectionDateET||c.marketDate,h=$('js-option-horizon').value,side=$('js-option-side').value;let dates=[...new Set(c.contracts.map(x=>x.expiry))].sort().filter(x=>{const n=T.optionExpiryDays(x,ref);return h==='all'||(n!=null&&(h==='near'?n>=0&&n<=30:h==='mid'?n>30&&n<365:n>=365))});if(!dates.length){dates=[...new Set(c.contracts.map(x=>x.expiry))].sort();if(dates.length)$('js-option-horizon').value='all'}if(!dates.length){exp.innerHTML=option('','无可用到期日');res.innerHTML=empty('该到期范围暂无已采集的合约；不代表市场没有合约');return}exp.innerHTML=dates.map(x=>option(x,x)).join('');exp.value=dates.includes(prior)?prior:dates[0];let z=T.optionSummary(c,exp.value),stale=ref!==d?.expectedDate&&ref!==d?.session?.date,rows=c.contracts.filter(x=>x.expiry===exp.value&&(side==='all'||side===x.type)),cov=T.optionCoverage(rows);
  const val=(x,n=2)=>ok(x)?fmt(x,n):'--';
  const midOf=x=>ok(x?.bid)&&ok(x?.ask)&&x.bid>0&&x.ask>=x.bid?(x.bid+x.ask)/2:null;
