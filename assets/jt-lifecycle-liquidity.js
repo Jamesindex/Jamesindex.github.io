@@ -80,20 +80,20 @@ function persistence(lc){
   return Math.round(cl(50+15*s(lc.relativeMean5)+10*s(lc.relativeMean10)+5*s(lc.relativeMean20)
     +mag,0,100));
 }
-// 阶段六档（相对强度口径，Jen 2026-12-19 批准）：启动/扩散/高潮/分化/弱势/退潮
-//   启动=5日相对刚转正(<0.5)且10日未强；扩散=5日相对≥0.5；高潮=强度≥89且5日相对>2
+// 阶段六档（相对强度口径，Jen 2026-12-19 批准）：萌芽/扩散/过热/分化/转弱/退潮
+//   萌芽=5日相对刚转正(<0.5)且10日未强；扩散=5日相对≥0.5；过热=强度≥89且5日相对>2
 //   分化=此前强势（10日相对≥0.5）但5日相对已冷却到<0.5且未转负（动量分化，未走弱）
-//   弱势=5日相对转负但未确认退潮（只是跑输基准，不等于价格下跌，如科技巨头没怎么跌却被标退潮）
+//   转弱=5日相对转负但未确认退潮（只是跑输基准，不等于价格下跌，如科技巨头没怎么跌却被标退潮）
 //   退潮（真退潮单独一档）=雷达退潮观察触发（5日均值≤-0.3且此前5日≥+0.3的急转）
 //     或5日相对≤-0.5且10日同负（幅度与持续性双确认）
 function stage(g){
   const lc=g.lifecycle;if(!lc||!ok(lc.relativeMean5)||!ok(lc.relativeMean10))return null;
-  if(ok(g.score)&&g.score>=89&&lc.relativeMean5>2)return'高潮';
+  if(ok(g.score)&&g.score>=89&&lc.relativeMean5>2)return'过热';
   if(lc.warning||(lc.relativeMean5<=-0.5&&lc.relativeMean10<0))return'退潮';
-  if(lc.relativeMean5<0)return'弱势';
+  if(lc.relativeMean5<0)return'转弱';
   if(lc.relativeMean5>=0.5)return'扩散';
   if(lc.relativeMean10>=0.5)return'分化';
-  return'启动';
+  return'萌芽';
 }
 // 折叠与阶段筛选状态（Jen 2026-12-18：生命周期可折叠、阶段条可点筛选）；刷新重渲染不重置
 const lifeState={open:false,filter:null,group:null,ticker:null,showAll:false};
@@ -135,7 +135,7 @@ window.addEventListener('jt:open-mainline',e=>{
   if(lastRadar)renderLifecycle(lastRadar);
   lifeEl.scrollIntoView({behavior:'smooth',block:'start'});
 });
-const pillCls={'高潮':'jtll-hot','扩散':'jtll-good','启动':'jtll-mid','分化':'jtll-split','弱势':'jtll-weak','退潮':'jtll-bad'};
+const pillCls={'过热':'jtll-hot','扩散':'jtll-good','萌芽':'jtll-mid','分化':'jtll-split','转弱':'jtll-weak','退潮':'jtll-bad'};
 
 // 成分股三层（Jen 2026-12-19 批准：原地展开，默认 8 只、可展开全部；个股先看多周期结构，期权工作台次级）
 // 排序：龙头（雷达 leader）第一，其余按 5 日收益降序；跟随=其后 2 只，补涨=其余（观察标签，非推荐）
@@ -174,16 +174,16 @@ function renderLifecycle(radar){
   if(!groups.length){lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-fail">数据拉取失败 · 主线生命周期暂无可用雷达数据</div></div>';return;}
   const rows=groups.map(g=>({g,st:stage(g),p:persistence(g.lifecycle)}));
   const counts={};rows.forEach(r=>{if(r.st)counts[r.st]=(counts[r.st]||0)+1;});
-  const order=['启动','扩散','高潮','分化','弱势','退潮'];
+  const order=['萌芽','扩散','过热','分化','转弱','退潮'];
   const dominant=order.slice().sort((a,b)=>(counts[b]||0)-(counts[a]||0)||order.indexOf(b)-order.indexOf(a))[0];
-  const hot=rows.filter(r=>r.st==='高潮').map(r=>r.g.name);
+  const hot=rows.filter(r=>r.st==='过热').map(r=>r.g.name);
   const ebb=rows.filter(r=>r.st==='退潮').map(r=>r.g.name);
-  const weak=rows.filter(r=>r.st==='弱势').map(r=>r.g.name);
+  const weak=rows.filter(r=>r.st==='转弱').map(r=>r.g.name);
   const split=rows.filter(r=>r.st==='分化').map(r=>r.g.name);
   let concl='结论：前 '+rows.length+' 条主线以<b>'+esc(dominant)+'</b>为主';
-  if(hot.length)concl+='；'+esc(hot.join('/'))+' 已进入高潮区（强度≥89、5日相对强度陡峭），后续看持续性分数是否回落——回落先于价格转弱，是退潮预警';
+  if(hot.length)concl+='；'+esc(hot.join('/'))+' 已进入过热区（强度≥89、5日相对强度陡峭），后续看持续性分数是否回落——回落先于价格转弱，是退潮预警';
   if(split.length)concl+='；'+esc(split.join('/'))+' 进入分化（此前强势、5日动量冷却但未转负）';
-  if(weak.length)concl+='；'+esc(weak.join('/'))+' 处于弱势（跑输基准、未确认退潮，不等于下跌）';
+  if(weak.length)concl+='；'+esc(weak.join('/'))+' 处于转弱（跑输基准、未确认退潮，不等于下跌）';
   if(ebb.length)concl+='；'+esc(ebb.join('/'))+' 已确认退潮（急转或5日相对≤-0.5且10日同负）';
   concl+='。';
   // 始终只展开一个阶段（Jen 2026-12-19：点谁看谁、不显示全部）；首次默认多数阶段
@@ -207,7 +207,7 @@ function renderLifecycle(radar){
         +'<button type="button" class="jtll-mbtn'+(lifeState.group===g.name?' on':'')+'" data-jtll-members="'+esc(g.name)+'" aria-expanded="'+(lifeState.group===g.name)+'">成分股 '+(g.members||[]).length+'只 '+(lifeState.group===g.name?'▴':'▾')+'</button></div>'
         +(lifeState.group===g.name?stocksPanel(g,st,radar):'')+'</div>';
     }).join(''):'<div class="jtll-empty">前 '+rows.length+' 条主线中暂无「'+esc(lifeState.filter)+'」阶段主线 · 点其他阶段查看</div>')
-    +'<details><summary>阶段与持续性口径</summary>阶段由相对强度 5/10/20 日均值与主线强度判定：启动＝5日相对强度刚转正（&lt;0.5）且10日未强；扩散＝5日相对强度≥0.5；高潮＝强度≥89 且5日相对强度&gt;2（拥挤）；分化＝此前强势（10日相对强度≥0.5）但5日相对强度冷却到&lt;0.5 且未转负；弱势＝5日相对强度转负但未确认退潮（只是跑输基准，不等于价格下跌）；退潮＝真退潮单独判定：雷达退潮观察触发（5日均值≤-0.3 且此前5日≥+0.3 的急转）或5日相对强度≤-0.5 且10日同负。持续性 0–100（渐近式）：50 + 5/10/20 日相对强度符号一致性（权重 15/10/5）+ 5日幅度渐近项（上限 ±20，越强越接近 100 但不硬封顶，强弱仍可分辨；到顶不等于价格到顶、更不是必跌，只是趋势一致性接近量满）。数据缺失显示 --，不填模拟值。</details>':'')+'</div>';
+    +'<details><summary>阶段与持续性口径</summary>阶段由相对强度 5/10/20 日均值与主线强度判定：萌芽＝5日相对强度刚转正（&lt;0.5）且10日未强；扩散＝5日相对强度≥0.5；过热＝强度≥89 且5日相对强度&gt;2（拥挤）；分化＝此前强势（10日相对强度≥0.5）但5日相对强度冷却到&lt;0.5 且未转负；转弱＝5日相对强度转负但未确认退潮（只是跑输基准，不等于价格下跌）；退潮＝真退潮单独判定：雷达退潮观察触发（5日均值≤-0.3 且此前5日≥+0.3 的急转）或5日相对强度≤-0.5 且10日同负。持续性 0–100（渐近式）：50 + 5/10/20 日相对强度符号一致性（权重 15/10/5）+ 5日幅度渐近项（上限 ±20，越强越接近 100 但不硬封顶，强弱仍可分辨；到顶不等于价格到顶、更不是必跌，只是趋势一致性接近量满）。数据缺失显示 --，不填模拟值。</details>':'')+'</div>';
 }
 
 function renderLiquidity(radar,quotes){
