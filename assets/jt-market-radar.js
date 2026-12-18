@@ -178,13 +178,13 @@ function renderStrategyBase(onlyMarket=false){
   const categories=groupsForStrategy.map(([name,rule,tone,list])=>[name,rule,tone,list.filter(([k])=>k!==pinned?.[0])]);
   const tones=[...(pinned?['current']:[]),...categories.map(x=>x[2])],expanded=tones.some(tone=>!strategyClosed(host,tone));
   const markup='<div class="jr-strategy-meta jr-note">'+esc(live?live.label:effective())+' · '+esc(view?.date||'--')+'</div><div class="jr-note" style="padding:0 2px 6px;line-height:1.5">'+(live?(live.scope==='public_authorized'?'正股：授权公开定时快照；':'正股：私人高频行情；')+'RSI及低位标签：确认日线；策略仅限已有结构的标的。':'正股数据源于公开快照；')+'期权缺失项以 -- 表示。IV30 为平值估算，非实时资金流。多维主题归类。</div><div class="jr-option-mode">'+esc(privateCloud?'私人云 · 按标的采集 Alpaca Indicative 期权，每分钟检查 · 参考报价及延迟成交。':privateLocalToken?'本机自动同步 · 常规交易时段约15分钟采集，页面每分钟检查 · 成交延迟15分钟；参考报价非原始交易所报价。':(publicOptionStatus==='observed'||publicOptionStatus==='partial_or_failed'?'授权公开期权 · 15分钟目标采集 · 参考报价及延迟成交 · 按实际时间与样本覆盖展示。':'正式网页不展示私有期权数据；IV30/ATM 等摘要请在私人云查看。'))+'</div>'+
-  '<div class="jr-strategy-toolbar"><span>策略分组 · '+tones.length+' 组 · 期权 '+new Set([...optionCache.keys(),...summaryCache.keys()]).size+' 只'+(privateCloud&&typeof summaryDiag!=='undefined'?' · 摘要诊断 v40 排队'+summaryDiag.queued+' 启动'+summaryDiag.started+' 成功'+summaryDiag.ok+' 失败'+summaryDiag.failed+(summaryDiag.lastStatus?' HTTP'+summaryDiag.lastStatus:'')+(summaryDiag.lastError?' '+summaryDiag.lastError:''):'')+'</span><button type="button" data-option-transfer>'+ (privateCloud?'云端自动采集':privateLocalToken?'导出期权快照':'导入期权快照')+'</button><button type="button" data-strategy-collapse-all>'+ (expanded?'全部收起':'全部展开')+'</button></div>'+
+  '<div class="jr-strategy-toolbar"><span>策略分组 · '+tones.length+' 组 · 期权 '+new Set([...optionCache.keys(),...summaryCache.keys()]).size+' 只'+(privateCloud?'<span class="jr-summary-diag">'+summaryDiagText()+'</span>':'')+'</span><button type="button" data-option-transfer>'+ (privateCloud?'云端自动采集':privateLocalToken?'导出期权快照':'导入期权快照')+'</button><button type="button" data-strategy-collapse-all>'+ (expanded?'全部收起':'全部展开')+'</button></div>'+
   (pinned?strategyGroup(host,'current','当前研究 · '+pinned[0],'',row(pinned[0],pinned[1],'neutral','当前研究')):'')+
   categories.map(([name,rule,tone,list])=>strategyGroup(host,tone,name+'（'+list.length+' 只）',rule+(list.length>12?' · 展示前12只':''),list.slice(0,12).map(([k,x])=>row(k,x,tone,label[tone])).join('')||empty('暂无符合条件的标的'))).join('');
   if(host.id==='jr-strategy')patchMarkup(host,markup);else host.innerHTML=markup;
  }
 }
-function renderStrategy(onlyMarket=false){renderStrategyBase(onlyMarket);observeSummaryRows()}
+function renderStrategy(onlyMarket=false){observeSummaryRows();renderStrategyBase(onlyMarket);observeSummaryRows()}
 function strategyClick(e){
  const optBtn=e.target.closest('[data-strategy-options]');
  if(optBtn&&!privateCloud&&!privateLocalToken){
@@ -415,20 +415,25 @@ let privateBusy=false,privateStatus='等待私人数据服务';
 const optionProgress=new Map(),privateConfigured=new Set(),optionDemandStatus=new Map(),optionDemandAttempt=new Map();
 const cloudOptionBusy=new Set();
 const summaryCache=new Map(),summaryStatus=new Map(),summaryAttempt=new Map(),summaryQueue=[];let summaryActive=0,summaryObserver=null,summaryRenderTimer=null;const summaryDiag={queued:0,started:0,ok:0,failed:0,lastStatus:null,lastError:null};window.jtSummaryDiag=summaryDiag;
+function summaryDiagText(){return ' · 摘要诊断 v41 排队'+summaryDiag.queued+' 启动'+summaryDiag.started+' 成功'+summaryDiag.ok+' 失败'+summaryDiag.failed+(summaryDiag.lastStatus?' HTTP'+summaryDiag.lastStatus:'')+(summaryDiag.lastError?' '+summaryDiag.lastError:'')}
+// Toolbar markup is built before observeSummaryRows queues in the same render,
+// so counters on screen lagged one render (read as all-zero). Push updates
+// straight to the diag spans on every queue/start/settle transition.
+function updateSummaryDiag(){const t=summaryDiagText();document.querySelectorAll('.jr-summary-diag').forEach(el=>{if(el.textContent!==t)el.textContent=t})}
 function queueSummary(symbol){
  if(!privateCloud||!symbol||summaryCache.has(symbol)||summaryStatus.get(symbol)==='loading')return;
  if(Date.now()-(summaryAttempt.get(symbol)||0)<300000)return;
- if(!summaryQueue.includes(symbol)){summaryQueue.push(symbol);summaryDiag.queued++;summaryStatus.set(symbol,'loading')}
+ if(!summaryQueue.includes(symbol)){summaryQueue.push(symbol);summaryDiag.queued++;summaryStatus.set(symbol,'loading');updateSummaryDiag()}
  pumpSummaries();
 }
 function fetchTimeout(ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return{signal:c.signal,done:()=>clearTimeout(t)}}
 function pumpSummaries(){
  while(summaryActive<3&&summaryQueue.length){
-  const symbol=summaryQueue.shift();summaryActive++;summaryDiag.started++;summaryAttempt.set(symbol,Date.now());summaryStatus.set(symbol,'loading');
+  const symbol=summaryQueue.shift();summaryActive++;summaryDiag.started++;updateSummaryDiag();summaryAttempt.set(symbol,Date.now());summaryStatus.set(symbol,'loading');
   const ft=fetchTimeout(60000);fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:ft.signal})
    .then(async r=>{summaryDiag.lastStatus=r.status;const ct=r.headers.get('content-type')||'';if(!ct.includes('json'))throw Error('session_expired');if(!r.ok)throw Error((await r.json().catch(()=>({}))).status||'unavailable');return r.json()})
-   .then(v=>{if(v.symbol!==symbol||v.feed!=='indicative')throw Error('mismatch');summaryCache.set(symbol,v);summaryStatus.delete(symbol);summaryDiag.ok++})
-   .catch(e=>{summaryDiag.failed++;summaryDiag.lastError=e.message||e.name;summaryAttempt.delete(symbol);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 15秒后重试':(e.message==='timeout'||e.name==='TimeoutError'||e.name==='AbortError')?'摘要超时 · 15秒后重试':e.message==='provider_denied'?'摘要被拒绝 · 15秒后重试':e.message==='session_expired'?'登录过期 · 请刷新页面':'摘要暂不可用 · 15秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},15000+([...symbol].reduce((a,c)=>a+c.charCodeAt(0),0)%10)*1000)})
+   .then(v=>{if(v.symbol!==symbol||v.feed!=='indicative')throw Error('mismatch');summaryCache.set(symbol,v);summaryStatus.delete(symbol);summaryDiag.ok++;updateSummaryDiag()})
+   .catch(e=>{summaryDiag.failed++;updateSummaryDiag();summaryDiag.lastError=e.message||e.name;summaryAttempt.delete(symbol);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 15秒后重试':(e.message==='timeout'||e.name==='TimeoutError'||e.name==='AbortError')?'摘要超时 · 15秒后重试':e.message==='provider_denied'?'摘要被拒绝 · 15秒后重试':e.message==='session_expired'?'登录过期 · 请刷新页面':'摘要暂不可用 · 15秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},15000+([...symbol].reduce((a,c)=>a+c.charCodeAt(0),0)%10)*1000)})
    .finally(()=>{ft.done();summaryActive--;clearTimeout(summaryRenderTimer);summaryRenderTimer=setTimeout(()=>{renderStrategy();renderOptions()},250);pumpSummaries()});
  }
 }
@@ -438,7 +443,10 @@ function observeSummaryRows(){
  // gating left cards at 摘要排队加载 with zero requests issued when rows sat
  // below the fold or inside collapsed/hidden containers. Concurrency 3 +
  // 300s Worker cache bound the load; queueSummary dedups.
- const syms=new Set([...document.querySelectorAll('[data-strategy-row]')].map(el=>el.dataset.strategyRow));if(selected)syms.add(selected);syms.forEach(s=>{if(!optionCache.has(s)&&!summaryCache.has(s))queueSummary(s)});summaryDiag.rows=syms.size;summaryDiag.privateCloud=privateCloud;
+ const syms=new Set([...document.querySelectorAll('[data-strategy-row]')].map(el=>el.dataset.strategyRow));if(selected)syms.add(selected);
+ // Rows may not be rendered yet (private view pending / d just loaded); queue
+ // strategy-eligible symbols from data so filling does not wait on DOM rows.
+ if(!syms.size)Object.entries(stockRows()).filter(([,x])=>x.structureFresh&&ok(x.change)&&ok(x.price)).slice(0,24).forEach(([k])=>syms.add(k));syms.forEach(s=>{if(!optionCache.has(s)&&!summaryCache.has(s))queueSummary(s)});summaryDiag.rows=syms.size;summaryDiag.privateCloud=privateCloud;
 }
 async function syncCloudOptions(force=false){
  const symbol=selected;
