@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T22:50:50.166634+00:00",
+  "updatedAt": "2026-12-18T07:17:13.267952+00:00",
   "metrics": {
     "score": {
       "value": 73,
@@ -160,9 +160,9 @@
       "kind": "quote"
     },
     "BTC": {
-      "price": 45751.54,
-      "changePct": 4.25,
-      "quoteTs": 1797547870,
+      "price": 44785.32,
+      "changePct": -0.72,
+      "quoteTs": 1797578254,
       "kind": "24h",
       "source": "Bitstamp"
     }
@@ -174,15 +174,8 @@
   },
   "calendars": {
     "XNYS": {
-      "through": "2026-12-31",
+      "through": "2027-01-01",
       "sessions": [
-        {
-          "date": "2026-12-14",
-          "open": 1797258600,
-          "close": 1797282000,
-          "breakStart": null,
-          "breakEnd": null
-        },
         {
           "date": "2026-12-15",
           "open": 1797345000,
@@ -270,15 +263,8 @@
       ]
     },
     "XHKG": {
-      "through": "2026-12-31",
+      "through": "2027-01-01",
       "sessions": [
-        {
-          "date": "2026-12-14",
-          "open": 1797211800,
-          "close": 1797235200,
-          "breakStart": 1797220800,
-          "breakEnd": 1797224400
-        },
         {
           "date": "2026-12-15",
           "open": 1797298200,
@@ -368,13 +354,6 @@
     "XSHG": {
       "through": "2026-12-31",
       "sessions": [
-        {
-          "date": "2026-12-14",
-          "open": 1797211800,
-          "close": 1797231600,
-          "breakStart": 1797219000,
-          "breakEnd": 1797224400
-        },
         {
           "date": "2026-12-15",
           "open": 1797298200,
