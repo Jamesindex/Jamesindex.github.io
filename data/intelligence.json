@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T22:46:47.721658+00:00",
+  "updatedAt": "2026-12-18T22:52:19.705742+00:00",
   "metrics": {
     "score": {
       "value": 72,
@@ -26,8 +26,8 @@
       "valid": true
     },
     "real": {
-      "value": 2.81,
-      "asOf": "2026-12-16",
+      "value": 2.86,
+      "asOf": "2026-12-17",
       "source": "FRED DFII10",
       "valid": true
     }
@@ -97,9 +97,9 @@
     "real": {
       "active": false,
       "status": "normal",
-      "value": 2.81,
-      "asOf": "2026-12-16",
-      "lastValid": "2026-12-16"
+      "value": 2.86,
+      "asOf": "2026-12-17",
+      "lastValid": "2026-12-17"
     },
     "credit": {
       "active": false,
@@ -120,49 +120,49 @@
   "history": [],
   "assets": {
     "VOO": {
-      "price": 670.61,
+      "price": 670.7,
       "previousClose": 660.95,
-      "changePct": 1.4615,
-      "quoteTs": 1797627305,
+      "changePct": 1.4751,
+      "quoteTs": 1797627600,
       "source": "Finnhub",
       "kind": "quote"
     },
     "TLT": {
-      "price": 80.31,
+      "price": 80.34,
       "previousClose": 80.58,
-      "changePct": -0.3351,
-      "quoteTs": 1797627304,
+      "changePct": -0.2978,
+      "quoteTs": 1797627600,
       "source": "Finnhub",
       "kind": "quote"
     },
     "GLD": {
-      "price": 334.49,
+      "price": 333.99,
       "previousClose": 339.19,
-      "changePct": -1.3857,
-      "quoteTs": 1797627305,
+      "changePct": -1.5331,
+      "quoteTs": 1797627600,
       "source": "Finnhub",
       "kind": "quote"
     },
     "USO": {
-      "price": 136.76,
+      "price": 136.62,
       "previousClose": 136.02,
-      "changePct": 0.544,
-      "quoteTs": 1797627302,
+      "changePct": 0.4411,
+      "quoteTs": 1797627600,
       "source": "Finnhub",
       "kind": "quote"
     },
     "UUP": {
-      "price": 30.46,
+      "price": 30.49,
       "previousClose": 30.34,
-      "changePct": 0.3955,
-      "quoteTs": 1797627304,
+      "changePct": 0.4944,
+      "quoteTs": 1797627600,
       "source": "Finnhub",
       "kind": "quote"
     },
     "BTC": {
-      "price": 45517.35,
-      "changePct": -1.13,
-      "quoteTs": 1797627318,
+      "price": 45732.88,
+      "changePct": -0.07,
+      "quoteTs": 1797634359,
       "kind": "24h",
       "source": "Bitstamp"
     }
