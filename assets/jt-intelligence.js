@@ -44,8 +44,9 @@
    const is=intelState(),ia=age(parse(x.intel?.updatedAt));rows.push({name:'情报采集任务',detail:x.intel?`行情更新状态 · 更新 ${elapsed(ia)} 前`:'请求失败或无数据',tone:!x.intel?'bad':is.stale?'warn':is.open?'ok':'unknown',status:!x.intel?'不可用':is.stale?'滞后':is.open?'可用':'休市保留'});
    const real=x.intel?.metrics?.real;rows.push({name:'实际利率',detail:`DFII10 · ${real?.asOf||'--'} · ${Number.isFinite(real?.value)?real.value+'%':'--'}`,tone:real?.valid?'ok':real?'warn':'unknown',status:real?.valid?'有效':real?'过期/缺失':'待检查'});
    rows.push({name:'交易日历',detail:'NYSE / HKEX / SSE · 节假日与午休',tone:['XNYS','XHKG','XSHG'].every(k=>x.intel?.calendars?.[k]?.through>=day(k==='XNYS'?'America/New_York':'Asia/Shanghai'))?'ok':'warn',status:['XNYS','XHKG','XSHG'].every(k=>x.intel?.calendars?.[k]?.through>=day(k==='XNYS'?'America/New_York':'Asia/Shanghai'))?'可用':'待更新'});
-   $('jti-health').innerHTML=rows.map(r=>row(r.name,r.detail,r.status,r.tone)).join('');$('jti-health-count').textContent=`${rows.filter(r=>r.tone==='ok').length}/${rows.length} 可用`;
-   const chip=$('jti-header-chip');if(chip)chip.textContent=`数据 ${rows.filter(r=>r.tone==='ok').length}/${rows.length}`;
+   const okCount=rows.filter(r=>r.tone==='ok').length,closedCount=rows.filter(r=>r.tone==='unknown'&&/休市/.test(r.status)).length;
+   $('jti-health').innerHTML=rows.map(r=>row(r.name,r.detail,r.status,r.tone)).join('');$('jti-health-count').textContent=`${okCount+closedCount}/${rows.length} 可用${closedCount?'（含休市保留 '+closedCount+'）':''}`;
+   const chip=$('jti-header-chip');if(chip)chip.textContent=`数据 ${okCount+closedCount}/${rows.length}`;
  }
  function pipeline(){
    const host=$('jt-pipeline-health');if(!host)return;
