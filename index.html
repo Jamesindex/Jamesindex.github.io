@@ -1787,7 +1787,8 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         item.source = q.source || item.source;
         if (Number.isFinite(q.week52Position)) {
           item.score = Math.round(Math.max(0, Math.min(100, q.week52Position)));
-          item.rangeText = `52周 $${Number(q.week52Low).toFixed(2)}–$${Number(q.week52High).toFixed(2)} · 截至 ${q.week52AsOf || item.quoteDate || ''}`;
+          const unitMark = q.unit === 'USD' ? '$' : '';
+          item.rangeText = `52周 ${unitMark}${Number(q.week52Low).toLocaleString('en-US', { maximumFractionDigits: 2 })}–${unitMark}${Number(q.week52High).toLocaleString('en-US', { maximumFractionDigits: 2 })} · 截至 ${q.week52AsOf || item.quoteDate || ''}`;
         } else {
           item.rangeText = `${proxy ? label + ' ETF代理 · ' : ''}${q.kind === 'close' ? '日收盘' : '报价可能延迟'} · ${q.source || ''}`.trim();
         }
