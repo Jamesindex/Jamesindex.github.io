@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T11:49:33.399768+00:00",
+  "updatedAt": "2026-12-18T12:05:34.737208+00:00",
   "quotes": {
     "VOO": {
       "price": 660.95,
@@ -159,17 +159,17 @@
     },
     "VIX": {
       "symbol": "VIX",
-      "price": 20.83,
-      "quoteTs": 1797593671,
+      "price": 20.81,
+      "quoteTs": 1797594631,
       "asOfDate": "2026-12-18",
-      "changePct": 2.2081,
+      "changePct": 2.1099,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
       "unit": "points",
       "week52High": 35.88999938964844,
       "week52Low": 13.470000267028809,
-      "week52Position": 32.83,
+      "week52Position": 32.74,
       "week52AsOf": "2026-12-18"
     },
     "NDX": {
@@ -234,17 +234,17 @@
     },
     "DXY": {
       "symbol": "DXY",
-      "price": 106.1,
-      "quoteTs": 1797593971,
+      "price": 106.119,
+      "quoteTs": 1797594933,
       "asOfDate": "2026-12-18",
-      "changePct": 0.0471,
+      "changePct": 0.0651,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
       "unit": "points",
       "week52High": 106.62000274658203,
       "week52Low": 96.22000122070312,
-      "week52Position": 95.0,
+      "week52Position": 95.18,
       "week52AsOf": "2026-12-18"
     },
     "US10Y": {
@@ -474,17 +474,17 @@
     },
     "STOXX50": {
       "symbol": "STOXX50",
-      "price": 6089.47,
-      "quoteTs": 1797593670,
+      "price": 6090.93,
+      "quoteTs": 1797594630,
       "asOfDate": "2026-12-18",
-      "changePct": 0.6311,
+      "changePct": 0.6552,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
       "unit": "points",
       "week52High": 6551.22021484375,
       "week52Low": 5501.27978515625,
-      "week52Position": 56.02,
+      "week52Position": 56.16,
       "week52AsOf": "2026-12-18"
     },
     "NIFTY": {
@@ -531,6 +531,35 @@
       "week52Low": 21872.669921875,
       "week52Position": 2.2,
       "week52AsOf": "2026-12-18"
+    },
+    "COPPER": {
+      "symbol": "COPPER",
+      "price": 5.44,
+      "quoteTs": 1797594897,
+      "asOfDate": "2026-12-18",
+      "changePct": 0.5267,
+      "changeBps": null,
+      "source": "Yahoo Finance",
+      "kind": "quote",
+      "unit": "USD",
+      "week52High": 6.803500175476074,
+      "week52Low": 5.222499847412109,
+      "week52Position": 13.76,
+      "week52AsOf": "2026-12-18"
+    },
+    "HYOAS": {
+      "symbol": "HYOAS",
+      "price": 3.89,
+      "quoteTs": 1797379200,
+      "asOfDate": "2026-12-16",
+      "changeBps": -2.0,
+      "source": "FRED BAMLH0A0HYM2",
+      "kind": "close",
+      "unit": "percent",
+      "week52High": 3.91,
+      "week52Low": 2.6,
+      "week52Position": 98.47,
+      "week52AsOf": "2026-12-16"
     }
   },
   "errors": {}
