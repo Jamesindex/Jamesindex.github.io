@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T20:55:17.420175+00:00",
+  "updatedAt": "2026-12-18T22:46:47.721658+00:00",
   "metrics": {
     "score": {
       "value": 72,
@@ -20,8 +20,8 @@
       "valid": true
     },
     "breadth": {
-      "value": 0.2157,
-      "asOf": "2026-12-17",
+      "value": -0.3172,
+      "asOf": "2026-12-18",
       "source": "行业广度日线",
       "valid": true
     },
@@ -111,9 +111,9 @@
     "breadth": {
       "active": false,
       "status": "normal",
-      "value": 0.2157,
-      "asOf": "2026-12-17",
-      "lastValid": "2026-12-17"
+      "value": -0.3172,
+      "asOf": "2026-12-18",
+      "lastValid": "2026-12-18"
     }
   },
   "transitions": [],
