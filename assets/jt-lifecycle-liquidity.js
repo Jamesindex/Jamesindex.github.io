@@ -16,9 +16,8 @@ style.textContent=`
 .jtll-meta{color:#8fa3b0;font-size:11px;margin-top:4px}
 .jtll-concl{border-left:3px solid #63b3c2;background:#18222c;padding:10px 12px;border-radius:6px;margin:12px 0;font-size:14px;line-height:1.6}
 .jtll-stages{display:flex;gap:6px;margin:10px 0}
-.jtll-stages button{flex:1;text-align:center;padding:6px 0;border:1px solid #2a3642;border-radius:20px;font-size:12px;color:#8fa3b0;background:none;cursor:pointer;font-family:inherit}
+.jtll-stages button{flex:1;text-align:center;padding:6px 0;border:1px solid #2a3642;border-radius:20px;font-size:12px;color:#8fa3b0;background:none;cursor:pointer;font-family:inherit;transition:background .15s,color .15s,border-color .15s}
 .jtll-stages button:hover{border-color:#63b3c2;color:#e8eef2}
-.jtll-stages .sel{color:#63b3c2;border-color:#63b3c2;font-weight:700}
 .jtll-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .jtll-toggle{flex:none;background:none;border:1px solid #63b3c2;color:#63b3c2;border-radius:16px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:inherit}
 .jtll-empty{color:#8fa3b0;font-size:13px;padding:12px 0;border-top:1px solid #232e39}
@@ -87,11 +86,13 @@ function renderLifecycle(radar){
   if(ebb.length)concl+='；'+esc(ebb.join('/'))+' 5日相对强度转负，处退潮观察';
   concl+='。';
   const shown=lifeState.filter?rows.filter(r=>r.st===lifeState.filter):rows;
+  // 蓝色填充跟随点击：选中阶段亮蓝；未筛选时亮蓝标多数阶段，再点取消后回到多数阶段
+  const activeStage=lifeState.filter||dominant;
   lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-head"><div><div class="jtll-en">MAINLINE LIFECYCLE</div><h3>主线生命周期</h3>'
     +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 按主线强度前 '+rows.length+' 条 · 持续性为当日口径 · 点阶段筛选</div></div>'
     +'<button type="button" class="jtll-toggle" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起 ▴':'展开详情 ▾')+'</button></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
-    +'<div class="jtll-stages">'+order.map(s=>'<button type="button" data-jtll-stage="'+s+'" aria-pressed="'+(lifeState.filter===s)+'" class="'+(lifeState.filter===s?'sel':s===dominant?'on':'')+'">'+s+' '+(counts[s]||0)+'</button>').join('')+'</div>'
+    +'<div class="jtll-stages">'+order.map(s=>'<button type="button" data-jtll-stage="'+s+'" aria-pressed="'+(lifeState.filter===s)+'" class="'+(s===activeStage?'on':'')+'">'+s+' '+(counts[s]||0)+'</button>').join('')+'</div>'
     +(lifeState.open?(shown.length?shown.map(({g,st,p})=>{
       const lc=g.lifecycle||{};
       return '<div class="jtll-row"><div class="jtll-name">'+esc(g.name)+'<small>龙头 '+esc(g.leader||'--')+' · 强度 '+Math.round(g.score)+'</small></div>'
