@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-18T15:00:36.597690+00:00",
+  "updatedAt": "2026-12-18T16:55:28.858515+00:00",
   "metrics": {
     "score": {
-      "value": 73,
+      "value": 72,
       "asOf": "2026-12-17",
       "source": "六因子模型",
       "valid": true
     },
     "vix": {
-      "value": 23.77,
-      "asOf": "2026-12-16",
+      "value": 20.38,
+      "asOf": "2026-12-17",
       "source": "FRED VIXCLS",
       "valid": true
     },
     "credit": {
-      "value": 3.89,
-      "asOf": "2026-12-16",
+      "value": 3.71,
+      "asOf": "2026-12-17",
       "source": "FRED BAMLH0A0HYM2",
       "valid": true
     },
@@ -83,16 +83,16 @@
     "score": {
       "active": false,
       "status": "normal",
-      "value": 73,
+      "value": 72,
       "asOf": "2026-12-17",
       "lastValid": "2026-12-17"
     },
     "vix": {
       "active": false,
       "status": "normal",
-      "value": 23.77,
-      "asOf": "2026-12-16",
-      "lastValid": "2026-12-16"
+      "value": 20.38,
+      "asOf": "2026-12-17",
+      "lastValid": "2026-12-17"
     },
     "real": {
       "active": false,
@@ -104,9 +104,9 @@
     "credit": {
       "active": false,
       "status": "normal",
-      "value": 3.89,
-      "asOf": "2026-12-16",
-      "lastValid": "2026-12-16"
+      "value": 3.71,
+      "asOf": "2026-12-17",
+      "lastValid": "2026-12-17"
     },
     "breadth": {
       "active": false,
@@ -120,49 +120,49 @@
   "history": [],
   "assets": {
     "VOO": {
-      "price": 662.4,
+      "price": 671.34,
       "previousClose": 660.95,
-      "changePct": 0.2194,
-      "quoteTs": 1797606026,
+      "changePct": 1.572,
+      "quoteTs": 1797612908,
       "source": "Finnhub",
       "kind": "quote"
     },
     "TLT": {
-      "price": 80.32,
+      "price": 80.35,
       "previousClose": 80.58,
-      "changePct": -0.3227,
-      "quoteTs": 1797606027,
+      "changePct": -0.2854,
+      "quoteTs": 1797612908,
       "source": "Finnhub",
       "kind": "quote"
     },
     "GLD": {
-      "price": 332.75,
+      "price": 334.45,
       "previousClose": 339.19,
-      "changePct": -1.8986,
-      "quoteTs": 1797606025,
+      "changePct": -1.3974,
+      "quoteTs": 1797612908,
       "source": "Finnhub",
       "kind": "quote"
     },
     "USO": {
-      "price": 136.8,
+      "price": 136.27,
       "previousClose": 136.02,
-      "changePct": 0.5734,
-      "quoteTs": 1797606024,
+      "changePct": 0.1838,
+      "quoteTs": 1797612893,
       "source": "Finnhub",
       "kind": "quote"
     },
     "UUP": {
-      "price": 30.45,
+      "price": 30.43,
       "previousClose": 30.34,
-      "changePct": 0.3626,
-      "quoteTs": 1797606022,
+      "changePct": 0.2966,
+      "quoteTs": 1797612810,
       "source": "Finnhub",
       "kind": "quote"
     },
     "BTC": {
-      "price": 44787.85,
-      "changePct": -2.44,
-      "quoteTs": 1797606037,
+      "price": 45550.04,
+      "changePct": -0.4,
+      "quoteTs": 1797612929,
       "kind": "24h",
       "source": "Bitstamp"
     }
