@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18 04:42 北京时间",
-  "baseDate": "2026-12-17",
+  "updatedAt": "2026-12-18 08:58 北京时间",
+  "baseDate": "2026-12-18",
   "macros": [
     {
       "id": "pce-2026-11",
@@ -41,102 +41,102 @@
   ],
   "news": [
     {
-      "id": "news-6ebfba",
-      "channel": "CNBC 财经",
-      "title": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
-      "summary": "The policymaker noted there are growing signs that price increases from energy and tariffs are beginning to wane",
-      "link": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
-      "displayTime": "12/18 03:40",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-e5497f",
-      "channel": "Yahoo 聚合",
-      "title": "From AI Ambition to Earnings Acceleration: Is Wall Street Underpricing Jabil?",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUDBqaC1HbWp5Y3liVHFYamw0Z3ExVjJaTm1oSUlra2xuMC14Zk9nTG9JLTN4Ynp2WlpFaHBUa1NJa0tlRi12Wjg5S0lYM2pZX1FZME9LdjIyTzZINGZGM19NTDl5LUJ3UUVjMmNETExoelNsRVAzS3I5dktYMVo1XzVucExlSnZmd0ZDXzVQVkRXOWloUGwtTGM2NDZWbTZ6bjVQcTVR?oc=5",
-      "displayTime": "12/18 03:35",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-2b783c",
+      "id": "news-af1f2b",
       "channel": "CNBC 科技",
-      "title": "OpenAI eyes retail investors in new job posting ahead of expected IPO",
-      "summary": "The person hired will report to OpenAI's head of investor relations and \"shape how retail investors understand O...",
-      "link": "https://www.cnbc.com/2026/12/17/openai-retail-investor-relations-job-ipo.html",
-      "displayTime": "12/18 03:53",
+      "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+      "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory.",
+      "link": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
+      "displayTime": "12/18 07:21",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-911cc0",
+      "id": "news-ed83fd",
+      "channel": "CNBC 科技",
+      "title": "Jim Cramer: Steer clear of these two rideshare stocks as robotaxi competition heats up",
+      "summary": "CNBC’s Jim Cramer said Uber and Lyft face a bumpy road ahead as growing competition from robotaxis threatens the...",
+      "link": "https://www.cnbc.com/2026/12/17/cramer-avoid-these-two-rideshare-stocks-amid-robotaxi-competition.html",
+      "displayTime": "12/18 07:38",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-44be05",
+      "channel": "CNBC 市场",
+      "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
+      "summary": "Headline inflation climbed to 2.5% from 2.3%, while the so called \"core-core\" inflation metric — which excludes ...",
+      "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+      "displayTime": "12/18 08:00",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-5fc9fd",
       "channel": "Yahoo 聚合",
-      "title": "Bipartisan senators slam Lutnick's testimony, vow to expand probe into AI chip sales to China",
+      "title": "Stock Market Today, Dec. 17: Nvidia Jumps on Renewed AI-Chip Demand Ahead of Micron Earnings",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOaWJhNkJpVElCSWMwZzlBNFdwOTZ1Q2xWSy1kbE9mOURFSUdYNzJ1V2V5WVFlQndXREFzSEFDdVF2cVlTUFRjeFFNeHdNUjc5RW1sMWZDdkxHeUZadXZuenNtLXZJR0h1Tko1a0h5NEpCSjdPS3hzOTJFSlhheTVOS05YUVpBRERSb0Y5UFhNYms5ZUt6ZlpTWWxMa1phRnUtRzBYV1RjOWhGa3RUWi1nZkxCZ3NXajU3UmhBVlo5VTdYUk54T0ZsTW1xVWxkTDZUcGVlNEF2ZnZhZFc3c3ZzbkJn?oc=5",
-      "displayTime": "12/18 02:46",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMk1vdHhhbmR3UDNnZGxCTG5lZEUzb2p6LW93bTNqbXlQR0hIb0dMdHByWUVMbnZkRjZyRnpzdElKN05GU2FrY3BCbWVjeFBPLTN3Z3gzSnIzcndkMHZhWkVuN3VWS0hiWmNtd21ibzh2WUxRckk2ci0zMm9valgzWmw4eTA2alZXX1RYeUN6OUstTGhX?oc=5",
+      "displayTime": "12/18 06:06",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-0b4ad6",
+      "id": "news-b2aee0",
       "channel": "Yahoo 聚合",
-      "title": "Nasdaq vaults over 3% as Nvidia leads chip rebound; Lutnick defends export curbs",
+      "title": "Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBtWmxRVFk3UVFIc3IwN2dzVUFiQlNWQ2lKWEZLZTY0T240dDdRUkNtZW5OVHB2V3Z0a1ZxQjBQNVFPNHBvQ25FVGhtT0REU0FMTlQzR0Y4VVB2VmtYNVlhQk1FZUVnVTVtd2V4aUhPQVpoSU4zN1E?oc=5",
-      "displayTime": "12/18 01:18",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZkRwcE5LRWRpRkdPYm5WaTB1eFpzbm5VTWljV0x1N29heVVTcnBxdm5leXFqbDI0eThkSkVJWnpEdnVQb1hPOGhycEtFTV9hYU5EVUJOdWhQZnRFeUlPM3VJTmFzTkw3aDJRVF9ObFhEdlhpMXJ1MXlUbFhrSFNqZHNTSEZFVXNyMENmb0h2TUgyeFloMGF4VHB1M0ZWWmE3WFpOa1cycnZqaG9PWDRtdVN0NkNTdWJkZmxJZVBpb3hxZw?oc=5",
+      "displayTime": "12/18 05:07",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-506a39",
-      "channel": "Yahoo 聚合",
-      "title": "5 Unstoppable AI and Chip Stocks with Massive Upside According to Goldman Sachs",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUURGNncyMUdJcWp0bmFTQUVZQldCdkYxbHBweFM1V3ZLNmFPNWp4NS1SY0duZGt6TzBwTFROSC0zbTY3alJUaWRJYlNpZlVzVmo2RVpfd1BfeTZES1l2ZFpxU0dlMi02RTNJNEtaRk11X1lGRHBEYlc1bDBGRE9fV3MxclVjQ1d4X0laNjZUMGNJRjNzWnJB?oc=5",
-      "displayTime": "12/18 01:22",
-      "tagClass": "text-emerald-300"
+      "id": "news-8c6faf",
+      "channel": "CNBC 科技",
+      "title": "'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel",
+      "summary": "Commerce Secretary Howard Lutnick testified before the Senate banking committee on Thursday as part of Congress'...",
+      "link": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-congress-nvidia.html",
+      "displayTime": "12/18 05:15",
+      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-6e4ae9",
-      "source": "AP News",
-      "title": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWWwyYkNQZ1lTNmN0cENRQ0RyWXJ2dnZLdVl1SG45U29XMWloMDNZNjJycWlqbnhpY0c4c0F5elBjb09LT2FDNFRSZ3VtOEctZU1feWZPUlhQYVBBOGJqWGhscEN3UEFxdXgwSkVuaFBjakNZZWhXdGZ3dDJwRmlpNmp4cWFDSVA1TEpoRWlqcU1SR2N5clM3cXFiaVhKaW1NS2lSck1hZw?oc=5",
-      "displayTime": "12/18 04:35"
+      "id": "wire-dbe73b",
+      "source": "Georgia Public Broadcasting",
+      "title": "In combative Senate Banking Committee hearing, Lutnick defends his approach to Nvidia",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdzZ2dUNKZFJJZmJpWWhJRXc1U1E0WVZyRjNmMHJGQzBoNG85dmhCYmRodW1ROW01ajBfQ0ZoRG1CdzJZRVluSkJEWmRHWkVpVHVZQkRmdGlkQUQ3cnk3WnpjSzdTdDFZYmlVdE9yQkVIcHJwbXo3TVZyWnZwQlY2NWlmeDNKc2dodFBuSkl4VTg3VU1sN2c4MGkyTHg2cXc5ODhPMEdGclkyTHdzY2tsSUI5VnpiVjJV?oc=5",
+      "displayTime": "12/18 08:40"
     },
     {
-      "id": "wire-d63871",
-      "source": "Foley & Lardner LLP",
-      "title": "SEC FCPA Enforcement Is Alive … But How Well?",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQM1h1cHZzbDlCYTRJZ2xxd0RiV0NzYUVMMjJsSnhYeXpnUTF5VGdGNmRxMjh0WGpVSE5BVUI1MVFZM3gzOGRaRER0VHV6akZqWjFnVXRvMjlmdUVlYWRhbklCNU9FLTNMWGFvdndXc1VVLUhXVW05QVpUXy1xNjNtZzd4T2JZZzBoUTRQOFQ5SlJCNDF5cF9yMUV5QQ?oc=5",
-      "displayTime": "12/18 04:34"
+      "id": "wire-37cc26",
+      "source": "Nasdaq",
+      "title": "Nvidia Sold $6.5 Billion of Intel Stock and Bought More SpaceX Stock. Here’s Which One I’d Buy.",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNRUhkek0tenYzbERrd2ZYSW5rRUY0X1NaVDFKQi1CdFN6YWFBSGt0NDlTdzF5cUdMNC1BVzQzUHBQa1NuSGJZaHpyU1NTdm05T1dsUnloQmxidlFtSTMxczFFalJLMU1hZlhvcVJVd01ITHowX0w2TnJKMHNGcThFQWpmVnRmajhGTzFwU2dDSDhUVTdjVS1FOFFjNEp2eWs3aVJTUjFGUVNLdFVzb1RJdncxdk5NX3BUNHc?oc=5",
+      "displayTime": "12/18 08:26"
     },
     {
-      "id": "wire-93f3cf",
-      "source": "Al Jazeera",
-      "title": "‘You’re hurting your country’: Lutnick grilled over Nvidia scandal",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRmFKYjJaTGp3LVBhcWpaWk5xZjBSZmdTR3BKVTNteTBwRXJGYVc5N0pURWZ1SFFUWTRVNVdkNE4xQ1V5WHhjSGFKTU1kamZ2a0pYLWc4QW9zSXdpWk9vMzl3MzV0b2tpVTJTVWFXSzFYOUxnS1h6Qmpkbmp2ZlRweUx6b2JVZXJCWmRXZjhLLVE4dWtkVTNKU2xhNmE1dktEZlRLbzE1VdIBrAFBVV95cUxPRWdnSHlIVUFMYW9CUE4tVjdhRlJWSGtHVGVDTnJmbmNrUGdMZm1GOU5tMndFSHl2dFZCRnpjbHFCeHV1bEUwM0xCeHZjY0FVUjNJZHROc2JtTDg5NmFVeldUM0xsRDV2cjREMkdJaTNhMHgzMEhuZHJqZWRXUko3clFpMk5aRk93cGxqZFhJUXVMeWJXOW9RNGJGZUQ4WlNwZ2VnWHY4eGE3TFFN?oc=5",
-      "displayTime": "12/18 04:24"
+      "id": "wire-25352f",
+      "source": "The Guardian",
+      "title": "Six takeaways from Howard Lutnick’s Senate hearing on Nvidia AI chips",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQWFjb3ZWTjFMbm9CeVoxSmVTUnFPTFRqUnN1aFJ0WXhBS1hJU0RRTmFnY0xoTEtpNTdnUDBYWjBvelRIaDRveGwwVmVOdmg1TzdLd19JSmxud2o2WV9TdE9HeXpCdUczTmo5dmFrMi1USmpGaWFEY1hJTWM5eVJCMFl0dV8zWExWcVpKOA?oc=5",
+      "displayTime": "12/18 08:05"
     },
     {
-      "id": "wire-d07854",
-      "source": "The Motley Fool",
-      "title": "Nvidia or Anthropic? Here's Which Stock Analysts Expect to Perform Better by the End of 2027.",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSzFIbThrQ0pKMUxac0YyVFhYMW95U1BfMHhJWW1tTVpJNGlYTVFGYllDN2tTd2ZjREo3ek9Bdndody1NeEt0UzU5aEE4cG1ON0EzMkZ1eU1DMGYtR3V5ZWh1UklIYUQ4aVpYektjRDNvcmZVOG5iVndLX1pwSVQwWkdfc2hYQ2JNamhIS0loSWtKanowNWx1T1hpRWhFbFh4UnZ1R3RaU2NfZjEzcnNkc1lCN3pORVV0eHhqSWRmX21sM1djRk1lRFlEZUZrMVk?oc=5",
-      "displayTime": "12/18 04:16"
+      "id": "wire-c2c725",
+      "source": "Sam Houston Athletics",
+      "title": "Kats earn first SEC win at A&M",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOSVY4T0ltakhJWFZ6R2NTUmt3b3JUXzhURk1sUG0wN3VtZXRmcnZ6S1ZaR2tyT1hJSVFfRWVKaHNLbVBUN2p4ZDQzb3NPalljX0xfMGQ5VEtxdFJlQVg3MmR1WTZqSXdrQ0E3bkdOdGo5emxpX0dBdmpBaVBlRzFDV0VockJVWFhqb2dJYTI1NA?oc=5",
+      "displayTime": "12/18 08:05"
     },
     {
-      "id": "wire-784e17",
-      "source": "Politico",
-      "title": "Lutnick testimony further imperils Nvidia",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9SUFhyNkdENldVbm5OUV8zMzFjSHBBQV9KQTd3VmJDd092Z211aTN3VkdnSjc0YjNKTVBJOXdCZjlyemcwQjNlRU02VTJMN2dETVRTT0h1WThKckM5WUdhMjVKR2hQU2ZTX2NRQzBYdDFDRDJTUnFZYXFEM2p6WTA?oc=5",
-      "displayTime": "12/18 04:08"
+      "id": "wire-7405e9",
+      "source": "CBS News",
+      "title": "Highlights from Howard Lutnick's Senate testimony over Nvidia chip scandal",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTElTY0NYS2ppUy15SG85aEl0Q285bzY3cFZxdGQ4bHRSaVk2WF9HRjdDRFpVQlZtMUtHM1pfZ2pHN1RBQTBCVnZmOXNXQTFFQjY1SGo4aG16d0RjTmh1aTM1cUNuLXZTd183d0VNU1ZwSjdtdTBxbk9vUkRZbThpWDNjOC01YVM2MjRsMjA5OXhWeW5kVlM1UHNoWnZjY1BQS0lXdHdHQlJmd2tJalluc0FLckRQTUk?oc=5",
+      "displayTime": "12/18 08:00"
     },
     {
-      "id": "wire-f94fbc",
-      "source": "Reuters",
-      "title": "Commerce Secretary Lutnick, facing bipartisan anger, deflects blame for Nvidia scandal",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMjgzZE03NmFIYUtfSlVEWXNhaGtaTm1iejItVGtNaGp6aW1LUGVVMUtndXVtYTdQTmljamRINmVZZ1JCb1JmbmZJUXE5Nkd4aTc5RVh4aFJoTmxHa2ZlTzJlekdybUdjX2VCcnV0Y1VlVjh3b0Fid2VSbHltS3NLYjh4bkpEdlZOYU5xYzdsQzdmRm9FOUx6Vkk4cmdLdlNXZGh2c3d1QjN0VjNiTzVKZVFGZw?oc=5",
-      "displayTime": "12/18 04:00"
+      "id": "wire-8d724b",
+      "source": "The Hill",
+      "title": "Howard Lutnick deflected blame for Nvidia’s chip scandal. Here is who he said was responsible",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVk9GUXFLallXbFVnZmJ6cng5ZjI0SHFYZWJMQk5lX2lCcGpqN3p6cWlocFg3UjQ1aWdfcDFxSk1yTlZ0QTdsaldoSHZFaXVnUU92ZE92S1BSSVlzNnFjTmFoNzRxWGRTSExhV1pBY01nTlUtYVB2d2ptaEZFS2hPalA3TkV1aXU1Q1NWREFSbXFtRktvU29adlo1d9IBoAFBVV95cUxPX0NtTmVORDhCa3dNTGstV1VxdzA1eEFleVBLV21wTXd3QjRmbnhiZFRXSDlqWkJOMW5mNzhvZHllVGhaUFJGQ296Qm84R2NTcksyVmdrcFhEVnJlc3k0WnhJMjBuY1lmcXZmbmtIX3dBSDcyR0JiZjdqc1g5OVZOa1F0MzU4c1VIQk5VWFFLVnZsRy1icTgzYjNZR1VyakJV?oc=5",
+      "displayTime": "12/18 07:57"
     }
   ]
 }

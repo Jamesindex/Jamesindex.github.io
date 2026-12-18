@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 04:42 北京时间",
+  "updatedAt": "2026-12-18 08:58 北京时间",
   "marketDate": "2026-12-17",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
@@ -35,8 +35,8 @@
     "hyOas": 3.89,
     "creditMidrankPct": 97.9,
     "creditSampleN": 786,
-    "t10y2y": 0.19,
-    "vooDev200Pct": -2.47,
+    "t10y2y": 0.18,
+    "vooDev200Pct": -2.29,
     "vix": 23.77
   },
   "voo": {
@@ -46,11 +46,11 @@
     "asOfDate": "2026-12-17",
     "barCount": 450,
     "has200Dma": true,
-    "close": 659.68,
-    "changePct": 3.1,
-    "ma50": 682.91,
-    "ma200": 676.4,
-    "dev200Pct": -2.47,
+    "close": 660.95,
+    "changePct": 3.3,
+    "ma50": 682.94,
+    "ma200": 676.41,
+    "dev200Pct": -2.29,
     "volume": null,
     "vol20Avg": 13256697,
     "vol20AsOf": "2026-12-16",
@@ -128,12 +128,12 @@
       },
       {
         "date": "12-17",
-        "close": 659.68,
+        "close": 660.95,
         "volume": null
       }
     ],
     "provisional": true,
-    "staleDays": 0
+    "staleDays": 1
   },
   "spx": {
     "symbol": "SPX",
@@ -192,12 +192,12 @@
       "id": "curve",
       "title": "美债利差",
       "subTitle": "10Y–2Y 期限利差",
-      "value": "+0.19%",
+      "value": "+0.18%",
       "score": 65,
       "weight": 0.14,
       "effectiveWeight": 0.14,
       "contribution": 9.1,
-      "dataState": "最新(2026-12-16)",
+      "dataState": "最新(2026-12-17)",
       "zeroWeightExcluded": false,
       "note": "FRED T10Y2Y",
       "tvSymbol": "TVC:US10Y-TVC:US02Y"
@@ -206,14 +206,14 @@
       "id": "ma_dev",
       "title": "均线乖离",
       "subTitle": "VOO 相对 200 日均线偏离",
-      "value": "-2.47%",
+      "value": "-2.29%",
       "score": 43,
       "weight": 0.16,
       "effectiveWeight": 0.16,
       "contribution": 6.9,
       "dataState": "最新(2026-12-17)",
       "zeroWeightExcluded": false,
-      "note": "200-DMA $676.40 (450日)",
+      "note": "200-DMA $676.41 (450日)",
       "tvSymbol": "AMEX:VOO"
     },
     {
@@ -417,7 +417,7 @@
     },
     {
       "marketDate": "2026-12-17",
-      "recordedAt": "12/18 04:42",
+      "recordedAt": "12/18 08:58",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
