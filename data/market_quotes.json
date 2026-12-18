@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T11:26:53.236706+00:00",
+  "updatedAt": "2026-12-18T11:33:57.123200+00:00",
   "quotes": {
     "VOO": {
       "price": 660.95,
@@ -22,6 +22,10 @@
       "unit": "USD"
     },
     "GLD": {
+      "week52High": 495.8999938964844,
+      "week52Low": 322.8699951171875,
+      "week52Position": 9.43,
+      "week52AsOf": "2026-12-17",
       "price": 339.19,
       "previousClose": 335.09,
       "changePct": 1.2236,
@@ -32,6 +36,10 @@
       "unit": "USD"
     },
     "USO": {
+      "week52High": 169.52999877929688,
+      "week52Low": 67.19000244140625,
+      "week52Position": 67.26,
+      "week52AsOf": "2026-12-17",
       "price": 136.02,
       "previousClose": 132.34,
       "changePct": 2.7807,
@@ -42,6 +50,10 @@
       "unit": "USD"
     },
     "UUP": {
+      "week52High": 30.5,
+      "week52Low": 26.469999313354492,
+      "week52Position": 96.03,
+      "week52AsOf": "2026-12-17",
       "price": 30.34,
       "previousClose": 30.5,
       "changePct": -0.5246,
@@ -139,18 +151,26 @@
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
-      "unit": "points"
+      "unit": "points",
+      "week52High": 7818.93017578125,
+      "week52Low": 6343.72021484375,
+      "week52Position": 57.81,
+      "week52AsOf": "2026-12-17"
     },
     "VIX": {
       "symbol": "VIX",
-      "price": 20.86,
-      "quoteTs": 1797592306,
+      "price": 20.84,
+      "quoteTs": 1797592726,
       "asOfDate": "2026-12-18",
-      "changePct": 2.3553,
+      "changePct": 2.2571,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
-      "unit": "points"
+      "unit": "points",
+      "week52High": 35.88999938964844,
+      "week52Low": 13.470000267028809,
+      "week52Position": 32.87,
+      "week52AsOf": "2026-12-18"
     },
     "NDX": {
       "symbol": "NDX",
@@ -161,7 +181,11 @@
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
-      "unit": "points"
+      "unit": "points",
+      "week52High": 31224.470703125,
+      "week52Low": 22953.380859375,
+      "week52Position": 53.84,
+      "week52AsOf": "2026-12-17"
     },
     "DJI": {
       "symbol": "DJI",
@@ -172,7 +196,11 @@
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
-      "unit": "points"
+      "unit": "points",
+      "week52High": 54349.12109375,
+      "week52Low": 45166.640625,
+      "week52Position": 41.46,
+      "week52AsOf": "2026-12-17"
     },
     "RUT": {
       "symbol": "RUT",
@@ -183,7 +211,11 @@
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
-      "unit": "points"
+      "unit": "points",
+      "week52High": 3068.419921875,
+      "week52Low": 2414.010009765625,
+      "week52Position": 38.79,
+      "week52AsOf": "2026-12-17"
     },
     "KOSPI": {
       "symbol": "KOSPI",
@@ -194,18 +226,26 @@
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
-      "unit": "points"
+      "unit": "points",
+      "week52High": 9114.5498046875,
+      "week52Low": 4020.550048828125,
+      "week52Position": 22.18,
+      "week52AsOf": "2026-12-18"
     },
     "DXY": {
       "symbol": "DXY",
-      "price": 106.096,
-      "quoteTs": 1797592611,
+      "price": 106.128,
+      "quoteTs": 1797593035,
       "asOfDate": "2026-12-18",
-      "changePct": 0.0434,
+      "changePct": 0.0735,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
-      "unit": "points"
+      "unit": "points",
+      "week52High": 106.62000274658203,
+      "week52Low": 96.22000122070312,
+      "week52Position": 95.27,
+      "week52AsOf": "2026-12-18"
     },
     "US10Y": {
       "symbol": "US10Y",
@@ -216,7 +256,11 @@
       "changeBps": 7.6,
       "source": "Yahoo Finance",
       "kind": "quote",
-      "unit": "percent"
+      "unit": "percent",
+      "week52High": 5.310999870300293,
+      "week52Low": 3.9619998931884766,
+      "week52Position": 74.8,
+      "week52AsOf": "2026-12-17"
     },
     "SPY": {
       "price": 719.14,
@@ -226,7 +270,11 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "SPY",
-      "unit": "USD"
+      "unit": "USD",
+      "week52High": 779.0900268554688,
+      "week52Low": 631.969970703125,
+      "week52Position": 59.25,
+      "week52AsOf": "2026-12-17"
     },
     "QQQ": {
       "price": 667.39,
@@ -236,7 +284,11 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "QQQ",
-      "unit": "USD"
+      "unit": "USD",
+      "week52High": 759.6599731445312,
+      "week52Low": 558.280029296875,
+      "week52Position": 54.18,
+      "week52AsOf": "2026-12-17"
     },
     "FEZ": {
       "price": 62.01,
@@ -246,7 +298,11 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "FEZ",
-      "unit": "USD"
+      "unit": "USD",
+      "week52High": 72.0999984741211,
+      "week52Low": 59.79999923706055,
+      "week52Position": 17.97,
+      "week52AsOf": "2026-12-17"
     },
     "INDA": {
       "price": 53.01,
@@ -256,7 +312,11 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "INDA",
-      "unit": "USD"
+      "unit": "USD",
+      "week52High": 54.560001373291016,
+      "week52Low": 45.41999816894531,
+      "week52Position": 83.04,
+      "week52AsOf": "2026-12-17"
     },
     "EWJ": {
       "price": 88.37,
@@ -266,7 +326,11 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "EWJ",
-      "unit": "USD"
+      "unit": "USD",
+      "week52High": 99.31999969482422,
+      "week52Low": 79.97000122070312,
+      "week52Position": 43.41,
+      "week52AsOf": "2026-12-17"
     },
     "EWH": {
       "price": 21.34,
@@ -276,7 +340,11 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "EWH",
-      "unit": "USD"
+      "unit": "USD",
+      "week52High": 24.549999237060547,
+      "week52Low": 20.920000076293945,
+      "week52Position": 11.57,
+      "week52AsOf": "2026-12-17"
     },
     "VIXY": {
       "price": 19.46,
@@ -286,7 +354,11 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "VIXY",
-      "unit": "USD"
+      "unit": "USD",
+      "week52High": 38.22999954223633,
+      "week52Low": 16.020000457763672,
+      "week52Position": 15.49,
+      "week52AsOf": "2026-12-17"
     },
     "BNO": {
       "price": 58.53,
@@ -296,7 +368,11 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "BNO",
-      "unit": "USD"
+      "unit": "USD",
+      "week52High": 71.38999938964844,
+      "week52Low": 27.579999923706055,
+      "week52Position": 70.65,
+      "week52AsOf": "2026-12-17"
     },
     "DGS10": {
       "symbol": "DGS10",
@@ -348,7 +424,11 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "HYG",
-      "unit": "USD"
+      "unit": "USD",
+      "week52High": 81.18000030517578,
+      "week52Low": 75.94999694824219,
+      "week52Position": 5.93,
+      "week52AsOf": "2026-12-17"
     },
     "LQD": {
       "price": 103.45,
@@ -358,7 +438,11 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "LQD",
-      "unit": "USD"
+      "unit": "USD",
+      "week52High": 111.72000122070312,
+      "week52Low": 101.83000183105469,
+      "week52Position": 16.38,
+      "week52AsOf": "2026-12-17"
     },
     "IEF": {
       "price": 91.17,
@@ -368,7 +452,11 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "IEF",
-      "unit": "USD"
+      "unit": "USD",
+      "week52High": 97.98999786376953,
+      "week52Low": 88.91999816894531,
+      "week52Position": 24.81,
+      "week52AsOf": "2026-12-17"
     },
     "CURVE30Y10Y": {
       "symbol": "CURVE30Y10Y",
