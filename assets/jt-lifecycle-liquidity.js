@@ -22,6 +22,10 @@ style.textContent=`
 .jtll-toggle{flex:none;background:none;border:1px solid #63b3c2;color:#63b3c2;border-radius:16px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:inherit}
 .jtll-empty{color:#8fa3b0;font-size:13px;padding:12px 0;border-top:1px solid #232e39}
 .jtll-stages .on{color:#0e141a;background:#63b3c2;font-weight:700;border-color:#63b3c2}
+.jtll-stages .dom{color:#63b3c2;border-color:#63b3c2}
+.jtll-stages button:focus-visible,.jtll-toggle:focus-visible{outline:2px solid #63b3c2;outline-offset:2px}
+.jtll-toggle.on{background:#63b3c2;color:#0e141a;font-weight:700}
+.jtll-status{color:#8fa3b0;font-size:11px;margin:-2px 0 8px}
 .jtll-row{display:grid;grid-template-columns:150px 52px 1fr 34px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #232e39}
 @media(max-width:560px){.jtll-row{grid-template-columns:110px 46px 1fr 30px}}
 .jtll-name{font-size:14px}.jtll-name small{display:block;color:#8fa3b0;font-size:11px;margin-top:2px}
@@ -89,13 +93,17 @@ function renderLifecycle(radar){
   if(ebb.length)concl+='；'+esc(ebb.join('/'))+' 5日相对强度转负，处退潮观察';
   concl+='。';
   const shown=lifeState.filter?rows.filter(r=>r.st===lifeState.filter):rows;
-  // 蓝色填充跟随点击：选中阶段亮蓝；未筛选时亮蓝标多数阶段，再点取消后回到多数阶段
-  const activeStage=lifeState.filter||dominant;
+  // 实心蓝只标当前筛选（Jen 2026-12-19：再点取消后全显示，蓝色不能还停在该阶段冒充筛选）；
+  // 未筛选时多数阶段仅描边提示，状态行明说全部显示/已筛选/已折叠
+  const status=!lifeState.open?'已折叠 · 点阶段只看该阶段，或点「展开详情」看全部'
+    :lifeState.filter?'已筛选「'+lifeState.filter+'」'+shown.length+' 条 · 再点一次「'+lifeState.filter+'」看全部'
+    :'全部 '+rows.length+' 条显示中 · 点阶段只看该阶段';
   lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-head"><div><div class="jtll-en">MAINLINE LIFECYCLE</div><h3>主线生命周期</h3>'
     +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 按主线强度前 '+rows.length+' 条 · 持续性为当日口径 · 点阶段筛选</div></div>'
-    +'<button type="button" class="jtll-toggle" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起 ▴':'展开详情 ▾')+'</button></div>'
+    +'<button type="button" class="jtll-toggle'+(lifeState.open?' on':'')+'" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起 ▴':'展开详情 ▾')+'</button></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
-    +'<div class="jtll-stages">'+order.map(s=>'<button type="button" data-jtll-stage="'+s+'" aria-pressed="'+(lifeState.filter===s)+'" class="'+(s===activeStage?'on':'')+'">'+s+' '+(counts[s]||0)+'</button>').join('')+'</div>'
+    +'<div class="jtll-stages">'+order.map(s=>'<button type="button" data-jtll-stage="'+s+'" aria-pressed="'+(lifeState.filter===s)+'" class="'+(lifeState.filter===s?'on':(!lifeState.filter&&s===dominant?'dom':''))+'" title="'+(lifeState.filter===s?'再点一次看全部':(!lifeState.filter&&s===dominant?'多数阶段 · 点此只看该阶段':'点此只看该阶段'))+'">'+s+' '+(counts[s]||0)+(lifeState.filter===s?' ▴':'')+'</button>').join('')+'</div>'
+    +'<div class="jtll-status" aria-live="polite">'+status+'</div>'
     +(lifeState.open?(shown.length?shown.map(({g,st,p})=>{
       const lc=g.lifecycle||{};
       return '<div class="jtll-row"><div class="jtll-name">'+esc(g.name)+'<small>龙头 '+esc(g.leader||'--')+' · 强度 '+Math.round(g.score)+'</small></div>'
