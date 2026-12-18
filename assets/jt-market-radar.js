@@ -31,7 +31,7 @@ function ingestFast(v){
 // Patch nodes in place so orbit / flow animations are not recreated each tick.
 function patchMarkup(el,html){
  if(!el)return;
- const focused=document.activeElement;if(el.contains(focused)&&focused?.matches?.(':focus-visible'))return;
+ const focused=document.activeElement;if(el.contains(focused)&&focused?.matches?.('input,select,textarea'))return;
  const next=el.cloneNode(false);next.innerHTML=html;
  function sync(a,b){
   if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b.cloneNode(true));return}
@@ -178,7 +178,7 @@ function renderStrategyBase(onlyMarket=false){
   const categories=groupsForStrategy.map(([name,rule,tone,list])=>[name,rule,tone,list.filter(([k])=>k!==pinned?.[0])]);
   const tones=[...(pinned?['current']:[]),...categories.map(x=>x[2])],expanded=tones.some(tone=>!strategyClosed(host,tone));
   const markup='<div class="jr-strategy-meta jr-note">'+esc(live?live.label:effective())+' · '+esc(view?.date||'--')+'</div><div class="jr-note" style="padding:0 2px 6px;line-height:1.5">'+(live?(live.scope==='public_authorized'?'正股：授权公开定时快照；':'正股：私人高频行情；')+'RSI及低位标签：确认日线；策略仅限已有结构的标的。':'正股数据源于公开快照；')+'期权缺失项以 -- 表示。IV30 为平值估算，非实时资金流。多维主题归类。</div><div class="jr-option-mode">'+esc(privateCloud?'私人云 · 按标的采集 Alpaca Indicative 期权，每分钟检查 · 参考报价及延迟成交。':privateLocalToken?'本机自动同步 · 常规交易时段约15分钟采集，页面每分钟检查 · 成交延迟15分钟；参考报价非原始交易所报价。':(publicOptionStatus==='observed'||publicOptionStatus==='partial_or_failed'?'授权公开期权 · 15分钟目标采集 · 参考报价及延迟成交 · 按实际时间与样本覆盖展示。':'正式网页不展示私有期权数据；IV30/ATM 等摘要请在私人云查看。'))+'</div>'+
-  '<div class="jr-strategy-toolbar"><span>策略分组 · '+tones.length+' 组 · 期权 '+optionCache.size+' 只</span><button type="button" data-option-transfer>'+ (privateCloud?'云端自动采集':privateLocalToken?'导出期权快照':'导入期权快照')+'</button><button type="button" data-strategy-collapse-all>'+ (expanded?'全部收起':'全部展开')+'</button></div>'+
+  '<div class="jr-strategy-toolbar"><span>策略分组 · '+tones.length+' 组 · 期权 '+new Set([...optionCache.keys(),...summaryCache.keys()]).size+' 只</span><button type="button" data-option-transfer>'+ (privateCloud?'云端自动采集':privateLocalToken?'导出期权快照':'导入期权快照')+'</button><button type="button" data-strategy-collapse-all>'+ (expanded?'全部收起':'全部展开')+'</button></div>'+
   (pinned?strategyGroup(host,'current','当前研究 · '+pinned[0],'',row(pinned[0],pinned[1],'neutral','当前研究')):'')+
   categories.map(([name,rule,tone,list])=>strategyGroup(host,tone,name+'（'+list.length+' 只）',rule+(list.length>12?' · 展示前12只':''),list.slice(0,12).map(([k,x])=>row(k,x,tone,label[tone])).join('')||empty('暂无符合条件的标的'))).join('');
   if(host.id==='jr-strategy')patchMarkup(host,markup);else host.innerHTML=markup;
@@ -315,6 +315,7 @@ function ingestOptionChain(symbol,chain){
  const previous=memory||(stored?.current&&Date.parse(stored.current.asOf)<Date.parse(chain.asOf)?stored.current:null);
  if(previous)optionPrevious.set(symbol,previous);else optionPrevious.delete(symbol);
  optionCache.set(symbol,chain);saveOptionPair(symbol,previous,chain);announceOptionHealth(chain);
+ if(!summaryCache.has(symbol)){const iv30=T?.optionIV30(chain);summaryCache.set(symbol,{symbol,feed:'indicative',contracts:chain.contracts.length,collectionDateET:chain.collectionDateET,iv30:iv30?.iv??null,atmIv:null,atmSpreadPct:null,atmExpiry:[...new Set(chain.contracts.map(x=>x.expiry))].sort()[0]||null,quoteAgeSec:null,topAnomaly:chain.anomalies?.[0]||null,seededFromChain:true})}
  return true;
 }
 function tech(v,kind,asOf=null){
@@ -420,14 +421,15 @@ function queueSummary(symbol){
  if(!summaryQueue.includes(symbol))summaryQueue.push(symbol);
  pumpSummaries();
 }
+function fetchTimeout(ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return{signal:c.signal,done:()=>clearTimeout(t)}}
 function pumpSummaries(){
  while(summaryActive<6&&summaryQueue.length){
   const symbol=summaryQueue.shift();summaryActive++;summaryAttempt.set(symbol,Date.now());summaryStatus.set(symbol,'loading');
-  fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(25000)})
+  const ft=fetchTimeout(60000);fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:ft.signal})
    .then(async r=>{if(!r.ok)throw Error((await r.json().catch(()=>({}))).status||'unavailable');return r.json()})
    .then(v=>{if(v.symbol!==symbol||v.feed!=='indicative')throw Error('mismatch');summaryCache.set(symbol,v);summaryStatus.delete(symbol)})
-   .catch(e=>{summaryAttempt.set(symbol,Date.now()-285000);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 15秒后重试':(e.message==='timeout'||e.name==='TimeoutError'||e.name==='AbortError')?'摘要超时 · 15秒后重试':e.message==='provider_denied'?'摘要被拒绝 · 15秒后重试':'摘要暂不可用 · 15秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},15000+([...symbol].reduce((a,c)=>a+c.charCodeAt(0),0)%10)*1000)})
-   .finally(()=>{summaryActive--;clearTimeout(summaryRenderTimer);summaryRenderTimer=setTimeout(renderStrategy,250);pumpSummaries()});
+   .catch(e=>{summaryAttempt.delete(symbol);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 15秒后重试':(e.message==='timeout'||e.name==='TimeoutError'||e.name==='AbortError')?'摘要超时 · 15秒后重试':e.message==='provider_denied'?'摘要被拒绝 · 15秒后重试':'摘要暂不可用 · 15秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},15000+([...symbol].reduce((a,c)=>a+c.charCodeAt(0),0)%10)*1000)})
+   .finally(()=>{ft.done();summaryActive--;clearTimeout(summaryRenderTimer);summaryRenderTimer=setTimeout(()=>{renderStrategy();renderOptions()},250);pumpSummaries()});
  }
 }
 function observeSummaryRows(){
@@ -458,7 +460,7 @@ async function syncCloudOptions(force=false){
  }catch(e){optionDemandAttempt.set(symbol,Date.now()-20000);optionDemandStatus.set(symbol,e.message==='Failed to fetch'?'云端期权连接失败':e.message);announceOptionHealth(optionCache.get(symbol)||{symbol,contracts:[]},e.message)}
  finally{cloudOptionBusy.delete(symbol);pumpSummaries();if(symbol===selected){renderOptions();renderStrategy()}}
 }
-if(privateCloud)setInterval(syncCloudOptions,30000);
+if(privateCloud){setInterval(syncCloudOptions,30000);setInterval(()=>{if(!document.hidden){observeSummaryRows();pumpSummaries()}},15000)}
 async function requestSelectedOption(force=false){
  if(privateCloud)return syncCloudOptions(force);
  if(!privateLocalToken||!selected||optionCache.has(selected)||!$('js-options').open)return;
@@ -563,7 +565,7 @@ function renderOptions(){if(!$('js-options').open)return;const c=optionCache.get
 }
 $('js-imbalance-detail').addEventListener('toggle',()=>{if($('js-imbalance-detail').open)drawChart()});
 $('js-scanner').addEventListener('toggle',renderScanner);$('js-scan-filter').onchange=renderScanner;
-$('js-options').addEventListener('toggle',()=>{renderOptions();requestSelectedOption()});$('js-option-expiry').onchange=()=>{optionStrike=null;optionEvent=null;drawChart()};$('js-option-horizon').onchange=()=>{optionStrike=null;optionEvent=null;drawChart()};$('js-option-side').onchange=()=>{optionShowAll=false;renderOptions()};
+$('js-options').addEventListener('toggle',()=>{renderOptions();requestSelectedOption()});$('js-option-expiry').onchange=()=>{optionStrike=null;optionEvent=null;renderOptions();drawChart()};$('js-option-horizon').onchange=()=>{optionStrike=null;optionEvent=null;drawChart()};$('js-option-side').onchange=()=>{optionShowAll=false;renderOptions()};
 $('js-option-result').addEventListener('click',e=>{if(e.target.closest('[data-option-showall]')){optionShowAll=!optionShowAll;renderOptions();return}const b=e.target.closest('[data-option-strike]');if(!b)return;const v=Number(b.dataset.optionStrike);const contract=b.dataset.optionContract,ts=b.dataset.optionTradeAt;const same=optionStrike===v&&((!contract&&!optionEvent)||(contract&&optionEvent?.contract===contract));optionStrike=same?null:v;optionEvent=!same&&contract&&ts?{contract,ts,date:T.optionTradeDate(ts)}:null;drawChart()});
 $('js-option-clear').onclick=()=>{optionCache.delete(selected);optionPrevious.delete(selected);try{const store=readOptionStore();delete store[selected];sessionStorage.setItem(OPTION_STORE_KEY,JSON.stringify(store))}catch{};optionStrike=null;optionEvent=null;$('js-option-error').textContent='';drawChart();renderMarket()};
 async function exportOptionBundle(){

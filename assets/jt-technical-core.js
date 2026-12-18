@@ -51,11 +51,11 @@ if(!contracts.length)throw Error('无期权合约');return {symbol:raw.symbol,sp
 function privateOptionChain(raw){
  if(raw?.schema!==1||raw.source!=='Alpaca'||raw.feed!=='indicative'||!Array.isArray(raw.contracts)||!raw.contracts.length||raw.contracts.length>20000||typeof raw.symbol!=='string'||!/^[A-Z][A-Z0-9.-]{0,9}$/.test(raw.symbol)||!date(raw.collectionDateET)||!f(Date.parse(raw.asOf))||Date.parse(raw.asOf)>Date.now()+60000)throw Error('私有期权快照格式无效');
  const seen=new Set(),contracts=[],ts=v=>typeof v==='string'&&/([zZ]|[+-]\d{2}:\d{2})$/.test(v)&&f(Date.parse(v))&&Date.parse(v)<=Date.parse(raw.asOf)+60000?v:null;
- for(const x of raw.contracts){const m=typeof x?.contract==='string'&&x.contract.match(/^([A-Z0-9.]+)(\d{6})([CP])(\d{8})$/);if(!m||m[1]!==raw.symbol||!date(x.expiry)||x.expiry!=='20'+m[2].slice(0,2)+'-'+m[2].slice(2,4)+'-'+m[2].slice(4)||x.type!==(m[3]==='C'?'call':'put')||x.strike!==Number(m[4])/1000||x.strike<=0||seen.has(x.contract))throw Error('私有合约标识无效或重复');seen.add(x.contract);
+ for(const x of raw.contracts){const m=typeof x?.contract==='string'&&x.contract.match(/^([A-Z0-9.]+)(\d{6})([CP])(\d{8})$/);if(!m||m[1]!==raw.symbol||!date(x.expiry)||x.expiry!=='20'+m[2].slice(0,2)+'-'+m[2].slice(2,4)+'-'+m[2].slice(4)||x.type!==(m[3]==='C'?'call':'put')||x.strike!==Number(m[4])/1000||x.strike<=0||seen.has(x.contract))continue;seen.add(x.contract);
  const row={contract:x.contract,expiry:x.expiry,type:x.type,strike:x.strike,multiplier:null,quoteAt:ts(x.quoteAt),tradeAt:ts(x.tradeAt)};
- for(const k of ['bid','ask','iv','lastTradePrice','lastTradeSize']){let v=x[k];if(v!=null&&(!f(v)||v<0||(k==='lastTradeSize'&&!Number.isInteger(v))))throw Error('无效快照字段 '+k);row[k]=v??null}
- if(row.bid!=null&&row.ask!=null&&row.ask<row.bid)throw Error('盘口交叉');
- for(const k of ['volume','prevVolume','volumeTradeCount','oi']){let v=x[k];if(v!=null&&(!Number.isSafeInteger(v)||v<0))throw Error('无效量OI字段 '+k);row[k]=v??null}
+ for(const k of ['bid','ask','iv','lastTradePrice','lastTradeSize']){let v=x[k];row[k]=(v!=null&&f(v)&&v>=0&&(k!=='lastTradeSize'||Number.isInteger(v)))?v:null}
+ if(row.bid!=null&&row.ask!=null&&row.ask<row.bid)row.bid=row.ask=null;
+ for(const k of ['volume','prevVolume','volumeTradeCount','oi']){let v=x[k];row[k]=(v!=null&&Number.isSafeInteger(v)&&v>=0)?v:null}
  row.volumeDate=date(x.volumeDate)&&x.volumeDate<=raw.collectionDateET?x.volumeDate:null;
  row.prevVolumeDate=date(x.prevVolumeDate)&&x.prevVolumeDate<=raw.collectionDateET?x.prevVolumeDate:null;
  row.oiDate=date(x.oiDate)&&x.oiDate<=raw.collectionDateET?x.oiDate:null;
@@ -69,6 +69,7 @@ function privateOptionChain(raw){
  if(vd?.source==='Alpaca historical option bars'&&validD(vd.date)&&vd.date<raw.collectionDateET&&Number.isSafeInteger(vd.value)&&vd.value>=0)row.dailyVolume={value:vd.value,date:vd.date};
  contracts.push(row);
  }
+ if(!contracts.length)throw Error('私有期权快照无有效合约');
  const u=raw.underlyingReference,t=Date.parse(u?.asOf),end=Date.parse(raw.asOf),valid=u?.symbol===raw.symbol&&u?.source==='Alpaca IEX latest trade'&&f(u.price)&&u.price>0&&f(t)&&t<=end&&end-t<=1800000&&u.sessionDate===raw.collectionDateET&&optionTradeDate(u.asOf)===u.sessionDate&&f(u.sessionOpen)&&f(u.sessionClose)&&u.sessionOpen<u.sessionClose&&t/1000>=u.sessionOpen&&t/1000<=u.sessionClose;
  const rc=raw.cache,cache=(rc&&(rc.state==='hit'||rc.state==='miss')&&f(rc.ttlSec)&&rc.ttlSec>0&&f(rc.ageSec)&&rc.ageSec>=0)?{state:rc.state,ttlSec:rc.ttlSec,ageSec:rc.ageSec}:null;
  const windows=Array.isArray(raw.windows)?raw.windows.filter(w=>w&&f(w.startDays)&&f(w.endDays)).map(w=>({startDays:w.startDays,endDays:w.endDays,capPerSide:f(w.capPerSide)?w.capPerSide:null,call:f(w.call)?w.call:null,put:f(w.put)?w.put:null,truncated:!!w.truncated})):[];
