@@ -414,29 +414,31 @@ if(privateRadarEnabled){
 let privateBusy=false,privateStatus='等待私人数据服务';
 const optionProgress=new Map(),privateConfigured=new Set(),optionDemandStatus=new Map(),optionDemandAttempt=new Map();
 const cloudOptionBusy=new Set();
-const summaryCache=new Map(),summaryStatus=new Map(),summaryAttempt=new Map(),summaryQueue=[];let summaryActive=0,summaryObserver=null,summaryRenderTimer=null;
+const summaryCache=new Map(),summaryStatus=new Map(),summaryAttempt=new Map(),summaryQueue=[];let summaryActive=0,summaryObserver=null,summaryRenderTimer=null;const summaryDiag={queued:0,started:0,ok:0,failed:0,lastStatus:null,lastError:null};window.jtSummaryDiag=summaryDiag;
 function queueSummary(symbol){
  if(!privateCloud||!symbol||summaryCache.has(symbol)||summaryStatus.get(symbol)==='loading')return;
  if(Date.now()-(summaryAttempt.get(symbol)||0)<300000)return;
- if(!summaryQueue.includes(symbol))summaryQueue.push(symbol);
+ if(!summaryQueue.includes(symbol)){summaryQueue.push(symbol);summaryDiag.queued++;summaryStatus.set(symbol,'loading')}
  pumpSummaries();
 }
 function fetchTimeout(ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return{signal:c.signal,done:()=>clearTimeout(t)}}
 function pumpSummaries(){
- while(summaryActive<6&&summaryQueue.length){
-  const symbol=summaryQueue.shift();summaryActive++;summaryAttempt.set(symbol,Date.now());summaryStatus.set(symbol,'loading');
+ while(summaryActive<3&&summaryQueue.length){
+  const symbol=summaryQueue.shift();summaryActive++;summaryDiag.started++;summaryAttempt.set(symbol,Date.now());summaryStatus.set(symbol,'loading');
   const ft=fetchTimeout(60000);fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:ft.signal})
-   .then(async r=>{if(!r.ok)throw Error((await r.json().catch(()=>({}))).status||'unavailable');return r.json()})
-   .then(v=>{if(v.symbol!==symbol||v.feed!=='indicative')throw Error('mismatch');summaryCache.set(symbol,v);summaryStatus.delete(symbol)})
-   .catch(e=>{summaryAttempt.delete(symbol);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 15秒后重试':(e.message==='timeout'||e.name==='TimeoutError'||e.name==='AbortError')?'摘要超时 · 15秒后重试':e.message==='provider_denied'?'摘要被拒绝 · 15秒后重试':'摘要暂不可用 · 15秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},15000+([...symbol].reduce((a,c)=>a+c.charCodeAt(0),0)%10)*1000)})
+   .then(async r=>{summaryDiag.lastStatus=r.status;if(!r.ok)throw Error((await r.json().catch(()=>({}))).status||'unavailable');return r.json()})
+   .then(v=>{if(v.symbol!==symbol||v.feed!=='indicative')throw Error('mismatch');summaryCache.set(symbol,v);summaryStatus.delete(symbol);summaryDiag.ok++})
+   .catch(e=>{summaryDiag.failed++;summaryDiag.lastError=e.message||e.name;summaryAttempt.delete(symbol);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 15秒后重试':(e.message==='timeout'||e.name==='TimeoutError'||e.name==='AbortError')?'摘要超时 · 15秒后重试':e.message==='provider_denied'?'摘要被拒绝 · 15秒后重试':'摘要暂不可用 · 15秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},15000+([...symbol].reduce((a,c)=>a+c.charCodeAt(0),0)%10)*1000)})
    .finally(()=>{ft.done();summaryActive--;clearTimeout(summaryRenderTimer);summaryRenderTimer=setTimeout(()=>{renderStrategy();renderOptions()},250);pumpSummaries()});
  }
 }
 function observeSummaryRows(){
- if(!privateCloud||typeof IntersectionObserver==='undefined')return;
- summaryObserver?.disconnect();
- summaryObserver=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){queueSummary(e.target.dataset.strategyRow);summaryObserver.unobserve(e.target)}},{rootMargin:'240px'});
- document.querySelectorAll('[data-strategy-row]').forEach(el=>{const s=el.dataset.strategyRow;if(optionCache.has(s)||summaryCache.has(s))return;const r=el.getBoundingClientRect();if(r.bottom>-240&&r.top<innerHeight+240)queueSummary(s);else summaryObserver.observe(el)});
+ if(!privateCloud)return;
+ // Queue every rendered row unconditionally: viewport/IntersectionObserver
+ // gating left cards at 摘要排队加载 with zero requests issued when rows sat
+ // below the fold or inside collapsed/hidden containers. Concurrency 3 +
+ // 300s Worker cache bound the load; queueSummary dedups.
+ document.querySelectorAll('[data-strategy-row]').forEach(el=>{const s=el.dataset.strategyRow;if(!optionCache.has(s)&&!summaryCache.has(s))queueSummary(s)});
 }
 async function syncCloudOptions(force=false){
  const symbol=selected;
@@ -565,7 +567,7 @@ function renderOptions(){if(!$('js-options').open)return;const c=optionCache.get
 }
 $('js-imbalance-detail').addEventListener('toggle',()=>{if($('js-imbalance-detail').open)drawChart()});
 $('js-scanner').addEventListener('toggle',renderScanner);$('js-scan-filter').onchange=renderScanner;
-$('js-options').addEventListener('toggle',()=>{renderOptions();requestSelectedOption()});$('js-option-expiry').onchange=()=>{optionStrike=null;optionEvent=null;renderOptions();drawChart()};$('js-option-horizon').onchange=()=>{optionStrike=null;optionEvent=null;drawChart()};$('js-option-side').onchange=()=>{optionShowAll=false;renderOptions()};
+$('js-options').addEventListener('toggle',()=>{renderOptions();requestSelectedOption()});$('js-option-expiry').onchange=()=>{optionStrike=null;optionEvent=null;renderOptions();drawChart()};$('js-option-horizon').onchange=()=>{optionStrike=null;optionEvent=null;renderOptions();drawChart()};$('js-option-side').onchange=()=>{optionShowAll=false;renderOptions()};
 $('js-option-result').addEventListener('click',e=>{if(e.target.closest('[data-option-showall]')){optionShowAll=!optionShowAll;renderOptions();return}const b=e.target.closest('[data-option-strike]');if(!b)return;const v=Number(b.dataset.optionStrike);const contract=b.dataset.optionContract,ts=b.dataset.optionTradeAt;const same=optionStrike===v&&((!contract&&!optionEvent)||(contract&&optionEvent?.contract===contract));optionStrike=same?null:v;optionEvent=!same&&contract&&ts?{contract,ts,date:T.optionTradeDate(ts)}:null;drawChart()});
 $('js-option-clear').onclick=()=>{optionCache.delete(selected);optionPrevious.delete(selected);try{const store=readOptionStore();delete store[selected];sessionStorage.setItem(OPTION_STORE_KEY,JSON.stringify(store))}catch{};optionStrike=null;optionEvent=null;$('js-option-error').textContent='';drawChart();renderMarket()};
 async function exportOptionBundle(){
