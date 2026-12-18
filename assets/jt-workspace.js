@@ -46,7 +46,7 @@
   zone('zone-assets','06 / CORE ASSETS','核心资产与交易工具');
   zone('zone-podcast','07 / RESEARCH DESK','投研中心');
   zone('zone-health','08 / DATA HEALTH','数据运维');
-  const order=['zone-risk','sec-live-quotes','sec-overview','jt-intelligence','zone-radar','sec-market-radar','sec-breadth','zone-structure','sec-structure-intelligence','zone-macro','sec-crash-monitor','sec-treasury','sec-macro-anchor','sec-aaii','zone-cross','sec-global','sec-gold','sec-cross-detail','sec-correlation','zone-assets','sec-mag7','watchStrip','zone-tools','sec-chart','sec-discipline','zone-podcast','inst','sec-podcast','zone-health','sec-data-health'];
+  const order=['zone-risk','sec-overview','sec-live-quotes','jt-intelligence','zone-radar','sec-market-radar','jt-lifecycle','sec-breadth','zone-structure','sec-structure-intelligence','zone-macro','sec-crash-monitor','sec-treasury','sec-macro-anchor','sec-aaii','zone-cross','sec-global','sec-gold','sec-cross-detail','sec-correlation','zone-assets','sec-mag7','watchStrip','zone-tools','sec-chart','sec-discipline','zone-podcast','inst','sec-podcast','zone-health','sec-data-health'];
   const footer=main.querySelector(':scope > footer');
   for(const id of order){const el=$(id);if(el&&footer)main.insertBefore(el,footer)}
   const chart=$('sec-chart'),pod=$('sec-podcast'),discipline=$('sec-discipline');
