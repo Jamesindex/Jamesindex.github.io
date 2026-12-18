@@ -42,12 +42,15 @@ style.textContent=`
 .jtll-fail{color:#ff6b6b;font-size:13px;padding:12px 0}`;
 document.head.appendChild(style);
 
-// 持续性 0–100：50 + 符号一致性(5/10/20日权重15/10/5) + 5日相对强度幅度(每1点5分，上限±15)
+// 持续性 0–100（渐近式，Jen 2026-12-18 批准预览）：50 + 符号一致性(5/10/20日权重15/10/5)
+//   + 5日幅度渐近项 ±20·(1-e^-0.47|x|)：越强越接近 100/0 但不硬封顶，强弱仍可分辨
+//   （全正时 5日 +2.23→93、+3.03→95、+6→99；旧式上限 ±15 使满分只有 95、两条封顶分不出强弱）
 function persistence(lc){
   if(!lc||!ok(lc.relativeMean5)||!ok(lc.relativeMean10)||!ok(lc.relativeMean20))return null;
   const s=x=>x>0?1:x<0?-1:0;
+  const mag=20*s(lc.relativeMean5)*(1-Math.exp(-0.47*Math.abs(lc.relativeMean5)));
   return Math.round(cl(50+15*s(lc.relativeMean5)+10*s(lc.relativeMean10)+5*s(lc.relativeMean20)
-    +cl(lc.relativeMean5*5,-15,15),0,100));
+    +mag,0,100));
 }
 // 阶段：高潮=强度≥89且5日相对强度>2；退潮=5/10日同负（或5日转负）；扩散=5日相对强度≥0.5；启动=5日刚转正
 function stage(g){
@@ -100,7 +103,7 @@ function renderLifecycle(radar){
         +'<div class="jtll-bar"><i style="width:'+(p??0)+'%"></i></div><b>'+(p??'--')+'</b>'
         +'<div class="jtll-rel">相对强度 5日 '+sgn(lc.relativeMean5)+' · 10日 '+sgn(lc.relativeMean10)+' · 20日 '+sgn(lc.relativeMean20)+'</div></div>';
     }).join(''):'<div class="jtll-empty">前 '+rows.length+' 条主线中暂无「'+esc(lifeState.filter)+'」阶段 · 再点一次该阶段看全部</div>')
-    +'<details><summary>阶段与持续性口径</summary>阶段由相对强度 5/10/20 日均值与主线强度判定：启动＝5日相对强度刚转正（&lt;0.5）；扩散＝5日相对强度≥0.5；高潮＝强度≥89 且5日相对强度&gt;2（拥挤）；退潮＝5日相对强度转负。持续性 0–100：50 + 5/10/20 日相对强度符号一致性（权重 15/10/5）+ 5日相对强度幅度（每 1 点 5 分，上限 ±15）。数据缺失显示 --，不填模拟值。</details>':'')+'</div>';
+    +'<details><summary>阶段与持续性口径</summary>阶段由相对强度 5/10/20 日均值与主线强度判定：启动＝5日相对强度刚转正（&lt;0.5）；扩散＝5日相对强度≥0.5；高潮＝强度≥89 且5日相对强度&gt;2（拥挤）；退潮＝5日相对强度转负。持续性 0–100（渐近式）：50 + 5/10/20 日相对强度符号一致性（权重 15/10/5）+ 5日幅度渐近项（上限 ±20，越强越接近 100 但不硬封顶，强弱仍可分辨；到顶不等于价格到顶、更不是必跌，只是趋势一致性接近量满）。数据缺失显示 --，不填模拟值。</details>':'')+'</div>';
 }
 
 function renderLiquidity(radar,quotes){
