@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T11:33:57.123200+00:00",
+  "updatedAt": "2026-12-18T11:49:33.399768+00:00",
   "quotes": {
     "VOO": {
       "price": 660.95,
@@ -159,17 +159,17 @@
     },
     "VIX": {
       "symbol": "VIX",
-      "price": 20.84,
-      "quoteTs": 1797592726,
+      "price": 20.83,
+      "quoteTs": 1797593671,
       "asOfDate": "2026-12-18",
-      "changePct": 2.2571,
+      "changePct": 2.2081,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
       "unit": "points",
       "week52High": 35.88999938964844,
       "week52Low": 13.470000267028809,
-      "week52Position": 32.87,
+      "week52Position": 32.83,
       "week52AsOf": "2026-12-18"
     },
     "NDX": {
@@ -234,17 +234,17 @@
     },
     "DXY": {
       "symbol": "DXY",
-      "price": 106.128,
-      "quoteTs": 1797593035,
+      "price": 106.1,
+      "quoteTs": 1797593971,
       "asOfDate": "2026-12-18",
-      "changePct": 0.0735,
+      "changePct": 0.0471,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
       "unit": "points",
       "week52High": 106.62000274658203,
       "week52Low": 96.22000122070312,
-      "week52Position": 95.27,
+      "week52Position": 95.0,
       "week52AsOf": "2026-12-18"
     },
     "US10Y": {
@@ -471,6 +471,66 @@
       "week52Low": 29.0,
       "week52Position": 28.21,
       "week52AsOf": "2026-12-16"
+    },
+    "STOXX50": {
+      "symbol": "STOXX50",
+      "price": 6089.47,
+      "quoteTs": 1797593670,
+      "asOfDate": "2026-12-18",
+      "changePct": 0.6311,
+      "changeBps": null,
+      "source": "Yahoo Finance",
+      "kind": "quote",
+      "unit": "points",
+      "week52High": 6551.22021484375,
+      "week52Low": 5501.27978515625,
+      "week52Position": 56.02,
+      "week52AsOf": "2026-12-18"
+    },
+    "NIFTY": {
+      "symbol": "NIFTY",
+      "price": 25728.55,
+      "quoteTs": 1797588680,
+      "asOfDate": "2026-12-18",
+      "changePct": 0.2662,
+      "changeBps": null,
+      "source": "Yahoo Finance",
+      "kind": "quote",
+      "unit": "points",
+      "week52High": 26328.55078125,
+      "week52Low": 22231.80078125,
+      "week52Position": 85.35,
+      "week52AsOf": "2026-12-18"
+    },
+    "NIKKEI225": {
+      "symbol": "NIKKEI225",
+      "price": 60482.35,
+      "quoteTs": 1797576303,
+      "asOfDate": "2026-12-18",
+      "changePct": 1.1987,
+      "changeBps": null,
+      "source": "Yahoo Finance",
+      "kind": "quote",
+      "unit": "points",
+      "week52High": 72366.34375,
+      "week52Low": 49507.2109375,
+      "week52Position": 48.01,
+      "week52AsOf": "2026-12-18"
+    },
+    "HSI": {
+      "symbol": "HSI",
+      "price": 22006.64,
+      "quoteTs": 1797581348,
+      "asOfDate": "2026-12-18",
+      "changePct": 0.6125,
+      "changeBps": null,
+      "source": "Yahoo Finance",
+      "kind": "quote",
+      "unit": "points",
+      "week52High": 27968.08984375,
+      "week52Low": 21872.669921875,
+      "week52Position": 2.2,
+      "week52AsOf": "2026-12-18"
     }
   },
   "errors": {}
