@@ -21,6 +21,15 @@
  }
  function clock(){const sessions=[['美股 / NYSE','XNYS','America/New_York'],['港股 / HKEX','XHKG','Asia/Hong_Kong'],['A股 / SSE','XSHG','Asia/Shanghai']];$('jti-session').innerHTML=sessions.map(([name,k,tz])=>{const x=session(k,tz);return `<div class="jti-session"><b>${name}</b><strong>${local(tz)}</strong><small style="color:${colors[x.tone]}">● ${x.label}</small><small>${x.detail}</small></div>`}).join('');}
  const row=(name,detail,status,tone)=>`<div class="jti-row" style="--jti-tone:${colors[tone]}"><i class="jti-dot"></i><div><b>${esc(name)}</b><small>${esc(detail)}</small></div><span>${esc(status)}</span></div>`;
+ function intelState(){
+   const d=state.intel,open=session('XNYS','America/New_York').open;
+   const sessions=state.intel?.calendars?.XNYS?.sessions||[];
+   const completed=sessions.filter(x=>x.close<=Date.now()/1000).sort((a,b)=>b.close-a.close)[0];
+   const expected=open?day('America/New_York'):completed?.date;
+   const current=!!(d?.regime?.asOf&&expected&&d.regime.asOf>=expected);
+   const stale=!d||!current||(open&&age(parse(d.updatedAt))>180);
+   return {open,expected,current,stale};
+ }
  function health(){
    const x=state,open=session('XNYS','America/New_York').open,rows=[];
    const add=(name,obj,stamp,limit,detail)=>{const a=age(stamp);rows.push({name,detail:obj?`${detail} · 更新 ${elapsed(a)} 前`:'请求失败或无数据',tone:!obj?'bad':!Number.isFinite(a)?'unknown':a>limit?'warn':'ok',status:!obj?'不可用':!Number.isFinite(a)?'时间未知':a>limit?'滞后':'可用'});};
@@ -32,7 +41,7 @@
    rows.push({name:'六因子风险模型',detail:`行情日 ${cmDate||'--'}${completed?' · 应到 '+completed:''} · 采集 ${elapsed(age(parse(x.cm?.updatedAt)))} 前`,tone:!x.cm?'bad':cmLag?'warn':age(parse(x.cm?.updatedAt))>300?'warn':'ok',status:!x.cm?'不可用':cmLag?'数据滞后':age(parse(x.cm?.updatedAt))>300?'采集滞后':'可用'});
    add('市场结构',x.structure,parse(x.structure?.checkedAt||x.structure?.updated),5*1440,`数据日 ${x.structure?.updated||'--'}${completed?' · 应到 '+completed:''}`);
    add('事件与新闻',x.events,parse(x.events?.updatedAt),300,'后台快照');
-   add('情报采集任务',x.intel,parse(x.intel?.updatedAt),180,'行情更新状态');
+   const is=intelState(),ia=age(parse(x.intel?.updatedAt));rows.push({name:'情报采集任务',detail:x.intel?`行情更新状态 · 更新 ${elapsed(ia)} 前`:'请求失败或无数据',tone:!x.intel?'bad':is.stale?'warn':is.open?'ok':'unknown',status:!x.intel?'不可用':is.stale?'滞后':is.open?'可用':'休市保留'});
    const real=x.intel?.metrics?.real;rows.push({name:'实际利率',detail:`DFII10 · ${real?.asOf||'--'} · ${Number.isFinite(real?.value)?real.value+'%':'--'}`,tone:real?.valid?'ok':real?'warn':'unknown',status:real?.valid?'有效':real?'过期/缺失':'待检查'});
    rows.push({name:'交易日历',detail:'NYSE / HKEX / SSE · 节假日与午休',tone:['XNYS','XHKG','XSHG'].every(k=>x.intel?.calendars?.[k]?.through>=day(k==='XNYS'?'America/New_York':'Asia/Shanghai'))?'ok':'warn',status:['XNYS','XHKG','XSHG'].every(k=>x.intel?.calendars?.[k]?.through>=day(k==='XNYS'?'America/New_York':'Asia/Shanghai'))?'可用':'待更新'});
    $('jti-health').innerHTML=rows.map(r=>row(r.name,r.detail,r.status,r.tone)).join('');$('jti-health-count').textContent=`${rows.filter(r=>r.tone==='ok').length}/${rows.length} 可用`;
@@ -142,15 +151,15 @@
    }catch{if(!cloudOptions)cloudOptions={state:'error',lastError:'status_unavailable'}}
  }
  function render(){
-   const d=state.intel,stale=age(parse(d?.updatedAt))>180;
+   const d=state.intel,is=intelState(),stale=is.stale;
    const rules=Array.isArray(d?.rules)?d.rules:[];
    const rulesText=rules.map(r=>{const m=d.metrics?.[r.id],s=d.states?.[r.id],unknown=stale||!m?.valid||!s||s.status==='unknown';const value=Number.isFinite(m?.value)?`${m.value}${r.unit}`:'--';return row(`P${r.priority} · ${r.label}`,`${value} · ${m?.asOf||'--'} · ${r.direction==='above'?'≥':'≤'}${r.trigger}${r.unit}`,unknown?'待确认':s.active?'已触发':'正常',unknown?'unknown':s.active?(r.priority===1?'bad':'warn'):'ok');});
    $('jti-alerts').innerHTML=rulesText.join('')||'<div class="jti-loading">等待首次后台预警计算。</div>';
    $('jti-count').textContent=stale?'待确认':`${rules.filter(r=>d.states?.[r.id]?.status==='active').length} 项触发`;
    $('jti-history').innerHTML=rules.map(r=>`<p>${esc(r.label)}：触发 ${r.direction==='above'?'≥':'≤'}${r.trigger}${esc(r.unit)}，恢复 ${r.direction==='above'?'≤':'≥'}${r.recover}${esc(r.unit)}</p>`).join('')+'<p>初次有效状态静默；P1/P2 变化通知飞书，P3 仅面板。缺失数据不触发、不恢复。</p>'+((d?.history||[]).slice(-8).reverse().map(r=>`<p>${esc(fmt(Date.parse(r.at)/1000))} · ${esc(r.label)} · ${r.state==='trigger'?'触发':'恢复'} · ${esc(r.value)}${esc(r.unit)}</p>`).join(''));
    const a=d?.assets||{},names={VOO:'美股 VOO',TLT:'长债 TLT',GLD:'黄金 GLD',USO:'原油 USO',UUP:'美元 UUP',BTC:'BTC 24h'};
-   $('jti-regime').innerHTML=`<div class="jti-regime-title">${esc(stale?'状态待更新':d?.regime?.label||'数据不足')}</div><div class="jti-footer">${esc(stale?'情报快照超过180分钟或缺失，不展示有效判定':d?.regime?.reason||'等待同日 ETF 行情')} · ${esc(d?.regime?.asOf||'--')}</div><div class="jti-assets">${Object.entries(names).map(([k,n])=>{const q=a[k],v=q?.changePct,valid=Number.isFinite(v);return `<div class="jti-asset" style="--jti-tone:${!valid?colors.unknown:v>=0?colors.ok:colors.bad}"><b>${n}</b><strong>${valid?(v>=0?'+':'')+v.toFixed(2)+'%':'--'}</strong><small>${esc(fmt(q?.quoteTs))}</small></div>`}).join('')}</div>`;
-   $('jti-status').innerHTML=`后台快照 ${esc(d?.updatedAt?fmt(parse(d.updatedAt)/1000):'未生成')} 北京时间 · 浏览器检查 ${esc(checkedAt?fmt(checkedAt/1000):'待检查')} · ${stale?'后台快照滞后，手动刷新不能代替采集':'后台快照可用'}${failedSources.length?' · 请求异常（保留旧快照）：'+esc(failedSources.join(' / ')):''}<br>ETF 涨跌非资金净流入 · 盘前/盘后为常规时段提示`;
+   $('jti-regime').innerHTML=`<div class="jti-regime-title">${esc(stale?'状态待更新':d?.regime?.label||'数据不足')}</div><div class="jti-footer">${esc(stale?'情报快照超过180分钟或缺失，不展示有效判定':(d?.regime?.reason||'等待同日 ETF 行情')+(is.open?'':' · 休市保留最近交易时段判定'))} · ${esc(d?.regime?.asOf||'--')}</div><div class="jti-assets">${Object.entries(names).map(([k,n])=>{const q=a[k],v=q?.changePct,valid=Number.isFinite(v);return `<div class="jti-asset" style="--jti-tone:${!valid?colors.unknown:v>=0?colors.ok:colors.bad}"><b>${n}</b><strong>${valid?(v>=0?'+':'')+v.toFixed(2)+'%':'--'}</strong><small>${esc(fmt(q?.quoteTs))}</small></div>`}).join('')}</div>`;
+   $('jti-status').innerHTML=`后台快照 ${esc(d?.updatedAt?fmt(parse(d.updatedAt)/1000):'未生成')} 北京时间 · 浏览器检查 ${esc(checkedAt?fmt(checkedAt/1000):'待检查')} · ${stale?'后台快照滞后，手动刷新不能代替采集':is.open?'后台快照可用':'休市保留最近交易时段快照'}${failedSources.length?' · 请求异常（保留旧快照）：'+esc(failedSources.join(' / ')):''}<br>ETF 涨跌非资金净流入 · 盘前/盘后为常规时段提示`;
    clock();health();pipeline();
  }
  const paths={intel:'data/intelligence.json',mag:'data/mag7.json',cm:'crash_monitor.json',structure:'data/structure.json',events:'events.json',site:'data/site_health.json'};
