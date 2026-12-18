@@ -235,7 +235,7 @@ section{box-shadow:none!important}
       <div class="jt-score-orbit"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51" fill="none" stroke="#203342" stroke-width="1" stroke-dasharray="2 5"/><circle cx="60" cy="60" r="44" fill="none" stroke="#233443" stroke-width="5"/><circle id="jtScoreArc" cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46" transform="rotate(-90 60 60)"/></svg><div class="jt-score-center"><b id="ovScore">73</b><small>RISK / 100</small></div></div>
       <div id="ovRisk">警戒积聚</div>
     </div>
-    <div class="jt-command-brief"><div class="jt-eyebrow">MARKET REGIME</div><h2 id="ovHeadline">等待风险数据…</h2><p id="ovDetail"></p><p id="ovMeta" class="jt-source">行情日 2026-12-17 · 更新 2026-12-18 12:12 北京时间</p><div id="ovStatus" class="jt-command-status"><span id="ovLight" aria-hidden="true"></span><div><b id="ovStatusTitle">纪律状态待更新</b><p id="ovStatusText">--</p></div></div></div>
+    <div class="jt-command-brief"><div class="jt-eyebrow">MARKET REGIME</div><h2 id="ovHeadline">等待风险数据…</h2><p id="ovDetail"></p><p id="ovMeta" class="jt-source">行情日 2026-12-17 · 更新 2026-12-18 12:51 北京时间</p><div id="ovStatus" class="jt-command-status"><span id="ovLight" aria-hidden="true"></span><div><b id="ovStatusTitle">纪律状态待更新</b><p id="ovStatusText">--</p></div></div></div>
     <div class="jt-command-metrics">
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">--</b><small id="ovSpxDate">指数趋势乖离</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">--</b><small>波动率</small></div>
@@ -367,7 +367,7 @@ section{box-shadow:none!important}
   finally{busy=false;button.disabled=false;button.textContent='↻ 更新警报';}
  }
  button.onclick=refresh;setInterval(()=>{if(!document.hidden)refresh();},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});return refresh();
-})({"marketDate":"2026-12-17","updatedAt":"2026-12-18 12:12 北京时间","compositeScore":73,"alerts":["多因子共振：3 个有效因子风险分 ≥ 70","估值双高共振：巴菲特指标与席勒 CAPE 同处高位"],"adjustmentsDetail":["极端估值红线托底（≥72）"],"nonlinearAdj":0,"allZeroWeightFallback":false},function markup(d){
+})({"marketDate":"2026-12-17","updatedAt":"2026-12-18 12:51 北京时间","compositeScore":73,"alerts":["多因子共振：3 个有效因子风险分 ≥ 70","估值双高共振：巴菲特指标与席勒 CAPE 同处高位"],"adjustmentsDetail":["极端估值红线托底（≥72）"],"nonlinearAdj":0,"allZeroWeightFallback":false},function markup(d){
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const ok=Number.isFinite(d?.compositeScore),a=Array.isArray(d?.alerts)?d.alerts.filter(x=>typeof x==='string'&&x.trim()):null,r=Array.isArray(d?.adjustmentsDetail)?d.adjustmentsDetail.filter(x=>typeof x==='string'&&x.trim()):null;
  const row=(color,label,value)=>`<div class="jt-crash-alert-row" style="--jt-alert-tone:${color}"><i aria-hidden="true"></i><div><b>${label}</b><p>${esc(value)}</p></div></div>`;

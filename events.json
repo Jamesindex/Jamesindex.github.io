@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 12:11 北京时间",
+  "updatedAt": "2026-12-18 12:50 北京时间",
   "baseDate": "2026-12-18",
   "macros": [
     {
@@ -50,15 +50,6 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-8f9d84",
-      "channel": "Yahoo 聚合",
-      "title": "Micron ‘Needed A Much Bigger Number, Buyback’, Jim Cramer Says As MU Stock Slides After Q1 Report And Drags NVDA, SNDK, DELL",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMVY4ajVianRNbF9ERlduX19Lb3VpaWFLektfbk1XajhhNzR1djJPS0xXY2FvU2NDRG9UWTFLSlVnM2k1TGx4SzNHWEs5MkVwS1VQOUtaaXNncXFYcF9WV3VSdmpyMDh5Q3RyazNkUDlXU3owTVVzVGszVGo5ZEc4RUhBM2NJY3FBakI1SmQtNjNYZHVTbkE5T290dnNpdw?oc=5",
-      "displayTime": "12/18 10:44",
-      "tagClass": "text-emerald-300"
-    },
-    {
       "id": "news-5704d5",
       "channel": "Yahoo 聚合",
       "title": "Trump Says Howard Lutnick ‘Defended Himself Very Well’ At Nvidia Hearing, But Senators Aren’t Buying It: ‘Biden Ate Your Homework?’",
@@ -93,50 +84,59 @@
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQVdDNC11R0JncUk2Rk1lRmZhNkd1WkRnbHJueER5aHFQcHhYZWwyeUN5VGdqTkludzJPb252V0JQdUpId0JmY1VLRXFHTlN5MHRibmZZdGFVRWwxQzA4cnlFbGJuVkIyWjVfMkhGZ05xUmJaZ1NGWFhhQkZObDcySEo1X0RvS3FpQ3lFaDZUZXl5Q3B3NkJhQTdPSElCRWJocmc?oc=5",
       "displayTime": "12/18 08:29",
       "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-af1f2b",
+      "channel": "CNBC 科技",
+      "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+      "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory.",
+      "link": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
+      "displayTime": "12/18 07:21",
+      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-7db452",
-      "source": "The Washington Post",
-      "title": "Lutnick lays blame over Nvidia scandal elsewhere as senators demand answers",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNFFPZk4teFFWejZrSUE2YjM5N3lHbmdhWFpMazM4VGQwbjFFcWZOLTJMcFJpUVJzekdwZWNlaHJOQk0zMGlkUnRhQnYzaUtDTl83eVJTYlZpMHFHbTNmYkN5WGJnVHFMWkdMUXRGZmxFaFdNUEhFTWZKdWhScFpDdVhoMGZMdEpudmdpVjc1bw?oc=5",
-      "displayTime": "12/18 12:04"
+      "id": "wire-bbf941",
+      "source": "Yahoo Finance",
+      "title": "CMC 8-K & SEC Filings",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1IV3p5NjRQX1dNcmZOV0pvaC1QcUNUeGV1Q1Nfa0hQeFlXdE9peUpCLTQ1dldwRnZNTXJRUTZ2Q3hYTC1CcWhzQTNPcUdueVlRX3AzRWw2amZ1dHJZYXM5N2I0S3VrQ0prbkxiZUVyelE4eWZnbVE?oc=5",
+      "displayTime": "12/18 12:49"
     },
     {
-      "id": "wire-6d209f",
-      "source": "KTVL",
-      "title": "Lutnick faces bipartisan Senate grilling over Nvidia chips allegedly reaching China",
-      "link": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxNN3cwOW9zN2VCQUI1eWJIMENKZjc0OEFoWTlVMEtUWkUxR01NM1JLbzhvby1FVUlaTlZqWEh3TnRkbWFacnhqbDY4Rzg1NWtmSVBKbk1EN2lDUWpEa0JVajAxQndHVVZQWDA4VjFHblhzMmNxVG50Zm13dU12R0xTMlMyQjhNWUpORHVuZmhaSS1sMFkwYlJpcUM3TUdVWE5DRUQyYVZRTVpZZHJiRWhsVFFubzVYaTFvZ1o2NG5ZbTJuUEZkbm1adXFXbVR2bHhGcVdIc3pldzFMV1VqZW9QNW1SeHp1bkRPNVhteU40Q21aSkdWWTNGUDEzODg0MHFKalFPay1US3JyUVU5NjY5SWdVcWh0XzVWV0NaTm93SzNhR3JBLXYtNlp2anhtNWVoYTJsRlREVEVDN0RkOS1UQmJPaFhlTmFU?oc=5",
-      "displayTime": "12/18 12:04"
+      "id": "wire-cd349d",
+      "source": "Yahoo Finance",
+      "title": "BDX DEF 14A & SEC Filings",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1MMU9RZHc4Qkh2ckN3dWQ1bTd6cElieWd6VzdjYlJicFVIc0w2c0NVMXJFMGd3Sk1LSmtrQmNhZnBtR0Z0MTVTWWlBRUlaNjdlcFR6dURlNlhwanRHY3dGVm5rbk1Mc0xuN19UQVBIckIydlh6TXc?oc=5",
+      "displayTime": "12/18 12:48"
     },
     {
-      "id": "wire-3a4d32",
-      "source": "Barron's",
-      "title": "Foxconn Cooperating With Probe After Report Of Nvidia Chip Theft",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNODhJMW1OUHZkOXFTTjBkNEtaS053YnljY2o2REZlQ19IbjFGWk5Lcy1ZUGJDQXpUWTBIR2VTcjRXaHlPSW5GcGFYNjI4RTJZam55Y21KV09EZ1lOR3BBUTU1dmNNc3JCbVlOTUxWX29sVWFFZExMM080YTZ1NzZDRXlLWkwxQ2RxMFZVU1J6akh4RV9xVG54V2xsLU9lUWh6WHVTQw?oc=5",
-      "displayTime": "12/18 12:02"
+      "id": "wire-d209c6",
+      "source": "Bloomberg.com",
+      "title": "Nvidia: Lutnick’s Finger-Pointing Will Rouse Beijing",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMEJIaWhzWmlNWFVqOVBiVWU0YXBsVDlhVGpUMlIxRWVOYWtoOENrR2lIZHlSNmtOU2lzSkV3ZGpyOWhOQXZUWjVZTVZ1c3ZwUHQwWGc0TU9Tclk1NmlwcERFckwxT1hOUlBCNHFhZll5UTZ5RVN6Z05tTVV3NWY4X2RXMjNIVExKVXA0SkRVbE1TUURlSExfYVp6aDQ2ZElMM3ZUODJQNVM?oc=5",
+      "displayTime": "12/18 12:45"
     },
     {
-      "id": "wire-2130cd",
-      "source": "Rural Radio Network",
-      "title": "Lutnick to face questions about how restricted Nvidia chips allegedly ended up in China",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQMV9WUXZFM19ueWJSMHhJNGFIa0RDU0pGVWNwOHF1MkZtY1JyQnpNRmpfTDBRNktzM0RLWjFKNDJvaUUyQTJuanJER2h6VVpMR1BVU1NqOV80eGFGc1huWTVzYjMxY0laSVBpd2x6SGtOOTBHM3k1dm9PR29CMjl6X1NIWF85WE9iNkhRaFQ0bmt4Wk8yNVBNa1pDSHFsa3RhNnRfeVd6eVJidjQ0SkgzdExTZ1YzbjVTcW1yY0dMbDV0VzNraEhaWFY0TW1ZaTBwUFJnZ2xTTHR6QQ?oc=5",
-      "displayTime": "12/18 11:44"
+      "id": "wire-9af426",
+      "source": "Benzinga",
+      "title": "Nvidia Options Traders Pile In During Lutnick Hearing: Report - NVIDIA (NASDAQ:NVDA)",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNc2VFLTFKa3pwdmFkVEVWamJ3QW5yeC14eXBfUTdUMmtVMnlaVUluZHdNYUZFWDROc0RaS2dndDBhaHBUekZ5RTBRd3NpTExTaW1VRXpqTm9KMTBTRzF4VzR1ZndVdkt1LVk0Q0JLZUVtb3lPandrcEZEdi1OemZORS1OVkpWellJZlVYa3JpN0pCUDJrZU0yVm9aMGMtSXkxeC1NTUx3NVNtSGtlU1FGQnAzZ2dNb1dHVWRNbWMtY0c?oc=5",
+      "displayTime": "12/18 12:35"
     },
     {
-      "id": "wire-479fef",
-      "source": "Bloomberg",
-      "title": "Lutnick Says the Nvidia Chip Scandal Isn’t His Fault",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaVc2RVJybHh5ZFFQOXI1aUF0LXhXbU02SW40RTdnb1FfakpNY1ZqTmx2U1dQVWdUdXJMcDVxeWVjdmhQbkkwcXlmR3hmMzA5d3VwM1ozTXB1cXIxMEVncFFPaWhOSTF2amhySDdIMTI5ZExmNDNpLVJCcjhhZWxpYzdUV29sdHlZd3Z0aFZUd3BrYVVNdHRjMWJ5alJjYzdZSGlVc3U1STFWeWxJQTROOVdOQlVNMGc?oc=5",
-      "displayTime": "12/18 11:27"
+      "id": "wire-67b294",
+      "source": "Yahoo Finance",
+      "title": "CORZ 8-K & SEC Filings",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA4eVo2R0RzQzA3Wm5xVmNWMVNlcXVIRERoQXhHUTRPTVVYXzBHSDk5amhLMVVNZXN5cVFIdGhqeTA0M2hscHJlbTFvZkN6Sk1VZld6T3FjaEk2RGNQb0l4U1hfMXpqNDZUVnJTRTlacS1yNXpybjlNSTdn?oc=5",
+      "displayTime": "12/18 12:30"
     },
     {
-      "id": "wire-3160a9",
-      "source": "WSMV",
-      "title": "CA: $200 million in stolen Nvidia chips recovered",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTnR0Qy1pSWhoXzJyLUdRZFA4TllhRG53RG9uZFNGVi16QVVTb3NPZzVQVFdMN0RFZk1Pc203NlQ1V2k0SHQ0X21ZSUFEVWFLUGdTUFlzeWFSbmFteWY1TVRENXRzMDZlVjdhNkswdDFWTnRiUWJuclBLTEVpQWN3UWljQThuX082QUhZ?oc=5",
-      "displayTime": "12/18 11:25"
+      "id": "wire-350f60",
+      "source": "Yahoo Finance",
+      "title": "COUR 8-K & SEC Filings",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBQQ2tzclU5bk5oRDNUb3JDZ2pyUHZIVUdORTJqdFVYWEFoR3RZLURxUk5ET25VdE1EZ1p1M2FwU19BWDRKbi0xZmlKdWtSV0sxb3lleTlSQ1ZKMGFKSmMzaEdhUzduVzJGUmotWUE4amowTm9EVkhMQmZR?oc=5",
+      "displayTime": "12/18 12:30"
     }
   ]
 }
