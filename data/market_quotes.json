@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T21:37:15.394410+00:00",
+  "updatedAt": "2026-12-18T22:35:25.182752+00:00",
   "quotes": {
     "VOO": {
       "price": 670.61,
@@ -145,7 +145,7 @@
     "SPX": {
       "symbol": "SPX",
       "price": 7301.33,
-      "quoteTs": 1797628801,
+      "quoteTs": 1797630032,
       "asOfDate": "2026-12-18",
       "changePct": 1.4553,
       "changeBps": null,
@@ -175,7 +175,7 @@
     "NDX": {
       "symbol": "NDX",
       "price": 27826.762,
-      "quoteTs": 1797629835,
+      "quoteTs": 1797632159,
       "asOfDate": "2026-12-18",
       "changePct": 1.5342,
       "changeBps": null,
@@ -190,7 +190,7 @@
     "DJI": {
       "symbol": "DJI",
       "price": 49574.63,
-      "quoteTs": 1797628800,
+      "quoteTs": 1797630041,
       "asOfDate": "2026-12-18",
       "changePct": 1.2269,
       "changeBps": null,
@@ -205,7 +205,7 @@
     "RUT": {
       "symbol": "RUT",
       "price": 2687.1677,
-      "quoteTs": 1797627944,
+      "quoteTs": 1797629521,
       "asOfDate": "2026-12-18",
       "changePct": 0.7237,
       "changeBps": null,
@@ -234,17 +234,17 @@
     },
     "DXY": {
       "symbol": "DXY",
-      "price": 106.44,
-      "quoteTs": 1797629232,
+      "price": 106.441,
+      "quoteTs": 1797631198,
       "asOfDate": "2026-12-18",
-      "changePct": 0.3677,
+      "changePct": 0.3687,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
       "unit": "points",
       "week52High": 106.62000274658203,
       "week52Low": 96.22000122070312,
-      "week52Position": 98.27,
+      "week52Position": 98.28,
       "week52AsOf": "2026-12-18"
     },
     "US10Y": {
@@ -534,17 +534,17 @@
     },
     "COPPER": {
       "symbol": "COPPER",
-      "price": 5.456,
-      "quoteTs": 1797629188,
+      "price": 5.466,
+      "quoteTs": 1797631185,
       "asOfDate": "2026-12-18",
-      "changePct": 0.8223,
+      "changePct": 1.0071,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
       "unit": "USD",
       "week52High": 6.803500175476074,
       "week52Low": 5.222499847412109,
-      "week52Position": 14.77,
+      "week52Position": 15.4,
       "week52AsOf": "2026-12-18"
     },
     "HYOAS": {
