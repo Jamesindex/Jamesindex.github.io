@@ -411,12 +411,12 @@ function queueSummary(symbol){
  pumpSummaries();
 }
 function pumpSummaries(){
- while(summaryActive<3&&summaryQueue.length){
+ while(summaryActive<3&&summaryQueue.length&&!cloudOptionBusy.size){
   const symbol=summaryQueue.shift();summaryActive++;summaryAttempt.set(symbol,Date.now());summaryStatus.set(symbol,'loading');
   fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(45000)})
    .then(async r=>{if(!r.ok)throw Error((await r.json().catch(()=>({}))).status||'unavailable');return r.json()})
    .then(v=>{if(v.symbol!==symbol||v.feed!=='indicative')throw Error('mismatch');summaryCache.set(symbol,v);summaryStatus.delete(symbol)})
-   .catch(e=>{summaryAttempt.set(symbol,Date.now()-255000);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 45秒后重试':e.message==='timeout'?'摘要超时 · 45秒后重试':e.message==='provider_denied'?'摘要被拒绝 · 45秒后重试':'摘要暂不可用 · 45秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},45000)})
+   .catch(e=>{summaryAttempt.set(symbol,Date.now()-255000);summaryStatus.set(symbol,e.message==='rate_limited'?'摘要请求受限 · 45秒后重试':e.message==='timeout'?'摘要超时 · 45秒后重试':e.message==='provider_denied'?'摘要被拒绝 · 45秒后重试':'摘要暂不可用 · 45秒后重试');setTimeout(()=>{summaryStatus.delete(symbol);queueSummary(symbol)},45000+([...symbol].reduce((a,c)=>a+c.charCodeAt(0),0)%30)*1000)})
    .finally(()=>{summaryActive--;clearTimeout(summaryRenderTimer);summaryRenderTimer=setTimeout(renderStrategy,250);pumpSummaries()});
  }
 }
@@ -435,7 +435,7 @@ async function syncCloudOptions(force=false){
  optionDemandAttempt.set(symbol,Date.now());cloudOptionBusy.add(symbol);
  optionDemandStatus.set(symbol,'正在读取云端期权');renderOptions();
  try{
-  const r=await fetch('/_private/options/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(30000)});
+  const r=await fetch('/_private/options/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(60000)});
   if(!r.ok){
    const reason=(await r.json().catch(()=>({}))).status;
    throw Error(({rate_limited:'行情请求受限',empty:'本次抽样无合约',not_configured:'云端行情未配置',provider_denied:'Alpaca 拒绝期权行情请求'})[reason]||(r.status===403?'私人会话未授权':'云端期权暂不可用'));
@@ -446,7 +446,7 @@ async function syncCloudOptions(force=false){
   chain.cloudMarketAt=latest;ingestOptionChain(symbol,chain);
   optionDemandStatus.delete(symbol);
  }catch(e){optionDemandAttempt.set(symbol,Date.now()-20000);optionDemandStatus.set(symbol,e.message==='Failed to fetch'?'云端期权连接失败':e.message);announceOptionHealth(optionCache.get(symbol)||{symbol,contracts:[]},e.message)}
- finally{cloudOptionBusy.delete(symbol);if(symbol===selected){renderOptions();renderStrategy()}}
+ finally{cloudOptionBusy.delete(symbol);pumpSummaries();if(symbol===selected){renderOptions();renderStrategy()}}
 }
 if(privateCloud)setInterval(syncCloudOptions,30000);
 async function requestSelectedOption(force=false){
