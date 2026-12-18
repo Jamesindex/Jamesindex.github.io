@@ -54,7 +54,7 @@
   if($('jt-data-health'))$('jt-data-health').classList.add('jt-v4-health-primary');
   const risk=$('sec-crash-monitor');if(risk&&!Object.prototype.hasOwnProperty.call(saved,'sec-crash-monitor'))risk.classList.add('section-collapsed');
   const globalGrid=$('grid-global');
-  if(globalGrid){const foldBtn=document.createElement('button');foldBtn.type='button';foldBtn.className='section-body jt-global-fold';foldBtn.setAttribute('aria-controls','grid-global');const paintFold=()=>{const folded=globalGrid.classList.contains('jt-global-folded');foldBtn.textContent=folded?'展开全球17项 ▾':'收起全球17项 ▴';foldBtn.setAttribute('aria-expanded',String(!folded));};if(window.matchMedia('(max-width:759px)').matches&&storage.get('globalFold',true))globalGrid.classList.add('jt-global-folded');foldBtn.addEventListener('click',()=>{storage.set('globalFold',globalGrid.classList.toggle('jt-global-folded'));paintFold();});globalGrid.before(foldBtn);paintFold();}
+  if(globalGrid){const foldBtn=document.createElement('button');foldBtn.type='button';foldBtn.className='section-body jt-global-fold';foldBtn.setAttribute('aria-controls','grid-global');const paintFold=()=>{const folded=globalGrid.classList.contains('jt-global-folded');foldBtn.innerHTML='<span class="jt-fold-title">全球情绪与流动性</span><span class="jt-fold-badge">17 项</span><span class="jt-fold-pill">'+(folded?'展开详情 ▾':'收起 ▴')+'</span>';foldBtn.setAttribute('aria-expanded',String(!folded));};if(window.matchMedia('(max-width:759px)').matches&&storage.get('globalFold',true))globalGrid.classList.add('jt-global-folded');foldBtn.addEventListener('click',()=>{storage.set('globalFold',globalGrid.classList.toggle('jt-global-folded'));paintFold();});globalGrid.before(foldBtn);paintFold();}
   const oldNav=main.querySelector('.jt-command-nav');if(oldNav)oldNav.innerHTML=entries.map(link).join('');
   hash();
   if($('decisionLog')&&discipline?.querySelector('.section-body'))discipline.querySelector('.section-body').append($('decisionLog'));
@@ -160,6 +160,35 @@
     for(const el of main.children)observer.observe(el);
   }
   queueAnchor();
+  // Unified fold bar (Jen approved preview 2026-12-18): every fold entrance
+  // gets the same left cyan anchor + right 展开详情/收起 pill. Only the
+  // entrance shell changes; content and default states stay as they are.
+  // Archive episode rows and research folds keep their own row layout
+  // (research folds get the pill via CSS on their chevron slot).
+  const foldPill=open=>{const pill=document.createElement('span');pill.className='jt-fold-pill';pill.setAttribute('aria-hidden','true');pill.textContent=open?'收起 ▴':'展开详情 ▾';return pill;};
+  function decorateFold(root){
+    root.querySelectorAll('details>summary').forEach(summary=>{
+      const details=summary.parentElement;
+      if(details.matches('.jt-rd-fold,.jt-rd-past,.jt-inst-fold'))return;
+      if(summary.querySelector(':scope > .jt-fold-pill'))return;
+      summary.classList.add('jt-fold-summary');
+      const pill=foldPill(details.open);summary.append(pill);
+      details.addEventListener('toggle',()=>{pill.textContent=details.open?'收起 ▴':'展开详情 ▾';});
+    });
+    root.querySelectorAll('[onclick*="toggleSection"]').forEach(head=>{
+      if(head.querySelector(':scope > .jt-fold-pill'))return;
+      const sec=head.closest('section');if(!sec)return;
+      head.classList.add('jt-fold-head');
+      const pill=foldPill(!sec.classList.contains('section-collapsed'));head.append(pill);
+      new MutationObserver(()=>{pill.textContent=sec.classList.contains('section-collapsed')?'展开详情 ▾':'收起 ▴';})
+        .observe(sec,{attributes:true,attributeFilter:['class']});
+    });
+  }
+  decorateFold(main);
+  new MutationObserver(mutations=>{
+    for(const m of mutations)for(const node of m.addedNodes)
+      if(node.nodeType===1)decorateFold(node.matches?.('details')?node.parentElement||node:node);
+  }).observe(main,{childList:true,subtree:true});
   window.jtWorkspace={saveSections,renderMag};
   if(typeof mag7Companies!=='undefined'){renderMag(mag7Companies);refreshMag(true);setInterval(()=>refreshMag(false),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMag(false);});}
   if('serviceWorker' in navigator)navigator.serviceWorker.register('./jt-sw.js').catch(()=>{});

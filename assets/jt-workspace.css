@@ -118,4 +118,45 @@ body.jt-dense #jtWorkspace{gap:9px}body.jt-dense #jtWorkspace>section>.section-b
 
 /* Global 17 cards: collapsed by default on mobile only; liquidity summary stays visible. */
 .jt-global-fold{display:none}
-@media(max-width:759px){.jt-global-fold{display:block;width:100%;padding:8px 12px;border:1px solid #2b4a5a;border-radius:10px;background:#0d1622;color:#63b3c2;font-size:12px;cursor:pointer}#grid-global.jt-global-folded{display:none!important}}
+@media(max-width:759px){.jt-global-fold{display:flex;width:100%;cursor:pointer}#grid-global.jt-global-folded{display:none!important}}
+
+/* Unified fold bar (Jen approved preview 2026-12-18, button copy 展开详情, brightness B):
+   one entrance style site-wide — left 3px low-saturation cyan anchor, bold
+   title, fixed cyan pill on the right (展开详情 ▾ / 收起 ▴), whole bar
+   clickable. Content, order and default open/closed states are unchanged. */
+.jt-fold-pill{display:inline-flex;align-items:center;gap:7px;background:#1e4658;color:#dcf7fd;border:1px solid #63b3c2;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 0 0 1px rgba(127,208,222,.35),0 0 16px rgba(99,179,194,.35),0 4px 14px rgba(0,0,0,.35);font-family:inherit}
+details>summary.jt-fold-summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;border:1px solid #26384c;border-left:3px solid #7fd0de;border-radius:12px;background:#141e2a;padding:11px 14px 11px 16px;min-height:48px;font-weight:700;color:#e8eef4;transition:border-color .15s,background .15s}
+details>summary.jt-fold-summary::-webkit-details-marker{display:none}
+details>summary.jt-fold-summary:hover{border-color:#3a5a76;background:#16222f}
+details>summary.jt-fold-summary:hover .jt-fold-pill{background:#26586c;border-color:#7fd0de}
+details>summary.jt-fold-summary .jt-fold-pill{margin-left:auto;flex:none}
+details[open]>summary.jt-fold-summary{border-radius:12px 12px 0 0}
+.jt-fold-head{border-left:3px solid #7fd0de;padding-left:14px;min-height:48px}
+.jt-fold-head .chevron-icon{display:none}
+.jt-fold-head .jt-fold-pill{margin-left:auto;flex:none}
+.jt-fold-head:hover .jt-fold-pill{background:#26586c;border-color:#7fd0de}
+/* Existing toggle buttons join the same pill style. */
+#jt-lifecycle .jtll-toggle,.jt-inst-fold .jt-inst-fold-toggle{display:inline-flex;align-items:center;gap:7px;background:#1e4658;color:#dcf7fd;border:1px solid #63b3c2;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 0 0 1px rgba(127,208,222,.35),0 0 16px rgba(99,179,194,.35),0 4px 14px rgba(0,0,0,.35);font-family:inherit;cursor:pointer}
+#jt-lifecycle .jtll-toggle:hover{background:#26586c;border-color:#7fd0de}
+.jt-inst-fold>summary{border-left:3px solid #7fd0de;padding-left:14px}
+.jt-inst-fold[open] .jt-inst-fold-toggle{font-size:13px}
+.jt-inst-fold[open] .jt-inst-fold-toggle:after{font-size:13px}
+/* Global 17 mobile fold becomes a fold bar with title + pill. */
+.jt-global-fold{align-items:center;gap:12px;border:1px solid #26384c;border-left:3px solid #7fd0de;border-radius:12px;background:#141e2a;padding:11px 14px 11px 16px;min-height:48px;color:#e8eef4;font-family:inherit;text-align:left}
+.jt-global-fold .jt-fold-title{font-size:15px;font-weight:700}
+.jt-global-fold .jt-fold-badge{font-size:11px;color:#9fd3de;border:1px solid #2c4a5a;background:#12262e;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.jt-global-fold .jt-fold-pill{margin-left:auto;flex:none}
+/* Research desk folds: same anchor + pill, index/meta kept. */
+#jtWorkspace #jtRecap .jt-rd-fold{border-left:3px solid #7fd0de}
+#jtWorkspace #jtRecap .jt-rd-fold>summary{grid-template-columns:34px minmax(0,1fr) auto auto}
+#jtWorkspace #jtRecap .jt-rd-fold-chevron{width:auto;height:auto;border:1px solid #63b3c2;border-radius:999px;background:#1e4658;color:#dcf7fd;padding:8px 16px;font-size:13px;font-weight:700;white-space:nowrap;transform:none;box-shadow:0 0 0 1px rgba(127,208,222,.35),0 0 16px rgba(99,179,194,.35),0 4px 14px rgba(0,0,0,.35)}
+#jtWorkspace #jtRecap .jt-rd-fold-chevron:after{content:"展开详情 ▾"}
+#jtWorkspace #jtRecap .jt-rd-fold[open] .jt-rd-fold-chevron{transform:none}
+#jtWorkspace #jtRecap .jt-rd-fold[open] .jt-rd-fold-chevron:after{content:"收起 ▴"}
+#jtWorkspace #jtRecap .jt-rd-more{border:1px solid #26384c;border-left:3px solid #7fd0de;border-radius:12px;background:#141e2a;color:#dcf7fd;min-height:48px}
+@media(max-width:759px){
+  details>summary.jt-fold-summary{padding:10px 12px;min-height:48px}
+  .jt-fold-pill{padding:9px 14px;min-height:40px}
+  #jtWorkspace #jtRecap .jt-rd-fold>summary{grid-template-columns:26px minmax(0,1fr) auto}
+  #jtWorkspace #jtRecap .jt-rd-fold-chevron{padding:9px 14px;min-height:40px}
+}
