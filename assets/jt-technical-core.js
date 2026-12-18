@@ -147,7 +147,11 @@ function contractVolOI(c,x){
 function optionSampleStats(c){
  const pairs=new Map();
  for(const x of c.contracts){
-  const r=contractVolOI(c,x);if(!r)continue;
+  // Sample C/P and Vol/OI are completed-day pairs (dailyVolume + datedOI).
+  // Cloud delayed volume/OI contracts have neither field; admitting them here
+  // threw on dailyVolume.value and froze strategy rendering (pinned
+  // current-research never updated). Their ratio is shown per contract instead.
+  const r=contractVolOI(c,x);if(!r||r.kind!=='completed_day')continue;
   const key=x.expiry+'|'+x.strike+'|'+r.date,z=pairs.get(key)||{date:r.date};
   z[x.type]=x;pairs.set(key,z);
  }

@@ -142,6 +142,10 @@ function strategyCollapseClick(e){
  const all=host.querySelector('[data-strategy-collapse-all]');
  if(all)all.textContent=host.querySelector('[data-strategy-collapse][aria-expanded="true"]')?'全部收起':'全部展开';
 }
+// A malformed stats shape for one symbol must degrade that row's option
+// fields to --, never abort the whole strategy render and freeze the pinned
+// current-research group on the previous symbol.
+function safeOptionStats(fn){try{return fn()}catch(e){console.error(e);return null}}
 function renderStrategyBase(onlyMarket=false){
  const hosts=[$('jr-strategy'),...(!onlyMarket?[$('js-option-strategy')]:[])].filter(Boolean);
  for(const host of hosts){
@@ -155,17 +159,17 @@ function renderStrategyBase(onlyMarket=false){
  ['回调观察 · 结构修复','收益≤-1%，RSI≤45','bear',rows.filter(([k,x])=>x.change<=-1&&ok(x.rsi)&&x.rsi<=45).sort((a,b)=>a[1].rsi-b[1].rsi)],
  ['低位观察 · 风险评估','已确认低位结构标签，不代表底部','neutral',rows.filter(([k,x])=>x.lowWatch&&ok(x.lowWatch.rangePosition)).sort((a,b)=>a[1].lowWatch.rangePosition-b[1].lowWatch.rangePosition)]];
  function row(k,x,tone,label){
-  const c=optionCache.get(k),sum=summaryCache.get(k),o=T?.strategyOptionStats(c),iv30=T?.optionIV30(c)||(sum&&Number.isFinite(sum.iv30)?{iv:sum.iv30}:null),changes=T?.optionChanges(optionPrevious.get(k),c),ref=c&&(c.collectionDateET||c.marketDate),current=ref&&ref===view?.date,tag=c?(current?'同日快照':'历史快照 '+ref):sum?'云端摘要 '+sum.collectionDateET:privateCloud?'摘要排队加载':'私有期权未在正式网页展示';
+  const c=optionCache.get(k),sum=summaryCache.get(k),o=safeOptionStats(()=>T?.strategyOptionStats(c)),iv30=safeOptionStats(()=>T?.optionIV30(c))||(sum&&Number.isFinite(sum.iv30)?{iv:sum.iv30}:null),changes=safeOptionStats(()=>T?.optionChanges(optionPrevious.get(k),c)),ref=c&&(c.collectionDateET||c.marketDate),current=ref&&ref===view?.date,tag=c?(current?'同日快照':'历史快照 '+ref):sum?'云端摘要 '+sum.collectionDateET:privateCloud?'摘要排队加载':'私有期权未在正式网页展示';
   const rsi=ok(x.rsi)?cl(x.rsi,0,100):null,relative=ok(x.change)&&ok(view?.qqq)?x.change-view.qqq:null;
-  const latest=changes?.rows?.[0],observed=latest?latest.expiry.slice(2)+' $'+fmt(latest.strike,2)+(latest.type==='call'?'C':'P'):null;
-  const note=latest?(latest.freshTrade?'最近成交刷新':'报价变化')+' · '+observed:c?'已接云端快照 · '+c.contracts.length+' 份合约':sum?'云端摘要 · '+sum.contracts+' 份合约 · 报价年龄 '+(sum.quoteAgeSec==null?'--':Math.round(sum.quoteAgeSec/60)+'分钟'):privateCloud?(summaryStatus.get(k)==='loading'?'摘要加载中':summaryStatus.get(k)||'等待摘要加载'):'私有云查看期权摘要';
+  const latest=changes?.rows?.[0],observed=latest?String(latest.expiry||'').slice(2)+' $'+fmt(latest.strike,2)+(latest.type==='call'?'C':'P'):null;
+  const note=latest?(latest.freshTrade?'最近成交刷新':'报价变化')+' · '+observed:c?'已接云端快照 · '+(c.contracts?.length??0)+' 份合约':sum?'云端摘要 · '+sum.contracts+' 份合约 · 报价年龄 '+(sum.quoteAgeSec==null?'--':Math.round(sum.quoteAgeSec/60)+'分钟'):privateCloud?(summaryStatus.get(k)==='loading'?'摘要加载中':summaryStatus.get(k)||'等待摘要加载'):'私有云查看期权摘要';
   // Snapshot observations are not order-flow alerts. Only recent, verified timestamps receive motion.
   const eventTs=latest&&(latest.freshTrade?latest.tradeAt:latest.quoteAt),eventMs=Date.parse(eventTs),ageMs=Date.now()-eventMs;
   const recent=!!latest&&Number.isFinite(eventMs)&&ageMs>=0&&ageMs<=30*60000;
     const stamp=Number.isFinite(eventMs)?new Intl.DateTimeFormat('zh-CN',{timeZone:'America/New_York',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(eventMs))+' ET':'';
   const eventLabel=latest?(latest.freshTrade?'最近成交刷新':'报价变化'):'';
   const sizeKnown=latest?.freshTrade&&ok(latest.lastTradeSize)&&latest.lastTradeSize>0;
-  const topAnomaly=c?.anomalies?.[0]||sum?.topAnomaly||null;const ratio=T?.contractVolOI(c,latest)||(topAnomaly&&Number.isFinite(topAnomaly.volOi)?{value:topAnomaly.volOi,date:topAnomaly.oiDate,kind:'delayed_volume_dated_oi'}:null),sampleRatio=ratio?null:o?.sample;
+  const topAnomaly=c?.anomalies?.[0]||sum?.topAnomaly||null;const ratio=safeOptionStats(()=>T?.contractVolOI(c,latest))||(topAnomaly&&Number.isFinite(topAnomaly.volOi)?{value:topAnomaly.volOi,date:topAnomaly.oiDate,kind:'delayed_volume_dated_oi'}:null),sampleRatio=ratio?null:o?.sample;
   const magnitude=ratio?(ratio.value>50?'>50x · OI极小':fmt(ratio.value,2)+'x'):ok(sampleRatio?.volOi)?fmt(sampleRatio.volOi,2)+'x':'--';
   const magnitudeMarkup='<div class="jr-event-magnitude '+(ratio?'trade':'muted')+'"><small>量/OI 延迟'+(sampleRatio?' · 样本 '+esc(String(sampleRatio.date||'').slice(5)||'--'):'')+(ratio?.kind==='completed_day'?' · '+esc(String(ratio.date||'').slice(5)||'--'):'')+'</small><div class="jr-event-number"><span class="jr-event-reticle" aria-hidden="true"><i></i></span><strong title="'+esc(ratio?'该合约成交量 / 同日未平仓量 · '+ratio.date:sampleRatio?'成对样本成交量/同日OI · '+sampleRatio.pairs+'对 · '+sampleRatio.date:'该合约缺少同日有效成交量或持仓量')+'">'+esc(magnitude)+'</strong></div></div>';
   const eventMarkup='<div class="jr-event '+(latest?(recent?'jr-event-fresh':'jr-event-history'):'jr-event-quiet')+'" data-event-kind="'+(latest?(latest.freshTrade?'trade':'quote'):'none')+'"><div class="jr-event-content"><span class="jr-event-head"><i aria-hidden="true"></i><span>期权异动雷达</span></span>'+(latest?'<button type="button" class="jr-event-contract" data-strategy-symbol="'+esc(k)+'" data-strategy-options="1" data-event-contract="'+esc(latest.contract)+'" title="在K线上定位所选合约">'+esc(observed)+'</button><small class="jr-event-time">'+esc(recent?eventLabel:'历史 · '+eventLabel)+' · '+esc(stamp)+'</small><small>'+esc(optionAgeLabel(eventTs))+(sizeKnown?' · 最近一笔 '+fmt(latest.lastTradeSize,0)+' 张':'')+'</small>':'<b>'+esc(note)+'</b><small>'+esc(c?(changes?'未达到快照变化条件':'等待下一份可比快照'):'暂无期权快照')+'</small>')+'</div>'+magnitudeMarkup+'</div>';
@@ -420,7 +424,7 @@ let privateBusy=false,privateStatus='等待私人数据服务';
 const optionProgress=new Map(),privateConfigured=new Set(),optionDemandStatus=new Map(),optionDemandAttempt=new Map();
 const cloudOptionBusy=new Set();
 const summaryCache=new Map(),summaryStatus=new Map(),summaryAttempt=new Map(),summaryFailures=new Map(),summaryQueue=[];let summaryActive=0,summaryObserver=null,summaryRenderTimer=null;const summaryDiag={queued:0,started:0,ok:0,failed:0,lastStatus:null,lastError:null};window.jtSummaryDiag=summaryDiag;
-function summaryDiagText(){return ' · 摘要诊断 v45 已填'+summaryCache.size+'只 排队'+summaryDiag.queued+' 启动'+summaryDiag.started+' 成功'+summaryDiag.ok+' 失败'+summaryDiag.failed+(summaryDiag.lastStatus?' HTTP'+summaryDiag.lastStatus:'')+(summaryDiag.lastError?' '+summaryDiag.lastError:'')}
+function summaryDiagText(){return ' · 摘要诊断 v46 已填'+summaryCache.size+'只 排队'+summaryDiag.queued+' 启动'+summaryDiag.started+' 成功'+summaryDiag.ok+' 失败'+summaryDiag.failed+(summaryDiag.lastStatus?' HTTP'+summaryDiag.lastStatus:'')+(summaryDiag.lastError?' '+summaryDiag.lastError:'')}
 // Toolbar markup is built before observeSummaryRows queues in the same render,
 // so counters on screen lagged one render (read as all-zero). Push updates
 // straight to the diag spans on every queue/start/settle transition.

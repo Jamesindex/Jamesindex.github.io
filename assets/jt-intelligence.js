@@ -63,7 +63,8 @@
    }
    const list=state.site?.rows||[];
    if(!list.length){host.textContent='等待首次公开数据健康清单。';return}
-   const completed=(state.intel?.calendars?.XNYS?.sessions||[]).filter(s=>s.close+2700<=Date.now()/1000).sort((a,b)=>b.close-a.close)[0]?.date;
+   const completedSession=(state.intel?.calendars?.XNYS?.sessions||[]).filter(s=>s.close+2700<=Date.now()/1000).sort((a,b)=>b.close-a.close)[0];
+   const completed=completedSession?.date;
    const open=session('XNYS','America/New_York').open;
    const cadence={hourly:'交易日每小时', '2hour':'交易日约2小时','4hour':'约4小时',daily:'交易日每日',weekly:'每周',manual:'事件驱动 / 手工',monthly:'月度'};
    const modeLabel={realtime:'实时',delayed:'延迟快照',daily:'日线',unavailable:'不可用'};
@@ -88,7 +89,12 @@
      const basis=r.dataTime||r.fetchedAt||r.sourceTime;
      // Daily-mode rows (six-factor) describe a completed session: closed
      // market + due session present must not stale on fetch age alone.
-     if(Number.isFinite(limit)&&basis&&age(parse(basis))>limit&&!(!open&&r.dataDate&&completed&&r.dataDate>=completed&&(r.cadence!=='4hour'||r.mode==='daily')))worsen('stale',r.dataTime?'stale_data_time':'stale_fetch');
+     // Rows with only a dataTime (market quotes/MAG7/intelligence) count as
+     // from the last session when it falls within one limit before that
+     // session's close, mirroring the backend; requiring a dataDate here
+     // re-staled them in the browser every night.
+     const fromLastSession=(r.dataDate&&completed&&r.dataDate>=completed)||(r.dataTime&&completedSession&&parse(r.dataTime)>=completedSession.close*1000-limit*60000);
+     if(Number.isFinite(limit)&&basis&&age(parse(basis))>limit&&!(!open&&fromLastSession&&(r.cadence!=='4hour'||r.mode==='daily')))worsen('stale',r.dataTime?'stale_data_time':'stale_fetch');
      // Month-precision dates describe the whole month: age from month end.
      const periodEnd=r.dataDate&&r.dataDate.length===7?Date.UTC(+r.dataDate.slice(0,4),+r.dataDate.slice(5,7),0):parse(r.dataDate);
      if(r.cadence==='monthly'&&r.dataDate&&(Date.now()-periodEnd)>45*86400000)worsen('stale','stale_data_date');
