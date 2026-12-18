@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:55:28.858515+00:00",
+  "updatedAt": "2026-12-18T19:09:13.514050+00:00",
   "metrics": {
     "score": {
       "value": 72,
@@ -120,10 +120,10 @@
   "history": [],
   "assets": {
     "VOO": {
-      "price": 671.34,
+      "price": 670.0,
       "previousClose": 660.95,
-      "changePct": 1.572,
-      "quoteTs": 1797612908,
+      "changePct": 1.3692,
+      "quoteTs": 1797620921,
       "source": "Finnhub",
       "kind": "quote"
     },
@@ -131,38 +131,38 @@
       "price": 80.35,
       "previousClose": 80.58,
       "changePct": -0.2854,
-      "quoteTs": 1797612908,
+      "quoteTs": 1797620923,
       "source": "Finnhub",
       "kind": "quote"
     },
     "GLD": {
-      "price": 334.45,
+      "price": 334.97,
       "previousClose": 339.19,
-      "changePct": -1.3974,
-      "quoteTs": 1797612908,
+      "changePct": -1.2441,
+      "quoteTs": 1797620919,
       "source": "Finnhub",
       "kind": "quote"
     },
     "USO": {
-      "price": 136.27,
+      "price": 136.67,
       "previousClose": 136.02,
-      "changePct": 0.1838,
-      "quoteTs": 1797612893,
+      "changePct": 0.4779,
+      "quoteTs": 1797620907,
       "source": "Finnhub",
       "kind": "quote"
     },
     "UUP": {
-      "price": 30.43,
+      "price": 30.44,
       "previousClose": 30.34,
-      "changePct": 0.2966,
-      "quoteTs": 1797612810,
+      "changePct": 0.3296,
+      "quoteTs": 1797620821,
       "source": "Finnhub",
       "kind": "quote"
     },
     "BTC": {
-      "price": 45550.04,
-      "changePct": -0.4,
-      "quoteTs": 1797612929,
+      "price": 45838.61,
+      "changePct": -0.75,
+      "quoteTs": 1797620953,
       "kind": "24h",
       "source": "Bitstamp"
     }
