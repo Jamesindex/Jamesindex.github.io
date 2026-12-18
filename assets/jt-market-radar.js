@@ -420,7 +420,7 @@ let privateBusy=false,privateStatus='等待私人数据服务';
 const optionProgress=new Map(),privateConfigured=new Set(),optionDemandStatus=new Map(),optionDemandAttempt=new Map();
 const cloudOptionBusy=new Set();
 const summaryCache=new Map(),summaryStatus=new Map(),summaryAttempt=new Map(),summaryQueue=[];let summaryActive=0,summaryObserver=null,summaryRenderTimer=null;const summaryDiag={queued:0,started:0,ok:0,failed:0,lastStatus:null,lastError:null};window.jtSummaryDiag=summaryDiag;
-function summaryDiagText(){return ' · 摘要诊断 v41 排队'+summaryDiag.queued+' 启动'+summaryDiag.started+' 成功'+summaryDiag.ok+' 失败'+summaryDiag.failed+(summaryDiag.lastStatus?' HTTP'+summaryDiag.lastStatus:'')+(summaryDiag.lastError?' '+summaryDiag.lastError:'')}
+function summaryDiagText(){return ' · 摘要诊断 v42 排队'+summaryDiag.queued+' 启动'+summaryDiag.started+' 成功'+summaryDiag.ok+' 失败'+summaryDiag.failed+(summaryDiag.lastStatus?' HTTP'+summaryDiag.lastStatus:'')+(summaryDiag.lastError?' '+summaryDiag.lastError:'')}
 // Toolbar markup is built before observeSummaryRows queues in the same render,
 // so counters on screen lagged one render (read as all-zero). Push updates
 // straight to the diag spans on every queue/start/settle transition.
@@ -433,7 +433,8 @@ function queueSummary(symbol){
 }
 function fetchTimeout(ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return{signal:c.signal,done:()=>clearTimeout(t)}}
 function pumpSummaries(){
- while(summaryActive<3&&summaryQueue.length){
+ while(summaryActive<(cloudOptionBusy.size?1:3)&&summaryQueue.length){ // workbench chain first: summaries must not starve it
+
   const symbol=summaryQueue.shift();summaryActive++;summaryDiag.started++;updateSummaryDiag();summaryAttempt.set(symbol,Date.now());summaryStatus.set(symbol,'loading');
   const ft=fetchTimeout(60000);fetch('/_private/options-summary/'+encodeURIComponent(symbol),{credentials:'same-origin',cache:'no-store',signal:ft.signal})
    .then(async r=>{summaryDiag.lastStatus=r.status;const ct=r.headers.get('content-type')||'';if(!ct.includes('json'))throw Error('session_expired');if(!r.ok)throw Error((await r.json().catch(()=>({}))).status||'unavailable');return r.json()})
@@ -472,7 +473,7 @@ async function syncCloudOptions(force=false){
   const latest=Math.max(0,...chain.contracts.flatMap(c=>[Date.parse(c.quoteAt)||0,Date.parse(c.tradeAt)||0]));
   chain.cloudMarketAt=latest;ingestOptionChain(symbol,chain);
   optionDemandStatus.delete(symbol);
- }catch(e){optionDemandAttempt.set(symbol,Date.now()-20000);optionDemandStatus.set(symbol,e.message==='Failed to fetch'?'云端期权连接失败':e.message);announceOptionHealth(optionCache.get(symbol)||{symbol,contracts:[]},e.message)}
+ }catch(e){optionDemandAttempt.set(symbol,Date.now()-20000);optionDemandStatus.set(symbol,e.message==='Failed to fetch'?'云端期权连接失败':(e.name==='AbortError'||e.name==='TimeoutError')?'云端期权读取超时 · 自动重试':e.message);announceOptionHealth(optionCache.get(symbol)||{symbol,contracts:[]},e.message)}
  finally{cloudOptionBusy.delete(symbol);pumpSummaries();if(symbol===selected){renderOptions();renderStrategy()}}
 }
 if(privateCloud){setInterval(syncCloudOptions,30000);setInterval(()=>{if(!document.hidden){observeSummaryRows();pumpSummaries()}},15000)}
