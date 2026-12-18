@@ -53,6 +53,8 @@
   // Compact first view; details are still reachable by navigation and original IDs.
   if($('jt-data-health'))$('jt-data-health').classList.add('jt-v4-health-primary');
   const risk=$('sec-crash-monitor');if(risk&&!Object.prototype.hasOwnProperty.call(saved,'sec-crash-monitor'))risk.classList.add('section-collapsed');
+  const globalGrid=$('grid-global');
+  if(globalGrid){const foldBtn=document.createElement('button');foldBtn.type='button';foldBtn.className='section-body jt-global-fold';foldBtn.setAttribute('aria-controls','grid-global');const paintFold=()=>{const folded=globalGrid.classList.contains('jt-global-folded');foldBtn.textContent=folded?'展开全球17项 ▾':'收起全球17项 ▴';foldBtn.setAttribute('aria-expanded',String(!folded));};if(window.matchMedia('(max-width:759px)').matches&&storage.get('globalFold',true))globalGrid.classList.add('jt-global-folded');foldBtn.addEventListener('click',()=>{storage.set('globalFold',globalGrid.classList.toggle('jt-global-folded'));paintFold();});globalGrid.before(foldBtn);paintFold();}
   const oldNav=main.querySelector('.jt-command-nav');if(oldNav)oldNav.innerHTML=entries.map(link).join('');
   hash();
   if($('decisionLog')&&discipline?.querySelector('.section-body'))discipline.querySelector('.section-body').append($('decisionLog'));

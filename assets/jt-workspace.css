@@ -115,3 +115,7 @@ body.jt-dense #jtWorkspace{gap:9px}body.jt-dense #jtWorkspace>section>.section-b
 
 /* V5 data-health: independent options delivery status; no private snapshots. */
 #jt-options-health{margin-top:12px;overflow-wrap:anywhere}.jt-v5-option-health{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:9px 0}.jt-v5-option-health>div{background:#122232;border:1px solid #30485a;border-radius:8px;padding:10px;min-width:0}.jt-v5-option-health small{display:block;color:#9bb0c3;font-size:11px}.jt-v5-option-health b{display:block;margin-top:4px;font-size:13px;color:#e3d2ac;font-weight:600}@media(max-width:850px){.jt-v5-option-health{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Global 17 cards: collapsed by default on mobile only; liquidity summary stays visible. */
+.jt-global-fold{display:none}
+@media(max-width:759px){.jt-global-fold{display:block;width:100%;padding:8px 12px;border:1px solid #2b4a5a;border-radius:10px;background:#0d1622;color:#63b3c2;font-size:12px;cursor:pointer}#grid-global.jt-global-folded{display:none!important}}
