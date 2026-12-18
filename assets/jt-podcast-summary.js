@@ -10,11 +10,39 @@
   const nv=q.NVDA?.changePct;
   const score=f(risk.score)&&risk.score>=0&&risk.score<=100?risk.score:null;
   return [
-   ['MACRO · 宏观定价',real?real.value.toFixed(2)+'%':'待更新',real?'10年期实际收益率 · '+real.asOf:'实际收益率待更新',real?'blue':'missing'],
-   ['CREDIT · 信用风险',credit?credit.value.toFixed(2)+'%':'待更新',credit?'高收益债利差 · '+credit.asOf:'正式利差待更新',credit?'blue':'missing'],
-   ['AI SECTOR · 科技产业',pct(nv),'英伟达 · '+a.marketDate,tone(nv)],
-   ['RISK REGIME · 市场风险',score==null?'待更新':score+' / 100',score==null?'风险评分待更新':(risk.level||'综合风险评分')+' · '+a.marketDate,score==null?'missing':score>=75?'down':score>=55?'':'blue']
+   ['MACRO · 宏观定价',real?real.value.toFixed(2)+'%':'--',real?'10年期实际收益率 · '+real.asOf+(real.source?' · '+real.source:''):'实际收益率待更新 · '+a.marketDate,real?'':'missing'],
+   ['CREDIT · 信用风险',credit?credit.value.toFixed(2)+'%':'--',credit?'高收益债利差 · '+credit.asOf+(credit.source?' · '+credit.source:''):'正式利差待更新 · '+a.marketDate,credit?'':'missing'],
+   ['AI SECTOR · 科技产业',f(nv)?pct(nv):'--','英伟达 · '+a.marketDate+(q.NVDA?.source?' · '+q.NVDA.source:''),tone(nv)],
+   ['RISK REGIME · 市场风险',score==null?'--':score+' / 100',score==null?'风险评分待更新 · '+a.marketDate:(risk.level||'综合风险评分')+' · '+a.marketDate,score==null?'missing':'']
   ];
+ }
+ function fillList(id,items){const el=$(id);if(!el)return;el.replaceChildren();for(const t of (items.length?items:['--']))el.append(node('li','',t));}
+ function paintBrief(a){
+  const q=a.quotes||{},r=a.risk||{},b=a.breadth,credit=metric(a,'credit');
+  const score=f(r.score)&&r.score>=0&&r.score<=100?r.score:null;
+  const marker=$('jtRdRiskMarker'),label=$('jtRdRiskLabel');
+  if(marker){marker.hidden=score==null;marker.style.left=score==null?'':'calc('+score+'% - 2px)';}
+  if(label)label.textContent=score==null?'风险评分 -- · '+a.marketDate:'风险评分 '+score+' / 100'+(r.level?' · '+r.level:'')+' · '+a.marketDate;
+  fillList('jtRdBriefKey',[
+   ['SPX','NDX','DJI'].map(k=>desc(q[k],k)).join('；')+'（'+a.marketDate+'）',
+   ['VIX','DXY','US10Y'].map(k=>desc(q[k],k)).join('；')+'（'+a.marketDate+'）',
+   b&&b.date===a.marketDate?'市场广度：MA50 上方 '+b.above50+'/11；MA200 上方 '+b.above200+'/11（'+b.date+'）':'市场广度：--（当日广度待更新'+(a.breadthLastDate?'，最近 '+a.breadthLastDate:'')+'）',
+   credit?'高收益债利差 '+credit.value.toFixed(2)+'%（'+credit.asOf+(credit.source?' · '+credit.source:'')+'）':'高收益债利差：--（正式利差待更新）'
+  ]);
+  const prev=(d.history||[]).filter(x=>x?.marketDate&&x.marketDate<a.marketDate&&f(x.risk?.score)).sort((x,y)=>String(y.marketDate).localeCompare(String(x.marketDate)))[0];
+  const riskItems=[score==null?'风险评分：--（'+a.marketDate+' 待更新）':'风险评分 '+score+'/100'+(r.level?'（'+r.level+'）':'')+(f(r.coverage)?'，覆盖率 '+r.coverage+'%':'')+' · '+a.marketDate,
+   score!=null&&prev?'较前日 '+(score-prev.risk.score>0?'+':'')+(score-prev.risk.score)+'（'+prev.marketDate+'：'+prev.risk.score+'）':'较前日：--（无可比前日评分）'];
+  for(const t of [...(r.alerts||[]),...(r.adjustments||[])].slice(0,2))riskItems.push(String(t));
+  fillList('jtRdBriefRisk',riskItems);
+  const brief=String(a.researchRelease?.brief||'');
+  const obs=brief.split(/\n+/).map(x=>x.trim()).find(x=>/^【(下一交易日[^】]*|明日[^】]*|观察)】/.test(x));
+  const nextSec=(a.researchRelease?.editorial?.sections||a.editorial?.sections||[]).find(x=>/下一交易日|明日/.test(x.label||''));
+  const cal=(a.researchContext?.calendar||[]).filter(x=>x?.date&&x.date>=a.marketDate).sort((x,y)=>String(x.date).localeCompare(String(y.date)))[0];
+  const nextItems=[];
+  if(obs)nextItems.push(obs.replace(/^【[^】]+】/,''));
+  else if(nextSec?.text)nextItems.push(nextSec.text);
+  if(cal)nextItems.push('日历：'+cal.title+' · '+(cal.time||cal.date)+(cal.source?'（'+cal.source+'）':''));
+  fillList('jtRdBriefNext',nextItems);
  }
  function paint(failed=false){
   const a=d.latest;if(!a)return;const q=a.quotes||{},r=a.risk,b=a.breadth;
@@ -25,15 +53,18 @@
   $('jtRecapHeadline').textContent=headline;
   const date=f(Date.parse(a.generatedAt))?new Date(a.generatedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):'更新时间待确认';
   $('jtRecapMeta').textContent=a.marketDate+' · '+(release?.status==='approved'?'已审校研究稿':'市场研究稿')+' · '+date+' 北京'+(failed?' · 更新暂不可用':'')+(d.expectedMarketDate>a.marketDate?' · 新一期待更新':'');
-  $('jtRecapMarket').textContent=['SPX','NDX','DJI'].map(k=>desc(q[k],k)).join('  /  ');
+  $('jtRecapMarket').textContent=['SPX','NDX','DJI'].map(k=>desc(q[k],k)).join('  /  ')+' · '+a.marketDate;
+  paintBrief(a);
   const stat=$('jtRecapCards');stat.replaceChildren();
   for(const [label,value,note,style] of cards(a)){const c=node('div','jt-rd-stat');c.append(node('div','jt-rd-stat-label',label),node('div','jt-rd-value '+style,value),node('div','jt-rd-stat-note',note));stat.append(c);}
   $('jtRecapChapterCount').textContent=display.length+' 个研究章节 · 深度市场分析';
   const el=$('jtRecapBody');el.replaceChildren();
-  display.forEach(([k,v],i)=>{const row=node('section','jt-rd-section');const title=node('h4');title.append(node('span','',String(i+1).padStart(2,'0')),document.createTextNode(k||''));row.append(title,node('p','',v||''));el.append(row);});
+  display.forEach(([k,v],i)=>{const row=node('section','jt-rd-section');const main=node('div');main.append(node('h4','',k||''),node('p','',v||''));row.append(node('div','jt-rd-section-no',String(i+1).padStart(2,'0')),main);el.append(row);});
+  const rm=$('jtRdReportMeta');if(rm)rm.replaceChildren(node('strong','',a.marketDate),document.createTextNode('证据与口径随文标注'));
   if(ed?.notes)el.append(node('p','jt-rd-stat-note',ed.notes));
   if(ed?.sources?.length){const refs=node('details','jt-research-references');refs.append(node('summary','','研究参考与原文'));for(const src of ed.sources){if(!/^https:\/\//.test(src.url))continue;const link=node('a','',src.title);link.href=src.url;link.target='_blank';link.rel='noopener';refs.append(link);}if(refs.children.length>1)el.append(refs);}
-  const transcript=$('jtResearchDialogue');transcript.replaceChildren();for(const line of release?.dialogue||[])transcript.append(node('p','',line.speaker+'：'+String(line.text||'').replace(/\[[A-Za-z ,'-]+\]\s*/g,'')));if(!transcript.children.length)transcript.append(node('p','','本期文稿待更新'));
+  const transcript=$('jtResearchDialogue');transcript.replaceChildren();for(const line of release?.dialogue||[]){const turn=node('div','jt-rd-turn');turn.append(node('div','jt-rd-speaker',line.speaker||'--'),node('p','',String(line.text||'').replace(/\[[A-Za-z ,'-]+\]\s*/g,'')));transcript.append(turn);}if(!transcript.children.length)transcript.append(node('p','','本期文稿待更新'));
+  const dm=$('jtRdDialogueMeta');if(dm)dm.replaceChildren(node('strong','',a.marketDate),document.createTextNode((release?.dialogue?.length?release.dialogue.length+' 轮对话 · 与音频版本对应':'文稿待更新')));
   paintArchive();
   checkVoice(a);
  }
@@ -45,16 +76,19 @@
   const all=[...unique.values()].sort((a,b)=>String(b.marketDate).localeCompare(String(a.marketDate)));
   const filtered=all.filter(x=>{const e=x.researchRelease?.editorial||x.editorial,hay=[x.marketDate,e?.headline,...(e?.sections||[]).flatMap(y=>[y.label,y.text])].join(' ').toLocaleLowerCase();return terms.every(t=>hay.includes(t));});
   hist.replaceChildren();
-  for(const x of filtered){const e=x.researchRelease?.editorial||x.editorial,report=node('details','jt-rd-past');report.dataset.marketDate=x.marketDate;report.open=previousOpen.has(x.marketDate);const title=node('summary'),date=node('small','jt-rd-archive-date',x.marketDate),name=node('b','',e?.headline||'市场复盘');title.append(date,name);report.append(title);
-   for(const s of e?.sections||[]){const sec=node('section','jt-rd-section');sec.append(node('h4','',s.label),node('p','',s.text));report.append(sec);}hist.append(report);}
+  for(const x of filtered){const e=x.researchRelease?.editorial||x.editorial,report=node('details','jt-rd-past');report.dataset.marketDate=x.marketDate;report.open=previousOpen.has(x.marketDate);const title=node('summary'),date=node('small','jt-rd-archive-date',x.marketDate),name=node('b','',e?.headline||'市场复盘');title.append(date,name,node('span','jt-rd-archive-kind','REPORT'));report.append(title);
+   for(const [i,s] of (e?.sections||[]).entries()){const sec=node('section','jt-rd-section'),main=node('div');main.append(node('h4','',s.label),node('p','',s.text));sec.append(node('div','jt-rd-section-no',String(i+1).padStart(2,'0')),main);report.append(sec);}hist.append(report);}
   if(!filtered.length)hist.append(node('p','jt-rd-stat-note',query?'未找到匹配的文字研报':'暂无历史文字复盘'));
   const count=$('jtRdSearchCount');if(count)count.textContent=filtered.length+' / '+all.length+' 篇';
+  const am=$('jtRdArchiveMeta');if(am)am.replaceChildren(node('strong','',all.length?all.length+' 篇文字研报':'--'),document.createTextNode('可按日期与关键词检索'));
  }
+ const moreBtn=$('jtRdMoreBtn'),moreWrap=$('jtRdMore');
+ moreBtn?.addEventListener('click',()=>{const open=moreWrap.classList.toggle('is-open');moreBtn.setAttribute('aria-expanded',String(open));moreBtn.textContent=open?'收起关键数据与详情 ▴':'展开关键数据与详情 ▾';});
  const nav=$('jtRecap')?.querySelector('.jt-rd-nav');
  nav?.addEventListener('click',e=>{const b=e.target.closest('[data-rd-target]'),target=b&&$(b.dataset.rdTarget);if(!target)return;if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'nearest',behavior:'auto'});});
  $('jtRdSearch')?.addEventListener('input',paintArchive);
  function checkVoice(a){const el=$('jtVoiceSync');if(!el)return;if(!episodes){el.hidden=true;return;}const ep=episodes.find(x=>x.autoGenerated&&x.date===a.marketDate);const match=ep?.description===a.researchRelease?.editorial?.headline&&ep?.captions?.length===a.researchRelease?.dialogue?.length&&Array.isArray(ep?.captions)&&ep.captions.every((c,i)=>c.speaker===a.researchRelease.dialogue[i].speaker&&c.text===String(a.researchRelease.dialogue[i].text).replace(/\[[A-Za-z][A-Za-z ,'-]{0,60}\]\s*/g,'').trim());el.hidden=!!match;el.textContent=match?'':'本期音频待更新 · 可收听往期节目';}
- for(const id of ['jtRdReport','jtRdDialogue','jtRdArchive']){const el=$(id);if(!el)continue;try{el.open=localStorage.getItem('jt:rd:open:'+id)==='1';}catch(e){}el.addEventListener('toggle',()=>{try{localStorage.setItem('jt:rd:open:'+id,el.open?'1':'0');}catch(e){}});}
+ for(const id of ['jtRdReport','jtRdDialogue','jtRdArchive']){const el=$(id);if(el)el.open=false;} // v5: detail folds start collapsed
  window.addEventListener('jt:podcast-list',e=>{episodes=e.detail;checkVoice(d.latest);});
  async function get(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),6500);try{const r=await fetch(u+'?t='+Math.floor(Date.now()/60000),{cache:'no-store',signal:c.signal});return r.ok?await r.json():null;}catch(e){return null;}finally{clearTimeout(t);}}
  async function refresh(manual=false){

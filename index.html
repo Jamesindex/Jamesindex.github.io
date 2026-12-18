@@ -81,27 +81,27 @@ section{box-shadow:none!important}
 .jt-risk-tag{font:10px 'JetBrains Mono',monospace;color:#9bb3c2;white-space:nowrap}
 .jt-risk-tag i{display:inline-block;width:6px;height:6px;background:#42dfc7;border-radius:50%;margin-right:4px;box-shadow:0 0 8px #42dfc788}
 .jt-risk-svg{display:block;width:100%;height:auto;max-height:270px;margin:auto;font-family:'JetBrains Mono','PingFang SC','Microsoft YaHei',sans-serif;overflow:visible}
-.jt-risk-shape{filter:drop-shadow(0 0 5px #42dfc766);animation:jtRiskGlow 4s ease-in-out infinite}
+.jt-risk-shape{filter:drop-shadow(0 0 5px #fb718566);animation:jtRiskGlow 4s ease-in-out infinite}
 .jt-risk-sweep{transform-origin:180px 126px;transform-box:view-box;animation:jtRiskSweep 5.5s linear infinite;pointer-events:none}
 .jt-risk-pulse{transform-box:fill-box;transform-origin:center;animation:jtRiskPulse 2.8s ease-out infinite;pointer-events:none}
-.jt-risk-paused .jt-risk-shape,.jt-risk-paused .jt-risk-sweep,.jt-risk-paused .jt-risk-pulse{animation-play-state:paused}
+.jt-risk-paused .jt-risk-shape,.jt-risk-paused .jt-risk-sweep,.jt-risk-paused .jt-risk-pulse,.jt-risk-paused .jt-risk-particle{animation-play-state:paused}
 @keyframes jtRiskSweep{to{transform:rotate(360deg)}}
 @keyframes jtRiskPulse{0%{transform:scale(1);opacity:.75}75%,100%{transform:scale(2.7);opacity:0}}
-@keyframes jtRiskGlow{0%,100%{stroke-opacity:.86}50%{stroke-opacity:1;filter:drop-shadow(0 0 8px #42dfc799)}}
+@keyframes jtRiskGlow{0%,100%{stroke-opacity:.86}50%{stroke-opacity:1;filter:drop-shadow(0 0 8px #fb718599)}}
+.jt-risk-particle{animation:jtRiskDrift 7s ease-in-out infinite alternate;pointer-events:none}@keyframes jtRiskDrift{from{transform:translateY(0);opacity:.25}to{transform:translateY(-5px);opacity:.7}}
 .jt-risk-axis{cursor:pointer;outline:none}.jt-risk-axis:hover text:first-child,.jt-risk-axis.is-active text:first-child,.jt-risk-axis:focus-visible text:first-child{fill:#fff}
 .jt-risk-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap}
 .jt-risk-legend{display:flex;gap:10px;flex-wrap:wrap;color:#93a5b9;font-size:10px}
-.jt-risk-legend i{display:inline-block;width:14px;border-top:2px solid #42dfc7;vertical-align:middle;margin-right:5px}.jt-risk-legend i.is-dash{border-top:2px dashed #91a9ce}
+.jt-risk-legend i{display:inline-block;width:14px;border-top:2px solid #fb7185;vertical-align:middle;margin-right:5px}.jt-risk-legend i.is-dash{border-top:2px dashed #7dd3fc}
 .jt-risk-motion{color:#99b9c8;font-size:10px;padding:3px 6px;border:1px solid #31495a;border-radius:5px;cursor:pointer;white-space:nowrap}
 .jt-risk-note{font-size:10px;color:#fbbf24;margin-top:7px}
 .jt-risk-tabs{display:flex;gap:3px;padding:2px;border:1px solid #304257;border-radius:6px;background:#0b1420}.jt-risk-tabs button{padding:3px 7px;border-radius:4px;font:10px 'JetBrains Mono',monospace;color:#90a0b4;cursor:pointer}.jt-risk-tabs button.is-active{background:#173c40;color:#52e4ce}
-.jt-risk-cols,.jt-risk-row{display:grid;grid-template-columns:minmax(68px,1fr) 30px minmax(34px,1fr) 34px;align-items:center;gap:6px}.jt-risk-cols{font-size:10px;color:#93a5b9;margin-top:4px;padding:0 4px 6px}.jt-risk-cols span:nth-child(2),.jt-risk-cols span:last-child{text-align:right}
-.jt-risk-momentum.is-current .jt-risk-cols,.jt-risk-momentum.is-current .jt-risk-row{grid-template-columns:minmax(68px,1fr) 30px minmax(42px,1fr)}.jt-risk-momentum.is-current .jt-risk-cols span:last-child{text-align:left}
+.jt-risk-cols,.jt-risk-row{display:grid;grid-template-columns:minmax(0,1fr) 34px 44px 44px;align-items:center;gap:6px}.jt-risk-cols.has-30,.jt-risk-row.has-30{grid-template-columns:minmax(0,1fr) 34px 40px 40px 40px}.jt-risk-cols{font-size:10px;color:#93a5b9;margin-top:4px;padding:0 4px 6px}.jt-risk-cols span:not(:first-child){text-align:right}.jt-risk-row>span small{display:block;color:#8499ad;font-size:9px;line-height:1.5;margin-top:1px;overflow-wrap:anywhere}.jt-risk-row.is-composite{cursor:default;font-weight:700}
 .jt-risk-row{width:100%;flex:1;min-height:29px;text-align:left;color:#cbd5e1;font-size:11px;border-top:1px solid #223247;padding:4px;cursor:pointer;border-radius:3px}.jt-risk-row:hover,.jt-risk-row.is-active{background:#1a2b3d}.jt-risk-row b{font:600 12px 'JetBrains Mono',monospace;text-align:right}
 .jt-risk-track{position:relative;height:5px;border-radius:5px;overflow:hidden;background:#25364a}.jt-risk-track i{position:absolute;height:100%;border-radius:5px}.jt-risk-track i.jt-risk-zero{width:1px;background:#788ca2;left:50%}
 .jt-risk-insight{margin-top:9px;border-top:1px solid #26374b;padding-top:9px;display:flex;flex-direction:column;gap:4px}.jt-risk-insight strong{font-size:12px;color:#f4bf66}.jt-risk-insight small{font-size:10px;color:#93a5b9}
 .jt-risk-row:focus-visible,.jt-risk-tabs button:focus-visible,.jt-risk-motion:focus-visible{outline:1px solid #42dfc7}
-@media(prefers-reduced-motion:reduce){.jt-risk-shape,.jt-risk-sweep,.jt-risk-pulse{animation:none}.jt-risk-pulse{display:none}}
+@media(prefers-reduced-motion:reduce){.jt-risk-shape,.jt-risk-sweep,.jt-risk-pulse,.jt-risk-particle{animation:none}.jt-risk-pulse{display:none}}
 </style>
 
 <style id="jt-command-style">
@@ -134,7 +134,7 @@ section{box-shadow:none!important}
 </style>
 
 <meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=12">
-<link rel="stylesheet" href="./assets/jt-research-desk.css?v=4">
+<link rel="stylesheet" href="./assets/jt-research-desk.css?v=5">
 <link rel="stylesheet" href="./assets/jt-intelligence.css?v=2">
 <link rel="stylesheet" href="./assets/jt-breadth.css?v=2">
 <link rel="stylesheet" href="./assets/jt-market-radar.css?v=16">
@@ -150,7 +150,7 @@ section{box-shadow:none!important}
 #crashCoverageTag{font:11px 'JetBrains Mono',monospace}
 .jt-risk-summary-alert{font-size:11px}
 #sec-crash-monitor .jt-risk-grid{padding-top:0;border:0;grid-template-areas:"radar" "contrib" "momentum" "history" "scenarios";grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-items:stretch}
-#sec-crash-monitor .jt-risk-radar{border-color:#35685f;background:radial-gradient(ellipse at 50% 45%,#103d4266,transparent 70%),#0b1521}
+#sec-crash-monitor .jt-risk-radar{border-color:#5b3a4a;background:radial-gradient(ellipse at 50% 45%,#3d102466,transparent 70%),#0b1521}
 #sec-crash-monitor .jt-risk-svg{max-height:320px}
 #sec-crash-monitor .jt-risk-chart{height:210px}
 .jt-risk-detail{border:1px solid #293d4e;background:#0b1420;border-radius:9px;padding:10px 12px}
@@ -717,13 +717,21 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           <div id="jtRecap" class="jt-rd">
             <header class="jt-rd-header"><div><div class="jt-rd-brand">JAMES TERMINAL <span> / </span> RESEARCH</div><h2>投研中心 <span class="jt-rd-en">RESEARCH DESK</span></h2><p>全球宏观策略 · 市场复盘 · 每日深度播客</p></div><button id="jtRecapRefresh" type="button" class="jt-rd-refresh">↻ 刷新总结</button></header>
             <div id="jtRecapMeta" class="jt-rd-meta" role="status">研究复盘加载中…</div>
-            <div class="jt-rd-thesis"><div class="jt-rd-kicker">TODAY’S THESIS · 核心观点</div><h3 id="jtRecapHeadline">研究观点加载中…</h3><div id="jtRecapMarket" class="jt-rd-market"></div></div>
+            <div class="jt-rd-thesis jt-rd-conclusion"><div class="jt-rd-kicker">结论 · TODAY’S THESIS</div><h3 id="jtRecapHeadline">研究观点加载中…</h3><div id="jtRecapMarket" class="jt-rd-market"></div><div class="jt-rd-riskbar" aria-label="风险评分色条"><div class="jt-rd-riskbar-track"><span id="jtRdRiskMarker" class="jt-rd-riskbar-marker" hidden></span></div><div class="jt-rd-riskbar-labels"><span>低风险</span><span id="jtRdRiskLabel">风险评分 --</span><span>高风险</span></div></div></div>
+            <button type="button" class="jt-rd-more" id="jtRdMoreBtn" aria-expanded="false" aria-controls="jtRdMore">展开关键数据与详情 ▾</button>
+            <div id="jtRdMore" class="jt-rd-more-wrap">
+            <div class="jt-rd-brief" aria-label="关键数据、风险变化、明日看点">
+              <div class="jt-rd-brief-col"><h4>关键数据</h4><ul id="jtRdBriefKey"><li>--</li></ul></div>
+              <div class="jt-rd-brief-col"><h4>风险变化</h4><ul id="jtRdBriefRisk"><li>--</li></ul></div>
+              <div class="jt-rd-brief-col"><h4>明日看点</h4><ul id="jtRdBriefNext"><li>--</li></ul></div>
+            </div>
             <div id="jtRecapCards" class="jt-rd-grid" aria-label="四大研究观察"></div><nav class="jt-rd-nav" aria-label="投研中心快捷导航"><button type="button" data-rd-target="jtRdReport">完整研报</button><button type="button" data-rd-target="jtRdListen">每日播客</button><button type="button" data-rd-target="jtRdDialogue">双人文稿</button><button type="button" data-rd-target="jtRdArchive">历史档案</button></nav>
             <div class="jt-rd-listen" id="jtRdListen"><div class="jt-rd-kicker">THE DAILY BRIEFING · 每日深度播客</div><div id="jtVoiceSync" class="jt-rd-voice" role="status" hidden></div><div class="jt-rd-update-slot"><button id="jtPodcastUpdateHint" type="button" hidden onclick="loadPodcastFromJSON(true)" title="当前节目播放完成后可切换">新一期可用 · 更新节目</button></div><div id="podcastList" class="jt-rd-playlist"><p>播客加载中…</p></div></div>
             <div class="jt-rd-folds">
-              <details id="jtRdReport" class="jt-rd-fold"><summary><span class="jt-rd-fold-icon" aria-hidden="true">▤</span><span><b>完整策略研报</b><small id="jtRecapChapterCount">深度市场分析</small></span></summary><div id="jtRecapBody" class="jt-rd-body"></div></details>
-              <details id="jtRdDialogue" class="jt-rd-fold"><summary><span class="jt-rd-fold-icon" aria-hidden="true">≋</span><span><b>本期双人研究文稿</b><small>James 与小北 · 对话全文</small></span></summary><div id="jtResearchDialogue" class="jt-rd-transcript"></div></details>
-              <details id="jtRdArchive" class="jt-rd-fold"><summary><span class="jt-rd-fold-icon" aria-hidden="true">▣</span><span><b>历史研究档案</b><small>往期文字复盘与节目</small></span></summary><div class="jt-rd-archive-tools"><label for="jtRdSearch">检索历史文字研报</label><input id="jtRdSearch" type="search" placeholder="日期、标题、研究关键词"><span id="jtRdSearchCount" role="status"></span></div><div id="jtRecapHistory" class="jt-rd-archive"></div><div id="jtPodcastArchive" class="jt-rd-archive"></div></details>
+              <details id="jtRdReport" class="jt-rd-fold"><summary><span class="jt-rd-fold-index" aria-hidden="true">01</span><span><b>完整策略研报</b><small id="jtRecapChapterCount">深度市场分析</small></span><span class="jt-rd-fold-meta" id="jtRdReportMeta"></span><span class="jt-rd-fold-chevron" aria-hidden="true"></span></summary><div id="jtRecapBody" class="jt-rd-body"></div></details>
+              <details id="jtRdDialogue" class="jt-rd-fold"><summary><span class="jt-rd-fold-index" aria-hidden="true">02</span><span><b>本期双人研究文稿</b><small>James 与小北 · 对话全文</small></span><span class="jt-rd-fold-meta" id="jtRdDialogueMeta"></span><span class="jt-rd-fold-chevron" aria-hidden="true"></span></summary><div id="jtResearchDialogue" class="jt-rd-transcript"></div></details>
+              <details id="jtRdArchive" class="jt-rd-fold"><summary><span class="jt-rd-fold-index" aria-hidden="true">03</span><span><b>历史研究档案</b><small>往期文字复盘与节目</small></span><span class="jt-rd-fold-meta" id="jtRdArchiveMeta"></span><span class="jt-rd-fold-chevron" aria-hidden="true"></span></summary><div class="jt-rd-archive-wrap"><div class="jt-rd-archive-tools"><label for="jtRdSearch">检索历史文字研报</label><input id="jtRdSearch" type="search" placeholder="日期、标题、研究关键词"><span id="jtRdSearchCount" role="status"></span></div><div id="jtRecapHistory" class="jt-rd-archive"></div><div id="jtPodcastArchive" class="jt-rd-archive"></div></div></details>
+            </div>
             </div>
           </div>
         </div>
@@ -1241,7 +1249,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
   if(!radar||!momentum)return;
   const ids=['buffett','cape','credit','curve','ma_dev','fg'],labels=['巴菲特指标','席勒市盈率','信用利差','美债利差','均线乖离','恐慌贪婪'];
   const valid=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100;
-  const fmt=v=>valid(v)?String(Number(v.toFixed(1))):'—';
+  const fmt=v=>valid(v)?String(Number(v.toFixed(1))):'--';
   const tone=v=>!valid(v)?'#64748b':v>=75?'#fb7185':v>=55?'#fbbf24':'#34d399';
   const factors=Array.isArray(data.factors)?data.factors:[];
   const current=ids.map(id=>{const f=factors.find(x=>x.id===id);return f&&!f.zeroWeightExcluded&&valid(f.score)?f.score:null;});
@@ -1250,43 +1258,56 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
   const asOf=dateMs(data.marketDate);
   const history=(Array.isArray(data.history)?data.history:[]).filter(h=>h&&data.modelVersion&&data.profileKey&&h.modelVersion===data.modelVersion&&h.profileKey===data.profileKey&&h.factorScores&&Number.isFinite(dateMs(h.marketDate))&&dateMs(h.marketDate)<asOf).sort((a,b)=>dateMs(b.marketDate)-dateMs(a.marketDate));
   const snapshot=days=>{const target=asOf-days*86400000;return history.find(h=>dateMs(h.marketDate)<=target&&target-dateMs(h.marketDate)<=4*86400000);};
+  // 真数据基准：上一行情日 + 历史因子分最早记录（预览批准口径）；30日不足不显示演示数
+  const prevDay=history[0]||null,baseDay=history.length?history[history.length-1]:null;
+  const day30=snapshot(30),spanDays=baseDay&&Number.isFinite(asOf)?Math.round((asOf-dateMs(baseDay.marketDate))/86400000):null;
+  const marketDate=typeof data.marketDate==='string'&&data.marketDate?data.marketDate:'--';
+  const scoresOf=h=>ids.map(id=>h&&valid(h.factorScores[id])?h.factorScores[id]:null);
   const point=(i,v)=>[180+86*v/100*Math.sin(i*Math.PI/3),126-86*v/100*Math.cos(i*Math.PI/3)];
   const points=values=>values.map((v,i)=>point(i,v).map(n=>n.toFixed(2)).join(',')).join(' ');
   const positions=[[180,13],[289,65],[289,185],[180,236],[71,185],[71,65]];
-  const signed=v=>v===null?'—':(v>0?'+':'')+Number(v.toFixed(1));
+  const signed=v=>v===null?'--':(v>0?'+':'')+Number(v.toFixed(1));
+  const deltaColor=v=>v===null?'#64748b':v>0?'#f87171':v<0?'#4ade80':'#94a3b8';
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let period=momentum.dataset.period==='30'?'30':'7';
   let selection=ids.includes(momentum.dataset.selected)?ids.indexOf(momentum.dataset.selected):-1;
   let paused=radar.dataset.paused==='1';
   function draw(){
-    const h=snapshot(Number(period)),baseline=ids.map(id=>h&&valid(h.factorScores[id])?h.factorScores[id]:null);
-    const delta=current.map((v,i)=>valid(v)&&valid(baseline[i])?v-baseline[i]:null);
-    const comparing=delta.some(d=>d!==null);
-    const rising=delta.map((v,i)=>({v,i})).filter(x=>x.v!==null&&x.v>0).sort((a,b)=>b.v-a.v);
+    const baseline=scoresOf(baseDay),prevScores=scoresOf(prevDay),scores30=scoresOf(day30);
+    const dOf=arr=>current.map((v,i)=>valid(v)&&valid(arr[i])?v-arr[i]:null);
+    const delta=dOf(baseline),deltaPrev=dOf(prevScores),delta30=day30?dOf(scores30):null;
+    const comparing=delta.some(d=>d!==null)||deltaPrev.some(d=>d!==null);
+    const rising=deltaPrev.map((v,i)=>({v,i})).filter(x=>x.v!==null&&x.v>0).sort((a,b)=>b.v-a.v);
     const ranked=current.map((v,i)=>({v,i})).filter(x=>valid(x.v)).sort((a,b)=>b.v-a.v);
     const outer=points(ids.map(()=>100));
-    const rings=[100,80,60,40,20].map(v=>`<polygon points="${points(ids.map(()=>v))}" fill="${v===100?'#112335':'none'}" fill-opacity=".48" stroke="${v===80?'#72505d':'#2c4054'}" stroke-width=".8" ${v===80?'stroke-dasharray="4 4"':''}/>`).join('');
+    const depth=[14,9,4].map((dy,i)=>`<polygon points="${points(ids.map(()=>100))}" transform="translate(0 ${dy})" fill="none" stroke="rgba(56,189,248,${0.10+i*0.05})" stroke-width="1"/>`).join('');
+    const rings=depth+[100,80,60,40,20].map(v=>`<polygon points="${points(ids.map(()=>v))}" fill="${v===100?'#112335':'none'}" fill-opacity=".48" stroke="${v===80?'#72505d':'#2c4054'}" stroke-width=".8" ${v===80?'stroke-dasharray="4 4"':''}/>`).join('');
+    const particles=Array.from({length:18},(_,i)=>{const a=i*2.399,r=28+((i*37)%72);return `<circle class="jt-risk-particle" cx="${(180+Math.cos(a)*r).toFixed(1)}" cy="${(126+Math.sin(a)*r*.82).toFixed(1)}" r="1.1" fill="rgba(125,211,252,.55)" style="animation-delay:${(i%6)*.7}s"/>`;}).join('');
     const axes=ids.map((_,i)=>{const [x,y]=point(i,100);return `<line x1="180" y1="126" x2="${x}" y2="${y}" stroke="#33465b" stroke-dasharray="3 4"/>`;}).join('');
-    const outline=complete(current)?`<polygon class="jt-risk-shape" points="${points(current)}" fill="url(#jtRiskGradient)" stroke="#42dfc7" stroke-width="2" stroke-linejoin="round"/>`:'';
-    const prev=complete(baseline)&&complete(current)?`<polygon points="${points(baseline)}" fill="none" stroke="#91a9ce" stroke-width="1.5" stroke-dasharray="5 4"/>`:'';
-    const scan=`<g clip-path="url(#jtRiskClip)" aria-hidden="true"><g class="jt-risk-sweep"><path d="M180 126 L113 49 A102 102 0 0 1 180 24 Z" fill="url(#jtRiskScan)"/><line x1="180" y1="126" x2="180" y2="24" stroke="#79fce6" stroke-width="1.4" opacity=".85"/></g></g>`;
+    const outline=complete(current)?`<polygon class="jt-risk-shape" points="${points(current)}" fill="url(#jtRiskGradient)" stroke="#fb7185" stroke-width="2.5" stroke-linejoin="round"/>`:'';
+    const prev=complete(baseline)&&complete(current)?`<polygon points="${points(baseline)}" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="5 4"/>`:'';
+    const scan=`<g clip-path="url(#jtRiskClip)" aria-hidden="true"><g class="jt-risk-sweep"><path d="M180 126 L113 49 A102 102 0 0 1 180 24 Z" fill="url(#jtRiskScan)"/><line x1="180" y1="126" x2="180" y2="24" stroke="#fda4af" stroke-width="1.4" opacity=".85"/></g></g>`;
     const labelsSvg=ids.map((id,i)=>{
       const [x,y]=positions[i],[px,py]=point(i,valid(current[i])?current[i]:0),color=tone(current[i]);
       return `<g data-factor="${id}" tabindex="0" role="button" aria-label="${labels[i]} ${fmt(current[i])}分" aria-pressed="${selection===i}" class="jt-risk-axis ${selection===i?'is-active':''}"><text x="${x}" y="${y}" text-anchor="middle" fill="#b4c3d2" font-size="11">${labels[i]}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="13" font-weight="700" fill="${color}">${fmt(current[i])}</text>${valid(current[i])?`<circle class="jt-risk-pulse" cx="${px}" cy="${py}" r="4.5" fill="none" stroke="${color}" stroke-width="1" style="animation-delay:${i*.36}s"/><circle cx="${px}" cy="${py}" r="${selection===i?5:3.6}" stroke="#0c1522" stroke-width="1.2" fill="${color}"><title>${labels[i]}：${fmt(current[i])}分</title></circle>`:''}</g>`;
     }).join('');
     radar.classList.toggle('jt-risk-paused',paused);
-    radar.innerHTML=`<div class="jt-risk-head"><span>六维宏观风险雷达 <small>RADAR</small></span><span class="jt-risk-tag"><i></i>${current.filter(valid).length}/6 有效</span></div><svg viewBox="0 0 360 260" class="jt-risk-svg" aria-label="六维风险评分，0至100" role="group"><defs><radialGradient id="jtRiskGradient"><stop offset="0" stop-color="#42dfc7" stop-opacity=".08"/><stop offset="1" stop-color="#42dfc7" stop-opacity=".32"/></radialGradient><linearGradient id="jtRiskScan" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0" stop-color="#42dfc7" stop-opacity="0"/><stop offset="1" stop-color="#42dfc7" stop-opacity=".36"/></linearGradient><clipPath id="jtRiskClip"><polygon points="${outer}"/></clipPath></defs>${rings}${axes}${[20,40,60,80,100].map(v=>`<text x="185" y="${126-86*v/100+3}" fill="#8093a8" font-size="7">${v}</text>`).join('')}${prev}${outline}${scan}${labelsSvg}</svg><div class="jt-risk-footer"><div class="jt-risk-legend"><span><i></i>当前评分</span>${prev?`<span><i class="is-dash"></i>${esc(h.marketDate)}</span>`:''}</div><button type="button" class="jt-risk-motion" aria-pressed="${paused}">${paused?'▷ 恢复动效':'Ⅱ 暂停动效'}</button></div>${!complete(current)?'<p class="jt-risk-note">缺失或零权重因子不补零。</p>':''}`;
-    const rows=(comparing?ids:[]).map((id,i)=>{
-      const d=delta[i],v=current[i],w=comparing?(d===null?0:Math.min(Math.abs(d)*.5,50)):(valid(v)?v:0);
-      const barColor=comparing?(d===null?'#64748b':d>0?'#fb7185':d<0?'#34d399':'#64748b'):tone(v);
-      const barStyle=comparing?`${d!==null&&d<0?'right':'left'}:50%;width:${w}%`:`left:0;width:${w}%`;
-      return `<button type="button" data-factor="${id}" aria-pressed="${selection===i}" class="jt-risk-row ${selection===i?'is-active':''}" title="${labels[i]} ${fmt(v)}分；基准 ${fmt(baseline[i])}分"><span>${labels[i]}</span><b style="color:${tone(v)}">${fmt(v)}</b><span class="jt-risk-track">${comparing?'<i class="jt-risk-zero"></i>':''}<i style="${barStyle};background:${barColor}"></i></span>${comparing?`<b style="color:${barColor}">${signed(d)}</b>`:''}</button>`;
+    radar.innerHTML=`<div class="jt-risk-head"><span>六维宏观风险雷达 <small>RISK RADAR</small></span><span class="jt-risk-tag"><i></i>行情日 ${esc(marketDate)} · ${current.filter(valid).length}/6 有效</span></div><svg viewBox="0 0 360 260" class="jt-risk-svg" aria-label="六维风险评分，0至100，行情日 ${esc(marketDate)}" role="group"><defs><radialGradient id="jtRiskGradient"><stop offset="0" stop-color="#fb7185" stop-opacity=".08"/><stop offset="1" stop-color="#be283c" stop-opacity=".38"/></radialGradient><linearGradient id="jtRiskScan" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0" stop-color="#fb7185" stop-opacity="0"/><stop offset="1" stop-color="#fb7185" stop-opacity=".30"/></linearGradient><clipPath id="jtRiskClip"><polygon points="${outer}"/></clipPath></defs>${rings}${axes}${particles}${[20,40,60,80,100].map(v=>`<text x="185" y="${126-86*v/100+3}" fill="#8093a8" font-size="7">${v}</text>`).join('')}${prev}${outline}${scan}${labelsSvg}</svg><div class="jt-risk-footer"><div class="jt-risk-legend"><span><i></i>当前风险（${esc(marketDate)}）</span>${prev?`<span><i class="is-dash"></i>基准 ${esc(baseDay.marketDate)}（历史因子分最早记录）</span>`:''}</div><button type="button" class="jt-risk-motion" aria-pressed="${paused}">${paused?'▷ 恢复动效':'Ⅱ 暂停动效'}</button></div>${!complete(current)?'<p class="jt-risk-note">缺失或零权重因子显 --，不补零、不画闭合多边形。</p>':''}${!day30&&baseDay?`<p class="jt-risk-note" style="color:#93a5b9">近30日对比：历史因子分仅自 ${esc(baseDay.marketDate)} 起积累${spanDays!==null?`（已积累 ${spanDays} 日）`:''}，不足30日，待积累后显示，不用演示数。</p>`:''}`;
+    const shortDate=d=>typeof d==='string'&&d.length===10?d.slice(5):'--';
+    const cell=v=>`<b style="color:${deltaColor(v)}">${signed(v)}</b>`;
+    const rows=ids.map((id,i)=>{
+      const v=current[i],f=factors.find(x=>x.id===id);
+      const raw=f?[f.value,f.dataState,valid(f.effectiveWeight*100)?`权重${Number((f.effectiveWeight*100).toFixed(0))}%`:null].filter(Boolean).join(' · '):'数据缺失';
+      return `<button type="button" data-factor="${id}" aria-pressed="${selection===i}" class="jt-risk-row ${delta30?'has-30 ':''}${selection===i?'is-active':''}" title="${labels[i]} ${fmt(v)}分（行情日 ${esc(marketDate)}）；上一行情日 ${fmt(prevScores[i])}分；基准 ${fmt(baseline[i])}分"><span>${labels[i]}<small>${esc(raw)}</small></span><b style="color:${tone(v)}">${fmt(v)}</b>${cell(deltaPrev[i])}${cell(delta[i])}${delta30?cell(delta30[i]):''}</button>`;
     }).join('');
-    const headline=rising.length?`最大升温：${labels[rising[0].i]} ${signed(rising[0].v)}分`:comparing?'可比因子无升温':ranked.length?`当前最高：${labels[ranked[0].i]} ${fmt(ranked[0].v)}分`:'当前评分缺失';
+    const comp=valid(data.compositeScore)?data.compositeScore:null;
+    const compDelta=h=>comp!==null&&h&&valid(h.score)?comp-h.score:null;
+    const compRow=`<div class="jt-risk-row is-composite ${delta30?'has-30':''}"><span>综合风险<small>${esc(data.riskLevel||'--')} · 行情日 ${esc(marketDate)}${data.updatedAt?` · 更新 ${esc(data.updatedAt)}`:''}</small></span><b style="color:${tone(comp)}">${fmt(comp)}</b>${cell(compDelta(prevDay))}${cell(compDelta(baseDay))}${delta30?cell(compDelta(day30)):''}</div>`;
+    const high=ranked.filter(x=>x.v>=70);
+    const headline=high.length?`风险结构：${high.length} 个因子 ≥70（${high.map(x=>`${labels[x.i]}${fmt(x.v)}`).join(' / ')}）`:ranked.length?`当前最高：${labels[ranked[0].i]} ${fmt(ranked[0].v)}分`:'当前评分缺失';
     const selected=selection>=0?factors.find(f=>f.id===ids[selection]):null;
-    const detail=selection>=0?(valid(baseline[selection])&&valid(current[selection])?`${labels[selection]} · ${fmt(baseline[selection])} → ${fmt(current[selection])} 分`:`${labels[selection]} · ${esc(selected?.value||'缺失')} · ${esc(selected?.dataState||'缺失')}`):(comparing?`基准 ${esc(h.marketDate)} · 同口径`:`${period}D 暂无同口径分项历史`);
-    momentum.classList.toggle('is-current',!comparing);
-    momentum.innerHTML=`<div class="jt-risk-head"><span>风险因子动态 <small>MOMENTUM</small></span><div class="jt-risk-tabs"><button type="button" data-days="7" aria-pressed="${period==='7'}" class="${period==='7'?'is-active':''}">7D</button><button type="button" data-days="30" aria-pressed="${period==='30'}" class="${period==='30'?'is-active':''}">30D</button></div></div>${comparing?'<div class="jt-risk-cols"><span>因子</span><span>评分</span><span>变化方向</span><span>Δ 分</span></div>':''}${comparing?rows:'<p class="jt-risk-note jt-risk-no-history">尚无可比历史基准，当前评分请见左侧风险雷达；不重复展示评分条。</p>'}<div class="jt-risk-insight"><strong>${headline}</strong><small>${detail}</small></div>`;
+    const detail=selection>=0?`${labels[selection]} · ${esc(selected?.value||'缺失')} · ${esc(selected?.dataState||'数据状态缺失')} · 当前 ${fmt(current[selection])} 分（${esc(marketDate)}）`:`来源 crash_monitor.json${data.modelVersion?` · 模型 ${esc(data.modelVersion)}`:''} · 同口径历史${baseDay?`自 ${esc(baseDay.marketDate)} 起`:''} · 缺失显 --`;
+    const prov=data.voo&&data.voo.provisional?`<p class="jt-risk-note">均线乖离所用 VOO ${esc(data.voo.asOfDate||marketDate)} 收盘为 provisional（${esc(data.voo.source||'quote')}，成交量待官方 bar），官方收盘确认后该因子分可能修正。</p>`:'';
+    momentum.innerHTML=`<div class="jt-risk-head"><span>风险因子动态变化 <small>RISK MOMENTUM</small></span><span class="jt-risk-tag">行情日 ${esc(marketDate)}</span></div><div class="jt-risk-cols ${delta30?'has-30':''}"><span>风险因子（原始值 · 数据日期）</span><span>当前分</span><span>较${shortDate(prevDay?.marketDate)}</span><span>较${shortDate(baseDay?.marketDate)}</span>${delta30?`<span>较${shortDate(day30.marketDate)}</span>`:''}</div>${rows}${compRow}${comparing?'':'<p class="jt-risk-note">尚无同口径历史因子分，变化列显 --。</p>'}${prov}<div class="jt-risk-insight"><strong>${headline}</strong><small>${detail}</small></div>`;
     const motion=radar.querySelector('.jt-risk-motion');
     motion.onclick=()=>{paused=!paused;radar.dataset.paused=paused?'1':'0';radar.classList.toggle('jt-risk-paused',paused);motion.textContent=paused?'▷ 恢复动效':'Ⅱ 暂停动效';motion.setAttribute('aria-pressed',String(paused));};
     for(const root of [radar,momentum]){
@@ -1296,7 +1317,6 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         if(el.tagName.toLowerCase()!=='button')el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}};
       });
     }
-    momentum.querySelectorAll('[data-days]').forEach(el=>el.onclick=()=>{period=el.dataset.days;momentum.dataset.period=period;draw();const target=momentum.querySelector(`[data-days="${period}"]`);if(target&&typeof target.focus==='function')target.focus({preventScroll:true});});
   }
   draw();
 }
@@ -2856,6 +2876,6 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 <script src="./assets/jt-market-radar.js?v=46"></script>
 <script>document.getElementById('jtRiskVooDetails')?.addEventListener('toggle',function(){if(this.open&&typeof vooChartInstance!=='undefined'&&vooChartInstance)requestAnimationFrame(()=>vooChartInstance.resize());});</script>
 <script src="./assets/jt-market-quotes.js?v=7"></script>
-<script src="./assets/jt-podcast-summary.js?v=9"></script>
+<script src="./assets/jt-podcast-summary.js?v=10"></script>
 </body>
 </html>
