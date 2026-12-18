@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 20:34 北京时间",
+  "updatedAt": "2026-12-18 20:54 北京时间",
   "baseDate": "2026-12-18",
   "macros": [
     {
@@ -41,6 +41,36 @@
   ],
   "news": [
     {
+      "id": "news-1dfd33",
+      "channel": "CNBC 科技",
+      "title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+      "summary": "After decades in decline, New York's Rust Belt finds itself at the center of the AI buildout. But can Micron spa...",
+      "link": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
+      "displayTime": "12/18 20:46",
+      "publishedAt": "2026-12-18T12:46:21+00:00",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-5c9e88",
+      "channel": "CNBC 科技",
+      "title": "How managers can coach their teams as AI changes the job",
+      "summary": "Managers need to coach employees through AI adoption, make time for training, and rethink how they measure produ...",
+      "link": "https://www.cnbc.com/2026/12/18/manager-coaching-teams-ai-adoption.html",
+      "displayTime": "12/18 20:36",
+      "publishedAt": "2026-12-18T12:36:59+00:00",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-ca39c3",
+      "channel": "Yahoo 聚合",
+      "title": "Okta vs. Fortinet: One AI Gatekeeper Surged 142% While the Other Faces a Valuation Ceiling",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNnBnNllLQTh4Rmc2NXVQRXNSS0tuLUdMWm9EeklMdHFTQXpFSEZQUnFibWI3RmEwNWNLVlVxd1o3V05za2dGY3pST1MtemdyVFBfUEdHMmRlMkhjUXdUVWNnLTZCb25vQmpZcnFmNGZ1cVp2UE10NWdQNkV3OGljV1hfeGI3QjZCS1puWnBVLVFjQQ?oc=5",
+      "displayTime": "12/18 20:27",
+      "publishedAt": "2026-12-18T12:27:39+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-056030",
       "channel": "CNBC 科技",
       "title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
@@ -69,39 +99,17 @@
       "displayTime": "12/18 19:53",
       "publishedAt": "2026-12-18T11:53:00+00:00",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-bc31a3",
-      "channel": "CNBC 科技",
-      "title": "Micron earnings test tech-fueled stock market rally",
-      "summary": "Thursday's bumper tech-led rally in U.S. stock indexes is at risk from a sharp drop in Micron shares in extended...",
-      "link": "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html",
-      "displayTime": "12/18 19:14",
-      "publishedAt": "2026-12-18T11:14:04+00:00",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-8140f5",
-      "channel": "Yahoo 聚合",
-      "title": "Chip stocks' blistering $1.6 trillion rally has a dot-com echo — here's what history says comes next: Chart of the Day",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNX2hRbjJIUGVDTGd5WVhNWE1wWU5nZlNKVFFXbDh5c3BiWDcxZkM0SE1MVXhFLXlDWVVLYWdiaGFqWVZjc0xjUV9meUZOd1R5SWhiMlVhZTBGWmZGZTBzRFZycVlUVmxzMks4Sk9ZNnU0V3VqbEZoYXJDS2JlTW5YbkE2TF9leGc4VExITkoxazdkVGZ0aGs0Z2JnbGdKdGJJX2Exa2dKX25jQTA4UU8tb1JVNEEtU3p1WTFtbWdNTU9TcGZ4U3RRbUNtM3VWV3A3RjMxTl80U1Exa2J5S0dBU0VVZ0FxMkZYNkh3ZjlWUG9Mb21TZUh6ZnZScDdIWGtVUmc?oc=5",
-      "displayTime": "12/18 19:00",
-      "publishedAt": "2026-12-18T11:00:00+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-c864e5",
-      "channel": "Yahoo 聚合",
-      "title": "The stock market just staged a monster rally. Don't believe the hype",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZEN1RWdCTWhNX0ExQU1vMWkwM0pxR1dsQjJGU0NiOXJsV3BHblJPMmRTTkZkNnZtTWUzRWwzbjVWc2NSQkNUbk4tSmRrdkFnNkttUGplRDRXNFNnd1pfTXE2V2VidG5ha3I3QVN2SG45bWxxWGNKMHVDbjVCMEk5QnJ5dkw5cW9MdDFMd1NicHVfT3ZTQjhKQmFDZTN4WGVNX0M3aWUwZEtxeW4wX3lWd1BTTW5wcWNUOXZxb3YxWkg?oc=5",
-      "displayTime": "12/18 18:49",
-      "publishedAt": "2026-12-18T10:49:26+00:00",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
+    {
+      "id": "wire-4e52fc",
+      "source": "The Motley Fool",
+      "title": "SpaceX Is Buying Only Nvidia Chips for Its Data Centers. Here's What That Means for Nvidia Stock.",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNX291LWhHaDM5Z3RhekFhUkk4MHBscGNoWUk2MVZMdDBlN051NDlpc3VZZjMzLWlvck1OVUtDbFowd1JqVU5QUFRnOW1aMTBmVTNFVnpFNXdmS0N2enBQcXpuUXVGWHpaR3pPakZHYnhOMkJ0bFhjV0NxVEczUWVxVUR4ekF4eGVGb2FQVjlnSFA4VlFJa0xPY2QtNFJwQ3k1dlRQU25ORUVsWjJqVjlpamhrcWRyWGJZODZDLTMzU2p2Q3FFdXE3aFptSjhQZjV4YVRJNA?oc=5",
+      "displayTime": "12/18 20:33",
+      "publishedAt": "2026-12-18T12:33:01+00:00"
+    },
     {
       "id": "wire-a22baa",
       "source": "Bloomberg",
@@ -135,21 +143,13 @@
       "publishedAt": "2026-12-18T12:00:01+00:00"
     },
     {
-      "id": "wire-eec75e",
-      "source": "Barron's",
-      "title": "3 Forces Are Driving Nvidia’s Rollercoaster Stock Moves— the Key One Is the Scariest",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBQYW55cDU3Q0N6N0VoOEUyXy1wTTRHWEl0dXExemp1RHNNNXdqbnlLeFFyQlhKVUNFek9UMnBfd1J1WTd2ZzJNS1Y1bFhlMmRKV051eTRXX3laSGFqWnQxOGprNlJRUmVNajZWY09WSW9icmRuVXJOMXhWRQ?oc=5",
-      "displayTime": "12/18 19:53",
-      "publishedAt": "2026-12-18T11:53:00+00:00"
-    },
-    {
-      "id": "wire-323893",
-      "source": "Nasdaq",
-      "title": "Could Your Nvidia Investment Double by the End of 2027? Here's What Wall Street Thinks.",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQYXVLUGJSd2NLR3Q5U25zN2x4bC11LWFRb3dTUjFNVDRzWTUtS0ZUOFluMnR6Rmt1NFFvcUlsYXVRSUpTUVJSRWFuV0wyazRYdHNDQllBcUFYSWdrVlE1S0tzTExDOTItbHIwZ25WVzRuUThKc2g2ampGZGVSdTJ6QWFxX2ZKLUk1LW0tR1VuQUNFeU9WS0F0QzRrZWdrbkR5azNnUHRlZXpzZw?oc=5",
-      "displayTime": "12/18 19:50",
-      "publishedAt": "2026-12-18T11:50:00+00:00"
+      "id": "wire-8b7e6c",
+      "source": "ABC11 News",
+      "title": "$200M Nvidia chip theft in IE raises fears of wider trafficking operation, national security concerns",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPb3lSVllyZm5fNk0xVml2TkN6ZGlFTURsVWlGRHZGbDdNRW81dWpWeXZ1c1ZyOVNGTzVBRE5kZEFUbDgyNm9Fakp1S21xaVpEQ0hsYi1ESExSbFNIMnVtaEJ5bEJiTWFfSXZwd0FEakFCOHZBcnFJWnJYVjBScTNLaU1BS2xPdWZ6bmV5TXJhZ0ZIcDQ4SzB3eFBNLTZaeFZkOEFaWEZEdGZOUENleURrYlpVMzc4QzhyUjNIY1FWWTdWZndIY0g0M2gzQVM5Uk5jZUpJRg?oc=5",
+      "displayTime": "12/18 19:56",
+      "publishedAt": "2026-12-18T11:56:37+00:00"
     }
   ],
-  "dataTime": "2026-12-18T12:15:54+00:00"
+  "dataTime": "2026-12-18T12:46:21+00:00"
 }
