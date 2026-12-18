@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 12:50 北京时间",
+  "updatedAt": "2026-12-18 16:53 北京时间",
   "baseDate": "2026-12-18",
   "macros": [
     {
@@ -41,6 +41,24 @@
   ],
   "news": [
     {
+      "id": "news-5c9e88",
+      "channel": "CNBC 科技",
+      "title": "How managers can coach their teams as AI changes the job",
+      "summary": "Managers need to coach employees through AI adoption, make time for training, and rethink how they measure produ...",
+      "link": "https://www.cnbc.com/2026/12/18/manager-coaching-teams-ai-adoption.html",
+      "displayTime": "12/18 13:01",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-bed97e",
+      "channel": "Yahoo 聚合",
+      "title": "Micron Stock Slumps Overnight Even As Sanjay Mehrotra Talks About ‘Most Exciting’ Physical AI Opportunities Thanks to Humanoid Robots",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQS1PNHQ0NHd5MXJYekRkWGZlUUx5dVpaRERrMGYyM2hHbDk4U2x4SUxna25VaDZma0ZDTXA0VDJxU3E2UUZwLWtZRkJhRmZXbTQtaVhJeHJzU2t5VjUzZlVObFJrUEUwZEV5aDZqNXB1ZWtSd2l3RjJhZDVfVGNmR2pocXFIV0h1UktJbVRmRG95WXpVMDRaeHdOcW1QWWtx?oc=5",
+      "displayTime": "12/18 14:39",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-91dc8e",
       "channel": "CNBC 市场",
       "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
@@ -48,15 +66,6 @@
       "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
       "displayTime": "12/18 11:58",
       "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-5704d5",
-      "channel": "Yahoo 聚合",
-      "title": "Trump Says Howard Lutnick ‘Defended Himself Very Well’ At Nvidia Hearing, But Senators Aren’t Buying It: ‘Biden Ate Your Homework?’",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQjlDWEVWeVJZMVV0QURmLUFtT1E1THAxQlN1UnRFRFdjUDFmMDJaMDAteGlBRTZ2MzdUeG0wd2NwUkY5ZFh6ZDJRY3RhRWwtU1pZZEVEYkhuWUM3Vk1QTWZhQk1tajQ0bUxJYmplRXFCbHBjYkpwWlpxZlJzUXRtSXlJRjNVdk1Idk9oa2FRTFo0dnJqTm96NDJrVWh6RlJC?oc=5",
-      "displayTime": "12/18 10:04",
-      "tagClass": "text-emerald-300"
     },
     {
       "id": "news-dee514",
@@ -84,59 +93,36 @@
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQVdDNC11R0JncUk2Rk1lRmZhNkd1WkRnbHJueER5aHFQcHhYZWwyeUN5VGdqTkludzJPb252V0JQdUpId0JmY1VLRXFHTlN5MHRibmZZdGFVRWwxQzA4cnlFbGJuVkIyWjVfMkhGZ05xUmJaZ1NGWFhhQkZObDcySEo1X0RvS3FpQ3lFaDZUZXl5Q3B3NkJhQTdPSElCRWJocmc?oc=5",
       "displayTime": "12/18 08:29",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-af1f2b",
-      "channel": "CNBC 科技",
-      "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
-      "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory.",
-      "link": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
-      "displayTime": "12/18 07:21",
-      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-bbf941",
-      "source": "Yahoo Finance",
-      "title": "CMC 8-K & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1IV3p5NjRQX1dNcmZOV0pvaC1QcUNUeGV1Q1Nfa0hQeFlXdE9peUpCLTQ1dldwRnZNTXJRUTZ2Q3hYTC1CcWhzQTNPcUdueVlRX3AzRWw2amZ1dHJZYXM5N2I0S3VrQ0prbkxiZUVyelE4eWZnbVE?oc=5",
-      "displayTime": "12/18 12:49"
+      "id": "wire-f2c4ff",
+      "source": "The Motley Fool",
+      "title": "Broadcom CEO Hock Tan Just Delivered Terrible News for Nvidia Stock Investors",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNOFJ4c2ViZ2RqWlZsZEZJMnNLNVI4eVdfeW93blNYN2d1X2NoWlpua2t0Z2xXeVNiUWR0N1JDT0s0X3E1ZlBjcElGTXNNQ3NMcVVIcGxQNXRnYnNwVll0V0JTQU9ob2VSX0dib2tJZXVVOWdrOVcxbWw2c2NyVGhqcGZPYlF5MEUyT1VtMV9OdXNnS3BjRUtCVHpFaks1NERsa1BkN05qaHF6MHZtMEhzWldGSTlmU2NuUkNpVQ?oc=5",
+      "displayTime": "12/18 16:00"
     },
     {
-      "id": "wire-cd349d",
-      "source": "Yahoo Finance",
-      "title": "BDX DEF 14A & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1MMU9RZHc4Qkh2ckN3dWQ1bTd6cElieWd6VzdjYlJicFVIc0w2c0NVMXJFMGd3Sk1LSmtrQmNhZnBtR0Z0MTVTWWlBRUlaNjdlcFR6dURlNlhwanRHY3dGVm5rbk1Mc0xuN19UQVBIckIydlh6TXc?oc=5",
-      "displayTime": "12/18 12:48"
+      "id": "wire-479fef",
+      "source": "Bloomberg",
+      "title": "Lutnick Says the Nvidia Chip Scandal Isn’t His Fault",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaVc2RVJybHh5ZFFQOXI1aUF0LXhXbU02SW40RTdnb1FfakpNY1ZqTmx2U1dQVWdUdXJMcDVxeWVjdmhQbkkwcXlmR3hmMzA5d3VwM1ozTXB1cXIxMEVncFFPaWhOSTF2amhySDdIMTI5ZExmNDNpLVJCcjhhZWxpYzdUV29sdHlZd3Z0aFZUd3BrYVVNdHRjMWJ5alJjYzdZSGlVc3U1STFWeWxJQTROOVdOQlVNMGc?oc=5",
+      "displayTime": "12/18 15:57"
     },
     {
-      "id": "wire-d209c6",
-      "source": "Bloomberg.com",
-      "title": "Nvidia: Lutnick’s Finger-Pointing Will Rouse Beijing",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMEJIaWhzWmlNWFVqOVBiVWU0YXBsVDlhVGpUMlIxRWVOYWtoOENrR2lIZHlSNmtOU2lzSkV3ZGpyOWhOQXZUWjVZTVZ1c3ZwUHQwWGc0TU9Tclk1NmlwcERFckwxT1hOUlBCNHFhZll5UTZ5RVN6Z05tTVV3NWY4X2RXMjNIVExKVXA0SkRVbE1TUURlSExfYVp6aDQ2ZElMM3ZUODJQNVM?oc=5",
-      "displayTime": "12/18 12:45"
+      "id": "wire-7450bf",
+      "source": "The Verge",
+      "title": "Investigations deepen around Nvidia and Jensen Huang",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOU2llVFEzTzBjQ2VGVjBFbTFScmR1NjVfbFY1MHc3eHFEc3NMWHIySnZZVEUtb2xKc0p5UmRoYkFSbWpuVldIMHNRVFJhc2tlaHUzVDNfZ3p6MkprcDZ4MTI5V2JrTDhXSG9Ja211enlHd201SmFxemZvbHF5ZTVMNHpYTmlRVDZMQmR1dG1fWGhXWnFqU1NLcy11WENrV3haVWc?oc=5",
+      "displayTime": "12/18 15:02"
     },
     {
-      "id": "wire-9af426",
-      "source": "Benzinga",
-      "title": "Nvidia Options Traders Pile In During Lutnick Hearing: Report - NVIDIA (NASDAQ:NVDA)",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNc2VFLTFKa3pwdmFkVEVWamJ3QW5yeC14eXBfUTdUMmtVMnlaVUluZHdNYUZFWDROc0RaS2dndDBhaHBUekZ5RTBRd3NpTExTaW1VRXpqTm9KMTBTRzF4VzR1ZndVdkt1LVk0Q0JLZUVtb3lPandrcEZEdi1OemZORS1OVkpWellJZlVYa3JpN0pCUDJrZU0yVm9aMGMtSXkxeC1NTUx3NVNtSGtlU1FGQnAzZ2dNb1dHVWRNbWMtY0c?oc=5",
-      "displayTime": "12/18 12:35"
-    },
-    {
-      "id": "wire-67b294",
-      "source": "Yahoo Finance",
-      "title": "CORZ 8-K & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA4eVo2R0RzQzA3Wm5xVmNWMVNlcXVIRERoQXhHUTRPTVVYXzBHSDk5amhLMVVNZXN5cVFIdGhqeTA0M2hscHJlbTFvZkN6Sk1VZld6T3FjaEk2RGNQb0l4U1hfMXpqNDZUVnJTRTlacS1yNXpybjlNSTdn?oc=5",
-      "displayTime": "12/18 12:30"
-    },
-    {
-      "id": "wire-350f60",
-      "source": "Yahoo Finance",
-      "title": "COUR 8-K & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBQQ2tzclU5bk5oRDNUb3JDZ2pyUHZIVUdORTJqdFVYWEFoR3RZLURxUk5ET25VdE1EZ1p1M2FwU19BWDRKbi0xZmlKdWtSV0sxb3lleTlSQ1ZKMGFKSmMzaEdhUzduVzJGUmotWUE4amowTm9EVkhMQmZR?oc=5",
-      "displayTime": "12/18 12:30"
+      "id": "wire-cd17b4",
+      "source": "CBS News",
+      "title": "Lutnick said Nvidia's \"no-sell\" list has the same effect as a U.S. blacklist. Experts disagree.",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQjh5Ni00TkFrUGZlQkNiVmNLa1huTENEMXRQazRBRlFWYW1obUk1MGJvQndtLVdMM0RIRVRJYXhYdzcyWVFKTXpjeEhLYzJnNDNPVGR5THlkX3FYQUhFWV9HSmV2VDdUMHFGSnRhNjR3SUxxYXJHcHdQTGNVQ1BTaHM0TFdLQQ?oc=5",
+      "displayTime": "12/18 14:26"
     }
   ]
 }
