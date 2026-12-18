@@ -87,7 +87,7 @@ function groups(){return d?.groups||[]}
 function stockRows(){return d?.stocks||{}}
 function chooseSector(name){if(privateView()&&name&&!groups().some(x=>x.name===name)){selectedSector=name;renderMarket(true);return}if(activeTab!=='overview')showTab('overview');selectedSector=name;const g=groups().find(x=>x.name===name);if(g&&!g.members.includes(selected)){selected=g.leader||g.members[0]||'';offset=0;optionStrike=null;optionEvent=null;announceSymbol('sector')}renderAll()}
 let lastAnnounce={symbol:'',prev:'',at:0};function announceSymbol(source,prev=''){if(selected){lastAnnounce={symbol:selected,prev,at:Date.now()};window.dispatchEvent(new CustomEvent('jt:symbol-selected',{detail:{symbol:selected,source}}))}}
-function chooseSymbol(s){if(!s||(!stockRows()[s]&&!privateView()?.quotes?.[s]&&!detail?.stocks?.[s]&&!(privateCloud&&/^[A-Z][A-Z0-9.-]{0,9}$/.test(s))))return;const g=groups().find(x=>x.name===selectedSector);if(g&&!g.members.includes(s))selectedSector='';if(selected!==s){optionStrike=null;optionEvent=null;}const prev=selected;selected=s;offset=0;if(privateCloud)$('js-options').open=true;showTab('chart');try{renderMarket()}catch(e){console.error(e)}announceSymbol('radar',prev);requestSelectedOption(true);renderOptions()}
+function chooseSymbol(s,openOptions=true){if(!s||(!stockRows()[s]&&!privateView()?.quotes?.[s]&&!detail?.stocks?.[s]&&!(privateCloud&&/^[A-Z][A-Z0-9.-]{0,9}$/.test(s))))return;const g=groups().find(x=>x.name===selectedSector);if(g&&!g.members.includes(s))selectedSector='';if(selected!==s){optionStrike=null;optionEvent=null;}const prev=selected;selected=s;offset=0;if(privateCloud&&openOptions)$('js-options').open=true;showTab('chart');try{renderMarket()}catch(e){console.error(e)}announceSymbol('radar',prev);requestSelectedOption(true);renderOptions()}
 window.addEventListener('jt:tv-symbol-selected',e=>{const s=e.detail?.symbol;if(!s||s===selected)return;// Only an echo of the previous symbol right after our own announce is
  // suppressed; an explicit user pick (source:'user') always syncs back.
  if(e.detail?.source!=='user'&&Date.now()-lastAnnounce.at<3000&&lastAnnounce.symbol===selected&&s===lastAnnounce.prev)return;chooseSymbol(s)});
@@ -102,6 +102,14 @@ function openWorkbench(symbol,horizon){
  requestAnimationFrame(()=>{$('js-options').open=true;$('js-option-research').scrollIntoView({behavior:'smooth',block:'start'})});
 }
 window.addEventListener('jt:open-workbench',e=>openWorkbench(e.detail?.symbol,e.detail?.horizon));
+// 个股先结构（Jen 2026-12-19）：同步该股到多周期结构（专业K线），不自动展开期权工作台
+function openStructure(symbol){
+ if(!symbol)return;
+ chooseSymbol(symbol,false);if(selected!==symbol)return;
+ sr.classList.remove('section-collapsed');$('js-options').open=false;
+ requestAnimationFrame(()=>sr.scrollIntoView({behavior:'smooth',block:'start'}));
+}
+window.addEventListener('jt:open-structure',e=>openStructure(e.detail?.symbol));
 const strategyNames={TSLA:'特斯拉',AAPL:'苹果',MSFT:'微软',NVDA:'英伟达',GOOGL:'谷歌',GOOG:'谷歌',AMZN:'亚马逊',META:'Meta',AVGO:'博通',AMD:'AMD',SPY:'标普500ETF',QQQ:'纳斯达克100ETF',MU:'美光科技',ORCL:'甲骨文',PLTR:'Palantir',TSM:'台积电'};
 // Age is time since provider timestamp/snapshot, not measured transport latency.
 function optionAgeLabel(ts){
@@ -211,7 +219,7 @@ function strategyClick(e){
  const transfer=e.target.closest('[data-option-transfer]');
  if(transfer){if(privateCloud){requestSelectedOption();return}if(privateLocalToken)exportOptionBundle();else $('js-option-file').click();return}
  const b=e.target.closest('[data-strategy-symbol]');if(!b)return;
- chooseSymbol(b.dataset.strategySymbol);sr.classList.remove('section-collapsed');
+ chooseSymbol(b.dataset.strategySymbol,!!b.dataset.strategyOptions);sr.classList.remove('section-collapsed');
  if(b.dataset.strategyOptions){
   $('js-option-horizon').value=b.dataset.strategyOptions==='leaps'?'leaps':'all';$('js-options').open=true;renderOptions();
   if(b.dataset.eventContract){
