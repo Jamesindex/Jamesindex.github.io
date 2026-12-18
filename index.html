@@ -390,7 +390,7 @@ section{box-shadow:none!important}
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
-        <span class="text-xs text-slate-500 font-mono-num">10Y · 20Y · 30Y · 利差</span>
+        <span class="text-xs text-slate-500 font-mono-num">仪表为52周区间位置（0低–100高）</span>
       </div>
       <div class="section-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-treasury"></div>
     </section>
@@ -486,7 +486,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
-        <span class="text-xs text-slate-500 font-mono-num">13 项 · 0–100 标尺（无真实分位时显示 --）</span>
+        <span class="text-xs text-slate-500 font-mono-num">13 项 · 仪表为52周区间位置（加密为恐惧贪婪指数）</span>
       </div>
       <div class="section-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-global"></div>
     </section>
@@ -593,7 +593,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
-        <span class="text-xs text-slate-500 font-mono-num">52周区间分位</span>
+        <span class="text-xs text-slate-500 font-mono-num">仪表为52周区间位置（0低–100高）</span>
       </div>
 
       <div class="section-body space-y-4">
@@ -762,7 +762,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 <section id="sec-data-health" class="jt-intelligence"><div class="jti-head"><div><small>DATA HEALTH CENTER / 数据运维</small><h2>全站数据健康与更新状态</h2></div><button id="jt-health-refresh" type="button">↻ 检查数据</button></div><div class="jti-panel" id="jt-data-health"><div class="jti-sub"><b>数据健康中心</b><span id="jti-health-count">--</span></div><div id="jti-health">等待检查…</div></div><div id="jt-options-health" class="jt-v4-health jti-panel" aria-live="polite">期权数据状态待确认</div><div id="jt-pipeline-health" class="jt-v4-health"></div><details class="jt-data-details"><summary>数据口径与连接设置</summary><p>市场行情、宏观观测和研究资料的更新周期不同。报价与确认日线独立标注；ETF代理不等同于原生指数或现货。供应商及来源元数据保留于数据记录，以供核验。健康中心状态口径：数据可用 / 本期未到（应到期已到、下一期未到更新时点）/ 数据滞后 / 部分覆盖 / 任务失败 / 缺数据 / 待确认，分别判断、互不遮蔽；模式标注为实时 / 延迟快照 / 日线 / 不可用，未标注来源或数据时间时不推测。</p><div class="jt-data-settings"><button type="button" onclick="openApiModal()">行情连接设置</button><span>本轮直接报价请求：<span id="quotaUsedCount">0</span> / 60 次/分</span></div><div class="jt-data-source-links"><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener">信用利差原始观测</a><a href="https://www.aaii.com/assetallocationsurvey" target="_blank" rel="noopener">散户配置原始调查</a></div></details><div class="jti-footer">数据日/数据时间、应到日、采集/生成时间与后台任务状态分别标注、独立判断：任务成功不等于数据新鲜，采集时间不等于数据时间；旧数据标注滞后，缺失显示 --。计划周期不代表实际更新承诺。</div></section>
     <!-- 极简页脚 -->
     <footer class="pt-2 pb-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 border-t border-white/[0.05]">
-      <div>标尺说明：加密卡为 Alternative.me 恐惧贪婪指数；公司卡 0–100 为真实 52 周区间位置（服务端日线计算）；其余市场/美债卡暂无真实分位数据，显示 -- 待接入，不再使用硬编码分数。</div>
+      <div>标尺说明：仪表大数字为 52 周区间位置（0 = 52周低点，100 = 52周高点，服务端日线计算）；加密卡为 Alternative.me 恐惧贪婪指数；无足够历史时显示 -- 待接入，不使用硬编码分数。</div>
       
     </footer>
   </main>
@@ -896,6 +896,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     function buildCardHTML(item, idx, prefix) {
       const uid = `${prefix}-${idx}`;
       const st = getGaugeStyle(item.score, item.mode);
+      const scoreCaption = item.mode === 'sentiment' ? '恐惧贪婪指数（0恐慌–100贪婪）' : '52周区间位置（0低–100高）';
       const changeColor = item.change.startsWith('+') ? 'text-emerald-400' : (item.change.startsWith('-') ? 'text-rose-400' : 'text-slate-300');
       const removeBtn = item.isCustom
         ? `<button onclick="event.stopPropagation(); removeCustomSymbol('${item.ticker}')" class="ml-1 text-slate-500 hover:text-rose-400 text-xs">✕</button>`
@@ -923,6 +924,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
             ${renderArcSVG(Number.isFinite(item.score) ? item.score : 0, st.color, uid)}
             <div class="text-center -mt-8">
               <div class="text-2xl sm:text-3xl font-extrabold font-mono-num" style="color: ${st.color}">${Number.isFinite(item.score) ? item.score : '--'}</div>
+              <div class="text-[10px] text-slate-400">${scoreCaption}</div>
             </div>
           </div>
 
@@ -1007,19 +1009,19 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     }
 
     const globalMarkets = [
-      { finnhub: 'SPY', badge: '标普', title: '美股大盘', subTitle: '标普500', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'SP:SPX', tag: '原生' },
-      { finnhub: 'QQQ', badge: '纳指', title: '纳斯达克', subTitle: '纳指100', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'NASDAQ:NDX', tag: '科技' },
-      { finnhub: 'DIA', badge: '道指', title: '道琼斯', subTitle: '道指 DJI', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Yahoo Finance', tvSymbol: 'DJ:DJI', tag: '蓝筹' },
+      { finnhub: 'SPY', badge: '标普', title: '美股大盘', subTitle: '标普500', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'SP:SPX', tag: '原生' },
+      { finnhub: 'QQQ', badge: '纳指', title: '纳斯达克', subTitle: '纳指100', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'NASDAQ:NDX', tag: '科技' },
+      { finnhub: 'DIA', badge: '道指', title: '道琼斯', subTitle: '道指 DJI', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Yahoo Finance', tvSymbol: 'DJ:DJI', tag: '蓝筹' },
       { finnhub: null, badge: '加密', title: '加密货币', subTitle: 'BTC', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: 'Alternative.me', source: 'Alternative.me', tvSymbol: 'BINANCE:BTCUSDT', tag: '实时' },
-      { finnhub: 'FEZ', badge: '欧洲', title: '欧洲股市', subTitle: 'STOXX 50', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'EUREX:FESX1!', tag: '波动率' },
-      { finnhub: 'INDA', badge: '印度', title: '印度股市', subTitle: 'NIFTY 50', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'NSE:NIFTY', tag: '波动率' },
-      { finnhub: 'EWJ', badge: '日本', title: '日本股市', subTitle: '日经 225', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'TVC:NI225', tag: '波动率' },
-      { finnhub: 'EWH', badge: '港股', title: '香港股市', subTitle: '恒生指数', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'TVC:HSI', tag: '波动率' },
-      { finnhub: 'GLD', badge: '黄金', title: '现货黄金', subTitle: 'XAU/USD', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '避险锚 · 见黄金三地', source: '伦敦金', tvSymbol: 'OANDA:XAUUSD', tag: '避险' },
-      { finnhub: 'BNO', badge: '布油', title: '布伦特原油', subTitle: 'Brent', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '全球油价基准', source: 'ICE', tvSymbol: 'TVC:UKOIL', tag: '商品' },
-      { finnhub: 'USO', badge: '美油', title: 'WTI 原油', subTitle: 'WTI', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '北美油价基准', source: 'NYMEX', tvSymbol: 'TVC:USOIL', tag: '商品' },
-      { finnhub: 'VIXY', badge: 'VIXY', title: '波动率ETF', subTitle: '波动率反向情绪', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'TVC:VIX', tag: '波动率' },
-      { finnhub: 'UUP', badge: '美元', title: '美元指数风向', subTitle: 'DXY / UUP 流动性锚', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'TVC:DXY', tag: '流动性' }
+      { finnhub: 'FEZ', badge: '欧洲', title: '欧洲股市', subTitle: 'STOXX 50', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'EUREX:FESX1!', tag: '波动率' },
+      { finnhub: 'INDA', badge: '印度', title: '印度股市', subTitle: 'NIFTY 50', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'NSE:NIFTY', tag: '波动率' },
+      { finnhub: 'EWJ', badge: '日本', title: '日本股市', subTitle: '日经 225', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'TVC:NI225', tag: '波动率' },
+      { finnhub: 'EWH', badge: '港股', title: '香港股市', subTitle: '恒生指数', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'TVC:HSI', tag: '波动率' },
+      { finnhub: 'GLD', badge: '黄金', title: '现货黄金', subTitle: 'XAU/USD', score: null, mode: 'range', price: '--', change: '--', rangeText: '避险锚 · 见黄金三地', source: '伦敦金', tvSymbol: 'OANDA:XAUUSD', tag: '避险' },
+      { finnhub: 'BNO', badge: '布油', title: '布伦特原油', subTitle: 'Brent', score: null, mode: 'range', price: '--', change: '--', rangeText: '全球油价基准', source: 'ICE', tvSymbol: 'TVC:UKOIL', tag: '商品' },
+      { finnhub: 'USO', badge: '美油', title: 'WTI 原油', subTitle: 'WTI', score: null, mode: 'range', price: '--', change: '--', rangeText: '北美油价基准', source: 'NYMEX', tvSymbol: 'TVC:USOIL', tag: '商品' },
+      { finnhub: 'VIXY', badge: 'VIXY', title: '波动率ETF', subTitle: '波动率反向情绪', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'TVC:VIX', tag: '波动率' },
+      { finnhub: 'UUP', badge: '美元', title: '美元指数风向', subTitle: 'DXY / UUP 流动性锚', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'TVC:DXY', tag: '流动性' }
     ];
 
     const treasuryCurve = [
