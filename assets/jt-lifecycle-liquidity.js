@@ -28,7 +28,7 @@ style.textContent=`
 .jtll-status{color:#8fa3b0;font-size:11px;margin:-2px 0 8px}
 .jtll-row{display:grid;grid-template-columns:150px 52px 1fr 34px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #232e39}
 @media(max-width:560px){.jtll-row{grid-template-columns:110px 46px 1fr 30px}}
-.jtll-name{font-size:14px}.jtll-name small{display:block;color:#8fa3b0;font-size:11px;margin-top:2px}
+.jtll-name{font-size:14px}.jtll-namebtn{background:none;border:none;padding:0;color:#e8eef2;font:inherit;font-weight:700;cursor:pointer;text-align:left}.jtll-namebtn:hover{color:#7df9ff}.jtll-namebtn i{font-style:normal;color:#22d3ee;font-size:11px}.jtll-leaderbtn{background:none;border:none;padding:0;color:#7df9ff;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.jtll-name small{display:block;color:#8fa3b0;font-size:11px;margin-top:2px}
 .jtll-pill{text-align:center;font-size:12px;padding:3px 0;border-radius:12px;border:1px solid}
 .jtll-good{color:#3ddc84;border-color:#3ddc84}.jtll-hot{color:#ffb454;border-color:#ffb454}
 .jtll-mid{color:#63b3c2;border-color:#63b3c2}.jtll-bad{color:#ff6b6b;border-color:#ff6b6b}
@@ -89,13 +89,18 @@ const lifeState={open:false,filter:null,group:null,ticker:null,showAll:false};
 let lastRadar=null;
 if(lifeEl)lifeEl.addEventListener('click',e=>{
   const st=e.target.closest('[data-jtll-stage]'),tg=e.target.closest('[data-jtll-toggle]'),
-    mb=e.target.closest('[data-jtll-members]'),chip=e.target.closest('[data-jtll-ticker]'),
+    mb=e.target.closest('[data-jtll-members]'),chip=e.target.closest('[data-jtll-ticker]'),lead=e.target.closest('[data-jtll-leader]'),
     more=e.target.closest('[data-jtll-more]'),close=e.target.closest('[data-jtll-close]');
   if(st){const v=st.getAttribute('data-jtll-stage');
     // 点谁看谁（Jen 2026-12-19）：再点同一阶段不回全部，保持该阶段展开
     if(lifeState.filter!==v){lifeState.filter=v;lifeState.group=null;lifeState.ticker=null;lifeState.showAll=false;}
     lifeState.open=true;}
   else if(tg){lifeState.open=!lifeState.open;}
+  else if(lead){const gn=lead.getAttribute('data-jtll-group'),tk=lead.getAttribute('data-jtll-leader');
+    // 点龙头代码（Jen 2026-12-19）：直接展开成分股并打开该股详情；再点收起详情
+    if(lifeState.group===gn&&lifeState.ticker===tk)lifeState.ticker=null;
+    else{lifeState.group=gn;lifeState.ticker=tk;lifeState.showAll=false;}
+    lifeState.open=true;}
   else if(mb){const v=mb.getAttribute('data-jtll-members');
     lifeState.group=lifeState.group===v?null:v;lifeState.ticker=null;lifeState.showAll=false;}
   else if(chip){lifeState.group=chip.getAttribute('data-jtll-group');
@@ -167,7 +172,7 @@ function renderLifecycle(radar){
   const status=!lifeState.open?'已折叠 · 当前选中「'+lifeState.filter+'」· 点阶段展开该阶段'
     :'已展开「'+lifeState.filter+'」'+shown.length+' 条 · 点其他阶段切换';
   lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-head"><div><div class="jtll-en">MAINLINE LIFECYCLE</div><h3>主线生命周期</h3>'
-    +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 按主线强度前 '+rows.length+' 条 · 持续性为当日口径 · 点阶段只看该阶段</div></div>'
+    +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 按主线强度前 '+rows.length+' 条 · 持续性为当日口径 · 点主线名看成分股、点龙头代码看详情</div></div>'
     +'<button type="button" class="jtll-toggle'+(lifeState.open?' on':'')+'" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起 ▴':'展开详情 ▾')+'</button></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
     +'<div class="jtll-stages">'+order.map(s=>{const sel=lifeState.filter===s;
@@ -175,7 +180,7 @@ function renderLifecycle(radar){
     +'<div class="jtll-status" aria-live="polite">'+status+'</div>'
     +(lifeState.open?(shown.length?shown.map(({g,st,p})=>{
       const lc=g.lifecycle||{};
-      return '<div class="jtll-row'+(lifeState.group===g.name?' flash':'')+'"><div class="jtll-name">'+esc(g.name)+'<small>龙头 '+esc(g.leader||'--')+' · 强度 '+Math.round(g.score)+'</small></div>'
+      return '<div class="jtll-row'+(lifeState.group===g.name?' flash':'')+'"><div class="jtll-name"><button type="button" class="jtll-namebtn" data-jtll-members="'+esc(g.name)+'" aria-expanded="'+(lifeState.group===g.name)+'" title="点开成分股">'+esc(g.name)+' <i>'+(lifeState.group===g.name?'▴':'▾')+'</i></button><small>龙头 '+(g.leader?'<button type="button" class="jtll-leaderbtn" data-jtll-group="'+esc(g.name)+'" data-jtll-leader="'+esc(g.leader)+'" title="点开 '+esc(g.leader)+' 详情">'+esc(g.leader)+'</button>':'--')+' · 强度 '+Math.round(g.score)+'</small></div>'
         +'<span class="jtll-pill '+(pillCls[st]||'jtll-mid')+'">'+esc(st||'--')+'</span>'
         +'<div class="jtll-bar"><i style="width:'+(p??0)+'%"></i></div><b>'+(p??'--')+'</b>'
         +'<div class="jtll-rel"><span>相对强度 5日 '+sgn(lc.relativeMean5)+' · 10日 '+sgn(lc.relativeMean10)+' · 20日 '+sgn(lc.relativeMean20)+'</span>'
