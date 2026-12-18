@@ -16,7 +16,12 @@ style.textContent=`
 .jtll-meta{color:#8fa3b0;font-size:11px;margin-top:4px}
 .jtll-concl{border-left:3px solid #63b3c2;background:#18222c;padding:10px 12px;border-radius:6px;margin:12px 0;font-size:14px;line-height:1.6}
 .jtll-stages{display:flex;gap:6px;margin:10px 0}
-.jtll-stages span{flex:1;text-align:center;padding:6px 0;border:1px solid #2a3642;border-radius:20px;font-size:12px;color:#8fa3b0}
+.jtll-stages button{flex:1;text-align:center;padding:6px 0;border:1px solid #2a3642;border-radius:20px;font-size:12px;color:#8fa3b0;background:none;cursor:pointer;font-family:inherit}
+.jtll-stages button:hover{border-color:#63b3c2;color:#e8eef2}
+.jtll-stages .sel{color:#63b3c2;border-color:#63b3c2;font-weight:700}
+.jtll-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.jtll-toggle{flex:none;background:none;border:1px solid #63b3c2;color:#63b3c2;border-radius:16px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:inherit}
+.jtll-empty{color:#8fa3b0;font-size:13px;padding:12px 0;border-top:1px solid #232e39}
 .jtll-stages .on{color:#0e141a;background:#63b3c2;font-weight:700;border-color:#63b3c2}
 .jtll-row{display:grid;grid-template-columns:150px 52px 1fr 34px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #232e39}
 @media(max-width:560px){.jtll-row{grid-template-columns:110px 46px 1fr 30px}}
@@ -53,10 +58,22 @@ function stage(g){
   if(lc.relativeMean5>=0.5)return'扩散';
   return'启动';
 }
+// 折叠与阶段筛选状态（Jen 2026-12-18：生命周期可折叠、阶段条可点筛选）；刷新重渲染不重置
+const lifeState={open:false,filter:null};
+let lastRadar=null;
+if(lifeEl)lifeEl.addEventListener('click',e=>{
+  const st=e.target.closest('[data-jtll-stage]'),tg=e.target.closest('[data-jtll-toggle]');
+  if(st){const v=st.getAttribute('data-jtll-stage');
+    lifeState.filter=lifeState.filter===v?null:v;lifeState.open=true;}
+  else if(tg){lifeState.open=!lifeState.open;if(!lifeState.open)lifeState.filter=null;}
+  else return;
+  if(lastRadar)renderLifecycle(lastRadar);
+});
 const pillCls={'高潮':'jtll-hot','扩散':'jtll-good','启动':'jtll-mid','退潮':'jtll-bad'};
 
 function renderLifecycle(radar){
   if(!lifeEl)return;
+  lastRadar=radar;
   const groups=(radar.groups||[]).filter(g=>ok(g.score)).slice().sort((a,b)=>b.score-a.score).slice(0,8);
   if(!groups.length){lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-fail">数据拉取失败 · 主线生命周期暂无可用雷达数据</div></div>';return;}
   const rows=groups.map(g=>({g,st:stage(g),p:persistence(g.lifecycle)}));
@@ -69,18 +86,20 @@ function renderLifecycle(radar){
   if(hot.length)concl+='；'+esc(hot.join('/'))+' 已进入高潮区（强度≥89、5日相对强度陡峭），后续看持续性分数是否回落——回落先于价格转弱，是退潮预警';
   if(ebb.length)concl+='；'+esc(ebb.join('/'))+' 5日相对强度转负，处退潮观察';
   concl+='。';
-  lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-en">MAINLINE LIFECYCLE</div><h3>主线生命周期</h3>'
-    +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 按主线强度前 '+rows.length+' 条 · 持续性为当日口径</div>'
+  const shown=lifeState.filter?rows.filter(r=>r.st===lifeState.filter):rows;
+  lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-head"><div><div class="jtll-en">MAINLINE LIFECYCLE</div><h3>主线生命周期</h3>'
+    +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 按主线强度前 '+rows.length+' 条 · 持续性为当日口径 · 点阶段筛选</div></div>'
+    +'<button type="button" class="jtll-toggle" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起 ▴':'展开详情 ▾')+'</button></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
-    +'<div class="jtll-stages">'+order.map(s=>'<span'+(s===dominant?' class="on"':'')+'>'+s+'</span>').join('')+'</div>'
-    +rows.map(({g,st,p})=>{
+    +'<div class="jtll-stages">'+order.map(s=>'<button type="button" data-jtll-stage="'+s+'" aria-pressed="'+(lifeState.filter===s)+'" class="'+(lifeState.filter===s?'sel':s===dominant?'on':'')+'">'+s+' '+(counts[s]||0)+'</button>').join('')+'</div>'
+    +(lifeState.open?(shown.length?shown.map(({g,st,p})=>{
       const lc=g.lifecycle||{};
       return '<div class="jtll-row"><div class="jtll-name">'+esc(g.name)+'<small>龙头 '+esc(g.leader||'--')+' · 强度 '+Math.round(g.score)+'</small></div>'
         +'<span class="jtll-pill '+(pillCls[st]||'jtll-mid')+'">'+esc(st||'--')+'</span>'
         +'<div class="jtll-bar"><i style="width:'+(p??0)+'%"></i></div><b>'+(p??'--')+'</b>'
         +'<div class="jtll-rel">相对强度 5日 '+sgn(lc.relativeMean5)+' · 10日 '+sgn(lc.relativeMean10)+' · 20日 '+sgn(lc.relativeMean20)+'</div></div>';
-    }).join('')
-    +'<details><summary>阶段与持续性口径</summary>阶段由相对强度 5/10/20 日均值与主线强度判定：启动＝5日相对强度刚转正（&lt;0.5）；扩散＝5日相对强度≥0.5；高潮＝强度≥89 且5日相对强度&gt;2（拥挤）；退潮＝5日相对强度转负。持续性 0–100：50 + 5/10/20 日相对强度符号一致性（权重 15/10/5）+ 5日相对强度幅度（每 1 点 5 分，上限 ±15）。数据缺失显示 --，不填模拟值。</details></div>';
+    }).join(''):'<div class="jtll-empty">前 '+rows.length+' 条主线中暂无「'+esc(lifeState.filter)+'」阶段 · 再点一次该阶段看全部</div>')
+    +'<details><summary>阶段与持续性口径</summary>阶段由相对强度 5/10/20 日均值与主线强度判定：启动＝5日相对强度刚转正（&lt;0.5）；扩散＝5日相对强度≥0.5；高潮＝强度≥89 且5日相对强度&gt;2（拥挤）；退潮＝5日相对强度转负。持续性 0–100：50 + 5/10/20 日相对强度符号一致性（权重 15/10/5）+ 5日相对强度幅度（每 1 点 5 分，上限 ±15）。数据缺失显示 --，不填模拟值。</details>':'')+'</div>';
 }
 
 function renderLiquidity(radar,quotes){
