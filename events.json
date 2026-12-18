@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 00:40 北京时间",
+  "updatedAt": "2026-12-19 04:39 北京时间",
   "baseDate": "2026-12-18",
   "macros": [
     {
@@ -41,115 +41,115 @@
   ],
   "news": [
     {
+      "id": "news-056030",
+      "channel": "CNBC 科技",
+      "title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+      "summary": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there'...",
+      "link": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
+      "displayTime": "12/19 04:27",
+      "publishedAt": "2026-12-18T20:27:28+00:00",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-4d97a8",
+      "channel": "CNBC 科技",
+      "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning",
+      "summary": "The National Security Agency flagged AI discoveries as it urged vendors to speed up adoption of quantum-hardened...",
+      "link": "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
+      "displayTime": "12/19 03:58",
+      "publishedAt": "2026-12-18T19:58:58+00:00",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-73d6ba",
+      "channel": "CNBC 财经",
+      "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+      "summary": "Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices.",
+      "link": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+      "displayTime": "12/19 03:54",
+      "publishedAt": "2026-12-18T19:54:20+00:00",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-4bfb52",
+      "channel": "CNBC 科技",
+      "title": "Amazon signs deal with rival Zipline to boost drone deliveries",
+      "summary": "Zipline will shuttle same-day and ultrafast Amazon deliveries in select areas beginning next year.",
+      "link": "https://www.cnbc.com/2026/12/18/amazon-signs-deal-with-rival-zipline-to-boost-drone-deliveries.html",
+      "displayTime": "12/19 03:25",
+      "publishedAt": "2026-12-18T19:25:48+00:00",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-e21afd",
       "channel": "CNBC 科技",
       "title": "Google launches Gemini Helium AI model that can cut coding costs",
       "summary": "Google's Gemini Helium can cut the cost of some coding tasks by up to 30%, the company said.",
       "link": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
-      "displayTime": "12/19 00:35",
-      "publishedAt": "2026-12-18T16:35:38+00:00",
+      "displayTime": "12/19 03:20",
+      "publishedAt": "2026-12-18T19:20:57+00:00",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-84d49a",
+      "id": "news-6e5d04",
       "channel": "Yahoo 聚合",
-      "title": "Wall St rises as megacaps, financials offset Micron warning impact",
+      "title": "CleanSpark sells $372 million in bitcoin to fund Texas AI data centers",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZ0VZZ2k5ZEl1WkVkRkRsVjd5eDJuTGJnZjVCcVJzVmtfa0JaWU9hWjgxRGRRekwzSTMxM1VhTzNNNkhrNUM3cHVsYnN5Q3ZERkhuREhELWZoTGtCVW5lV0FVVkliVVFwVDBoTzl3bXhJMlMweUpWZVIzbUpST2RxTzhNT21QcUtrWTJUeEtkb1BlTWxU?oc=5",
-      "displayTime": "12/18 23:44",
-      "publishedAt": "2026-12-18T15:44:27+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-785ff9",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia reportedly upping chip compliance controls amid smuggling scandal",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPLTRNRXVfeTk4aS1NS3g1S0dJS3QySjF1WEhqR3FKbHp5TDNSUDlrNDZ4MlFKRWFDZC1YXzJhc2xCZmp4aXRzc0VRUkxJS0pMRC03MnVqZFRWd0ZOOU5Id0dvMFF1RUZZZ3RvTE8tOG00ZEoyRVIxb2Rvam1ES2Y4TGhJakROLWZsNHJnazZNSWR4MWNYNnVfdV9jNmxkclBvNW56Zkk4dGV4U3JTNHB0MFFGZXp0UTVsWE1nRW5FbUhYeDAtXzFfM1RCQ2E?oc=5",
-      "displayTime": "12/18 23:22",
-      "publishedAt": "2026-12-18T15:22:03+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-b4e2ae",
-      "channel": "Yahoo 聚合",
-      "title": "Fed's Williams says demand-driven inflation calls for tighter monetary policy - CNBC",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMTZ3VWlaUGVWMnJOTV9SVXNUbjNvTVoyZjVTTUpEcnhNWTFNZzRnWFI0b1hhR3ZEUGFnUjBKVWJTbmZsQXgtNkVrUzdJS0YxdG5rTmZBaVFqMzhmVDRLejl5Y2pqT1U4a1M1RG9oUEtJZ0lHS0tZTFFKRzN4dXBrM21wZUVrYjl4OFlFVHYzXzhPdll5RTU4THVrNU5JQQ?oc=5",
-      "displayTime": "12/18 23:19",
-      "publishedAt": "2026-12-18T15:19:21+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-64bd18",
-      "channel": "Yahoo 聚合",
-      "title": "S&P 500 Today: What Investors Need to Know at the Stock Market’s Open",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYm5FOEM1NWMyeGdET1hxNFVVSUY4RUxfVTB4eGtxdzdhMTdieWtGSHNYMm5SYmdhLXNWaDFzTFQ2aGlRLWRlSXBvVVlHM0haTS1PMjFYWWtsMWY3RnBfU2NERzhkbWZtNHctZkJ2RWUzNVY5SDIzRC1Id083VjhKVHVOaXZNa0FtZ0tSd0JpOHZpWWE2NEE?oc=5",
-      "displayTime": "12/18 23:09",
-      "publishedAt": "2026-12-18T15:09:52+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-8140f5",
-      "channel": "Yahoo 聚合",
-      "title": "Chip stocks' blistering $1.6 trillion rally has a dot-com echo — here's what history says comes next: Chart of the Day",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNX2hRbjJIUGVDTGd5WVhNWE1wWU5nZlNKVFFXbDh5c3BiWDcxZkM0SE1MVXhFLXlDWVVLYWdiaGFqWVZjc0xjUV9meUZOd1R5SWhiMlVhZTBGWmZGZTBzRFZycVlUVmxzMks4Sk9ZNnU0V3VqbEZoYXJDS2JlTW5YbkE2TF9leGc4VExITkoxazdkVGZ0aGs0Z2JnbGdKdGJJX2Exa2dKX25jQTA4UU8tb1JVNEEtU3p1WTFtbWdNTU9TcGZ4U3RRbUNtM3VWV3A3RjMxTl80U1Exa2J5S0dBU0VVZ0FxMkZYNkh3ZjlWUG9Mb21TZUh6ZnZScDdIWGtVUmc?oc=5",
-      "displayTime": "12/18 23:04",
-      "publishedAt": "2026-12-18T15:04:13+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQaS10b3NPOXZjRlhDZkt1cm94Q0k1MGdmTG5yc0ZZMlRvWlpoN1pIeVVNdFVNdElXX2pCb01ycUJlVXVWaUUxZU51RHg3SHgxWmU0MkVUZ0xkY3R5NWhRUVdtX1lHUGt1RUwwYzdRNTZPT3J3a1d3YWxqS3FUQWlTRmdrNXVld1pTdUxF?oc=5",
+      "displayTime": "12/19 03:00",
+      "publishedAt": "2026-12-18T19:00:00+00:00",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-8db7ea",
+      "id": "wire-101e33",
       "source": "Bloomberg.com",
+      "title": "Why the US Commerce and Treasury Secretaries Are Feuding",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNcE5oUGV6T1VHanJHaUtvdUt5X3ZFR3hOUFV3X3NweGFOWm4tMHpPdnk4OUZicGVQN3dJbTBKeVZqSGEySlNyS214SjQwdHBMcFdfYmZBQkYtUkJYNVRCNDU1NzQzdlV1MVJQajNWSGhJZE1LWnhwaXRCdXNLMUYwLXRncjVVUW9wbkxoSHVoR3lRV0RYVWptdTc2Tl83YmllVHpDTHBIN1JsUHhPQWpsTmp2ZzdxNjNhVVVpSHQ5YlhOVnVabmc?oc=5",
+      "displayTime": "12/19 04:34",
+      "publishedAt": "2026-12-18T20:34:53+00:00"
+    },
+    {
+      "id": "wire-086de5",
+      "source": "Mashable",
+      "title": "Nvidia's quarterly report arrived late, and it came with big warnings for investors",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQM0pRODJMWXZ4cGtMS0ROMjFSR0xDbGlmZjE5MzVfc2Fac3poUFVydzVTZ1AtcGZHNmh0NUFadkFTYzc3bXFlVEJ6ZGtwcTRiRzlqQ1lsc3lqRENMdjh6cWVPRU1BS282dGNqVmszeXB0TnZ0UEF5NVFXRkYtaVNjZFk3Z3A5UQ?oc=5",
+      "displayTime": "12/19 04:18",
+      "publishedAt": "2026-12-18T20:18:51+00:00"
+    },
+    {
+      "id": "wire-642ab7",
+      "source": "Bloomberg",
+      "title": "Watch Nvidia Eyes New Cloud Business Model as Scrutiny Mounts",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX0piNVlNZS16eFVSMnhCT29lWUNVOGU2dE1oX1EzRlpXV2lxRFVkYWV0YWpid2hDLWxiZzFlRDFZWHU1QTU0ZUttQi1SYTEyUEkyeVVCdXZESzAzUVlOY3JSamJBbkhZY09Zc1NWLVlvVmJVaktzVlNzN0lXTTNkNzZOTFJlTEU?oc=5",
+      "displayTime": "12/19 03:35",
+      "publishedAt": "2026-12-18T19:35:20+00:00"
+    },
+    {
+      "id": "wire-8db7ea",
+      "source": "Bloomberg",
       "title": "Lutnick Points Fingers, Intensifies Pressure on Nvidia Over Chip Smuggling",
       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQcEpxTWVfMTFfUFpmY2tKeDZxcjFNeHRtU08wT0FXSkZaQ3VJVWppdF9oWmJSZEdaSEo0bzBBZjEwUU9raW9wN3Q5blQ5RVZ2a3QxUHZfYnNGbENQRzJET3VtMjRTNmVZRHJIME0xMU5VY1FGMFE3aXhmbmp3SVNqVkZCaVpncFFYdjlxMTJrNy1waWtVX3ltOVpBcG5fX2tl?oc=5",
-      "displayTime": "12/19 00:33",
-      "publishedAt": "2026-12-18T16:33:09+00:00"
+      "displayTime": "12/19 03:33",
+      "publishedAt": "2026-12-18T19:33:09+00:00"
     },
     {
-      "id": "wire-86c621",
-      "source": "Reuters",
-      "title": "From AI euphoria to anxiety: Nvidia's turbulent 2026 in five charts",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdDd2clp3bTJiVklmbFJJOFppeHBTekEyNkFOcDVJUXdudURSLUt2akJneGVfMlZHR0hkaFVuVmlYU1ZwRHMwV3Zzc2Z4WHpOTF9lUFp5ZTMwbUxYWEtaZi13WVlid1Exbk1PaDc5Z2ZyLTRUa2o2WHdqVXRtY3lFeFF5QXk4Y0Z6SEh2Sk9aQmxNSkNPZjVTVnYzTTE3dndWM3o1blhadlp3SkE?oc=5",
-      "displayTime": "12/19 00:07",
-      "publishedAt": "2026-12-18T16:07:07+00:00"
+      "id": "wire-960525",
+      "source": "The Motley Fool",
+      "title": "Here's How Much Nvidia Stock Could Be Worth by the End of 2027, According to Wall Street Analysts",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNU0JqN2steU1ITkVzci1EXzVGT0dFdjQ3bVlXN2g2WGlSZm85Qm5YMXEzTmtSdGIwUXJUQ1IwWjlzb0RpYVRnSmlYQjV1OGVHdW9fb3VuS3hRYUpIS0E1U2xxV1lsbVRLcGZFN3I2ZmhQQTZFOF9hWDUtS2N4VDRJSkFlOHlYXzFLWXFrQWtBdkdsbmM1M05JOU5UU2wtS2xibmFuR0ZB?oc=5",
+      "displayTime": "12/19 03:05",
+      "publishedAt": "2026-12-18T19:05:02+00:00"
     },
     {
-      "id": "wire-88f4dc",
-      "source": "The Washington Post",
-      "title": "Trump’s Nvidia problem grows as Senate seeks more Cabinet testimony",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUk95d1VVbE9vTXVHOEozSEQ0aVBIMmlPOGRIMDIzY3hDQzJaQUxucGdIcmhiZEVzVm1XdVpjWmdPMVI3cXIyRW1FV3d1anpTaDE2ODNnU0V2VXJaNE1TajNVY0Y2Q1hBZGxjaldWSm5zdlR0X2c5NWF2SExqV2pNWWd1WnpTVVZ4dTl6MURKemxnX0d3TUtoQVh4aG1BUjJtbFA3TlFEWElzQjBoTEctWkdZOHE?oc=5",
-      "displayTime": "12/19 00:02",
-      "publishedAt": "2026-12-18T16:02:38+00:00"
-    },
-    {
-      "id": "wire-a43517",
-      "source": "The Washington Post",
-      "title": "Nvidia braces for a year of government investigations and courtroom drama",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVjNlX05JQlZ0NUNzY1ZNSHJ5eUhZUlVlSkdtdnVEWGcwZEdpSldUMGdCRTlGUURNUm4zdmttTExGeHdmdkZNZEZRUEtWUGxwaUZjZnA1VjF0cjJtRGhuU3B6MUpOdng1M1Azd1NYbko4TnByY2ZMVWppQVU3Qi1NaVh2ZU9HdjRiLVpPVk9HMWk1Zk0wUUVORl9GVDF4R2NfNUpkUDVHdDljcWVWTVNmd0tSNkc?oc=5",
-      "displayTime": "12/19 00:02",
-      "publishedAt": "2026-12-18T16:02:37+00:00"
-    },
-    {
-      "id": "wire-d19509",
-      "source": "The New York Times",
-      "title": "Nvidia Scandal Jolts a Dormant Congress Into a Muscular Stance",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5nYUhiMFQtdDhKOElQZDVabzRNcTNRSXdqdDMwUktuRW4xS29GUFgxMm5LU2dqdkxTN0ZNWlFPaXhrV0FVTW1BUjJnLWZXQkthTEwyekg0X2dMNGVra0s4OERUcE1UbUVFWC1LUmtCaDV4NV9waUlhOU9URDFkUQ?oc=5",
-      "displayTime": "12/18 23:46",
-      "publishedAt": "2026-12-18T15:46:01+00:00"
-    },
-    {
-      "id": "wire-785ff9",
-      "source": "Yahoo Finance",
-      "title": "Nvidia reportedly upping chip compliance controls amid smuggling scandal",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPLTRNRXVfeTk4aS1NS3g1S0dJS3QySjF1WEhqR3FKbHp5TDNSUDlrNDZ4MlFKRWFDZC1YXzJhc2xCZmp4aXRzc0VRUkxJS0pMRC03MnVqZFRWd0ZOOU5Id0dvMFF1RUZZZ3RvTE8tOG00ZEoyRVIxb2Rvam1ES2Y4TGhJakROLWZsNHJnazZNSWR4MWNYNnVfdV9jNmxkclBvNW56Zkk4dGV4U3JTNHB0MFFGZXp0UTVsWE1nRW5FbUhYeDAtXzFfM1RCQ2E?oc=5",
-      "displayTime": "12/18 23:22",
-      "publishedAt": "2026-12-18T15:22:03+00:00"
+      "id": "wire-bb06f9",
+      "source": "WSJ",
+      "title": "See How Much Nvidia Stock Is Held by Members of Congress",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSEFtcDRjclVUY3g0SmowNTJVN2hfSzZzREVRdTBaVk5WU3ZaVE5idUhuMl9LeGN3QlJ4SVRkckpUb0FYTFdPZDB4UVdkeVZ1MzE3N0tKamIxRng2WDg5OXVvMFl6NFlLbHgyMFdnb0FyaXExLTZuTFdHYkJNSHNaR1pJR2V1b0Ezb3JYWWVscm9pcG5vMk5NUnM1dnBQQVltdHJZ?oc=5",
+      "displayTime": "12/19 03:00",
+      "publishedAt": "2026-12-18T19:00:00+00:00"
     }
   ],
-  "dataTime": "2026-12-18T16:35:38+00:00"
+  "dataTime": "2026-12-18T20:34:53+00:00"
 }
