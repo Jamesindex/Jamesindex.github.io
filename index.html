@@ -486,7 +486,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
-        <span class="text-xs text-slate-500 font-mono-num">12 项 · 0–100 标尺</span>
+        <span class="text-xs text-slate-500 font-mono-num">13 项 · 0–100 标尺（无真实分位时显示 --）</span>
       </div>
       <div class="section-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-global"></div>
     </section>
@@ -754,7 +754,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 <section id="sec-data-health" class="jt-intelligence"><div class="jti-head"><div><small>DATA HEALTH CENTER / 数据运维</small><h2>全站数据健康与更新状态</h2></div><button id="jt-health-refresh" type="button">↻ 检查数据</button></div><div class="jti-panel" id="jt-data-health"><div class="jti-sub"><b>数据健康中心</b><span id="jti-health-count">--</span></div><div id="jti-health">等待检查…</div></div><div id="jt-options-health" class="jt-v4-health jti-panel" aria-live="polite">期权数据状态待确认</div><div id="jt-pipeline-health" class="jt-v4-health"></div><details class="jt-data-details"><summary>数据口径与连接设置</summary><p>市场行情、宏观观测和研究资料的更新周期不同。报价与确认日线独立标注；ETF代理不等同于原生指数或现货。供应商及来源元数据保留于数据记录，以供核验。健康中心状态口径：数据可用 / 本期未到（应到期已到、下一期未到更新时点）/ 数据滞后 / 部分覆盖 / 任务失败 / 缺数据 / 待确认，分别判断、互不遮蔽；模式标注为实时 / 延迟快照 / 日线 / 不可用，未标注来源或数据时间时不推测。</p><div class="jt-data-settings"><button type="button" onclick="openApiModal()">行情连接设置</button><span>本轮直接报价请求：<span id="quotaUsedCount">0</span> / 60 次/分</span></div><div class="jt-data-source-links"><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener">信用利差原始观测</a><a href="https://www.aaii.com/assetallocationsurvey" target="_blank" rel="noopener">散户配置原始调查</a></div></details><div class="jti-footer">数据日/数据时间、应到日、采集/生成时间与后台任务状态分别标注、独立判断：任务成功不等于数据新鲜，采集时间不等于数据时间；旧数据标注滞后，缺失显示 --。计划周期不代表实际更新承诺。</div></section>
     <!-- 极简页脚 -->
     <footer class="pt-2 pb-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 border-t border-white/[0.05]">
-      <div>标尺说明：市场卡片 0–100 为情绪与反向波动率分位；美债与公司卡片 0–100 为 52 周区间位置。</div>
+      <div>标尺说明：加密卡为 Alternative.me 恐惧贪婪指数；公司卡 0–100 为真实 52 周区间位置（服务端日线计算）；其余市场/美债卡暂无真实分位数据，显示 -- 待接入，不再使用硬编码分数。</div>
       
     </footer>
   </main>
@@ -853,6 +853,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     }
 
     function getGaugeStyle(score, mode = 'range') {
+      if (!Number.isFinite(score)) return { color: '#94a3b8', label: '分数待接入' };
       if (score <= 25) return { color: '#ef4444', label: mode === 'sentiment' ? '极度恐慌' : '52周低位' };
       if (score <= 45) return { color: '#f97316', label: mode === 'sentiment' ? '恐慌' : '区间偏低' };
       if (score <= 60) return { color: '#eab308', label: mode === 'sentiment' ? '中性' : '区间中位' };
@@ -911,9 +912,9 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           </div>
 
           <div class="my-2 relative">
-            ${renderArcSVG(item.score, st.color, uid)}
+            ${renderArcSVG(Number.isFinite(item.score) ? item.score : 0, st.color, uid)}
             <div class="text-center -mt-8">
-              <div class="text-2xl sm:text-3xl font-extrabold font-mono-num" style="color: ${st.color}">${item.score}</div>
+              <div class="text-2xl sm:text-3xl font-extrabold font-mono-num" style="color: ${st.color}">${Number.isFinite(item.score) ? item.score : '--'}</div>
             </div>
           </div>
 
@@ -998,35 +999,36 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     }
 
     const globalMarkets = [
-      { finnhub: 'SPY', badge: '标普', title: '美股大盘', subTitle: '标普500', score: 34, mode: 'sentiment', price: '--', change: '--', rangeText: 'ETF代理 · 待接入', source: 'Nasdaq', tvSymbol: 'SP:SPX', tag: '原生' },
-      { finnhub: 'QQQ', badge: '纳指', title: '纳斯达克', subTitle: '纳指100', score: 38, mode: 'sentiment', price: '--', change: '--', rangeText: 'ETF代理 · 待接入', source: 'Nasdaq', tvSymbol: 'NASDAQ:NDX', tag: '科技' },
-      { finnhub: null, badge: '加密', title: '加密货币', subTitle: 'BTC', score: 6, mode: 'sentiment', price: '--', change: '--', rangeText: 'Alternative.me', source: 'Alternative.me', tvSymbol: 'BINANCE:BTCUSDT', tag: '实时' },
-      { finnhub: 'FEZ', badge: '欧洲', title: '欧洲股市', subTitle: 'STOXX 50', score: 52, mode: 'sentiment', price: '--', change: '--', rangeText: 'ETF代理 · 待接入', source: 'Nasdaq', tvSymbol: 'EUREX:FESX1!', tag: '波动率' },
-      { finnhub: 'INDA', badge: '印度', title: '印度股市', subTitle: 'NIFTY 50', score: 56, mode: 'sentiment', price: '--', change: '--', rangeText: 'ETF代理 · 待接入', source: 'Nasdaq', tvSymbol: 'NSE:NIFTY', tag: '波动率' },
-      { finnhub: 'EWJ', badge: '日本', title: '日本股市', subTitle: '日经 225', score: 64, mode: 'sentiment', price: '--', change: '--', rangeText: 'ETF代理 · 待接入', source: 'Nasdaq', tvSymbol: 'TVC:NI225', tag: '波动率' },
-      { finnhub: 'EWH', badge: '港股', title: '香港股市', subTitle: '恒生指数', score: 44, mode: 'sentiment', price: '--', change: '--', rangeText: 'ETF代理 · 待接入', source: 'Nasdaq', tvSymbol: 'TVC:HSI', tag: '波动率' },
-      { finnhub: 'GLD', badge: '黄金', title: '现货黄金', subTitle: 'XAU/USD', score: 78, mode: 'sentiment', price: '--', change: '--', rangeText: '避险锚 · 见黄金三地', source: '伦敦金', tvSymbol: 'OANDA:XAUUSD', tag: '避险' },
-      { finnhub: 'BNO', badge: '布油', title: '布伦特原油', subTitle: 'Brent', score: 45, mode: 'sentiment', price: '--', change: '--', rangeText: '全球油价基准', source: 'ICE', tvSymbol: 'TVC:UKOIL', tag: '商品' },
-      { finnhub: 'USO', badge: '美油', title: 'WTI 原油', subTitle: 'WTI', score: 36, mode: 'sentiment', price: '--', change: '--', rangeText: '北美油价基准', source: 'NYMEX', tvSymbol: 'TVC:USOIL', tag: '商品' },
-      { finnhub: 'VIXY', badge: 'VIXY', title: '波动率ETF', subTitle: '波动率反向情绪', score: 42, mode: 'sentiment', price: '--', change: '--', rangeText: 'ETF代理 · 待接入', source: 'Nasdaq', tvSymbol: 'TVC:VIX', tag: '波动率' },
-      { finnhub: 'UUP', badge: '美元', title: '美元指数风向', subTitle: 'DXY / UUP 流动性锚', score: 58, mode: 'sentiment', price: '--', change: '--', rangeText: 'ETF代理 · 待接入', source: 'Nasdaq', tvSymbol: 'TVC:DXY', tag: '流动性' }
+      { finnhub: 'SPY', badge: '标普', title: '美股大盘', subTitle: '标普500', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'SP:SPX', tag: '原生' },
+      { finnhub: 'QQQ', badge: '纳指', title: '纳斯达克', subTitle: '纳指100', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'NASDAQ:NDX', tag: '科技' },
+      { finnhub: 'DIA', badge: '道指', title: '道琼斯', subTitle: '道指 DJI', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Yahoo Finance', tvSymbol: 'DJ:DJI', tag: '蓝筹' },
+      { finnhub: null, badge: '加密', title: '加密货币', subTitle: 'BTC', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: 'Alternative.me', source: 'Alternative.me', tvSymbol: 'BINANCE:BTCUSDT', tag: '实时' },
+      { finnhub: 'FEZ', badge: '欧洲', title: '欧洲股市', subTitle: 'STOXX 50', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'EUREX:FESX1!', tag: '波动率' },
+      { finnhub: 'INDA', badge: '印度', title: '印度股市', subTitle: 'NIFTY 50', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'NSE:NIFTY', tag: '波动率' },
+      { finnhub: 'EWJ', badge: '日本', title: '日本股市', subTitle: '日经 225', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'TVC:NI225', tag: '波动率' },
+      { finnhub: 'EWH', badge: '港股', title: '香港股市', subTitle: '恒生指数', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'TVC:HSI', tag: '波动率' },
+      { finnhub: 'GLD', badge: '黄金', title: '现货黄金', subTitle: 'XAU/USD', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '避险锚 · 见黄金三地', source: '伦敦金', tvSymbol: 'OANDA:XAUUSD', tag: '避险' },
+      { finnhub: 'BNO', badge: '布油', title: '布伦特原油', subTitle: 'Brent', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '全球油价基准', source: 'ICE', tvSymbol: 'TVC:UKOIL', tag: '商品' },
+      { finnhub: 'USO', badge: '美油', title: 'WTI 原油', subTitle: 'WTI', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '北美油价基准', source: 'NYMEX', tvSymbol: 'TVC:USOIL', tag: '商品' },
+      { finnhub: 'VIXY', badge: 'VIXY', title: '波动率ETF', subTitle: '波动率反向情绪', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'TVC:VIX', tag: '波动率' },
+      { finnhub: 'UUP', badge: '美元', title: '美元指数风向', subTitle: 'DXY / UUP 流动性锚', score: null, mode: 'sentiment', price: '--', change: '--', rangeText: '等待服务端报价', source: 'Nasdaq', tvSymbol: 'TVC:DXY', tag: '流动性' }
     ];
 
     const treasuryCurve = [
-      { badge: '10Y', title: '10年期美债', subTitle: '定价之锚', score: 79, mode: 'range', price: '--', change: '--', rangeText: '等待收益率', source: 'Treasury', tvSymbol: 'TVC:US10Y', tag: '基准' },
-      { badge: '20Y', title: '20年期美债', subTitle: '长端利率', score: 78, mode: 'range', price: '--', change: '--', rangeText: '等待收益率', source: 'Treasury', tvSymbol: 'TVC:US20Y', tag: '长端' },
-      { badge: '30Y', title: '30年期美债', subTitle: '超长端', score: 80, mode: 'range', price: '--', change: '--', rangeText: '等待收益率', source: 'Treasury', tvSymbol: 'TVC:US30Y', tag: '超长端' },
-      { badge: '利差', title: '30Y–10Y 利差', subTitle: '期限结构', score: 66, mode: 'range', price: '--', change: '--', rangeText: '等待同日收益率', source: 'Curve', tvSymbol: 'TVC:US30Y-TVC:US10Y', tag: '利差' }
+      { badge: '10Y', title: '10年期美债', subTitle: '定价之锚', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待收益率', source: 'Treasury', tvSymbol: 'TVC:US10Y', tag: '基准' },
+      { badge: '20Y', title: '20年期美债', subTitle: '长端利率', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待收益率', source: 'Treasury', tvSymbol: 'TVC:US20Y', tag: '长端' },
+      { badge: '30Y', title: '30年期美债', subTitle: '超长端', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待收益率', source: 'Treasury', tvSymbol: 'TVC:US30Y', tag: '超长端' },
+      { badge: '利差', title: '30Y–10Y 利差', subTitle: '期限结构', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待同日收益率', source: 'Curve', tvSymbol: 'TVC:US30Y-TVC:US10Y', tag: '利差' }
     ];
 
     const mag7Companies = [
-      { finnhub: 'NVDA', ticker: 'NVDA', badge: 'NVDA', title: '英伟达', subTitle: 'NASDAQ:NVDA', score: 22, mode: 'range', price: '--', change: '--', rangeText: '日收盘 · 待接入', source: 'Nasdaq', tvSymbol: 'NASDAQ:NVDA', tag: 'Mag7' },
-      { finnhub: 'MSFT', ticker: 'MSFT', badge: 'MSFT', title: '微软', subTitle: 'NASDAQ:MSFT', score: 30, mode: 'range', price: '--', change: '--', rangeText: '日收盘 · 待接入', source: 'Nasdaq', tvSymbol: 'NASDAQ:MSFT', tag: 'Mag7' },
-      { finnhub: 'GOOGL', ticker: 'GOOGL', badge: 'GOOGL', title: '谷歌', subTitle: 'NASDAQ:GOOGL', score: 22, mode: 'range', price: '--', change: '--', rangeText: '日收盘 · 待接入', source: 'Nasdaq', tvSymbol: 'NASDAQ:GOOGL', tag: 'Mag7' },
-      { finnhub: 'AMZN', ticker: 'AMZN', badge: 'AMZN', title: '亚马逊', subTitle: 'NASDAQ:AMZN', score: 45, mode: 'range', price: '--', change: '--', rangeText: '日收盘 · 待接入', source: 'Nasdaq', tvSymbol: 'NASDAQ:AMZN', tag: 'Mag7' },
-      { finnhub: 'META', ticker: 'META', badge: 'META', title: 'Meta', subTitle: 'NASDAQ:META', score: 38, mode: 'range', price: '--', change: '--', rangeText: '日收盘 · 待接入', source: 'Nasdaq', tvSymbol: 'NASDAQ:META', tag: 'Mag7' },
-      { finnhub: 'AAPL', ticker: 'AAPL', badge: 'AAPL', title: '苹果', subTitle: 'NASDAQ:AAPL', score: 88, mode: 'range', price: '--', change: '--', rangeText: '日收盘 · 待接入', source: 'Nasdaq', tvSymbol: 'NASDAQ:AAPL', tag: 'Mag7' },
-      { finnhub: 'TSLA', ticker: 'TSLA', badge: 'TSLA', title: '特斯拉', subTitle: 'NASDAQ:TSLA', score: 41, mode: 'range', price: '--', change: '--', rangeText: '日收盘 · 待接入', source: 'Nasdaq', tvSymbol: 'NASDAQ:TSLA', tag: 'Mag7' }
+      { finnhub: 'NVDA', ticker: 'NVDA', badge: 'NVDA', title: '英伟达', subTitle: 'NASDAQ:NVDA', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价 · 52周位置待计算', source: 'Nasdaq', tvSymbol: 'NASDAQ:NVDA', tag: 'Mag7' },
+      { finnhub: 'MSFT', ticker: 'MSFT', badge: 'MSFT', title: '微软', subTitle: 'NASDAQ:MSFT', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价 · 52周位置待计算', source: 'Nasdaq', tvSymbol: 'NASDAQ:MSFT', tag: 'Mag7' },
+      { finnhub: 'GOOGL', ticker: 'GOOGL', badge: 'GOOGL', title: '谷歌', subTitle: 'NASDAQ:GOOGL', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价 · 52周位置待计算', source: 'Nasdaq', tvSymbol: 'NASDAQ:GOOGL', tag: 'Mag7' },
+      { finnhub: 'AMZN', ticker: 'AMZN', badge: 'AMZN', title: '亚马逊', subTitle: 'NASDAQ:AMZN', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价 · 52周位置待计算', source: 'Nasdaq', tvSymbol: 'NASDAQ:AMZN', tag: 'Mag7' },
+      { finnhub: 'META', ticker: 'META', badge: 'META', title: 'Meta', subTitle: 'NASDAQ:META', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价 · 52周位置待计算', source: 'Nasdaq', tvSymbol: 'NASDAQ:META', tag: 'Mag7' },
+      { finnhub: 'AAPL', ticker: 'AAPL', badge: 'AAPL', title: '苹果', subTitle: 'NASDAQ:AAPL', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价 · 52周位置待计算', source: 'Nasdaq', tvSymbol: 'NASDAQ:AAPL', tag: 'Mag7' },
+      { finnhub: 'TSLA', ticker: 'TSLA', badge: 'TSLA', title: '特斯拉', subTitle: 'NASDAQ:TSLA', score: null, mode: 'range', price: '--', change: '--', rangeText: '等待服务端报价 · 52周位置待计算', source: 'Nasdaq', tvSymbol: 'NASDAQ:TSLA', tag: 'Mag7' }
     ];
 
     let customSymbols = JSON.parse(localStorage.getItem('james_custom_symbols') || '[]');
@@ -1730,16 +1732,58 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     async function fetchLiveCrypto() {
       try {
         const fng = await fetch('https://api.alternative.me/fng/?limit=1').then(r => r.json());
-        if (fng?.data?.[0]) globalMarkets[2].score = parseInt(fng.data[0].value, 10);
+        if (fng?.data?.[0]) { const cryptoCard = globalMarkets.find(x => x.badge === '加密'); if (cryptoCard) cryptoCard.score = parseInt(fng.data[0].value, 10); }
       } catch (e) {}
       try {
         const btc = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT').then(r => r.json());
         if (btc?.lastPrice) {
-          globalMarkets[2].price = `$${parseFloat(btc.lastPrice).toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+          (globalMarkets.find(x => x.badge === '加密') || {}).price = `$${parseFloat(btc.lastPrice).toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
           const pct = parseFloat(btc.priceChangePercent);
-          globalMarkets[2].change = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+          (globalMarkets.find(x => x.badge === '加密') || {}).change = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
         }
       } catch (e) {}
+    }
+
+    async function loadServerQuotes() {
+      // Formal page has no browser Finnhub key: consume server-collected quotes
+      // (data/market_quotes.json + data/mag7.json) so global/Mag7 cards are not --.
+      const grab = async u => { try { const r = await fetch(u, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+      const [mq, m7] = await Promise.all([grab('./data/market_quotes.json'), grab('./data/mag7.json')]);
+      const quotes = { ...(mq?.quotes || {}) };
+      for (const [k, q] of Object.entries(m7?.quotes || {})) {
+        if (!quotes[k] || (q.quoteTs || 0) >= (quotes[k].quoteTs || 0)) quotes[k] = { ...quotes[k], ...q };
+        else if (Number.isFinite(q.week52Position)) quotes[k] = { ...quotes[k], week52Position: q.week52Position, week52High: q.week52High, week52Low: q.week52Low, week52AsOf: q.week52AsOf };
+      }
+      const applyQuote = (item, q, label) => {
+        if (!item || !q || !Number.isFinite(q.price) || q.price <= 0) return;
+        if (Number.isFinite(q.quoteTs) && Number.isFinite(item.quoteTs) && q.quoteTs < item.quoteTs) return;
+        const proxy = label && label !== item.badge;
+        item.price = proxy ? `${label} $${q.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+          : (q.unit === 'USD' ? `$${q.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+          : q.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+        if (Number.isFinite(q.changePct)) item.change = `${q.changePct >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%`;
+        item.quoteTs = Number.isFinite(q.quoteTs) ? q.quoteTs : item.quoteTs;
+        item.quoteDate = q.asOfDate || q.marketDate || item.quoteDate;
+        item.source = q.source || item.source;
+        if (Number.isFinite(q.week52Position)) {
+          item.score = Math.round(Math.max(0, Math.min(100, q.week52Position)));
+          item.rangeText = `52周 $${Number(q.week52Low).toFixed(2)}–$${Number(q.week52High).toFixed(2)} · 截至 ${q.week52AsOf || item.quoteDate || ''}`;
+        } else {
+          item.rangeText = `${proxy ? label + ' ETF代理 · ' : ''}${q.kind === 'close' ? '日收盘' : '报价可能延迟'} · ${q.source || ''}`.trim();
+        }
+      };
+      const globalMap = { '标普': 'SPX', '纳指': 'NDX', '道指': 'DJI', '欧洲': 'FEZ', '印度': 'INDA', '日本': 'EWJ', '港股': 'EWH', '黄金': 'GLD', '布油': 'BNO', '美油': 'USO', 'VIXY': 'VIXY', '美元': 'DXY' };
+      for (const item of globalMarkets) {
+        const key = globalMap[item.badge];
+        if (!key) continue;
+        if (quotes[key]) applyQuote(item, quotes[key], ['FEZ','INDA','EWJ','EWH','GLD','BNO','USO','VIXY'].includes(key) ? key : '');
+        else if (item.badge === '美元' && quotes.UUP) applyQuote(item, quotes.UUP, 'UUP');
+        else if (item.price === '--') item.rangeText = '⚠ 数据拉取失败';
+      }
+      for (const item of mag7Companies) {
+        if (quotes[item.ticker]) applyQuote(item, quotes[item.ticker], '');
+        else if (item.price === '--') item.rangeText = '⚠ 数据拉取失败';
+      }
     }
 
     async function fetchNasdaqCards() {
@@ -1802,9 +1846,9 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       const tradeRaw = (document.getElementById('tradeRatioInput')?.value || '').trim();
       const ruleRaw = (document.getElementById('riskRuleInput')?.value || '').trim();
 
-      const spxScore = globalMarkets[0]?.score ?? 34;
-      const ndxScore = globalMarkets[1]?.score ?? 38;
-      const avgTechScore = Math.round((spxScore + ndxScore) / 2);
+      const spxScore = globalMarkets[0]?.score;
+      const ndxScore = globalMarkets[1]?.score;
+      const avgTechScore = Number.isFinite(spxScore) && Number.isFinite(ndxScore) ? Math.round((spxScore + ndxScore) / 2) : null;
 
       const coreNum = parseFloat(coreRaw.replace('%', ''));
       const tradeNum = parseFloat(tradeRaw.replace('%', ''));
@@ -1820,7 +1864,9 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       }
 
       let moodAdvice = '';
-      if (avgTechScore <= 45) {
+      if (avgTechScore === null) {
+        moodAdvice = '标普/纳指情绪分位尚无真实分位数据（已移除硬编码分数），暂不据此生成情绪建议；请结合价格、涨跌与风险总览判断。';
+      } else if (avgTechScore <= 45) {
         moodAdvice = `当前美股/纳指情绪分位偏低（均分 ${avgTechScore}，处于恐慌区间），且长端美债仍在 5% 附近：核心底仓宜保持克制不动摇，短线交易仓优先分批试探、控制单笔仓位，避免在波动放大时盲目加杠杆。`;
       } else if (avgTechScore <= 65) {
         moodAdvice = `当前美股/纳指情绪处于中性至温和偏强区间（均分 ${avgTechScore}）：适合维持“底仓拿趋势、交易仓做波段”的节奏，严格按既定止盈/回撤线执行。`;
@@ -1908,7 +1954,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         badge: parsed.ticker.slice(0, 4),
         title: parsed.ticker,
         subTitle: parsed.tvSymbol,
-        score: 50,
+        score: null,
         mode: 'range',
         price: '—',
         change: '0.00%',
@@ -2572,6 +2618,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       await Promise.allSettled([
         fetchFinnhubControlled(),
         fetchLiveCrypto(),
+        loadServerQuotes(),
         loadEventsFromJSON(),
         loadCrashMonitorFromJSON(),
         loadPodcastFromJSON()
