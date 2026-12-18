@@ -65,11 +65,11 @@
    if(!list.length){host.textContent='等待首次公开数据健康清单。';return}
    const completed=(state.intel?.calendars?.XNYS?.sessions||[]).filter(s=>s.close+2700<=Date.now()/1000).sort((a,b)=>b.close-a.close)[0]?.date;
    const open=session('XNYS','America/New_York').open;
-   const cadence={hourly:'交易日每小时', '2hour':'交易日约2小时','4hour':'约4小时',daily:'交易日每日',manual:'事件驱动 / 手工',monthly:'月度'};
+   const cadence={hourly:'交易日每小时', '2hour':'交易日约2小时','4hour':'约4小时',daily:'交易日每日',weekly:'每周',manual:'事件驱动 / 手工',monthly:'月度'};
    const modeLabel={realtime:'实时',delayed:'延迟快照',daily:'日线',unavailable:'不可用'};
    const statusLabel={ok:'数据可用',not_yet_due:'本期未到',stale:'数据滞后',missing:'缺数据',partial:'部分覆盖',failed:'任务失败',unknown:'待确认'};
    const statusTone={ok:'ok',not_yet_due:'unknown',stale:'warn',missing:'bad',partial:'warn',failed:'bad',unknown:'unknown'};
-   const reasonLabel={current:'数据时间为当前期',not_yet_due:'应到期数据已到，下一期未到更新时点',market_closed:'休市，保留最近交易时段数据',monthly_period:'月度周期内',monthly_due_window:'月度数据接近应更新窗口',manual_cadence:'手工/事件更新，无承诺周期',stale_data_date:'数据日早于应到日',stale_data_time:'数据时间超过周期上限',stale_fetch:'采集时间超过周期上限',data_time_missing:'无数据时间，仅有采集时间，不能确认新鲜',data_date_missing:'无数据日期',expected_date_unknown:'应到日未知（日历待更新）',partial_coverage:'覆盖不完整',workflow_failed:'最近后台任务失败（与数据新鲜度分开判断）',workflow_running:'后台任务排队/运行中',workflow_cancelled:'最近后台任务已取消',missing:'文件缺失或无可用数据',source_unavailable:'来源标记不可用',future_timestamp:'时间戳在未来，待核验'};
+   const reasonLabel={current:'数据时间为当前期',not_yet_due:'应到期数据已到，下一期未到更新时点',market_closed:'休市，保留最近交易时段数据',monthly_period:'月度周期内',monthly_due_window:'月度数据接近应更新窗口',weekly_period:'每周周期内',lagging_leg:'对齐窗口被滞后资产拖住（见滞后腿）',manual_cadence:'手工/事件更新，无承诺周期',stale_data_date:'数据日早于应到日',stale_data_time:'数据时间超过周期上限',stale_fetch:'采集时间超过周期上限',data_time_missing:'无数据时间，仅有采集时间，不能确认新鲜',data_date_missing:'无数据日期',expected_date_unknown:'应到日未知（日历待更新）',partial_coverage:'覆盖不完整',workflow_failed:'最近后台任务失败（与数据新鲜度分开判断）',workflow_running:'后台任务排队/运行中',workflow_cancelled:'最近后台任务已取消',missing:'文件缺失或无可用数据',source_unavailable:'来源标记不可用',future_timestamp:'时间戳在未来，待核验'};
    const taskLabel={success:'成功',failure:'失败',timed_out:'超时',cancelled:'已取消',skipped:'已跳过',neutral:'中性',action_required:'需处理',stale:'已过期',running:'排队/运行',unknown:'未取得',not_applicable:'无自动任务'};
    // Freshness is re-judged in the browser from dataDate/dataTime vs the
    // expected period. A green workflow or a fresh fetch never upgrades old
@@ -78,19 +78,27 @@
      const issues=new Set(Array.isArray(r.issues)?r.issues:[]);
      let status=r.status||null,reason=r.statusReason||null;
      const limit=r.cadence==='hourly'?90:r.cadence==='2hour'?180:r.cadence==='4hour'?300:Infinity;
-     const expected=r.expectedDate||((r.cadence==='daily'||r.mode==='daily')?completed:null);
+     // Session expected date applies to daily rows and daily-mode intraday
+     // rows (six-factor/radar), not to weekly/monthly period rows.
+     const expected=r.expectedDate||((r.cadence==='daily'||(r.mode==='daily'&&Number.isFinite(limit)))?completed:null);
      const worsen=(st,rs)=>{issues.add(rs);const rank={missing:6,stale:5,partial:4,failed:3,unknown:2,not_yet_due:1,ok:0};if(!status||rank[st]>rank[status]){status=st;reason=rs;}};
      if(!r.available||r.mode==='unavailable')worsen('missing',r.mode==='unavailable'?'source_unavailable':'missing');
      if(r.coverage&&r.coverage[0]<r.coverage[1])worsen('partial','partial_coverage');
      if(r.dataDate&&expected&&r.dataDate<expected)worsen('stale','stale_data_date');
      const basis=r.dataTime||r.fetchedAt||r.sourceTime;
-     if(Number.isFinite(limit)&&basis&&age(parse(basis))>limit&&!(r.cadence!=='4hour'&&!open&&r.dataDate&&completed&&r.dataDate>=completed))worsen('stale',r.dataTime?'stale_data_time':'stale_fetch');
-     if(r.cadence==='monthly'&&r.dataDate&&age(parse(r.dataDate))>62*1440)worsen('stale','stale_data_date');
+     // Daily-mode rows (six-factor) describe a completed session: closed
+     // market + due session present must not stale on fetch age alone.
+     if(Number.isFinite(limit)&&basis&&age(parse(basis))>limit&&!(!open&&r.dataDate&&completed&&r.dataDate>=completed&&(r.cadence!=='4hour'||r.mode==='daily')))worsen('stale',r.dataTime?'stale_data_time':'stale_fetch');
+     // Month-precision dates describe the whole month: age from month end.
+     const periodEnd=r.dataDate&&r.dataDate.length===7?Date.UTC(+r.dataDate.slice(0,4),+r.dataDate.slice(5,7),0):parse(r.dataDate);
+     if(r.cadence==='monthly'&&r.dataDate&&(Date.now()-periodEnd)>45*86400000)worsen('stale','stale_data_date');
+     if(r.cadence==='weekly'&&r.dataDate&&age(parse(r.dataDate))>10*1440)worsen('stale','stale_data_date');
      const wf=r.workflowStatus||(r.task?(r.task.conclusion||'running'):null);
      if(['failure','timed_out','action_required'].includes(wf))worsen('failed','workflow_failed');
      if(!status){ // legacy manifest without backend status: derive, same precedence
        if(r.cadence==='manual')status='unknown',reason='manual_cadence';
        else if(r.cadence==='monthly')status='not_yet_due',reason='monthly_period';
+       else if(r.cadence==='weekly')status='not_yet_due',reason='weekly_period';
        else if((r.cadence==='daily'||r.mode==='daily')&&r.dataDate&&expected&&r.dataDate>=expected)status='not_yet_due',reason='not_yet_due';
        else if(r.cadence!=='4hour'&&!open&&Number.isFinite(limit))status='not_yet_due',reason='market_closed';
        else if(Number.isFinite(limit)&&!r.dataTime)status='unknown',reason='data_time_missing';
@@ -107,7 +115,7 @@
      +'<p class="jti-footer">健康清单生成于 '+esc(stamp(manifestAt))+(Number.isFinite(manifestAge)?'（'+esc(elapsed(manifestAge))+' 前）':'')+'；浏览器按数据日/数据时间与应到日独立复核，任务状态截至清单生成时。任务成功不等于数据新鲜，采集时间不等于数据时间。'+(state.site.workflowMetadataAvailable?'':' 后台任务状态暂不可用。')+'</p>'
      +'<table><thead><tr><th>模块 / 来源 / 模式</th><th>数据日 / 数据时间</th><th>应到 / 周期</th><th>采集 / 生成</th><th>后台任务</th><th>数据状态</th></tr></thead><tbody>'
      +assessed.map(([r,a])=>'<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.source||'来源未标注')+' · '+esc(modeLabel[r.mode]||'模式未标注')+'</small></td>'
-       +'<td>'+esc(r.dataDate||'--')+'<small>'+esc(r.dataTime?stamp(r.dataTime):'数据时间未提供')+'</small></td>'
+       +'<td>'+esc(r.dataDate||'--')+'<small>'+esc(r.dataTime?stamp(r.dataTime):r.mode==='daily'&&r.dataDate?'日线口径 · 无日内数据时间':'数据时间未提供')+(r.laggingAssets?.length?' · 滞后腿 '+esc(r.laggingAssets.join('/')):'')+'</small></td>'
        +'<td>'+esc(a.expected||'--')+'<small>'+esc(cadence[r.cadence]||'--')+(r.nextDueAt?' · 下期应到 '+stamp(r.nextDueAt):'')+'</small></td>'
        +'<td>'+esc(stamp(r.fetchedAt||r.sourceTime))+'<small>生成 '+esc(stamp(r.generatedAt))+'</small></td>'
        +'<td>'+esc(taskLabel[a.wf]||a.wf||'未取得')+'<small>'+esc(r.task?.updatedAt?stamp(r.task.updatedAt):'--')+'</small></td>'
