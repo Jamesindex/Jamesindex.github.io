@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T05:11:42.473443+00:00",
+  "updatedAt": "2026-12-18T11:26:53.236706+00:00",
   "quotes": {
     "VOO": {
       "price": 660.95,
@@ -52,9 +52,9 @@
       "unit": "USD"
     },
     "BTC": {
-      "price": 45751.54,
-      "changePct": 4.25,
-      "quoteTs": 1797547870,
+      "price": 44785.32,
+      "changePct": -0.72,
+      "quoteTs": 1797578254,
       "kind": "24h",
       "source": "Bitstamp",
       "symbol": "BTC",
@@ -143,10 +143,10 @@
     },
     "VIX": {
       "symbol": "VIX",
-      "price": 20.38,
-      "quoteTs": 1797542101,
-      "asOfDate": "2026-12-17",
-      "changePct": -14.2617,
+      "price": 20.86,
+      "quoteTs": 1797592306,
+      "asOfDate": "2026-12-18",
+      "changePct": 2.3553,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
@@ -187,10 +187,10 @@
     },
     "KOSPI": {
       "symbol": "KOSPI",
-      "price": 5154.75,
-      "quoteTs": 1797569500,
+      "price": 5150.48,
+      "quoteTs": 1797591940,
       "asOfDate": "2026-12-18",
-      "changePct": 0.0211,
+      "changePct": -0.0617,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
@@ -198,10 +198,10 @@
     },
     "DXY": {
       "symbol": "DXY",
-      "price": 105.979,
-      "quoteTs": 1797570100,
+      "price": 106.096,
+      "quoteTs": 1797592611,
       "asOfDate": "2026-12-18",
-      "changePct": -0.067,
+      "changePct": 0.0434,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
@@ -306,7 +306,11 @@
       "changeBps": 6.0,
       "source": "FRED DGS10",
       "kind": "close",
-      "unit": "percent"
+      "unit": "percent",
+      "week52High": 5.31,
+      "week52Low": 3.97,
+      "week52Position": 69.4,
+      "week52AsOf": "2026-12-16"
     },
     "US20Y": {
       "symbol": "US20Y",
@@ -316,7 +320,11 @@
       "changeBps": 6.0,
       "source": "FRED DGS20",
       "kind": "close",
-      "unit": "percent"
+      "unit": "percent",
+      "week52High": 5.71,
+      "week52Low": 4.57,
+      "week52Position": 66.67,
+      "week52AsOf": "2026-12-16"
     },
     "US30Y": {
       "symbol": "US30Y",
@@ -326,7 +334,11 @@
       "changeBps": 6.0,
       "source": "FRED DGS30",
       "kind": "close",
-      "unit": "percent"
+      "unit": "percent",
+      "week52High": 5.67,
+      "week52Low": 4.64,
+      "week52Position": 64.08,
+      "week52AsOf": "2026-12-16"
     },
     "HYG": {
       "price": 76.26,
@@ -357,6 +369,20 @@
       "kind": "quote",
       "symbol": "IEF",
       "unit": "USD"
+    },
+    "CURVE30Y10Y": {
+      "symbol": "CURVE30Y10Y",
+      "price": 40.0,
+      "quoteTs": 1797379200,
+      "asOfDate": "2026-12-16",
+      "changeBps": 0.0,
+      "source": "FRED DGS30-DGS10",
+      "kind": "close",
+      "unit": "bp",
+      "week52High": 68.0,
+      "week52Low": 29.0,
+      "week52Position": 28.21,
+      "week52AsOf": "2026-12-16"
     }
   },
   "errors": {}
