@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 16:53 北京时间",
+  "updatedAt": "2026-12-18 20:34 北京时间",
   "marketDate": "2026-12-17",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
@@ -144,6 +144,40 @@
     "ma50": 7460.41,
     "ma200": 7375.43,
     "dev200Pct": -5.44
+  },
+  "macro": {
+    "updatedAt": "2026-12-16",
+    "pceText": "3.26%",
+    "pceSub": "核心同比",
+    "pceAsOf": "2026-10",
+    "corePce": 3.26,
+    "nominal10Y": 4.9,
+    "nominalAsOf": "2026-12-16",
+    "trendLabels": [
+      "26.05",
+      "26.06",
+      "26.07",
+      "26.08",
+      "26.09",
+      "26.10"
+    ],
+    "pceSeries": [
+      3.16,
+      3.04,
+      3.0,
+      3.05,
+      3.14,
+      3.26
+    ],
+    "realRateSeries": [
+      1.29,
+      1.4,
+      1.75,
+      1.7,
+      2.15,
+      1.68
+    ],
+    "source": "FRED PCEPILFE / DGS10"
   },
   "factors": [
     {
@@ -417,7 +451,7 @@
     },
     {
       "marketDate": "2026-12-17",
-      "recordedAt": "12/18 16:53",
+      "recordedAt": "12/18 20:34",
       "modelVersion": "v1.4-voo-aligned",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
