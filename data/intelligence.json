@@ -168,8 +168,8 @@
     }
   },
   "regime": {
-    "label": "通胀压力信号",
-    "reason": "原油 ETF 上涨，长债 ETF 下跌",
+    "label": "Risk ON · 通胀压力并存",
+    "reason": "股票 ETF 上涨、美元 ETF 下跌；同时原油 ETF 上涨、长债 ETF 下跌（单日信号）",
     "asOf": "2026-12-17"
   },
   "calendars": {
