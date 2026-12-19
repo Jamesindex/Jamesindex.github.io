@@ -66,10 +66,10 @@
     const bodyEl=document.createElement('div');bodyEl.className='section-body space-y-3';
     researchZone.replaceWith(wrap);wrap.append(head,bodyEl);bodyEl.append(instSec,pod);
     if(saved['sec-research']===true)wrap.classList.add('section-collapsed');const paintResearch=()=>{const c=wrap.classList.contains('section-collapsed');head.setAttribute('aria-expanded',String(!c));head.querySelector('.jt-fold-pill').textContent=c?'展开投研 ▾':'收起投研 ▴';};paintResearch();new MutationObserver(paintResearch).observe(wrap,{attributes:true,attributeFilter:['class']});head.addEventListener('click',()=>{wrap.classList.toggle('section-collapsed');saveSections();});
-    const instFold=instSec.querySelector('.jt-inst-fold');if(instFold){instFold.open=true;const tg=instFold.querySelector('.jt-inst-fold-toggle');if(tg)tg.remove();instFold.querySelector('summary').style.pointerEvents='none';}
-    const podHead=pod.querySelector('.jt-fold-head');if(podHead){podHead.removeAttribute('onclick');podHead.classList.remove('jt-fold-head','cursor-pointer');}
+    const instFold=instSec.querySelector('.jt-inst-fold');if(instFold){instFold.open=true;/* 机构共识同级折叠开关保留（Jen 2026-12-19）：summary 可点，胶囊展开共识/收起共识 */}
+    /* 收盘播客同级折叠开关保留（Jen 2026-12-19）：toggleSection + decorateFold 加展开播客/收起播客胶囊 */
     pod.classList.remove('section-collapsed');
-    for(const id of ['jtRdReport','jtRdDialogue','jtRdArchive']){const d=$(id);if(d){d.open=true;const sm=d.querySelector('summary');if(sm)sm.style.pointerEvents='none';const ch=d.querySelector('.jt-rd-fold-chevron');if(ch)ch.remove();}}
+    /* 研报/研判/档案同级折叠保留（Jen 2026-12-19）：summary 真开合，四按钮联动 */
     const more=$('jtRdMoreBtn');if(more)more.remove();const moreWrap=$('jtRdMore');if(moreWrap)moreWrap.classList.add('jt-rd-more-open');
   }
   // Compact first view; details are still reachable by navigation and original IDs.

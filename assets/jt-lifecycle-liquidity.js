@@ -285,7 +285,7 @@ function renderLiquidity(radar,quotes){
   const ind=(name,sub,val)=>'<div class="jtll-ind"><div>'+name+'<small>'+sub+'</small></div><div class="jtll-val">'+val+'</div></div>';
   liqEl.innerHTML='<div class="jtll-card jtll-compact jtll-flat"><div class="jtll-head" style="justify-content:flex-end"><div class="jtll-score-inline">'+(score??'--')+'<small> /100 '+label+'</small></div></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
-    +'<details class="jtll-liq-detail"><summary>流动性指标与综合分口径 · 已接入 '+parts.length+'/5 项</summary>'
+    +'<div class="jtll-liq-detail"><div class="jtll-meta" style="font-size:12px;color:#63b3c2;font-weight:700">流动性指标与综合分口径 · 已接入 '+parts.length+'/5 项</div>'
     +'<div class="jtll-meter"><i style="left:'+(score??0)+'%"></i></div><div class="jtll-meta">0 紧缩 — 100 宽松 · 综合分由下方指标等权计算 · 缺失项降权不补模拟值</div>'
     +ind('信用利差','高收益债 OAS · 日频 · '+esc(hy?.asOfDate||'--'),
       hy&&ok(hy.price)?hy.price.toFixed(2)+'% '+(ok(hy.changeBps)?'<span class="'+(hy.changeBps<=0?'jtll-up':'jtll-down')+'">'+sgn(hy.changeBps)+'bp '+(hy.changeBps<0?'放松':hy.changeBps>0?'走阔':'持平')+'</span>':''):'--')
@@ -296,7 +296,7 @@ function renderLiquidity(radar,quotes){
     +ind('股票池参与度','雷达股票池上涨 '+(ok(radar.up)?radar.up:'--')+'/'+(ok(radar.coverage)?radar.coverage:'--')+' · '+esc(radar.date||'--'),
       ok(breadth)?'<span class="'+(breadth>=55?'jtll-up':breadth<45?'jtll-down':'')+'">广度 '+breadth.toFixed(1)+'%</span>':'--')
     +ind('成交参与','量比/换手综合 · 待接入真实量能序列','-- 待接入')
-    +'<div class="jtll-meta">五项等权：信用利差水平（2.5%→100 分、6%→0 分，反向）、美元 52 周区间位置（反向）、VIX 水平（12→100 分、40→0 分，反向）、股票池参与度（雷达股票池上涨广度）、成交参与（待接入）。任一项缺失则标注缺失并降权，不用模拟值补齐；日频项标注数据日期，不冒充实时。下方 17 张卡为证据层。</div></details></div>';
+    +'<div class="jtll-meta">五项等权：信用利差水平（2.5%→100 分、6%→0 分，反向）、美元 52 周区间位置（反向）、VIX 水平（12→100 分、40→0 分，反向）、股票池参与度（雷达股票池上涨广度）、成交参与（待接入）。任一项缺失则标注缺失并降权，不用模拟值补齐；日频项标注数据日期，不冒充实时。下方 17 张卡为证据层。</div></div></div>';
 }
 
 async function load(path){

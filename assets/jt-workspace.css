@@ -117,7 +117,7 @@ body.jt-dense #jtWorkspace{gap:9px}body.jt-dense #jtWorkspace>section>.section-b
 
 /* Global 17 cards: collapsed by default on mobile only; liquidity summary stays visible. */
 .jt-global-fold{display:none}
-@media(max-width:759px){.jt-global-fold{display:flex;width:100%;cursor:pointer}#grid-global.jt-global-folded{display:none!important}}
+@media(max-width:759px){.jt-global-fold{display:flex;width:100%;cursor:pointer}#grid-global.jt-global-folded,#jt-liquidity.jt-global-folded{display:none!important}}
 
 /* Unified fold bar (Jen approved preview 2026-12-18, button copy 展开详情, brightness B):
    one entrance style site-wide — left 3px low-saturation cyan anchor, bold
@@ -195,7 +195,7 @@ section.section-collapsed .jt-fold-head .jt-fold-pill{background:#1e4658;color:#
 .jt-global-titlewrap{min-width:0}
 .jt-global-note{display:block;margin-top:2px;font-size:11px;color:#7d93a8}
 .jt-global-head .jt-fold-pill{margin-left:auto;flex:none}
-#grid-global.jt-global-folded{display:none!important}
+#grid-global.jt-global-folded,#jt-liquidity.jt-global-folded{display:none!important}
 #sec-gold{margin-top:20px}
 #jt-commodity-detail{margin-top:16px}
 .jt-src-badge{display:inline-block;white-space:nowrap;font-size:10px!important;padding:1px 7px;vertical-align:2px}
@@ -204,8 +204,8 @@ section.section-collapsed .jt-fold-head .jt-fold-pill{background:#1e4658;color:#
 
 /* Global panel single-control: legacy section-collapsed never hides it; pill never intercepts clicks */
 #sec-global.section-collapsed .jt-global-body{display:revert}
-#sec-global .jt-fold-pill{pointer-events:none}
-#grid-global.jt-global-folded{display:none!important}
+#sec-global .jt-global-head .jt-fold-pill{pointer-events:none}
+#grid-global.jt-global-folded,#jt-liquidity.jt-global-folded{display:none!important}
 
 /* Discipline & tools hierarchy (Jen 2026-12-19): big category 纪律与工具,
    sub-blocks 仓位与风控纪律 / 多平台行情终端 clearly separated; pills
@@ -271,3 +271,9 @@ body.jt-dense .grid{gap:8px}
 details>summary.jt-fold-summary .jt-fold-pill{margin-left:12px}
 .jt-inner-section{margin-top:14px;border-top:1px solid rgba(255,255,255,.07);padding-top:12px}
 .jt-zone-anchor{height:0;margin:0;padding:0}
+
+/* Left-anchor alignment (Jen 2026-12-19): fold-head sections share one
+   left edge; legacy #sec-chart/#sec-discipline padding:14px pushed the
+   terminal anchor/title right of linkage/research. */
+#jtWorkspace>section:has(>.jt-fold-head){padding-left:0!important;padding-right:0!important}
+body.jt-dense #jtWorkspace>section:has(>.jt-fold-head){padding-left:0!important;padding-right:0!important}

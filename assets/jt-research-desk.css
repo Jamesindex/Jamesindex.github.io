@@ -174,3 +174,6 @@
  #jtRecap #jtRecapHistory .jt-rd-past>summary{grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}
  #jtRecap .jt-rd-archive-date{grid-column:1/-1}
 }
+
+#jtRecap .jt-rd-nav button.is-open{background:#1e4658;border-color:#63b3c2;color:#dcf7fd;box-shadow:0 0 0 1px rgba(127,208,222,.35)}
+#jtRecap .jt-rd-fold>summary{cursor:pointer}
