@@ -37,7 +37,7 @@
   window.addEventListener('hashchange',hash);hash();
   let scrollPending=false;window.addEventListener('scroll',()=>{if(scrollPending)return;scrollPending=true;requestAnimationFrame(()=>{scrollPending=false;let active='zone-risk';for(const [,,id] of entries){const el=$(id);if(el&&el.getBoundingClientRect().top<=130)active=id;}highlight(active);});},{passive:true});
   // One deterministic DOM move; retain original nodes, IDs, listeners and source fallbacks.
-  const zone=(id,n,cn)=>{let el=$(id);if(!el){el=document.createElement('div');el.id=id;main.append(el)}el.className='jt-command-label jt-v4-zone';el.replaceChildren();const a=document.createElement('span'),b=document.createElement('span');a.textContent=n;b.textContent=cn;el.append(a,b);return el};
+  const zone=(id,n,cn)=>{let el=$(id);if(!el){el=document.createElement('div');el.id=id;main.append(el)}el.className='jt-command-label jt-v4-zone';el.replaceChildren();const a=document.createElement('span'),b=document.createElement('span');const m=n.match(/^(\d+)\s*\/\s*(.+)$/);a.textContent=m?m[1]+' · '+cn:cn;b.textContent=m?m[2]:n;b.className='jt-title-en';el.append(a,b);return el};
   zone('zone-risk','01 / MARKET OVERVIEW','市场总览');
   zone('zone-radar','02 / MARKET RADAR','主线 · 广度 · 共振');
   zone('zone-structure','03 / STRUCTURE INTELLIGENCE','量化结构');
