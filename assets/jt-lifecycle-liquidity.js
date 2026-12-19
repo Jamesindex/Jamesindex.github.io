@@ -237,7 +237,7 @@ function renderLifecycle(radar){
     :'已展开「'+lifeState.filter+'」'+shown.length+' 条'+(pendingRows.length?' · 另有 '+pendingRows.length+' 条待采集主线在下方':'')+' · 点其他阶段切换';
   lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-head"><div><h3>主线生命周期 <span class="jt-title-en">MAINLINE LIFECYCLE</span></h3>'
     +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 全部 '+rows.length+' 条主线（已定阶段 '+(rows.length-pendingRows.length)+' · 待采集 '+pendingRows.length+'）· 按强度排序 · 持续性为当日口径 · 点主线名看成分股、点龙头代码看详情</div></div>'
-    +'<button type="button" class="jtll-toggle'+(lifeState.open?' on':'')+'" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起 ▴':'展开详情 ▾')+'</button></div>'
+    +'<button type="button" class="jtll-toggle'+(lifeState.open?' on':'')+'" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起生命周期 ▴':'展开生命周期 ▾')+'</button></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
     +'<div class="jtll-stages">'+order.map(s=>{const sel=lifeState.filter===s;
       return '<button type="button" data-jtll-stage="'+s+'" aria-pressed="'+sel+'" aria-expanded="'+(sel&&lifeState.open)+'" class="'+(sel?'on':'')+'" title="'+(sel?'当前展开「'+s+'」':'点此展开「'+s+'」')+'">'+s+' '+(counts[s]||0)+'<small>'+(sel?(lifeState.open?'已展开 ▴':'已选中 · 已折叠'):'展开 ▾')+'</small></button>';}).join('')+'</div>'

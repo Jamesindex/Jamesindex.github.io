@@ -54,7 +54,10 @@
   if($('jt-data-health'))$('jt-data-health').classList.add('jt-v4-health-primary');
   const risk=$('sec-crash-monitor');if(risk&&!Object.prototype.hasOwnProperty.call(saved,'sec-crash-monitor'))risk.classList.add('section-collapsed');
   const globalGrid=$('grid-global');
-  if(globalGrid){const foldBtn=document.createElement('button');foldBtn.type='button';foldBtn.className='section-body jt-global-fold';foldBtn.setAttribute('aria-controls','grid-global');const paintFold=()=>{const folded=globalGrid.classList.contains('jt-global-folded');foldBtn.innerHTML='<span class="jt-fold-title">全球情绪与流动性</span><span class="jt-fold-badge">17 项</span><span class="jt-fold-pill">'+(folded?'展开详情 ▾':'收起 ▴')+'</span>';foldBtn.setAttribute('aria-expanded',String(!folded));};if(window.matchMedia('(max-width:759px)').matches&&storage.get('globalFold',true))globalGrid.classList.add('jt-global-folded');foldBtn.addEventListener('click',()=>{storage.set('globalFold',globalGrid.classList.toggle('jt-global-folded'));paintFold();});globalGrid.before(foldBtn);paintFold();}
+  // Global 17 fold lives on the section title row (pill 展开17卡/收起17卡)
+  // and toggles only the 17 cards; liquidity conclusion stays visible.
+  // No separate mobile fold bar (that duplicated the title pill).
+  if(globalGrid&&window.matchMedia('(max-width:759px)').matches&&storage.get('globalFold',true))globalGrid.classList.add('jt-global-folded');
   const oldNav=main.querySelector('.jt-command-nav');if(oldNav)oldNav.innerHTML=entries.map(link).join('');
   hash();
   if($('decisionLog')&&discipline?.querySelector('.section-body'))discipline.querySelector('.section-body').append($('decisionLog'));
@@ -67,7 +70,7 @@
   // MAG7: preserve the original gauges in an expandable panel; use real market cap only when all seven are available.
   let lastMag=[],caps=storage.get('caps',null),capLoading=false;
   const mag=$('grid-mag7'),magWrap=document.createElement('div');magWrap.id='jtMagHeat';
-  if(mag){const details=document.createElement('details');details.className='jt-mag-original';details.open=storage.get('magOpen',false);const summary=document.createElement('summary');summary.className='jt-fold-summary';const paintSummary=()=>{summary.innerHTML='<span class="jt-fold-title">价格区间与行情</span><small class="jt-title-en">PRICE RANGE &amp; QUOTES</small><small class="jt-title-note">52周价格区间 · 完整报价</small><span class="jt-fold-pill">'+(details.open?'收起 ▴':'展开详情 ▾')+'</span>';};paintSummary();mag.before(magWrap,details);details.append(summary,mag);details.addEventListener('toggle',()=>{storage.set('magOpen',details.open);paintSummary();});}
+  if(mag){const details=document.createElement('details');details.className='jt-mag-original';details.open=storage.get('magOpen',false);const summary=document.createElement('summary');summary.className='jt-fold-summary';const paintSummary=()=>{summary.innerHTML='<span class="jt-fold-title">价格区间与行情</span><small class="jt-title-en">PRICE RANGE &amp; QUOTES</small><small class="jt-title-note">52周价格区间 · 完整报价</small><span class="jt-fold-pill">'+(details.open?'收起行情 ▴':'展开行情 ▾')+'</span>';};paintSummary();mag.before(magWrap,details);details.append(summary,mag);details.addEventListener('toggle',()=>{storage.set('magOpen',details.open);paintSummary();});}
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   const quoteTime=x=>Number.isFinite(x.quoteTs)&&x.quoteTs>0?new Intl.DateTimeFormat('zh-CN',{timeZone:'America/New_York',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(x.quoteTs*1000))+' ET':(x.quoteDate||'');
@@ -167,22 +170,45 @@
   // entrance shell changes; content and default states stay as they are.
   // Archive episode rows and research folds keep their own row layout
   // (research folds get the pill via CSS on their chevron slot).
-  const foldPill=open=>{const pill=document.createElement('span');pill.className='jt-fold-pill';pill.setAttribute('aria-hidden','true');pill.textContent=open?'收起 ▴':'展开详情 ▾';return pill;};
+  // Pill label per group (Jen 2026-12-19): 展开金油/收起金油 style, so the
+  // pill names what it opens instead of a generic 展开详情 everywhere.
+  const foldLabel=details=>{
+    const byId={'jt-commodity-detail':'金油','jtb-etf-detail':'行业','jtb-history-detail':'参与度','jtRiskFactorDetails':'因子','jtRiskVooDetails':'指数','js-scanner':'扫描','js-options':'工作台','js-imbalance-detail':'失衡','js-option-import':'导入'};
+    if(byId[details.id])return byId[details.id];
+    const byClass=[['jt-mag-original','行情'],['jt-rd-captions','字幕'],['jt-data-details','口径'],['jt-street-details','说明'],['jt-research-references','参考'],['jr-option-detail','期权'],['jr-fast-radar','快频'],['jr-option-import','导入'],['jtb-rules','口径'],['jt-risk-detail','风险'],['jr-fold','详情']];
+    for(const [cls,label] of byClass)if(details.classList.contains(cls))return label;
+    if(details.closest('.jti-panel'))return '规则';
+    return '详情';
+  };
+  const foldPillText=(open,label)=>open?'收起'+label+' ▴':'展开'+label+' ▾';
+  const foldPill=(open,label)=>{const pill=document.createElement('span');pill.className='jt-fold-pill';pill.setAttribute('aria-hidden','true');pill.textContent=foldPillText(open,label);return pill;};
   function decorateFold(root){
     root.querySelectorAll('details>summary').forEach(summary=>{
       const details=summary.parentElement;
       if(details.matches('.jt-rd-fold,.jt-rd-past,.jt-inst-fold'))return;
-      const existing=summary.querySelectorAll(':scope > .jt-fold-pill');existing.forEach((p,i)=>{if(i>0)p.remove();});if(existing.length)return;
+      const label=foldLabel(details);
       summary.classList.add('jt-fold-summary');
-      const pill=foldPill(details.open);summary.append(pill);
-      details.addEventListener('toggle',()=>{pill.textContent=details.open?'收起 ▴':'展开详情 ▾';});
+      const existing=summary.querySelectorAll(':scope > .jt-fold-pill');existing.forEach((p,i)=>{if(i>0)p.remove();});
+      let pill=existing[0];
+      if(!pill){pill=foldPill(details.open,label);summary.append(pill);}
+      pill.textContent=foldPillText(details.open,label);
+      if(!details.dataset.jtFoldBound){details.dataset.jtFoldBound='1';details.addEventListener('toggle',()=>{pill.textContent=foldPillText(details.open,label);});}
     });
     root.querySelectorAll('[onclick*="toggleSection"]').forEach(head=>{
-      const existingHead=head.querySelectorAll(':scope > .jt-fold-pill');existingHead.forEach((p,i)=>{if(i>0)p.remove();});if(existingHead.length)return;
       const sec=head.closest('section');if(!sec)return;
       head.classList.add('jt-fold-head');
-      const pill=foldPill(!sec.classList.contains('section-collapsed'));head.append(pill);
-      new MutationObserver(()=>{pill.textContent=sec.classList.contains('section-collapsed')?'展开详情 ▾':'收起 ▴';})
+      const existingHead=head.querySelectorAll(':scope > .jt-fold-pill');existingHead.forEach((p,i)=>{if(i>0)p.remove();});
+      let pill=existingHead[0];
+      if(sec.id==='sec-global'){
+        const grid=document.getElementById('grid-global');
+        if(!pill){pill=foldPill(false,'17卡');head.append(pill);}
+        const paint=()=>{const folded=grid.classList.contains('jt-global-folded');pill.textContent=foldPillText(!folded,'17卡');head.setAttribute('aria-expanded',String(!folded));};
+        if(!head.dataset.jtGlobalBound){head.dataset.jtGlobalBound='1';head.removeAttribute('onclick');head.addEventListener('click',()=>{storage.set('globalFold',grid.classList.toggle('jt-global-folded'));paint();});}
+        paint();return;
+      }
+      if(pill)return;
+      pill=foldPill(!sec.classList.contains('section-collapsed'),'详情');head.append(pill);
+      new MutationObserver(()=>{pill.textContent=foldPillText(!sec.classList.contains('section-collapsed'),'详情');})
         .observe(sec,{attributes:true,attributeFilter:['class']});
     });
   }

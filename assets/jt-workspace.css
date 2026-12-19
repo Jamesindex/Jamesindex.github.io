@@ -168,21 +168,33 @@ details[open]>summary.jt-fold-summary{border-radius:12px 12px 0 0}
    bright-cyan fold-bar spec with an explicit right pill state. */
 .jt-title-en,.jr-sub-en{color:#8fa6b8;font-size:11px;font-weight:600;letter-spacing:.14em;margin-left:6px}
 .jr-kicker{color:#8fa6b8!important}
-.jr-fold>summary,.jtb-detail>summary,.jt-risk-detail>summary,.jt-data-details>summary,.jt-research-references>summary,#sec-cross-detail summary,.jr-option-import>summary,.jti-panel summary,.jt-street-details>summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none;border:1px solid #26384c;border-left:3px solid #7fd0de;border-radius:12px;background:#141e2a;padding:11px 14px 11px 16px;min-height:48px;font-weight:700;color:#e8eef4;transition:border-color .15s,background .15s}
+.jr-fold>summary,.jtb-detail>summary,.jt-risk-detail>summary,.jt-data-details>summary,.jt-research-references>summary,#sec-cross-detail summary,.jr-option-import>summary,.jti-panel summary,.jt-street-details>summary{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;cursor:pointer;list-style:none;border:1px solid #26384c;border-left:3px solid #7fd0de;border-radius:12px;background:#141e2a;padding:11px 14px 11px 16px;min-height:48px;font-weight:700;color:#e8eef4;transition:border-color .15s,background .15s}
 .jr-fold>summary::-webkit-details-marker,.jtb-detail>summary::-webkit-details-marker,.jt-risk-detail>summary::-webkit-details-marker,.jt-data-details>summary::-webkit-details-marker,#sec-cross-detail summary::-webkit-details-marker,.jr-option-import>summary::-webkit-details-marker,.jti-panel summary::-webkit-details-marker,.jt-street-details>summary::-webkit-details-marker{display:none}
 .jr-fold>summary:hover,.jtb-detail>summary:hover,.jt-risk-detail>summary:hover,.jt-data-details>summary:hover,#sec-cross-detail summary:hover,.jr-option-import>summary:hover,.jti-panel summary:hover,.jt-street-details>summary:hover{border-color:#3a5a76;background:#16222f}
-.jr-fold>summary:after,.jtb-detail>summary:after,.jt-risk-detail>summary:after,.jt-data-details>summary:after,.jt-research-references>summary:after,#sec-cross-detail summary:after,.jr-option-import>summary:after,.jti-panel summary:after,.jt-street-details>summary:after{content:"展开详情 ▾";margin-left:auto;flex:none;display:inline-flex;align-items:center;background:#1e4658;color:#dcf7fd;border:1px solid #63b3c2;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 0 0 1px rgba(127,208,222,.35),0 0 16px rgba(99,179,194,.35),0 4px 14px rgba(0,0,0,.35)}
-.jr-fold[open]>summary:after,.jtb-detail[open]>summary:after,.jt-risk-detail[open]>summary:after,.jt-data-details[open]>summary:after,.jt-research-references[open]>summary:after,#sec-cross-detail details[open]>summary:after,.jr-option-import[open]>summary:after,.jti-panel details[open]>summary:after,.jt-street-details[open]>summary:after{content:"收起 ▴"}
-@media(max-width:759px){.jr-fold>summary:after,.jtb-detail>summary:after,.jt-risk-detail>summary:after,.jt-data-details>summary:after,#sec-cross-detail summary:after,.jr-option-import>summary:after,.jti-panel summary:after,.jt-street-details>summary:after{padding:9px 14px;min-height:40px}}
+.jr-fold>summary:not(.jt-fold-summary):after,.jtb-detail>summary:not(.jt-fold-summary):after,.jt-risk-detail>summary:not(.jt-fold-summary):after,.jt-data-details>summary:not(.jt-fold-summary):after,.jt-research-references>summary:not(.jt-fold-summary):after,#sec-cross-detail summary:not(.jt-fold-summary):after,.jr-option-import>summary:not(.jt-fold-summary):after,.jti-panel summary:not(.jt-fold-summary):after,.jt-street-details>summary:not(.jt-fold-summary):after{content:"展开详情 ▾";margin-left:auto;flex:none;display:inline-flex;align-items:center;background:#1e4658;color:#dcf7fd;border:1px solid #63b3c2;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 0 0 1px rgba(127,208,222,.35),0 0 16px rgba(99,179,194,.35),0 4px 14px rgba(0,0,0,.35)}
+.jr-fold[open]>summary:not(.jt-fold-summary):after,.jtb-detail[open]>summary:not(.jt-fold-summary):after,.jt-risk-detail[open]>summary:not(.jt-fold-summary):after,.jt-data-details[open]>summary:not(.jt-fold-summary):after,.jt-research-references[open]>summary:not(.jt-fold-summary):after,#sec-cross-detail details[open]>summary:not(.jt-fold-summary):after,.jr-option-import[open]>summary:not(.jt-fold-summary):after,.jti-panel details[open]>summary:not(.jt-fold-summary):after,.jt-street-details[open]>summary:not(.jt-fold-summary):after{content:"收起 ▴"}
+@media(max-width:759px){.jr-fold>summary:not(.jt-fold-summary):after,.jtb-detail>summary:not(.jt-fold-summary):after,.jt-risk-detail>summary:not(.jt-fold-summary):after,.jt-data-details>summary:not(.jt-fold-summary):after,#sec-cross-detail summary:not(.jt-fold-summary):after,.jr-option-import>summary:not(.jt-fold-summary):after,.jti-panel summary:not(.jt-fold-summary):after,.jt-street-details>summary:not(.jt-fold-summary):after{padding:9px 14px;min-height:40px}}
 
-/* Double-pill fix (Jen 2026-12-19): the sweep CSS ::after pill duplicated
-   the JS-injected .jt-fold-pill on these summaries (two 收起 / two 展开详情).
-   JS pill is the single source; ::after only as no-JS fallback. */
-.jr-fold>summary:has(>.jt-fold-pill):after,.jtb-detail>summary:has(>.jt-fold-pill):after,.jt-risk-detail>summary:has(>.jt-fold-pill):after,.jt-data-details>summary:has(>.jt-fold-pill):after,.jt-research-references>summary:has(>.jt-fold-pill):after,#sec-cross-detail summary:has(>.jt-fold-pill):after,.jr-option-import>summary:has(>.jt-fold-pill):after,.jti-panel summary:has(>.jt-fold-pill):after,.jt-street-details>summary:has(>.jt-fold-pill):after{content:none}
+/* Double-pill fix v2 (Jen 2026-12-19, gold/oil still doubled on her phone):
+   CSS ::after pill now only renders before JS takeover
+   (summary:not(.jt-fold-summary)); no :has dependency, JS pill is single source. */
 /* State distinction: folded = bright cyan 展开详情 (invites tap);
    expanded = low-saturation 收起. */
-details[open]>summary .jt-fold-pill,.jt-fold-head .jt-fold-pill,.jt-global-fold:not(:has(+#grid-global.jt-global-folded)) .jt-fold-pill{background:#16222f;color:#8fa6b8;border-color:#33475c;box-shadow:none}
+details[open]>summary .jt-fold-pill,.jt-fold-head .jt-fold-pill,.jt-global-fold.jt-fold-open .jt-fold-pill{background:#16222f;color:#8fa6b8;border-color:#33475c;box-shadow:none}
 #jtWorkspace #jtRecap .jt-rd-fold[open] .jt-rd-fold-chevron{background:#16222f;color:#8fa6b8;border-color:#33475c;box-shadow:none}
 .jt-inst-fold[open] .jt-inst-fold-toggle{background:#16222f;color:#8fa6b8;border-color:#33475c;box-shadow:none}
-@media(max-width:759px){details>summary.jt-fold-summary{flex-wrap:wrap;row-gap:6px}details>summary.jt-fold-summary>*:not(.jt-fold-pill){min-width:0}}
+@media(max-width:759px){details>summary.jt-fold-summary{flex-wrap:nowrap}details>summary.jt-fold-summary>*:not(.jt-fold-pill){min-width:0}}
 section.section-collapsed .jt-fold-head .jt-fold-pill{background:#1e4658;color:#dcf7fd;border-color:#63b3c2;box-shadow:0 0 0 1px rgba(127,208,222,.35),0 0 16px rgba(99,179,194,.35),0 4px 14px rgba(0,0,0,.35)}
+
+/* Global 17 vs gold/oil hierarchy (Jen 2026-12-19): title row pill 展开17卡
+   toggles only the 17 cards; gold/oil is its own sub-zone below. */
+.jt-global-head{flex-wrap:nowrap;gap:12px}
+.jt-global-titlewrap{min-width:0}
+.jt-global-note{display:block;margin-top:2px;font-size:11px;color:#7d93a8}
+.jt-global-head .jt-fold-pill{margin-left:auto;flex:none}
+#grid-global.jt-global-folded{display:none!important}
+#sec-gold{margin-top:20px}
+#jt-commodity-detail{margin-top:16px}
+.jt-src-badge{display:inline-block;white-space:nowrap;font-size:10px!important;padding:1px 7px;vertical-align:2px}
+@media(max-width:759px){.jt-global-head .jt-title-en{display:block;margin-left:0;margin-top:1px}}
+.jt-global-head[aria-expanded="true"] .jt-fold-pill{background:#16222f;color:#8fa6b8;border-color:#33475c;box-shadow:none}
