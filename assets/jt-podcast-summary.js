@@ -87,7 +87,7 @@
   const am=$('jtRdArchiveMeta');if(am)am.replaceChildren(node('strong','',all.length?all.length+' 篇文字研报':'--'),document.createTextNode('可按日期与关键词检索'));
  }
  const moreBtn=$('jtRdMoreBtn'),moreWrap=$('jtRdMore');
- moreBtn?.addEventListener('click',()=>{const open=moreWrap.classList.toggle('is-open');moreBtn.setAttribute('aria-expanded',String(open));moreBtn.textContent=open?'收起 ▴':'展开详情 ▾';});
+ moreBtn?.addEventListener('click',()=>{const open=moreWrap.classList.toggle('is-open');moreBtn.setAttribute('aria-expanded',String(open));moreBtn.textContent=open?'收起投研 ▴':'展开投研 ▾';});
  const nav=$('jtRecap')?.querySelector('.jt-rd-nav');
  nav?.addEventListener('click',e=>{const b=e.target.closest('[data-rd-target]'),target=b&&$(b.dataset.rdTarget);if(!target)return;if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'nearest',behavior:'auto'});});
  $('jtRdSearch')?.addEventListener('input',paintArchive);

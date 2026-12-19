@@ -198,7 +198,7 @@ function stocksPanel(g,st,radar){
       +'<span>量比 <b>'+(ok(d.rvol)?d.rvol.toFixed(2)+'x':'--')+'</b></span><span title="52周区间位置：0=52周低点，100=52周高点；按确认日线收盘计算，盘中不乱跳">52周分 <b>'+(ok(d.week52Position)?Math.round(d.week52Position):'--')+'</b></span><span>期权 IV30 <b>'+(priv?'工作台查看':'私人云查看')+'</b></span></div>'
       +'<div class="jtll-dbtns"><button type="button" class="jtll-structure" data-jtll-structure="'+esc(sel.t)+'" title="先看 '+esc(sel.t)+' 多周期结构（专业K线/周期共振）">多周期结构 ↓</button>'
       +(priv?'<button type="button" class="jtll-workbench" data-jtll-workbench="'+esc(sel.t)+'" title="打开 '+esc(sel.t)+' 期权工作台">期权工作台 ↓</button>':'<a class="jtll-workbench" href="https://james-terminal-private.ifidanakifi59.workers.dev/?symbol='+encodeURIComponent(sel.t)+'&workbench=1#sec-structure-intelligence" target="_blank" rel="noopener" title="在私人云打开 '+esc(sel.t)+' 期权工作台">私人云工作台 ↗</a>')
-      +'<button type="button" data-jtll-close>收起详情</button></div></div>';}
+      +'<button type="button" data-jtll-close>收起个股</button></div></div>';}
   return h+'</div>';
 }
 function renderLifecycle(radar){
