@@ -3,9 +3,9 @@
  const val=q=>q&&f(q.price)?(q.unit==='USD'?'$':'')+fmt(q.price,q.symbol==='BTC'?0:q.symbol==='US10Y'?3:2)+(q.unit==='percent'?'%':''):'--',chg=q=>q?.unit==='percent'?signed(q.changeBps,' bp'):signed(q?.changePct);
  const bj=t=>{const d=new Date(t);if(!f(d.getTime()))return '时间未知';const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} 北京时间`;};
  const date=q=>q?.kind==='close'&&q.asOfDate?q.asOfDate:f(q?.quoteTs)?bj(q.quoteTs*1000):'日期未知';
- const status=q=>q?`${date(q)} · ${q.kind==='close'?'日收盘':Date.now()/1000-q.quoteTs>1200?'历史报价':'报价可能延迟'}`:'行情暂不可用';
+ const status=q=>q?`${date(q)} · ${q.source?q.source+' · ':''}${q.kind==='close'?'日频收盘':Date.now()/1000-q.quoteTs>1200?'历史报价':'报价可能延迟'}`:'行情暂不可用';
  const color=q=>(q?.unit==='percent'?q.changeBps:q?.changePct)>0?'#34d399':(q?.unit==='percent'?q.changeBps:q?.changePct)<0?'#f87171':'#cbd5e1';
- function apply(card,q,label=''){if(!card)return;const set=(sel,t)=>{const e=card.querySelector(sel);if(e)e.textContent=t;};set('[data-price]',q?(label?label+' ':'')+val(q):'行情暂不可用');set('[data-change]',chg(q));set('[data-quote-detail]',q?(label?label+' ETF代理 · ':'')+(q.kind==='close'?'日收盘':'报价可能延迟'):'行情暂不可用');set('[data-quote-source]','');set('[data-quote-date]',q?date(q):'--');const e=card.querySelector('[data-change]');if(e)e.style.color=color(q);}
+ function apply(card,q,label=''){if(!card)return;const set=(sel,t)=>{const e=card.querySelector(sel);if(e)e.textContent=t;};set('[data-price]',q?(label?label+' ':'')+val(q):'行情暂不可用');set('[data-change]',chg(q));set('[data-quote-detail]',q?(label?label+' ETF代理 · ':'')+(q.kind==='close'?'日频收盘':'报价可能延迟')+(q.source?' · '+q.source:''):'行情暂不可用');set('[data-quote-source]',q?.source||'来源待确认');set('[data-quote-date]',q?date(q):'--');const e=card.querySelector('[data-change]');if(e)e.style.color=color(q);}
  const creditRatio=(a,b,now=Date.now()/1000)=>{
     const good=q=>q&&q.unit==='USD'&&f(q.price)&&q.price>0&&f(q.quoteTs)&&q.quoteTs>0&&q.quoteTs<=now+120&&f(q.changePct)&&q.changePct>-100;
     if(!good(a)||!good(b))return {reason:'缺少价格或前收盘基准'};

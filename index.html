@@ -239,7 +239,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,849</b><small id="ovBtcMeta">报价 2026-12-19 13:00 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,860</b><small id="ovBtcMeta">报价 2026-12-19 13:05 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -467,7 +467,7 @@ section{box-shadow:none!important}
 <h3 class="font-bold">黄金与原油 <span class="text-xs text-slate-400">避险锚 · 能源</span></h3>
 <div class="grid md:grid-cols-3 gap-3 mt-3">
 <div class="bg-black/30 rounded-lg p-3">伦敦金 XAU/USD <span id="goldLondonBadge" class="text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldLondon">--</div><div class="text-xs text-slate-400">现货 · 美元/盎司 <span id="goldChg"></span></div><div class="text-[11px] text-slate-500" id="gold5d"></div></div>
-<div class="bg-black/30 rounded-lg p-3">黄金主连 COMEX <span id="goldComexBadge" class="text-amber-400 text-[11px] border border-amber-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldComex">--</div><div class="text-xs text-slate-400">期货 · 美元/盎司 · 延迟30分钟</div></div>
+<div class="bg-black/30 rounded-lg p-3">黄金主连 COMEX <span id="goldComexBadge" class="text-amber-400 text-[11px] border border-amber-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldComex">--</div><div class="text-xs text-slate-400">期货 · 美元/盎司 · 延迟30分钟 · <span id="goldComexSrc">来源确认中</span></div></div>
 <div class="bg-black/30 rounded-lg p-3">沪金 AU <span id="goldShanghaiBadge" class="text-amber-400 text-[11px] border border-amber-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldShanghai">--</div><div class="text-xs text-slate-400">上海 · 元/克 · 延迟30分钟</div></div><div class="bg-black/30 rounded-lg p-3">布伦特原油 · BZUSDT <span id="oilBrentBadge" class="text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="oilBrent">--</div><div class="text-xs text-slate-400">USDT合约代理价 · 非期货/现货价 · 美元/桶 <span id="brentChg"></span></div><div class="text-[11px] text-slate-500" id="brent5d"></div></div><div class="bg-black/30 rounded-lg p-3">原油 WTI · CLUSDT <span id="oilWtiBadge" class="text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="oilWti">--</div><div class="text-xs text-slate-400">USDT合约代理价 · 非期货/现货价 · 美元/桶 <span id="oilChg"></span></div><div class="text-[11px] text-slate-500" id="oil5d"></div></div>
 </div>
 <div class="text-amber-400 text-sm mt-3" id="goldPremium">沪金溢价：待沪金数据接入后计算</div>
@@ -475,10 +475,11 @@ section{box-shadow:none!important}
 <script>(function(){var london=null,sh=null;window.__jtCommodity=window.__jtCommodity||{};
 function mark(k,ok){window.__jtCommodity[k]={ok:ok,at:Date.now()};}
 async function g(){try{var r=await fetch('https://api.gold-api.com/price/XAU');var d=await r.json();london=Number(d.price);if(!(london>0))throw new Error('bad price');document.getElementById('goldLondon').textContent='$'+london.toLocaleString(undefined,{maximumFractionDigits:2});mark('goldLondon',true);premium();}catch(e){mark('goldLondon',false);}}
-function premium(){if(london&&sh){var fair=london*(window.__usdcny||6.70)/31.1035;var p=(sh/fair-1)*100;document.getElementById('goldPremium').textContent='沪金溢价 '+(p>=0?'+':'')+p.toFixed(2)+'%（按美元/人民币实时汇率换算）'+(p>1?' · 国内买盘偏热':p<-1?' · 国内偏冷':' · 价差正常');}}
-function sina(){var sc=document.createElement('script');sc.src='https://qt.gtimg.cn/q=hf_GC&_='+Date.now();sc.onload=function(){try{var gc=window.v_hf_GC.split(',');var c=parseFloat(gc[0]);if(c){document.getElementById('goldComex').textContent='$'+c.toLocaleString(undefined,{maximumFractionDigits:2});mark('goldComex',true);}premium();}catch(e){mark('goldComex',false);}};sc.onerror=function(){mark('goldComex',false);};document.body.appendChild(sc);}
-g();sina();xau();fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json()}).then(function(d){window.__usdcny=d.rates.CNY;premium();}).catch(function(){});setInterval(g,30000);setInterval(sina,60000);setInterval(xau,1800000);
-async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src=jamesindex');var d=await r.json();var rd=d.readings||d;if(rd.gold&&rd.gold.live&&Number(rd.gold.live.last)>0){document.getElementById('goldComex').textContent='$'+Number(rd.gold.live.last).toLocaleString(undefined,{maximumFractionDigits:2});mark('goldComex',true);}if(rd.au&&Number(rd.au.last)>0){sh=Number(rd.au.last);document.getElementById('goldShanghai').textContent='¥'+sh.toFixed(2);mark('goldShanghai',true);premium();}else mark('goldShanghai',false);}catch(e){mark('goldShanghai',false);}}})();</script>
+function premium(){if(london&&sh){if(!(window.__usdcny>0)){document.getElementById('goldPremium').textContent='沪金溢价：美元/人民币汇率暂不可用，溢价暂不可算（不以估算汇率冒充实时）';return;}var fair=london*window.__usdcny/31.1035;var p=(sh/fair-1)*100;document.getElementById('goldPremium').textContent='沪金溢价 '+(p>=0?'+':'')+p.toFixed(2)+'%（按美元/人民币汇率 '+window.__usdcny.toFixed(4)+' 换算）'+(p>1?' · 国内买盘偏热':p<-1?' · 国内偏冷':' · 价差正常');}}
+var comexAt=0;function setComex(v,src){document.getElementById('goldComex').textContent='$'+v.toLocaleString(undefined,{maximumFractionDigits:2});var e=document.getElementById('goldComexSrc');if(e)e.textContent='来源 '+src;mark('goldComex',true);}
+function sina(){var sc=document.createElement('script');sc.src='https://qt.gtimg.cn/q=hf_GC&_='+Date.now();sc.onload=function(){try{var gc=window.v_hf_GC.split(',');var c=parseFloat(gc[0]);if(c>0){comexAt=Date.now();setComex(c,'腾讯行情 hf_GC');}premium();}catch(e){if(!comexAt)mark('goldComex',false);}};sc.onerror=function(){if(!comexAt)mark('goldComex',false);};document.body.appendChild(sc);}
+g();sina();xau();fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json()}).then(function(d){if(d&&d.rates&&Number(d.rates.CNY)>0){window.__usdcny=Number(d.rates.CNY);premium();}}).catch(function(){premium();});setInterval(g,30000);setInterval(sina,60000);setInterval(xau,1800000);
+async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src=jamesindex');var d=await r.json();var rd=d.readings||d;if(rd.gold&&rd.gold.live&&Number(rd.gold.live.last)>0&&Date.now()-comexAt>300000){setComex(Number(rd.gold.live.last),'xaudaily（腾讯行情暂不可用时兜底）');}if(rd.au&&Number(rd.au.last)>0){sh=Number(rd.au.last);document.getElementById('goldShanghai').textContent='¥'+sh.toFixed(2);mark('goldShanghai',true);premium();}else mark('goldShanghai',false);}catch(e){mark('goldShanghai',false);}}})();</script>
     <div id="zone-structure" class="pt-4 scroll-mt-20"><span class="font-bold text-base sm:text-lg" style="color:#a78bfa">市场结构</span> <span class="text-xs text-slate-500">Market Structure</span><div class="mt-2 h-px bg-white/[0.06]"></div></div>
     <section id="sec-global" class="space-y-4">
       <div onclick="toggleSection('sec-global')" class="flex items-center justify-between cursor-pointer select-none">
@@ -946,8 +947,8 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           </div>
 
           <div class="mt-2.5 pt-2 border-t border-white/[0.05] flex items-center justify-between text-[10px] font-mono-num text-slate-500">
-            <span data-quote-source hidden aria-hidden="true"></span>
-            <span data-quote-date>${item.quoteTs?new Date(item.quoteTs*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):item.quoteDate||"时间待确认"}</span>
+            <span data-quote-source>${item.source||"来源待确认"}</span>
+            <span data-quote-date>${item.quoteKind==="close"?(item.quoteDate||"日期待确认")+" · 日频":item.quoteTs?new Date(item.quoteTs*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):item.quoteDate||"时间待确认"}</span>
           </div>
         </div>
       `;
@@ -3013,7 +3014,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 <script src="./assets/jt-technical-core.js?v=14"></script>
 <script src="./assets/jt-market-radar.js?v=56"></script>
 <script>document.getElementById('jtRiskVooDetails')?.addEventListener('toggle',function(){if(this.open&&typeof vooChartInstance!=='undefined'&&vooChartInstance)requestAnimationFrame(()=>vooChartInstance.resize());});</script>
-<script src="./assets/jt-market-quotes.js?v=10"></script>
+<script src="./assets/jt-market-quotes.js?v=11"></script>
 <script src="./assets/jt-podcast-summary.js?v=11"></script>
 <script src="./assets/jt-lifecycle-liquidity.js?v=15"></script>
 </body>
