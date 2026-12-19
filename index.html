@@ -405,7 +405,7 @@ section{box-shadow:none!important}
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
-        <span class="text-xs text-slate-500 font-mono-num" id="macroMetaLabel">趋势与对比</span>
+        <span class="text-xs text-slate-500 font-mono-num" id="macroMetaLabel">数据日期待确认</span>
       </div>
 
       <div class="section-body rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5 space-y-5">
@@ -415,7 +415,7 @@ section{box-shadow:none!important}
               <span class="text-xs font-semibold text-sky-300">FOMC 点阵图预期</span>
               <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">利率路径</span>
             </div>
-            <div class="text-xl font-bold font-mono-num text-white"><span id="dotPlotVal">3.75%–4.00%</span> <span id="dotPlotSub" class="text-xs font-normal text-slate-400">中位路径参考</span></div>
+            <div class="text-xl font-bold font-mono-num text-white"><span id="dotPlotVal">--</span> <span id="dotPlotSub" class="text-xs font-normal text-slate-400">SEP来源日期待确认</span></div>
             <p id="dotPlotNote" class="text-[11px] text-slate-400 leading-relaxed">关注下次 FOMC 点阵图对未来降息节奏的修正；路径上移会直接抬高长端利率中枢。</p>
           </div>
 
@@ -442,7 +442,7 @@ section{box-shadow:none!important}
           <div class="p-3.5 rounded-xl bg-black/25 border border-white/[0.06] space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-200">趋势图：点阵中枢 · 核心PCE · 实际利率</span>
-              <span class="text-[10px] font-mono-num text-slate-500">近6期走势</span>
+              <span class="text-[10px] font-mono-num text-slate-500">近6期 · 点阵无来源日期时不画线</span>
             </div>
             <div class="h-[220px] w-full">
               <canvas id="macroTrendChart"></canvas>
@@ -693,7 +693,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         </div>
 
         <div class="rounded-2xl border border-white/[0.08] bg-[#0d1322] overflow-hidden">
-          <div id="tvChartContainer" class="w-full h-[460px]"></div>
+          <div id="tvChartContainer" class="w-full h-[460px]"><div class="flex h-full items-center justify-center px-4 text-center text-xs text-slate-400">TradingView 图表加载中（默认标的 NASDAQ:NVDA）…若长时间空白，可能是 TradingView 脚本被网络或浏览器拦截，可用上方直达看盘链接。</div></div>
         </div>
       </div>
     </section>
@@ -806,22 +806,25 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       { id: "pce-2026-12", title: "美国 12 月 PCE 物价", startDate: "2027-01-29", endDate: "2027-01-29", displayTime: "01/29 08:30 ET", tagClass: "text-emerald-300", summary: "观察年末消费韧性与核心服务通胀回落斜率，验证一季度降息预期。" }
     ];
 
+    // No placeholder numbers: without a dated source the macro cards show
+    // -- and the charts draw no line, instead of silently presenting
+    // hardcoded values / a flat pseudo-history as current data.
     const FALLBACK_MACRO = {
-      updatedAt: "2026-12",
-      dotPlotText: "3.75%–4.00%",
-      dotPlotSub: "中位路径参考",
+      updatedAt: null,
+      dotPlotText: null,
+      dotPlotSub: "中位路径",
       dotPlotNote: "关注下次 FOMC 点阵图对未来降息节奏的修正；路径上移会直接抬高长端利率中枢。",
-      pceText: "2.60%",
-      pceSub: "核心同比参考",
+      pceText: null,
+      pceSub: "核心同比",
       pceNote: "通胀若降速放缓或反弹，会削弱政策宽松空间，使美债端维持高位震荡。",
       realRateNote: "实际利率偏高时，高估值 AI/成长股分母端承压，更看重真实盈利兑现与现金流。",
-      nominal10Y: 5.07,
-      dotMedian: 3.88,
-      corePce: 2.60,
-      trendLabels: ["26.06", "26.07", "26.08", "26.09", "26.10", "26.11"],
-      dotSeries: [4.25, 4.25, 4.00, 4.00, 3.88, 3.88],
-      pceSeries: [2.75, 2.70, 2.68, 2.65, 2.62, 2.60],
-      realRateSeries: [2.15, 2.22, 2.28, 2.34, 2.41, 2.47]
+      nominal10Y: null,
+      dotMedian: null,
+      corePce: null,
+      trendLabels: [],
+      dotSeries: [],
+      pceSeries: [],
+      realRateSeries: []
     };
 
     const FALLBACK_WATCHLIST = [
@@ -1185,16 +1188,19 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         if (res.ok) { const cm = await res.json(); if (cm && typeof cm.macro === 'object' && cm.macro) { m = { ...m, ...cm.macro }; loadedFromFile = true; } }
       } catch (e) {}
 
-      const impliedReal = (Number(m.nominal10Y) - Number(m.corePce)).toFixed(2);
-      document.getElementById('macroMetaLabel').textContent = loadedFromFile ? `更新 ${m.updatedAt || '时间未知'}` : '历史参考';
-      document.getElementById('dotPlotVal').textContent = m.dotPlotText;
-      document.getElementById('dotPlotSub').textContent = m.dotPlotAsOf ? m.dotPlotSub+' · '+m.dotPlotAsOf+' SEP' : m.dotPlotSub+' · SEP发布后更新';
+      const hasDot = !!(m.dotPlotAsOf && m.dotPlotText);
+      const hasPce = !!(m.pceAsOf && Number.isFinite(Number(m.corePce)) && m.corePce !== null);
+      const hasNominal = !!(m.nominalAsOf && Number.isFinite(Number(m.nominal10Y)) && m.nominal10Y !== null);
+      const impliedReal = (hasPce && hasNominal) ? (Number(m.nominal10Y) - Number(m.corePce)).toFixed(2) : null;
+      document.getElementById('macroMetaLabel').textContent = loadedFromFile ? `更新 ${m.updatedAt || '时间未知'}` : '数据拉取失败 · 显示 --';
+      document.getElementById('dotPlotVal').textContent = hasDot ? m.dotPlotText : '--';
+      document.getElementById('dotPlotSub').textContent = hasDot ? m.dotPlotSub+' · '+m.dotPlotAsOf+' SEP' : 'SEP点阵未接入带日期来源 · 不显示无日期数值';
       document.getElementById('dotPlotNote').textContent = m.dotPlotNote;
-      document.getElementById('pceVal').textContent = m.pceText;
-      document.getElementById('pceSub').textContent = m.pceAsOf ? '核心同比 · '+m.pceAsOf+'（FRED PCEPILFE）' : m.pceSub;
+      document.getElementById('pceVal').textContent = hasPce ? (m.pceText || Number(m.corePce).toFixed(2)+'%') : '--';
+      document.getElementById('pceSub').textContent = hasPce ? '核心同比 · '+m.pceAsOf+'（FRED PCEPILFE）' : '核心PCE数据日期缺失 · 显示 --';
       document.getElementById('pceNote').textContent = m.pceNote;
-      document.getElementById('realRateVal').textContent = `${Number(impliedReal) >= 0 ? '+' : ''}${impliedReal}%`;
-      document.getElementById('realRateSub').textContent = `10Y ${Number(m.nominal10Y).toFixed(2)}%${m.nominalAsOf?'（'+m.nominalAsOf+'）':''} - 核心PCE ${Number(m.corePce).toFixed(2)}%${m.pceAsOf?'（'+m.pceAsOf+'）':''} · 隐含实际利率`;
+      document.getElementById('realRateVal').textContent = impliedReal !== null ? `${Number(impliedReal) >= 0 ? '+' : ''}${impliedReal}%` : '--';
+      document.getElementById('realRateSub').textContent = impliedReal !== null ? `10Y ${Number(m.nominal10Y).toFixed(2)}%（${m.nominalAsOf}） - 核心PCE ${Number(m.corePce).toFixed(2)}%（${m.pceAsOf}） · 隐含实际利率` : '待带日期的10Y与核心PCE · 显示 --';
       document.getElementById('realRateNote').textContent = (m.realRateNote||'') + ' 口径：名义10Y（FRED DGS10，日频）减核心PCE同比（FRED PCEPILFE，月频）的隐含值，与10年期TIPS实际收益率（DFII10，见预警/健康区）口径不同、数值不可直接比较。';
 
       renderMacroAnchorCharts(m, Number(impliedReal));
@@ -1209,9 +1215,9 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           data: {
             labels: m.trendLabels,
             datasets: [
-              { label: '点阵中枢 (%)', data: (Array.isArray(m.dotSeries)&&m.dotSeries.length===m.trendLabels.length&&!m.pceAsOf)?m.dotSeries:m.trendLabels.map(()=>Number(m.dotMedian)||null), borderColor: '#38bdf8', borderWidth: 2, tension: 0.25, pointRadius: 3 },
-              { label: '核心PCE (%)', data: m.pceSeries, borderColor: '#f59e0b', borderWidth: 2, tension: 0.25, pointRadius: 3 },
-              { label: '隐含实际利率 (%)', data: m.realRateSeries, borderColor: '#fb7185', borderWidth: 2, borderDash: [4, 3], tension: 0.25, pointRadius: 3 }
+              { label: m.dotPlotAsOf ? '点阵中枢 (%)' : '点阵中枢（未接入带日期来源，不画线）', data: (m.dotPlotAsOf&&Array.isArray(m.dotSeries)&&m.dotSeries.length===m.trendLabels.length)?m.dotSeries:m.trendLabels.map(()=>null), borderColor: '#38bdf8', borderWidth: 2, tension: 0.25, pointRadius: 3 },
+              { label: '核心PCE (%)', data: m.pceAsOf ? m.pceSeries : m.trendLabels.map(()=>null), borderColor: '#f59e0b', borderWidth: 2, tension: 0.25, pointRadius: 3 },
+              { label: '隐含实际利率 (%)', data: m.pceAsOf ? m.realRateSeries : m.trendLabels.map(()=>null), borderColor: '#fb7185', borderWidth: 2, borderDash: [4, 3], tension: 0.25, pointRadius: 3 }
             ]
           },
           options: {
@@ -1236,7 +1242,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
             labels: ['10Y美债名义', '点阵中枢参考', '核心PCE同比', '隐含实际利率'],
             datasets: [{
               label: '当前水平 (%)',
-              data: [Number(m.nominal10Y), Number(m.dotMedian), Number(m.corePce), impliedReal],
+              data: [m.nominalAsOf&&m.nominal10Y!==null?Number(m.nominal10Y):null, m.dotPlotAsOf&&m.dotMedian!==null?Number(m.dotMedian):null, m.pceAsOf&&m.corePce!==null?Number(m.corePce):null, impliedReal],
               backgroundColor: ['rgba(16,185,129,0.65)', 'rgba(56,189,248,0.65)', 'rgba(245,158,11,0.65)', 'rgba(251,113,133,0.65)'],
               borderColor: ['#10b981', '#38bdf8', '#f59e0b', '#fb7185'],
               borderWidth: 1.5,
@@ -2071,8 +2077,13 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 
     function loadTradingViewWidget(symbol) {
       const container = document.getElementById('tvChartContainer');
+      if (!container) return;
+      if (typeof TradingView === 'undefined') {
+        container.innerHTML = '<div class="flex h-full flex-col items-center justify-center gap-2 px-4 text-center text-xs text-slate-400"><span>TradingView 脚本加载失败（可能被网络或浏览器拦截），图表暂不可用；可用上方直达看盘链接。</span><button type="button" onclick="loadTradingViewWidget(currentChartSymbol)" class="px-3 py-1.5 rounded-lg border border-sky-400/40 text-sky-300">重试加载 ' + symbol + '</button></div>';
+        return;
+      }
       container.innerHTML = '';
-      if (typeof TradingView !== 'undefined') {
+      {
         new TradingView.widget({
           autosize: true,
           symbol: symbol,
@@ -2087,6 +2098,16 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           allow_symbol_change: false,
           container_id: "tvChartContainer"
         });
+        const token = symbol;
+        setTimeout(() => {
+          if (currentChartSymbol === token && !container.querySelector('iframe') && !container.querySelector('[data-tv-hint]')) {
+            const hint = document.createElement('div');
+            hint.dataset.tvHint = '1';
+            hint.className = 'px-4 py-2 text-center text-xs text-amber-300';
+            hint.textContent = 'TradingView 图表仍在加载或被拦截（' + token + '）；若持续空白，请检查网络/拦截设置，或用上方直达看盘链接。';
+            container.appendChild(hint);
+          }
+        }, 10000);
       }
     }
 
@@ -2712,10 +2733,10 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       currentChartSymbol = APP_CONFIG.defaultChart.tvSymbol || 'NASDAQ:NVDA';
       document.getElementById('activeChartLabel').textContent = `${APP_CONFIG.defaultChart.title} (${currentChartSymbol})`;
       updateExternalBrokerLinks(currentChartSymbol);
+      loadTradingViewWidget(currentChartSymbol);
       await Promise.all([loadMacroFromJSON(), loadWatchlistFromJSON(), loadPodcastFromJSON()]);
       renderAAIIChart();
       await refreshAllData(false);
-      loadTradingViewWidget(currentChartSymbol);
     });
   </script>
 <script>
