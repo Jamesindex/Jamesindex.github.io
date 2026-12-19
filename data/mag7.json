@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T22:35:25.071325+00:00",
+  "updatedAt": "2026-12-19T05:07:22.485659+00:00",
   "quotes": {
     "NVDA": {
       "price": 141.22,
@@ -7,7 +7,11 @@
       "changePct": 2.5042,
       "quoteTs": 1797627600,
       "source": "Finnhub",
-      "kind": "quote"
+      "kind": "quote",
+      "week52High": 239.24,
+      "week52Low": 119.22,
+      "week52Position": 18.33,
+      "week52AsOf": "2026-12-18"
     },
     "MSFT": {
       "price": 452.15,
@@ -15,7 +19,11 @@
       "changePct": 2.9485,
       "quoteTs": 1797627600,
       "source": "Finnhub",
-      "kind": "quote"
+      "kind": "quote",
+      "week52High": 555.8,
+      "week52Low": 352.83,
+      "week52Position": 48.93,
+      "week52AsOf": "2026-12-18"
     },
     "GOOGL": {
       "price": 282.49,
@@ -23,7 +31,11 @@
       "changePct": 0.9181,
       "quoteTs": 1797627600,
       "source": "Finnhub",
-      "kind": "quote"
+      "kind": "quote",
+      "week52High": 402.62,
+      "week52Low": 262.57,
+      "week52Position": 14.22,
+      "week52AsOf": "2026-12-18"
     },
     "AMZN": {
       "price": 264.38,
@@ -31,7 +43,11 @@
       "changePct": 1.908,
       "quoteTs": 1797627600,
       "source": "Finnhub",
-      "kind": "quote"
+      "kind": "quote",
+      "week52High": 284.02,
+      "week52Low": 198.79,
+      "week52Position": 76.96,
+      "week52AsOf": "2026-12-18"
     },
     "META": {
       "price": 712.46,
@@ -39,7 +55,11 @@
       "changePct": 1.2305,
       "quoteTs": 1797627600,
       "source": "Finnhub",
-      "kind": "quote"
+      "kind": "quote",
+      "week52High": 777.59,
+      "week52Low": 525.72,
+      "week52Position": 74.14,
+      "week52AsOf": "2026-12-18"
     },
     "AAPL": {
       "price": 337.76,
@@ -47,7 +67,11 @@
       "changePct": 2.7469,
       "quoteTs": 1797627600,
       "source": "Finnhub",
-      "kind": "quote"
+      "kind": "quote",
+      "week52High": 358.54,
+      "week52Low": 246.63,
+      "week52Position": 81.43,
+      "week52AsOf": "2026-12-18"
     },
     "TSLA": {
       "price": 393.33,
@@ -55,7 +79,11 @@
       "changePct": 4.6007,
       "quoteTs": 1797627600,
       "source": "Finnhub",
-      "kind": "quote"
+      "kind": "quote",
+      "week52High": 488.73,
+      "week52Low": 298.32,
+      "week52Position": 49.9,
+      "week52AsOf": "2026-12-18"
     }
   }
 }
