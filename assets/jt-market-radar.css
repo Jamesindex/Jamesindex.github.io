@@ -263,3 +263,17 @@
 .jr-strategy-v6 .jr-st-actions button.jr-workbench-btn:focus-visible,.jr-strategy-v6 .jr-st-actions button.jr-leaps-btn:focus-visible{outline:2px solid #7df9ff;outline-offset:2px}
 .jr-strategy-v6 .jr-st-actions button.jr-leaps-btn{background:#17303c;border:1px solid #4d93a6;border-radius:999px;color:#bfeaf2;font-weight:700;padding:8px 12px;min-height:36px;cursor:pointer}
 @media(max-width:650px){.jr-strategy-v6 .jr-st-actions button.jr-workbench-btn,.jr-strategy-v6 .jr-st-actions button.jr-leaps-btn{min-height:42px;padding:9px 16px}}
+
+/* Strategy group fold bars join the site-wide bright-cyan fold spec
+   (Jen 2026-12-19): whole bar clickable, semantic tone only on the left
+   anchor + title, fixed cyan pill on the right with explicit state. */
+.jr-sub-en{color:#8fa6b8;font-size:11px;font-weight:600;letter-spacing:.14em;margin-left:6px}
+#jr-strategy button.jr-strategy-title,#js-option-strategy button.jr-strategy-title{background:#141e2a;border:1px solid #26384c;border-left:3px solid var(--jr-group-tone);border-radius:12px;min-height:48px;padding:11px 14px 11px 16px;margin-top:8px;color:#e8eef4;transition:border-color .15s,background .15s}
+#jr-strategy button.jr-strategy-title:hover,#js-option-strategy button.jr-strategy-title:hover{filter:none;border-color:#3a5a76;border-left-color:var(--jr-group-tone);background:#16222f}
+#jr-strategy .jr-strategy-title-text,#js-option-strategy .jr-strategy-title-text{color:var(--jr-group-tone);font-size:14px;font-weight:700}
+#jr-strategy button.jr-strategy-title-current,#js-option-strategy button.jr-strategy-title-current{background:#16222f;border-color:#3a5a76;border-left-color:#7fd0de}
+#jr-strategy .jr-strategy-title-current .jr-strategy-title-text,#js-option-strategy .jr-strategy-title-current .jr-strategy-title-text{color:#dcf7fd}
+.jr-strategy-pill{display:inline-flex;align-items:center;gap:7px;margin-left:auto;flex:none;background:#1e4658;color:#dcf7fd;border:1px solid #63b3c2;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 0 0 1px rgba(127,208,222,.35),0 0 16px rgba(99,179,194,.35),0 4px 14px rgba(0,0,0,.35)}
+#jr-strategy button.jr-strategy-title:hover .jr-strategy-pill,#js-option-strategy button.jr-strategy-title:hover .jr-strategy-pill{background:#26586c;border-color:#7fd0de}
+.jr-strategy-toolbar button[data-strategy-collapse-all]{border-color:#63b3c2;background:#1e4658;color:#dcf7fd;font-weight:700;border-radius:999px;padding:6px 14px}
+@media(max-width:759px){.jr-strategy-pill{padding:9px 14px;min-height:40px}}

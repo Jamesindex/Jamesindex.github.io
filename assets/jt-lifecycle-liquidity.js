@@ -227,7 +227,7 @@ function renderLifecycle(radar){
   const shown=rows.filter(r=>r.st===lifeState.filter);
   const status=!lifeState.open?'已折叠 · 当前选中「'+lifeState.filter+'」· 点阶段展开该阶段'
     :'已展开「'+lifeState.filter+'」'+shown.length+' 条 · 点其他阶段切换';
-  lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-head"><div><div class="jtll-en">MAINLINE LIFECYCLE</div><h3>主线生命周期</h3>'
+  lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-head"><div><h3>主线生命周期 <span class="jt-title-en">MAINLINE LIFECYCLE</span></h3>'
     +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 全部 '+rows.length+' 条主线 · 按强度排序 · 持续性为当日口径 · 点主线名看成分股、点龙头代码看详情</div></div>'
     +'<button type="button" class="jtll-toggle'+(lifeState.open?' on':'')+'" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起 ▴':'展开详情 ▾')+'</button></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
@@ -266,7 +266,7 @@ function renderLiquidity(radar,quotes){
   const concl='结论：流动性<b>'+label+'</b>'+(bits.length?'——'+bits.join('、'):'')
     +(score!=null&&score<=60?'，金融条件并未全面宽松。':'。');
   const ind=(name,sub,val)=>'<div class="jtll-ind"><div>'+name+'<small>'+sub+'</small></div><div class="jtll-val">'+val+'</div></div>';
-  liqEl.innerHTML='<div class="jtll-card"><div class="jtll-en">LIQUIDITY</div><h3>流动性层</h3>'
+  liqEl.innerHTML='<div class="jtll-card"><h3>流动性层 <span class="jt-title-en">LIQUIDITY</span></h3>'
     +'<div class="jtll-meta">综合分由下方指标等权计算 · 已接入 '+parts.length+'/5 项 · 缺失项降权不补模拟值</div>'
     +'<div class="jtll-concl">'+concl+'</div>'
     +'<div class="jtll-big">'+(score??'--')+'<small> /100 '+label+'</small></div>'

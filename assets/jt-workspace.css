@@ -162,3 +162,15 @@ details[open]>summary.jt-fold-summary{border-radius:12px 12px 0 0}
 }
 /* batch4 mobile: fold titles may wrap instead of squeezing the pill */
 @media(max-width:759px){.jt-global-fold{flex-wrap:wrap}.jt-global-fold .jt-fold-title{min-width:0}.jt-fold-head{flex-wrap:wrap;row-gap:6px}}
+
+/* Site-wide title + fold sweep (Jen 2026-12-19): Chinese main title first,
+   grey English subtitle; every remaining details fold entrance joins the
+   bright-cyan fold-bar spec with an explicit right pill state. */
+.jt-title-en,.jr-sub-en{color:#8fa6b8;font-size:11px;font-weight:600;letter-spacing:.14em;margin-left:6px}
+.jr-kicker{color:#8fa6b8!important}
+.jr-fold>summary,.jtb-detail>summary,.jt-risk-detail>summary,.jt-data-details>summary,.jt-research-references>summary,#sec-cross-detail summary,.jr-option-import>summary,.jti-panel summary,.jt-street-details>summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none;border:1px solid #26384c;border-left:3px solid #7fd0de;border-radius:12px;background:#141e2a;padding:11px 14px 11px 16px;min-height:48px;font-weight:700;color:#e8eef4;transition:border-color .15s,background .15s}
+.jr-fold>summary::-webkit-details-marker,.jtb-detail>summary::-webkit-details-marker,.jt-risk-detail>summary::-webkit-details-marker,.jt-data-details>summary::-webkit-details-marker,#sec-cross-detail summary::-webkit-details-marker,.jr-option-import>summary::-webkit-details-marker,.jti-panel summary::-webkit-details-marker,.jt-street-details>summary::-webkit-details-marker{display:none}
+.jr-fold>summary:hover,.jtb-detail>summary:hover,.jt-risk-detail>summary:hover,.jt-data-details>summary:hover,#sec-cross-detail summary:hover,.jr-option-import>summary:hover,.jti-panel summary:hover,.jt-street-details>summary:hover{border-color:#3a5a76;background:#16222f}
+.jr-fold>summary:after,.jtb-detail>summary:after,.jt-risk-detail>summary:after,.jt-data-details>summary:after,.jt-research-references>summary:after,#sec-cross-detail summary:after,.jr-option-import>summary:after,.jti-panel summary:after,.jt-street-details>summary:after{content:"展开详情 ▾";margin-left:auto;flex:none;display:inline-flex;align-items:center;background:#1e4658;color:#dcf7fd;border:1px solid #63b3c2;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 0 0 1px rgba(127,208,222,.35),0 0 16px rgba(99,179,194,.35),0 4px 14px rgba(0,0,0,.35)}
+.jr-fold[open]>summary:after,.jtb-detail[open]>summary:after,.jt-risk-detail[open]>summary:after,.jt-data-details[open]>summary:after,.jt-research-references[open]>summary:after,#sec-cross-detail details[open]>summary:after,.jr-option-import[open]>summary:after,.jti-panel details[open]>summary:after,.jt-street-details[open]>summary:after{content:"收起 ▴"}
+@media(max-width:759px){.jr-fold>summary:after,.jtb-detail>summary:after,.jt-risk-detail>summary:after,.jt-data-details>summary:after,#sec-cross-detail summary:after,.jr-option-import>summary:after,.jti-panel summary:after,.jt-street-details>summary:after{padding:9px 14px;min-height:40px}}
