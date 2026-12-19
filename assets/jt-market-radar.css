@@ -281,3 +281,9 @@
 .jr-strategy-stage{flex:none;font-size:10px;font-weight:600;color:#8fb6c4;border:1px solid #2c4a5c;border-radius:999px;padding:2px 8px;white-space:nowrap}
 #jr-strategy button.jr-strategy-title[aria-expanded="true"] .jr-strategy-pill,#js-option-strategy button.jr-strategy-title[aria-expanded="true"] .jr-strategy-pill{background:#1a2a38;color:#9db8c6;border-color:#33566b;box-shadow:none}
 @media(max-width:759px){#jr-strategy button.jr-strategy-title,#js-option-strategy button.jr-strategy-title{flex-wrap:wrap;padding:10px 12px;min-height:44px}.jr-strategy-title-text{flex:1 1 auto;min-width:0}.jr-strategy-pill{order:2;margin-left:auto;padding:6px 11px;min-height:34px;font-size:12px}#jr-strategy button.jr-strategy-title small,#js-option-strategy button.jr-strategy-title small{order:3;flex-basis:100%;margin:2px 0 0}.jr-strategy-stage{order:1}}
+
+/* Polish 2026-12-19: compress strategy/gauge/table row height. */
+.jr-strategy-v6{min-height:72px;padding:10px 9px}
+.jr-table th,.jr-table td{padding:5px 7px}
+.jr-matrix button{min-height:62px;padding:7px}
+.jr-kpis{margin:8px 0}

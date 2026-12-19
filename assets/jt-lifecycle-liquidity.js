@@ -130,9 +130,9 @@ if(lifeEl)lifeEl.addEventListener('click',e=>{
     mb=e.target.closest('[data-jtll-members]'),chip=e.target.closest('[data-jtll-ticker]'),lead=e.target.closest('[data-jtll-leader]'),
     more=e.target.closest('[data-jtll-more]'),close=e.target.closest('[data-jtll-close]');
   if(st){const v=st.getAttribute('data-jtll-stage');
-    // 点谁看谁（Jen 2026-12-19）：再点同一阶段不回全部，保持该阶段展开
-    if(lifeState.filter!==v){lifeState.filter=v;lifeState.group=null;lifeState.ticker=null;lifeState.showAll=false;}
-    lifeState.open=true;}
+    // 点谁看谁（Jen 2026-12-19 定稿）：点已展开阶段收起列表，再点展开；切换其他阶段不变
+    if(lifeState.filter!==v){lifeState.filter=v;lifeState.group=null;lifeState.ticker=null;lifeState.showAll=false;lifeState.open=true;}
+    else lifeState.open=!lifeState.open;}
   else if(tg){lifeState.open=!lifeState.open;}
   else if(lead){const gn=lead.getAttribute('data-jtll-group'),tk=lead.getAttribute('data-jtll-leader');
     // 点龙头代码（Jen 2026-12-19）：直接展开成分股并打开该股详情；再点收起详情
@@ -236,13 +236,13 @@ function renderLifecycle(radar){
   if(!lifeState.filter||!order.includes(lifeState.filter))lifeState.filter=dominant;
   const shown=rows.filter(r=>r.st===lifeState.filter);
   const status=!lifeState.open?'已折叠 · 当前选中「'+lifeState.filter+'」· 点阶段展开该阶段'
-    :'已展开「'+lifeState.filter+'」'+shown.length+' 条'+(pendingRows.length?' · 另有 '+pendingRows.length+' 条待采集主线在下方':'')+' · 点其他阶段切换';
+    :'已展开「'+lifeState.filter+'」'+shown.length+' 条'+(pendingRows.length?' · 另有 '+pendingRows.length+' 条待采集主线在下方':'')+' · 再点该阶段收起 · 点其他阶段切换';
   lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-head"><div><h3>主线生命周期 <span class="jt-title-en">MAINLINE LIFECYCLE</span></h3>'
     +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 全部 '+rows.length+' 条主线（已定阶段 '+(rows.length-pendingRows.length)+' · 待采集 '+pendingRows.length+'）· 按强度排序 · 持续性为当日口径 · 点主线名看成分股、点龙头代码看详情</div></div>'
     +'<button type="button" class="jtll-toggle'+(lifeState.open?' on':'')+'" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起生命周期 ▴':'展开生命周期 ▾')+'</button></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
     +'<div class="jtll-stages">'+order.map(s=>{const sel=lifeState.filter===s;
-      return '<button type="button" data-jtll-stage="'+s+'" aria-pressed="'+sel+'" aria-expanded="'+(sel&&lifeState.open)+'" class="'+(sel?'on':'')+'" title="'+(sel?'当前展开「'+s+'」':'点此展开「'+s+'」')+'">'+s+' '+(counts[s]||0)+'<small>'+(sel?(lifeState.open?'已展开 ▴':'已选中 · 已折叠'):'展开 ▾')+'</small></button>';}).join('')+'</div>'
+      return '<button type="button" data-jtll-stage="'+s+'" aria-pressed="'+sel+'" aria-expanded="'+(sel&&lifeState.open)+'" class="'+(sel?'on':'')+'" title="'+(sel?(lifeState.open?'再点收起「'+s+'」':'点此展开「'+s+'」'):'点此展开「'+s+'」')+'">'+s+' '+(counts[s]||0)+'<small>'+(sel?(lifeState.open?'已展开 · 再点收起 ▴':'已选中 · 已折叠'):'展开 ▾')+'</small></button>';}).join('')+'</div>'
     +'<div class="jtll-status" aria-live="polite">'+status+'</div>'
     +(lifeState.open?(shown.length?shown.map(({g,st,p})=>{
       const lc=g.lifecycle||{};

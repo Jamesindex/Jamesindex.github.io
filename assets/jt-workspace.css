@@ -242,3 +242,32 @@ section.section-collapsed .jt-fold-head .jt-fold-pill{background:#1e4658;color:#
 #jtWorkspace #jtRecap .jt-rd-fold-meta,#jtWorkspace #jtRecap .jt-rd-fold-chevron{flex:none}
 details>summary>*:first-child,.jt-fold-head>*:first-child{min-width:0}
 details>summary b,.jt-fold-head b{word-break:keep-all;overflow-wrap:break-word}
+
+/* Polish 2026-12-19 (Jen 差点意思): title spacing, disclosure de-box,
+   pill tiers, orphan-row equal height, sidebar truncation/scroll. */
+.jt-title-en,.jr-sub-en,.jt-sub-en{margin-left:10px;vertical-align:baseline}
+h2 .jt-title-en,h3 .jt-title-en{white-space:nowrap}
+#sec-data-health .jt-data-details>summary,.jti-panel details>summary{border:none;border-left:3px solid #7fd0de;border-radius:0;background:transparent;padding:8px 4px 8px 12px;min-height:40px}
+#jtWorkspace>footer{border-top:none;padding-top:4px}
+.jt-fold-pill,#jt-lifecycle .jtll-toggle,.jt-inst-fold .jt-inst-fold-toggle,#jtWorkspace #jtRecap .jt-rd-fold-chevron{height:36px;padding:0 16px;align-items:center;box-sizing:border-box}
+details>summary.jt-fold-summary,.jt-fold-head,.jt-global-fold,.jr-fold>summary,.jtb-detail>summary,.jt-risk-detail>summary,.jt-data-details>summary,.jt-research-references>summary,#sec-gold summary,.jr-option-import>summary,.jti-panel summary,.jt-street-details>summary{align-items:center}
+.jr-fold>summary:not(.jt-fold-summary):after,.jtb-detail>summary:not(.jt-fold-summary):after,.jt-risk-detail>summary:not(.jt-fold-summary):after,.jt-data-details>summary:not(.jt-fold-summary):after,.jt-research-references>summary:not(.jt-fold-summary):after,#sec-gold summary:not(.jt-fold-summary):after,.jr-option-import>summary:not(.jt-fold-summary):after,.jti-panel summary:not(.jt-fold-summary):after,.jt-street-details>summary:not(.jt-fold-summary):after{height:36px;padding:0 16px;align-items:center;box-sizing:border-box}
+@media(max-width:759px){.jt-fold-pill,#jt-lifecycle .jtll-toggle,.jt-inst-fold .jt-inst-fold-toggle,#jtWorkspace #jtRecap .jt-rd-fold-chevron{height:40px;padding:0 14px}}
+#grid-global,#grid-mag7,#grid-custom,#grid-treasury{grid-auto-rows:1fr}
+#grid-global .gauge-card,#grid-mag7 .gauge-card,#grid-custom .gauge-card,#grid-treasury .gauge-card{height:100%}
+.jt-nav-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.jt-side{scrollbar-width:thin;scrollbar-color:#2c4356 transparent}
+.jt-nav-link.is-active{box-shadow:inset 3px 0 0 #42dfc7}
+
+/* 全页审查追加（2026-12-19）：紧凑布局反馈、标题胶囊收紧、七巨头归父区 */
+body.jt-dense #jtWorkspace{gap:8px}
+body.jt-dense #jtWorkspace>section{padding:10px!important}
+body.jt-dense .jt-fold-head{min-height:38px}
+body.jt-dense .gauge-card{padding:8px!important}
+body.jt-dense .grid{gap:8px}
+.jt-control.is-on{background:rgba(99,179,194,.22);color:#dcf7fd}
+.jt-fold-head{gap:12px;min-height:42px}
+.jt-fold-head .jt-fold-pill{margin-left:auto}
+details>summary.jt-fold-summary .jt-fold-pill{margin-left:12px}
+.jt-inner-section{margin-top:14px;border-top:1px solid rgba(255,255,255,.07);padding-top:12px}
+.jt-zone-anchor{height:0;margin:0;padding:0}
