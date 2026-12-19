@@ -177,13 +177,13 @@
   // Pill label per group (Jen 2026-12-19): 展开金油/收起金油 style, so the
   // pill names what it opens instead of a generic 展开详情 everywhere.
   const foldLabel=details=>{
-    const byId={'jt-commodity-detail':'金油','jtb-etf-detail':'行业','jtb-history-detail':'参与度','jtRiskFactorDetails':'因子','jtRiskVooDetails':'指数','js-scanner':'扫描','js-options':'工作台','js-imbalance-detail':'失衡','js-option-import':'导入'};
+    const byId={'jt-commodity-detail':'金油','jtb-etf-detail':'行业','jtb-history-detail':'参与度','jtRiskFactorDetails':'因子','jtRiskVooDetails':'指数','js-scanner':'扫描','js-options':'工作台','js-imbalance-detail':'共振','js-option-import':'导入'};
     if(byId[details.id])return byId[details.id];
-    const byClass=[['jtll-liq-detail','流动性'],['jt-mag-original','行情'],['jt-rd-captions','字幕'],['jt-data-details','口径'],['jt-street-details','说明'],['jt-research-references','参考'],['jr-option-detail','期权'],['jr-fast-radar','快频'],['jr-option-import','导入'],['jtb-rules','口径'],['jt-risk-detail','风险'],['jr-fold','详情']];
+    const byClass=[['jtll-liq-detail','流动性'],['jt-mag-original','行情'],['jt-rd-captions','字幕'],['jt-data-details','口径'],['jt-street-details','说明'],['jt-research-references','参考'],['jr-option-detail','期权'],['jr-fast-radar','快频'],['jr-option-import','导入'],['jtb-rules','口径'],['jt-risk-detail','风险'],['jr-fold','']];
     for(const [cls,label] of byClass)if(details.classList.contains(cls))return label;
     if(details.closest('.jti-panel'))return '规则';
     const t=(details.querySelector(':scope>summary')?.textContent||'');
-    for(const [kw,label] of [['扫描','扫描'],['工作台','工作台'],['导入','导入'],['异动','异动'],['快照','快照'],['细节','细节'],['行权价','行权价'],['缺口','缺口'],['雷达','雷达']])if(t.includes(kw))return label;
+    for(const [kw,label] of [['口径','口径'],['阶段','阶段'],['持续性','口径'],['规则','规则'],['档案','档案'],['研判','研判'],['研报','研报'],['扫描','扫描'],['工作台','工作台'],['导入','导入'],['异动','异动'],['快照','快照'],['细节','细节'],['行权价','行权价'],['缺口','缺口'],['雷达','雷达']])if(t.includes(kw))return label;
     return '详情';
   };
   const foldPillText=(open,label)=>open?'收起'+label+' ▴':'展开'+label+' ▾';
@@ -213,7 +213,7 @@
         if(!head.dataset.jtGlobalPaint){head.dataset.jtGlobalPaint='1';new MutationObserver(paint).observe(sec,{attributes:true,attributeFilter:['class']});new MutationObserver(paint).observe(grid,{attributes:true,attributeFilter:['class']});}
         paint();return;
       }
-      const secLabel={'sec-crash-monitor':'风险','sec-treasury':'曲线','sec-macro-anchor':'宏观','sec-aaii':'配置','sec-mag7':'巨头','sec-discipline':'纪律','sec-chart':'终端','sec-podcast':'播客','sec-gold':'大宗','sec-bitcoin':'数字资产','sec-global-indices':'股指','sec-correlation':'相关性'}[sec.id]||'详情';
+      const secLabel={'sec-crash-monitor':'风险','sec-treasury':'曲线','sec-macro-anchor':'政策','sec-aaii':'AAII','sec-mag7':'巨头','sec-discipline':'纪律','sec-chart':'终端','sec-podcast':'播客','sec-gold':'大宗','sec-bitcoin':'数字资产','sec-global-indices':'股指','sec-correlation':'相关性'}[sec.id]||'详情';
       if(pill){const paintPill=()=>{pill.textContent=foldPillText(!sec.classList.contains('section-collapsed'),secLabel);head.setAttribute('aria-expanded',String(!sec.classList.contains('section-collapsed')));};paintPill();if(!head.dataset.jtPillPaint){head.dataset.jtPillPaint='1';new MutationObserver(paintPill).observe(sec,{attributes:true,attributeFilter:['class']});}return;}
       pill=foldPill(!sec.classList.contains('section-collapsed'),secLabel);head.append(pill);
       new MutationObserver(()=>{pill.textContent=foldPillText(!sec.classList.contains('section-collapsed'),secLabel);})
