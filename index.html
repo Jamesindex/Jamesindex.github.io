@@ -1466,15 +1466,16 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       const volumeText = v => Number.isFinite(v) ? (v/10000).toFixed(2)+'万股' : '缺失';
       const volumeEl = document.getElementById('vooVolumeVal'), avgEl = document.getElementById('vooAvgVolumeVal'), avgDateEl = document.getElementById('vooAvgVolumeDate');
       const lastOfficial=[...(voo.series15d||[])].reverse().find(x=>Number.isFinite(x.volume));
-      if(volumeEl) volumeEl.textContent='当日：'+(Number.isFinite(voo.volume)?volumeText(voo.volume):voo.provisional?'官方量待发布（暂定收盘）'+(lastOfficial?' · 上一官方日 '+lastOfficial.date+' '+volumeText(lastOfficial.volume):''):'缺失');
+      const volAsOf=voo.vol20AsOf||lastOfficial?.date||null;
+      if(volumeEl) volumeEl.textContent='当日：'+(Number.isFinite(voo.volume)?volumeText(voo.volume):'量能截至 '+(volAsOf||'--')+'，成交量待发布'+(lastOfficial?'（上一官方量 '+lastOfficial.date+' '+volumeText(lastOfficial.volume)+'）':''));
       if(avgEl) avgEl.textContent='均量：'+volumeText(voo.vol20Avg);
       if(avgDateEl) avgDateEl.textContent=Number.isFinite(voo.vol20Avg)?'截至 '+(voo.vol20AsOf||voo.asOfDate||'未知'):'需完整20个交易日';
-      if(vooVol) vooVol.textContent='量比：'+(Number.isFinite(voo.volRatio)?voo.volRatio.toFixed(2)+'x':voo.provisional?'待官方成交量':'缺失');
+      if(vooVol) vooVol.textContent='量比：'+(Number.isFinite(voo.volRatio)?voo.volRatio.toFixed(2)+'x':'-- 待官方成交量（量能截至 '+(volAsOf||'--')+'）');
 
       const vooCtx = document.getElementById('vooPriceVolChart');
       if (vooCtx && typeof Chart !== 'undefined' && Array.isArray(voo.series15d) && voo.series15d.length > 0) {
         if (vooChartInstance) vooChartInstance.destroy();
-        const labels15 = voo.series15d.map(s => s.date);
+        const labels15 = voo.series15d.map(s => Number.isFinite(s.volume) ? s.date : s.date + '·量待发布');
         const closes15 = voo.series15d.map(s => s.close);
         const vols15 = voo.series15d.map(s => (Number.isFinite(s.volume) ? s.volume : null));
         const ma200Line = (voo.has200Dma && typeof voo.ma200 === 'number')
@@ -1507,7 +1508,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
               }] : []),
               {
                 type: 'bar',
-                label: '成交量',
+                label: vols15.some(v => v === null) ? '成交量（量待发布日无柱）' : '成交量',
                 data: vols15,
                 backgroundColor: voo.series15d.map((v,i,a)=>i===0||v.close>=a[i-1].close?'rgba(52,211,153,0.55)':'rgba(248,113,113,0.55)'),
                 yAxisID: 'yV'
@@ -1518,7 +1519,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
             responsive: true,
             maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
-            plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } },
+            plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } }, tooltip: { callbacks: { label: c => c.dataset.type === 'bar' && !Number.isFinite(c.raw) ? '成交量待发布' : c.dataset.label + ': ' + c.formattedValue } } },
             scales: {
               x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 9 } } },
               yP: { type: 'linear', position: 'left', grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 9 } } },
@@ -2744,16 +2745,24 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       const r=await fetch('./data/structure.json?t='+Date.now());
       if(!r.ok) throw new Error('no data');
       const d=await r.json();
+      let completed=null;
+      try{const ir=await fetch('./data/intelligence.json?t='+Date.now());if(ir.ok){const intel=await ir.json();completed=(intel?.calendars?.XNYS?.sessions||[]).filter(x=>x.close+2700<=Date.now()/1000).sort((a,b)=>b.close-a.close)[0]?.date||null;}}catch(e){}
+      const expected=[d.expectedDate,completed].filter(x=>typeof x==='string'&&x).sort().pop()||null;
+      const corrStale=!!(d.updated&&expected&&d.updated<expected);
       const cor=document.getElementById('sec-correlation');
       if(cor&&d.corr){cor.querySelector('[data-corr-error]')?.remove();
         const trs=cor.querySelectorAll('table tr');
         d.corr.forEach((row,i)=>{const tr=trs[i+1];if(!tr)return;row.forEach((v,j)=>{const td=tr.children[j+1];if(!td)return;td.textContent=v===1?'1.00':(v>=0?'+':'')+v.toFixed(2);td.style.background=v===1?'#134e4a':Math.abs(v)>=0.6?'#7f1d1d':Math.abs(v)>=0.3?'#713f12':'';});});
       }
-      const meta=document.getElementById('jtCorrMeta');if(meta)meta.textContent='收益率口径 · 日线计算 · 数据至 '+d.updated+(d.expectedDate&&d.updated<d.expectedDate?' · 日线滞后（应至 '+d.expectedDate+'）':'')+(d.observations?' · '+d.observations+' 组收益变化':'');
+      const meta=document.getElementById('jtCorrMeta');if(meta){meta.textContent='收益率口径 · 日线计算 · 数据日 '+(d.updated||'--')+(corrStale?' · ⚠ 数据滞后（应至 '+expected+'，与健康中心口径一致）':expected?' · 应至 '+expected:' · 应到日待确认')+(d.observations?' · '+d.observations+' 组收益变化':'');meta.style.color=corrStale?'#fbbf24':'';}
       const read=document.getElementById('jtCorrRead');
       if(read&&Array.isArray(d.corr)&&Array.isArray(d.corrLabels)){const pairs=[];d.corr.forEach((row,i)=>row.forEach((v,j)=>{if(j>i&&Number.isFinite(v))pairs.push([Math.abs(v),v,d.corrLabels[i],d.corrLabels[j]]);}));pairs.sort((a,b)=>b[0]-a[0]);const fmt=x=>x[2]+'–'+x[3]+' '+(x[1]>=0?'+':'')+x[1].toFixed(2);read.textContent=pairs.length?'联动最强：'+pairs.slice(0,3).map(fmt).join('；')+'。正数同涨同跌，负数反着走；相关性是历史统计，不代表因果或未来对冲效果。':'相关性数据待更新。';}
     }catch(e){
-      ['sec-correlation'].forEach(id=>{const el=document.getElementById(id);if(el){let b=el.querySelector('[data-corr-error]');if(!b){b=document.createElement('div');b.dataset.corrError='1';b.className='mt-2 text-[11px] text-rose-400';el.appendChild(b);}b.textContent='⚠ 数据拉取失败，保留最近有效值';}});
+      const el=document.getElementById('sec-correlation');
+      if(el){el.querySelectorAll('table tr').forEach((tr,i)=>{if(i>0)[...tr.children].slice(1).forEach(td=>{td.textContent='--';td.style.background='';});});
+        const meta=document.getElementById('jtCorrMeta');if(meta){meta.textContent='⚠ 数据拉取失败 · 数据日 -- · 不显示旧矩阵冒充当前值';meta.style.color='#fb7185';}
+        const read=document.getElementById('jtCorrRead');if(read)read.textContent='相关性数据拉取失败，矩阵显示 --。';
+        let b=el.querySelector('[data-corr-error]');if(!b){b=document.createElement('div');b.dataset.corrError='1';b.className='mt-2 text-[11px] text-rose-400';el.appendChild(b);}b.textContent='⚠ 数据拉取失败';}
     }
   }
   loadStructure();setInterval(()=>{if(!document.hidden)loadStructure();},300000);
@@ -2797,7 +2806,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 
 
-<script>(function(){var notes={'sec-gold':'涨跌与近5日为XAU/USD日收盘，非LBMA定盘价','sec-correlation':'近40个交易日，每日更新'};Object.keys(notes).forEach(function(id){var el=document.getElementById(id);if(el&&!el.querySelector('.smallnote')){var d=document.createElement('div');d.className='smallnote';d.style.cssText='font-size:11px;color:#94a3b8;margin-top:6px';d.textContent=notes[id];el.appendChild(d);}});})();</script>
+<script>(function(){var notes={'sec-gold':'涨跌与近5日为XAU/USD日收盘，非LBMA定盘价','sec-correlation':'近40个交易日 · 日线计算，数据日/滞后状态见卡面标注'};Object.keys(notes).forEach(function(id){var el=document.getElementById(id);if(el&&!el.querySelector('.smallnote')){var d=document.createElement('div');d.className='smallnote';d.style.cssText='font-size:11px;color:#94a3b8;margin-top:6px';d.textContent=notes[id];el.appendChild(d);}});})();</script>
 
 <script>fetch('https://api.nasdaq.com/api/quote/USO/historical?assetclass=etf&fromdate=2026-12-01&limit=5').then(r=>r.json()).then(d=>{var rows=d.data.tradesTable.rows;var c=rows.map(x=>parseFloat(x.close));var chg=(c[0]-c[1])/c[1]*100;var e=document.getElementById('podKeyOil');if(e){e.textContent='$'+c[0].toFixed(2)+' '+(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';e.style.color=chg>=0?'#34d399':'#f87171';}}).catch(()=>{});</script>
 
