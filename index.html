@@ -239,7 +239,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$47,235</b><small id="ovBtcMeta">报价 2026-12-19 16:01 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$47,249</b><small id="ovBtcMeta">报价 2026-12-19 16:07 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -788,7 +788,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       </div>
     </section>
 
-<section id="sec-data-health" class="jt-intelligence"><div class="jti-head"><div><small>数据运维 · DATA HEALTH CENTER</small><h2>全站数据健康与更新状态 <span class="jt-title-en">DATA HEALTH</span></h2></div><button id="jt-health-refresh" type="button">↻ 检查数据</button></div><div class="jti-panel" id="jt-data-health"><div class="jti-sub"><b>数据健康中心</b><span id="jti-health-count">--</span></div><div id="jti-health">等待检查…</div></div><div id="jt-options-health" class="jt-v4-health jti-panel" aria-live="polite">期权数据状态待确认</div><div id="jt-pipeline-health" class="jt-v4-health"></div><details class="jt-data-details"><summary>数据口径与连接设置 <span class="jt-sub-en">DATA & CONNECTIONS</span></summary><p>市场行情、宏观观测和研究资料的更新周期不同。报价与确认日线独立标注；ETF代理不等同于原生指数或现货。供应商及来源元数据保留于数据记录，以供核验。健康中心状态口径：数据可用 / 本期未到（应到期已到、下一期未到更新时点）/ 数据滞后 / 部分覆盖 / 任务失败 / 缺数据 / 待确认，分别判断、互不遮蔽；模式标注为实时 / 延迟快照 / 日线 / 不可用，未标注来源或数据时间时不推测。</p><div class="jt-data-settings"><button type="button" onclick="openApiModal()">行情连接设置</button><span>本轮直接报价请求：<span id="quotaUsedCount">0</span> / 60 次/分</span></div><div class="jt-data-source-links"><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener">信用利差原始观测</a><a href="https://www.aaii.com/assetallocationsurvey" target="_blank" rel="noopener">散户配置原始调查</a></div></details><div class="jti-footer">数据日/数据时间、应到日、采集/生成时间与后台任务状态分别标注、独立判断：任务成功不等于数据新鲜，采集时间不等于数据时间；旧数据标注滞后，缺失显示 --。计划周期不代表实际更新承诺。</div></section>
+<section id="sec-data-health" class="jt-intelligence"><div class="jti-head"><div><h3 class="text-base sm:text-lg font-bold text-white">数据质量与更新状态 <span class="jt-title-en">DATA QUALITY &amp; UPDATE STATUS</span></h3><span class="jt-global-note">全站数据健康 · 更新周期与新鲜度</span></div><button id="jt-health-refresh" type="button">↻ 检查数据</button></div><div class="jti-panel" id="jt-data-health"><div class="jti-sub"><b>数据健康中心</b><span id="jti-health-count">--</span></div><div id="jti-health">等待检查…</div></div><div id="jt-options-health" class="jt-v4-health jti-panel" aria-live="polite">期权数据状态待确认</div><div id="jt-pipeline-health" class="jt-v4-health"></div><details class="jt-data-details"><summary>数据口径与连接设置 <span class="jt-sub-en">DATA & CONNECTIONS</span></summary><p>市场行情、宏观观测和研究资料的更新周期不同。报价与确认日线独立标注；ETF代理不等同于原生指数或现货。供应商及来源元数据保留于数据记录，以供核验。健康中心状态口径：数据可用 / 本期未到（应到期已到、下一期未到更新时点）/ 数据滞后 / 部分覆盖 / 任务失败 / 缺数据 / 待确认，分别判断、互不遮蔽；模式标注为实时 / 延迟快照 / 日线 / 不可用，未标注来源或数据时间时不推测。</p><div class="jt-data-settings"><button type="button" onclick="openApiModal()">行情连接设置</button><span>本轮直接报价请求：<span id="quotaUsedCount">0</span> / 60 次/分</span></div><div class="jt-data-source-links"><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener">信用利差原始观测</a><a href="https://www.aaii.com/assetallocationsurvey" target="_blank" rel="noopener">散户配置原始调查</a></div></details><div class="jti-footer">数据日/数据时间、应到日、采集/生成时间与后台任务状态分别标注、独立判断：任务成功不等于数据新鲜，采集时间不等于数据时间；旧数据标注滞后，缺失显示 --。计划周期不代表实际更新承诺。</div></section>
     <!-- 极简页脚 -->
     <footer class="pt-2 pb-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 border-t border-white/[0.05]">
       <div>标尺说明：仪表大数字为 52 周区间位置（0 = 52周低点，100 = 52周高点，服务端日线计算）；比特币卡分数为 Alternative.me 加密市场恐惧贪婪指数（价格为 BTC）；黄金/布油/美油为 GLD/BNO/USO ETF 代理价，非现货/期货价；铜为 COMEX HG 期货价；信用利差为 FRED 高收益债 OAS 日线（BAMLH0A0HYM2），非实时；无足够历史时显示 -- 并标注缺失，不使用硬编码分数。</div>
@@ -3084,7 +3084,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <style>canvas{max-height:320px}#sec-market-radar canvas{max-height:none}</style>
 
-<script src="./assets/jt-workspace.js?v=32"></script>
+<script src="./assets/jt-workspace.js?v=33"></script>
 <script src="./assets/jt-intelligence.js?v=18"></script>
 <script src="./assets/jt-breadth.js?v=5"></script>
 <script src="./assets/jt-technical-core.js?v=14"></script>
