@@ -239,7 +239,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,912</b><small id="ovBtcMeta">报价 2026-12-19 12:57 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,849</b><small id="ovBtcMeta">报价 2026-12-19 13:00 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -520,7 +520,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 
 <!-- ==================== 4. AAII 散户资产配置 + 固定宏观日程 + 滚动资讯 + 高频突发快讯 ==================== -->
     
-<section id="sec-aaii" class="space-y-4">
+<section id="sec-aaii" class="space-y-4" data-aaii-period="2026-11">
       <div onclick="toggleSection('sec-aaii')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
           <h2 class="text-lg sm:text-xl font-bold text-white">AAII 散户配置与事件窗口 <span class="jt-title-en">AAII ALLOCATION &amp; EVENTS</span></h2>
@@ -535,17 +535,18 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         <div class="grid grid-cols-3 gap-3">
           <div class="p-3 rounded-xl bg-black/30 border border-white/[0.06]">
             <div class="text-[11px] text-slate-400"><span class="tip" tabindex="0" data-tip="散户股票仓位占比，越高越乐观，高位常是反向指标">股票配置</span></div>
-            <div class="text-lg sm:text-xl font-bold font-mono-num text-emerald-400 mt-0.5">68.35% <span class="text-[11px] text-rose-400">-1.72%</span></div>
+            <div class="text-lg sm:text-xl font-bold font-mono-num text-emerald-400 mt-0.5">68.35% <span class="text-[11px] text-rose-400">-1.72pp</span></div>
           </div>
           <div class="p-3 rounded-xl bg-black/30 border border-white/[0.06]">
             <div class="text-[11px] text-slate-400"><span class="tip" tabindex="0" data-tip="散户债券仓位占比，上升说明避险情绪升温">债券配置</span></div>
-            <div class="text-lg sm:text-xl font-bold font-mono-num text-sky-400 mt-0.5">15.89% <span class="text-[11px] text-rose-400">-0.73%</span></div>
+            <div class="text-lg sm:text-xl font-bold font-mono-num text-sky-400 mt-0.5">15.89% <span class="text-[11px] text-rose-400">-0.73pp</span></div>
           </div>
           <div class="p-3 rounded-xl bg-black/30 border border-white/[0.06]">
             <div class="text-[11px] text-slate-400"><span class="tip" tabindex="0" data-tip="散户现金占比，上升说明观望、等待机会">现金配置</span></div>
-            <div class="text-lg sm:text-xl font-bold font-mono-num text-amber-400 mt-0.5">15.76% <span class="text-[11px] text-emerald-400">+2.45%</span></div>
+            <div class="text-lg sm:text-xl font-bold font-mono-num text-amber-400 mt-0.5">15.76% <span class="text-[11px] text-emerald-400">+2.45pp</span></div>
           </div>
         </div>
+        <p class="text-[11px] text-slate-500">最新一期：2026年11月（2026-11）· 来源：AAII Asset Allocation Survey（美国个人投资者协会资产配置调查，月度发布）· 配置占比为 %，较上月变动为百分点（pp）· 本页为手工更新快照，健康中心按月度周期监测，逾期未更新将标注滞后</p>
 
         <div class="h-[230px] w-full">
           <canvas id="aaiiTrendChart"></canvas>
@@ -3007,7 +3008,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 <style>canvas{max-height:320px}#sec-market-radar canvas{max-height:none}</style>
 
 <script src="./assets/jt-workspace.js?v=20"></script>
-<script src="./assets/jt-intelligence.js?v=16"></script>
+<script src="./assets/jt-intelligence.js?v=17"></script>
 <script src="./assets/jt-breadth.js?v=5"></script>
 <script src="./assets/jt-technical-core.js?v=14"></script>
 <script src="./assets/jt-market-radar.js?v=56"></script>
