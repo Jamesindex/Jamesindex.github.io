@@ -234,12 +234,12 @@ section{box-shadow:none!important}
       <div class="jt-score-orbit"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51" fill="none" stroke="#203342" stroke-width="1" stroke-dasharray="2 5"/><circle cx="60" cy="60" r="44" fill="none" stroke="#233443" stroke-width="5"/><circle id="jtScoreArc" cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46" transform="rotate(-90 60 60)"/></svg><div class="jt-score-center"><b id="ovScore">72</b><small>RISK / 100</small></div></div>
       <div id="ovRisk">警戒积聚</div>
     </div>
-    <div class="jt-command-brief"><div class="jt-eyebrow">市场状态 <span class="jt-title-en">MARKET REGIME</span></div><h2 id="ovHeadline">高位脆弱，反弹中保持警惕</h2><p id="ovDetail">模型评级：警戒积聚 · 有效权重覆盖 100.0%</p><p id="ovMeta" class="jt-source">行情日 2026-12-18 · 更新 2026-12-19 08:58 北京时间</p><div id="ovStatus" class="jt-command-status"><span id="ovLight" aria-hidden="true"></span><div><b id="ovStatusTitle">警戒状态</b><p id="ovStatusText">底仓持有 · 交易仓减半 · 不追高</p></div></div></div>
+    <div class="jt-command-brief"><div class="jt-eyebrow">市场状态 <span class="jt-title-en">MARKET REGIME</span></div><h2 id="ovHeadline">高位脆弱，反弹中保持警惕</h2><p id="ovDetail">模型评级：警戒积聚 · 有效权重覆盖 100.0%</p><p id="ovMeta" class="jt-source">行情日 2026-12-18 · 更新 2026-12-19 12:43 北京时间</p><div id="ovStatus" class="jt-command-status"><span id="ovLight" aria-hidden="true"></span><div><b id="ovStatusTitle">警戒状态</b><p id="ovStatusText">底仓持有 · 交易仓减半 · 不追高</p></div></div></div>
     <div class="jt-command-metrics">
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,996</b><small id="ovBtcMeta">报价 2026-12-19 12:33 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,917</b><small id="ovBtcMeta">报价 2026-12-19 12:43 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -270,7 +270,7 @@ section{box-shadow:none!important}
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
-        <span id="crashUpdatedLabel" class="text-xs text-slate-500 font-mono-num">更新 2026-12-19 08:58 北京时间</span>
+        <span id="crashUpdatedLabel" class="text-xs text-slate-500 font-mono-num">更新 2026-12-19 12:43 北京时间</span>
       </div>
 
       <div class="section-body jt-risk-compact rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5">
@@ -368,7 +368,7 @@ section{box-shadow:none!important}
   finally{busy=false;button.disabled=false;button.textContent='↻ 更新警报';}
  }
  button.onclick=refresh;setInterval(()=>{if(!document.hidden)refresh();},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});return refresh();
-})({"marketDate":"2026-12-18","updatedAt":"2026-12-19 08:58 北京时间","compositeScore":72,"alerts":["多因子共振：3 个有效因子风险分 ≥ 70","估值双高共振：巴菲特指标与席勒 CAPE 同处高位"],"adjustmentsDetail":["极端估值红线托底（≥72）"],"nonlinearAdj":1,"allZeroWeightFallback":false},function markup(d){
+})({"marketDate":"2026-12-18","updatedAt":"2026-12-19 12:43 北京时间","compositeScore":72,"alerts":["多因子共振：3 个有效因子风险分 ≥ 70","估值双高共振：巴菲特指标与席勒 CAPE 同处高位"],"adjustmentsDetail":["极端估值红线托底（≥72）"],"nonlinearAdj":1,"allZeroWeightFallback":false},function markup(d){
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const ok=Number.isFinite(d?.compositeScore),a=Array.isArray(d?.alerts)?d.alerts.filter(x=>typeof x==='string'&&x.trim()):null,r=Array.isArray(d?.adjustmentsDetail)?d.adjustmentsDetail.filter(x=>typeof x==='string'&&x.trim()):null;
  const row=(color,label,value)=>`<div class="jt-crash-alert-row" style="--jt-alert-tone:${color}"><i aria-hidden="true"></i><div><b>${label}</b><p>${esc(value)}</p></div></div>`;

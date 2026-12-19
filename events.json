@@ -1,5 +1,6 @@
 {
-  "updatedAt": "2026-12-19 08:58 北京时间",
+  "updatedAt": "2026-12-19 12:43 北京时间",
+  "fetchedAt": "2026-12-19T04:43:05.511571+00:00",
   "baseDate": "2026-12-19",
   "macros": [
     {
@@ -41,115 +42,125 @@
   ],
   "news": [
     {
-      "id": "news-484675",
-      "channel": "Yahoo 聚合",
-      "title": "Does AI Server Demand Change The Bull Case For Dell (DELL)?",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNd1dZVHdTa0RIV3YtUXZIOTV2NzhGTjl1UlYwUFcyOFcxelByOWFCbThwUGJtLU41TlRtNmR3cTRJWXR2Q0tLRWRnQkVYeERlZXc3MHkyaXk0SEoyVWF6LXZzOGkyRllVRnB3dEtsZ3J2dUN1cUkyOEFKeDdOdW55SDNUUTFOSE5IQ08tM3NobjdFVDZPWFY4?oc=5",
-      "displayTime": "12/19 08:25",
-      "publishedAt": "2026-12-19T00:25:00+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-200bf8",
-      "channel": "Yahoo 聚合",
-      "title": "Meta's AI ambitions circle back to advertising",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeENQZzI2WU85WWhoVl9Ja3ZJaEVLRmMtalNqckQzNWRLa05XRHlQdDNrMTY5cmtqaVpVb3hwQngyZzlaRUxZX0FJbTV6YURqbDZpRTRNbzRSZC1lcXpxOTJsVXVmeWNVSmxaZFhJVXpmcUU4NFFFdHFaa0cwUGtLcTFTZ2k5OXQ1N3hRa3pQYk90Zjd2azZiUDJuaGo4Z2M?oc=5",
-      "displayTime": "12/19 08:00",
-      "publishedAt": "2026-12-19T00:00:00+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
       "id": "news-21c05d",
       "channel": "CNBC 财经",
       "title": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
       "summary": "Gannon Ken Van Dyke was acquitted of four other charges related to trades he was accused of placing.",
       "link": "https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html",
-      "displayTime": "12/19 07:35",
-      "publishedAt": "2026-12-18T23:35:23+00:00",
+      "displayTime": "12/19 12:28",
+      "publishedAt": "2026-12-19T04:28:46+00:00",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-d04e4e",
+      "id": "news-f4a014",
       "channel": "Yahoo 聚合",
-      "title": "ServiceNow (NOW) Deepens Its UK Cloud And AI Partner Ecosystem - Yahoo Finance Singapore",
+      "title": "AI Jan 2027 10.000 call (AI270122C00010000) stock price, news, quote and history - Yahoo Finance Australia",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPNmpFcTIxVUVadGhfN2YyXzZXblgySDNqdGk2YXd6N0c3UGpVOVlpS01xRDQzOWZoX3lucmFYVHZUbTJPS2k3TlA0WWxRdVVPOTVnUnM5eHFzUjJOZXYza01rQXFBV2U2S29SYmhmS1gyS1Q0R2Z5S2NsMmdBcTFGYUhmaHRkNWM?oc=5",
-      "displayTime": "12/19 07:15",
-      "publishedAt": "2026-12-18T23:15:12+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1CRmxGZU04ZVUtWC1vMG5NVjBCaFZUdWJNVnU0UjFRQ2x5QklRM0tDUTlYOFJoSlc1MkFIZUdMQkI2MFVJaktNNDBGcVFJSTZrQTVLcjRieDQ5UGRGU0c5TTgzdw?oc=5",
+      "displayTime": "12/19 11:04",
+      "publishedAt": "2026-12-19T03:04:32+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-1e6af6",
-      "channel": "CNBC 财经",
-      "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
-      "summary": "Lawmakers questioned Commerce Secretary Howard Lutnick over U.S. chip export controls. President Donald Trump sa...",
-      "link": "https://www.cnbc.com/2026/12/18/howard-lutnick-kalshi-odds-senate-hearing.html",
-      "displayTime": "12/19 06:43",
-      "publishedAt": "2026-12-18T22:43:03+00:00",
-      "tagClass": "text-sky-300"
+      "id": "news-195b78",
+      "channel": "Yahoo 聚合",
+      "title": "SK hynix Inc. (SKHY) Stock Price, News, Quote & History",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBqMlJFOVVWU19ReVN1Y1ZqcDlvaEx3dmhZZmt6Q1RFcUluTXdxWWNJVTJrT2MzNW41UVlRVTg2Ty1aVTVJaE9GVThKSUhLUQ?oc=5",
+      "displayTime": "12/19 10:03",
+      "publishedAt": "2026-12-19T02:03:34+00:00",
+      "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-dece84",
+      "id": "news-621bba",
       "channel": "Yahoo 聚合",
-      "title": "Hedge Funds’ 5 Favorite Stocks Right Now",
+      "title": "US Stock Indices End Week Higher Amid Rebound In AI Trade— ANT, BB, MSFT, NKE In Focus",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdGtSZjZQVmJyNUxvUGFzbmZraHhzTXdvX0hSQUZhMHhKYnpIZndvWGhqY2VycjJhOVItRVoxeTdqbnlXMUQ3M1gzTjM1WGxwSVpHRkRxaUtFMU9JQ0NUTGpyeVE1dHplamFUTkxnajlSMHNoRm5ES2gwMmFoUURYR1UyVldkUkx0dE5tNW9sM0YzVzYzZml6bXB3?oc=5",
-      "displayTime": "12/19 06:37",
-      "publishedAt": "2026-12-18T22:37:39+00:00",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPOThLenQ2RWdkNzZfUm1KVWJoRjhwYVpETzN2NUJZYWtmanBwUkcyN09OREtyb1JuNVk4RDNVTVpYckRRU1FWeHlCWlhKaC11N2Z0RzJjdFlvZnFGUVJidkhFdHpPQ2ItdlNTVENJVXByRUlLZ2p0SmxOYkdGb29WV0t2RzhEaUJJVUhOUWh4b05HcXgz?oc=5",
+      "displayTime": "12/19 09:02",
+      "publishedAt": "2026-12-19T01:02:00+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-82014f",
+      "channel": "Yahoo 聚合",
+      "title": "If You Had Invested $10,000 in Nvidia Stock 20 Years Ago, Here's How Much You'd Have Today",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQM0oySFpKWUh4aGUtXy04bllrQjM4Z1U5UThfamE0UUtWT2o0YnhfQTI4Q2p1blhyVk9uRG5odVV5MTlBU19xdS1EMHd5TDc2U1VaVDB2cUszSlA3TnVHazZGOWpWRWxEY0ktMkNOQVZuSzcwbndoRVU1V21kS2ZNNVNuZldSOFZzZGVlWmEzajVvdDhreXc?oc=5",
+      "displayTime": "12/19 08:53",
+      "publishedAt": "2026-12-19T00:53:00+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-5f4276",
+      "channel": "Yahoo 聚合",
+      "title": "AI Jan 2027 6.000 call (AI270108C00006000) stock price, news, quote and history - Yahoo Finance UK",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9VOEhEY3lvXzQ3V3JqMGUtTWhpWXJnd3piQkZjYzhPQVhxa1ItWjVBWlU1YWNHMjJ6bzdBdW1OTl9FT0N1M21BdzhNYWpDbzl3ZG9TVjdLdmp1dERiWTkwMFctRQ?oc=5",
+      "displayTime": "12/19 08:46",
+      "publishedAt": "2026-12-19T00:46:37+00:00",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-97fc97",
-      "source": "Kalshi News",
-      "title": "Marco Rubio odds of running for president fall after Bloomberg report",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdVdUMGk1d1JJaC13dWljdDdoRnBZUkNNbDNZbGVtX08zakltZkpiMDhLblZzejdGTU5EMUJvWTFsRjJZN255Y0M4Z1o3c2lNbllxZndoaEVHU0pSaGdVTGt0TDBsb3J1UUJiSGVYUlQ4bjdLRXZFMEN4STZMNHNpa1AzempSbGxzeTVyYUlxbEhYR3dPTl9nS0Vncw?oc=5",
-      "displayTime": "12/19 08:53",
-      "publishedAt": "2026-12-19T00:53:03+00:00"
+      "id": "wire-089075",
+      "source": "BigGo Finance",
+      "title": "SEC Scraps 20-Year-Old Stock Trading Rule, Clears Bullish-Equiniti Tokenization Plan",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE00emFRanNnVmpuU1RqVkFUdXRDYmU3dTdab2p6cGRBMFgweTZkSmR4bkZnZWlZVVI1Ym5GRlJDbWFoUkNjVnJYaW5lWjhJYXBuazlFZ1V6RVN4OUI2clJTdS11SF85Wm8yazNsRzYybXFrd2NEZEE?oc=5",
+      "displayTime": "12/19 12:35",
+      "publishedAt": "2026-12-19T04:35:00+00:00"
     },
     {
-      "id": "wire-f2c5a9",
-      "source": "Barron's",
-      "title": "Nvidia Stock’s Recovery Is an Uphill Battle",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQX3FmZHJHYjd1OVBLNzlFYTJsa2txWHFjclNKMld2NXlWRHV5LVRydG9waWx4TDFaczh2QzRiTDE5cEJnX29XODhoRGdrWnYzLWJybEVXLWFFSnpqUzlWSVNFd1FNNl85bkVHN3NBeW96dUoyYUo2QWF3SElWZnM2QWVsMA?oc=5",
-      "displayTime": "12/19 08:49",
-      "publishedAt": "2026-12-19T00:49:00+00:00"
-    },
-    {
-      "id": "wire-c2ff4d",
+      "id": "wire-3985b1",
       "source": "Yahoo Finance",
-      "title": "MU S-3ASR & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0zOHpxb29yMlVGMUFSMDZJVS1SZklrRm8tVFJ1SklPdkU3d01DQkdjcVlKSFJPeWI2V242VG9lcHhnNjRZVDl3Q3pZOFFQLVRfMW1WTmw1cGkxT2liZ0pKR0dTOVF6bG4xVDdLYVJoYVcybG5xV0E?oc=5",
-      "displayTime": "12/19 08:44",
-      "publishedAt": "2026-12-19T00:44:47+00:00"
+      "title": "ICE 8-K & SEC Filings",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5Pem5RMklTcVQ0Tk5hM0lLbVBJRjA3ZC1NM2pjWTNKMVE5eGNhMHFBYjdldjBzcWlXMERWcTM2dUd2OVdIaENCcWk3WHRCWFZ0U0xiOWdoNU5Ha1EtZkN2WlZNTjVNRU81dDBieV9wZm9Uem0yems1Qg?oc=5",
+      "displayTime": "12/19 12:34",
+      "publishedAt": "2026-12-19T04:34:44+00:00"
     },
     {
-      "id": "wire-9b8787",
+      "id": "wire-8dce82",
+      "source": "Cryptonews.net",
+      "title": "SEC Repeals 21-Year-Old Rule to Ease Tokenized Stock Trading",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBTdTI5S0lMTWZQR18wNDJSZkJxVUFweUs4LVVxZjQwa3VpTS1YaC1BQ05IU1o4QzI4enI0RVM4TnZXckZMNFpBd3FxWU9IMjdqS1pLV1d3?oc=5",
+      "displayTime": "12/19 12:33",
+      "publishedAt": "2026-12-19T04:33:18+00:00"
+    },
+    {
+      "id": "wire-8db7ea",
+      "source": "Bloomberg",
+      "title": "Lutnick Points Fingers, Intensifies Pressure on Nvidia Over Chip Smuggling",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQcEpxTWVfMTFfUFpmY2tKeDZxcjFNeHRtU08wT0FXSkZaQ3VJVWppdF9oWmJSZEdaSEo0bzBBZjEwUU9raW9wN3Q5blQ5RVZ2a3QxUHZfYnNGbENQRzJET3VtMjRTNmVZRHJIME0xMU5VY1FGMFE3aXhmbmp3SVNqVkZCaVpncFFYdjlxMTJrNy1waWtVX3ltOVpBcG5fX2tl?oc=5",
+      "displayTime": "12/19 12:33",
+      "publishedAt": "2026-12-19T04:33:09+00:00"
+    },
+    {
+      "id": "wire-0aee64",
       "source": "Yahoo Finance",
-      "title": "MU 10-Q & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9HYTJEM21CWGJCbXVyNW5mZDdGRGhhbXZWRjJlcXRJNXVPXzhwaTBnczJEeVk0dHdkWEYzRU5CX2hlNU80U0xKcmdrdVIxRmk0QlN6dENrUFI2S1ZLNzVrYjZ3MW9zSFdXZEFGNW5CSDMtVDd2ZVE?oc=5",
-      "displayTime": "12/19 08:43",
-      "publishedAt": "2026-12-19T00:43:14+00:00"
+      "title": "HTZ S-8 & SEC Filings",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBFRF8wZXNQVmZMTFVSZFBUNmlBbXZETXRCWmVTZ3UzeXozVTdkTjlDbjZBanFiZHJTbWhHaUFTMExLaGVpZWxxX200a3NyYTByOGJkUW5CLXc1WldyMllTdy1ZVnF0UnlPb0wzQ3R6c2czRjBncWYtdQ?oc=5",
+      "displayTime": "12/19 12:26",
+      "publishedAt": "2026-12-19T04:26:21+00:00"
     },
     {
-      "id": "wire-e0f560",
-      "source": "Yahoo Finance",
-      "title": "QQQ 485BPOS & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1xMDVLTmxaU0lHcnpxSFRrcWhNZ1Uwek9DZWdZRUYzb3d1Um9ROUt4bDUyUTlKcDJYWlZPd3BJT19odUljUWQ2OEVZWkZHaW9CUzBUYl9leWNBTWRFaVhmRnYtNlpKbXFyanhGOS04bXVIUkw1aTZieg?oc=5",
-      "displayTime": "12/19 08:42",
-      "publishedAt": "2026-12-19T00:42:11+00:00"
-    },
-    {
-      "id": "wire-11b23b",
-      "source": "Better Markets",
-      "title": "SEC Chair Atkins Is the Grinch Taking Away Investors’ Best Price Protection for Their Trades",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdU14RHh4eGNOTjJ1NXJjMFdhc2JkV1FhVklTVzhSZ2xGUlg3U0lJQ2twdUFWQ1p6MTRaMWJZQk14dUhFN3hWZGw0VUVPVUJTamVsNE93SjJTTk8weDdxM2V6MEdPdlF2dmdVZDh5Y0RGN2lzbzNNbVRhNjV1a1hibi1qZGg1ekk1bzZ2WVdDb1VwWkg2dWNqNXhPcE9ldTB2V2N3ZnJTQklpc2tLUnBGX0FWa3hmcHNpcDRMX2Z4SVJYSjVwcGc?oc=5",
-      "displayTime": "12/19 08:36",
-      "publishedAt": "2026-12-19T00:36:57+00:00"
+      "id": "wire-5ab6ae",
+      "source": "Tech in Asia",
+      "title": "Broadcom outpaces Nvidia’s Q3 growth on custom AI chips: source",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWngzdmxWcUx3bzg3LVBrYU5XUDlTQkxoRWJ2aklKejREZWhxUW51VGR0dkw2SktPemRUdlFNcjhHejJSR29FbW1BQ2hUT0EwNmRQcjZYUlN5LUp2c0J3ZEpoQWpZS3RMb2xYeGR3NEFlc3A5SmRUc05tbGZneF9CcU9xeHg5c3ZKOHNJOXpTbGZPYTk5?oc=5",
+      "displayTime": "12/19 12:23",
+      "publishedAt": "2026-12-19T04:23:00+00:00"
     }
   ],
-  "dataTime": "2026-12-19T00:53:03+00:00"
+  "dataTime": "2026-12-19T04:35:00+00:00",
+  "rss": {
+    "status": "ok",
+    "fetchedAt": "2026-12-19T04:43:05.511571+00:00",
+    "feedsOk": 4,
+    "feedsTotal": 4,
+    "freshNews": 6,
+    "freshWires": 6,
+    "wireOk": true,
+    "fallbackUsed": false
+  }
 }
