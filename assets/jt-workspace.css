@@ -214,9 +214,9 @@ section.section-collapsed .jt-fold-head .jt-fold-pill{background:#1e4658;color:#
 #zone-tools{margin-top:30px}
 #sec-discipline{margin-top:16px}
 #sec-chart{margin-top:26px}
-#sec-discipline .jt-discipline-title{font-size:15px;font-weight:700;color:#fff}
+#sec-discipline .jt-discipline-title{font-size:16px;font-weight:700;color:#fff}
 #sec-discipline .jt-discipline-note{font-size:11px;color:#7d93a8}
-#sec-discipline>div:first-child{border-left:3px solid #34d399}
+#sec-discipline>div:first-child{border-left:3px solid #7fd0de;padding-left:14px}
 #sec-chart>div:first-child{border-left:3px solid #7fd0de;padding-left:14px}
 
 /* Cross-asset 5 subcategories + research hierarchy (2026-12-19) */
