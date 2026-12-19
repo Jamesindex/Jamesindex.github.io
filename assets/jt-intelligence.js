@@ -3,7 +3,7 @@
  const esc=x=>String(x??'--').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const colors={ok:'#42dfc7',warn:'#fbbf24',bad:'#fb7185',unknown:'#8ba1b6'};
  let state={},busy=false,checkedAt=null,failedSources=[],cloudOptions=null;
- const fmt=(t,tz='Asia/Shanghai')=>Number.isFinite(t)?new Intl.DateTimeFormat('zh-CN',{timeZone:tz,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t*1000)):'--';
+ const fmt=(t,tz='Asia/Shanghai')=>{if(!Number.isFinite(t))return '--';const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(t*1000)).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;};
  const parse=t=>{if(typeof t!=='string')return NaN;const bj=t.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})(?::(\d{2}))? 北京时间$/);return bj?Date.parse(`${bj[1]}T${bj[2]}:${bj[3]||'00'}+08:00`):Date.parse(t);};
  const age=t=>Number.isFinite(t)?Math.max(0,(Date.now()-t)/60000):Infinity;
  const elapsed=m=>!Number.isFinite(m)?'未知':m<60?`${Math.floor(m)} 分钟`:m<1440?`${Math.floor(m/60)} 小时`:`${Math.floor(m/1440)} 天`;
@@ -69,7 +69,7 @@
    if(opt&&local){
      const rows=Array.isArray(local.rows)?local.rows:[],n=rows.filter(x=>x.available).length;
      const syncLabel=({checked:'已检查 · 不代表所有源已更新',partial_or_failed:'部分失败 · 保留旧数据',not_checked:'等待检查',disabled:'未启用'})[local.publicSync]||'待确认';
-     opt.innerHTML+='<div class="jti-sub"><b>私人工作台 · 本机运行</b><span>'+esc(local.service||'待检查')+'</span></div><div class="jt-v5-option-health">'+[['私人服务',local.connected?'连接成功':'连接中断'],['已加载标的',n+'/'+rows.length],['公开行情同步',syncLabel],['最近同步检查',local.publicChecked?fmt(parse(local.publicChecked)/1000)+' 北京':'--']].map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><table><thead><tr><th>标的</th><th>快照时间（北京）</th><th>距当前</th></tr></thead><tbody>'+rows.map(x=>{const a=age(parse(x.asOf));return '<tr><td>'+esc(x.symbol)+'</td><td>'+esc(x.asOf?fmt(parse(x.asOf)/1000):'--')+'</td><td>'+esc(Number.isFinite(a)?Math.max(0,Math.floor(a))+' 分钟':'无快照')+'</td></tr>'}).join('')+'</tbody></table><p class="jti-footer">仅本机显示，采集时间不等于交易时间；休市保留旧快照，不标记为实时。</p>';
+     opt.innerHTML+='<div class="jti-sub"><b>私人工作台 · 本机运行</b><span>'+esc(local.service||'待检查')+'</span></div><div class="jt-v5-option-health">'+[['私人服务',local.connected?'连接成功':'连接中断'],['已加载标的',n+'/'+rows.length],['公开行情同步',syncLabel],['最近同步检查',local.publicChecked?fmt(parse(local.publicChecked)/1000)+' 北京时间':'--']].map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><table><thead><tr><th>标的</th><th>快照时间（北京）</th><th>距当前</th></tr></thead><tbody>'+rows.map(x=>{const a=age(parse(x.asOf));return '<tr><td>'+esc(x.symbol)+'</td><td>'+esc(x.asOf?fmt(parse(x.asOf)/1000):'--')+'</td><td>'+esc(Number.isFinite(a)?Math.max(0,Math.floor(a))+' 分钟':'无快照')+'</td></tr>'}).join('')+'</tbody></table><p class="jti-footer">仅本机显示，采集时间不等于交易时间；休市保留旧快照，不标记为实时。</p>';
    }
    const list=state.site?.rows||[];
    if(!list.length){host.textContent='等待首次公开数据健康清单。';return}
@@ -126,7 +126,7 @@
    const counts={};assessed.forEach(([,a])=>counts[a.status]=(counts[a.status]||0)+1);
    const summary=Object.keys(statusLabel).filter(k=>counts[k]).map(k=>statusLabel[k]+' '+counts[k]).join(' · ');
    const manifestAt=state.site.generatedAt,manifestAge=age(parse(manifestAt));
-   const stamp=v=>v?(v.length>10?fmt(parse(v)/1000)+' 北京':v):'--';
+   const stamp=v=>v?(v.length>10?fmt(parse(v)/1000)+' 北京时间':v):'--';
    host.innerHTML='<div class="jti-sub"><b>公开快照 / 后台任务</b><span>'+list.length+' 个模块 · '+esc(summary)+'</span></div>'
      +'<p class="jti-footer">健康清单生成于 '+esc(stamp(manifestAt))+(Number.isFinite(manifestAge)?'（'+esc(elapsed(manifestAge))+' 前）':'')+'；浏览器按数据日/数据时间与应到日独立复核，任务状态截至清单生成时。任务成功不等于数据新鲜，采集时间不等于数据时间。'+(state.site.workflowMetadataAvailable?'':' 后台任务状态暂不可用。')+'</p>'
      +'<table><thead><tr><th>模块 / 来源 / 模式</th><th>数据日 / 数据时间</th><th>应到 / 周期</th><th>采集 / 生成</th><th>后台任务</th><th>数据状态</th></tr></thead><tbody>'
