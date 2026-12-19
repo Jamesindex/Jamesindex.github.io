@@ -46,10 +46,10 @@
   zone('zone-structure','STRUCTURE INTELLIGENCE','量化结构');
   zone('zone-macro','MACRO & RISK','宏观风险');
   zone('zone-cross','GLOBAL MARKET MONITOR','全球市场监测');
-  const linkageZone=zone('zone-linkage','CROSS-ASSET ANALYSIS','跨资产联动分析');linkageZone.classList.add('jt-sub-zone');
+  const oldLinkage=$('zone-linkage');if(oldLinkage)oldLinkage.remove();
   zone('zone-podcast','RESEARCH CENTER','投研中心');
   zone('zone-health','DATA QUALITY & UPDATE STATUS','数据质量与更新状态');
-  const order=['zone-risk','sec-overview','sec-live-quotes','jt-intelligence','zone-radar','sec-market-radar','jt-lifecycle','sec-breadth','zone-structure','sec-structure-intelligence','zone-macro','sec-crash-monitor','sec-treasury','sec-macro-anchor','sec-aaii','zone-cross','sec-global','sec-global-indices','sec-mag7','sec-gold','zone-linkage','watchStrip','sec-correlation','sec-discipline','sec-chart','zone-podcast','inst','sec-podcast','zone-health','sec-data-health'];
+  const order=['zone-risk','sec-overview','sec-live-quotes','jt-intelligence','zone-radar','sec-market-radar','jt-lifecycle','sec-breadth','zone-structure','sec-structure-intelligence','zone-macro','sec-crash-monitor','sec-treasury','sec-macro-anchor','sec-aaii','zone-cross','sec-global','sec-global-indices','sec-mag7','sec-gold','watchStrip','sec-correlation','sec-discipline','sec-chart','zone-podcast','inst','sec-podcast','zone-health','sec-data-health'];
   // 全球市场监测层级：旧大类标题移除；比特币原卡并入大宗商品与数字资产（内容/采集/刷新不变）
   const oldTools=$('zone-tools');if(oldTools)oldTools.remove();
   const goldBody=$('jt-gold-body'),btcSec=$('sec-bitcoin');
@@ -57,6 +57,21 @@
   const footer=main.querySelector(':scope > footer');
   for(const id of order){const el=$(id);if(el&&footer)main.insertBefore(el,footer)}
   const chart=$('sec-chart'),pod=$('sec-podcast'),discipline=$('sec-discipline');
+  // 投研中心单类折叠：大标题+副标题可折叠，内部小类不再层层折叠，顺序保留
+  const researchZone=$('zone-podcast'),instSec=$('inst');
+  if(researchZone&&instSec&&pod&&!$('sec-research')){
+    const wrap=document.createElement('section');wrap.id='sec-research';wrap.className='space-y-3';
+    const head=document.createElement('div');head.className='jt-fold-head flex items-center justify-between cursor-pointer select-none';head.setAttribute('role','button');head.setAttribute('tabindex','0');head.setAttribute('aria-expanded','true');
+    head.innerHTML='<div class="jt-global-titlewrap"><h3 class="text-base sm:text-lg font-bold text-white">投研中心 <span class="jt-title-en">RESEARCH CENTER</span></h3><span class="jt-global-note">机构共识 · 收盘研判 · 收盘播客 · 历史档案</span></div><span class="jt-fold-pill" aria-hidden="true">收起投研 ▴</span>';
+    const bodyEl=document.createElement('div');bodyEl.className='section-body space-y-3';
+    researchZone.replaceWith(wrap);wrap.append(head,bodyEl);bodyEl.append(instSec,pod);
+    head.addEventListener('click',()=>{const c=wrap.classList.toggle('section-collapsed');head.setAttribute('aria-expanded',String(!c));head.querySelector('.jt-fold-pill').textContent=c?'展开投研 ▾':'收起投研 ▴';});
+    const instFold=instSec.querySelector('.jt-inst-fold');if(instFold){instFold.open=true;const tg=instFold.querySelector('.jt-inst-fold-toggle');if(tg)tg.remove();instFold.querySelector('summary').style.pointerEvents='none';}
+    const podHead=pod.querySelector('.jt-fold-head');if(podHead){podHead.removeAttribute('onclick');podHead.classList.remove('jt-fold-head','cursor-pointer');}
+    pod.classList.remove('section-collapsed');
+    for(const id of ['jtRdReport','jtRdDialogue','jtRdArchive']){const d=$(id);if(d){d.open=true;const sm=d.querySelector('summary');if(sm)sm.style.pointerEvents='none';const ch=d.querySelector('.jt-rd-fold-chevron');if(ch)ch.remove();}}
+    const more=$('jtRdMoreBtn');if(more)more.remove();const moreWrap=$('jtRdMore');if(moreWrap)moreWrap.classList.add('jt-rd-more-open');
+  }
   // Compact first view; details are still reachable by navigation and original IDs.
   if($('jt-data-health'))$('jt-data-health').classList.add('jt-v4-health-primary');
   const risk=$('sec-crash-monitor');if(risk&&!Object.prototype.hasOwnProperty.call(saved,'sec-crash-monitor'))risk.classList.add('section-collapsed');

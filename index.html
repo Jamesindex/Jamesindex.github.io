@@ -45,7 +45,7 @@
 <style id="unify-style">
 section{border-radius:14px!important}
 h2,h3{letter-spacing:.02em}
-.zone-title{font-size:15px!important;font-weight:700!important;color:#e5e7eb!important;border-left:3px solid #34d399;padding-left:10px}
+.zone-title{font-size:15px!important;font-weight:700!important;color:#e5e7eb!important;border-left:3px solid #7fd0de;padding-left:10px}
 
 #sec-overview .text-5xl,#sec-overview .text-6xl{font-size:56px!important}
 main section{margin-bottom:18px}
@@ -133,10 +133,10 @@ section{box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){#jtScoreArc{transition:none}.jt-target-track i{animation:none}}
 </style>
 
-<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=28">
-<link rel="stylesheet" href="./assets/jt-research-desk.css?v=5">
+<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=29">
+<link rel="stylesheet" href="./assets/jt-research-desk.css?v=6">
 <link rel="stylesheet" href="./assets/jt-intelligence.css?v=2">
-<link rel="stylesheet" href="./assets/jt-breadth.css?v=2">
+<link rel="stylesheet" href="./assets/jt-breadth.css?v=3">
 <link rel="stylesheet" href="./assets/jt-market-radar.css?v=19">
 <style id="jt-risk-compact-v3">
 #sec-crash-monitor .jt-risk-compact{display:flex;flex-direction:column;gap:12px}
@@ -239,7 +239,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$47,294</b><small id="ovBtcMeta">报价 2026-12-19 16:12 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">--</b><small id="ovBtcMeta">种子报价已过期 · 等待实时更新</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -549,7 +549,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     
 
     <section id="sec-correlation" class="space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none" onclick="toggleSection('sec-correlation')" role="button" tabindex="0" aria-expanded="true">
+      <div class="jt-fold-head flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none" onclick="toggleSection('sec-correlation')" role="button" tabindex="0" aria-expanded="true">
         <h3 class="text-base sm:text-lg font-bold text-white">跨资产相关性 <span class="jt-title-en">CROSS-ASSET CORRELATION</span> <span class="text-xs text-slate-400">近40个交易日</span></h3>
         <span id="jtCorrMeta" class="text-[11px] text-slate-500 font-mono-num">收益率口径 · 日线计算 · 数据日 2026-12-18 · 应至 2026-12-18 · 39 组收益变化</span><span class="jt-fold-pill" aria-hidden="true">收起相关性 ▴</span>
       </div><div class="section-body">
@@ -698,7 +698,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       </div>
     </section>
 
-<section id="watchStrip" class="space-y-3"><div class="flex flex-wrap items-baseline gap-x-2"><h3 class="text-base sm:text-lg font-bold text-white">跨资产市场快照</h3><span class="text-[10px] tracking-[0.14em] text-slate-500">CROSS-ASSET SNAPSHOT</span><span class="text-[11px] text-slate-500">行情可能延迟</span></div><div class="flex flex-wrap gap-4 mt-2 text-sm" id="watchVals">加载中…</div></section>
+<section id="watchStrip" class="space-y-3"><div class="jt-fold-head flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none" onclick="toggleSection('watchStrip')" role="button" tabindex="0" aria-expanded="true"><div class="jt-global-titlewrap"><h3 class="text-base sm:text-lg font-bold text-white">跨资产市场快照 <span class="jt-title-en">CROSS-ASSET SNAPSHOT</span></h3><span class="jt-global-note">行情可能延迟</span></div><span class="jt-fold-pill" aria-hidden="true">收起快照 ▴</span></div><div class="section-body"><div class="flex flex-wrap gap-4 mt-2 text-sm" id="watchVals">加载中…</div></div></section>
     <!-- ==================== 7. 多平台行情终端 ==================== -->
     <section id="sec-chart" class="space-y-3">
       <div onclick="toggleSection('sec-chart')" class="flex items-center justify-between cursor-pointer select-none">
@@ -3084,7 +3084,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <style>canvas{max-height:320px}#sec-market-radar canvas{max-height:none}</style>
 
-<script src="./assets/jt-workspace.js?v=33"></script>
+<script src="./assets/jt-workspace.js?v=35"></script>
 <script src="./assets/jt-intelligence.js?v=18"></script>
 <script src="./assets/jt-breadth.js?v=5"></script>
 <script src="./assets/jt-technical-core.js?v=14"></script>

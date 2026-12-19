@@ -131,7 +131,7 @@
 #jtRecap .jt-rd-cover:before{border-color:#63b3c250}
 #jtRecap .jt-rd-fold{border-color:#45535e;background:#1a2229}
 #jtRecap .jt-rd-fold[open]{border-color:#63b3c2;background:#1c2831}
-#jtRecap .jt-rd-fold>summary{display:grid;grid-template-columns:34px minmax(0,1fr) auto 18px;align-items:center;gap:10px;min-height:56px;padding:11px 14px}
+#jtRecap .jt-rd-fold>summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:56px;padding:11px 14px}
 #jtRecap .jt-rd-fold>summary:after{content:none}
 #jtRecap .jt-rd-fold-index{color:#8fd0dc;font-family:var(--rd-mono);font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center}
 #jtRecap .jt-rd-fold>summary b{color:#fff;font-size:15.5px;font-weight:650}
@@ -166,7 +166,7 @@
  #jtRecap .jt-rd-more{display:block}
  #jtRecap .jt-rd-more-wrap{display:none}
  #jtRecap .jt-rd-more-wrap.is-open{display:grid}
- #jtRecap .jt-rd-fold>summary{grid-template-columns:26px minmax(0,1fr) 16px;padding:11px 12px}
+ #jtRecap .jt-rd-fold>summary{grid-template-columns:minmax(0,1fr) auto;padding:11px 12px}
  #jtRecap .jt-rd-fold-meta{display:none}
  #jtRecap .jt-rd-body,#jtRecap .jt-rd-transcript,#jtRecap .jt-rd-archive-wrap{padding:2px 12px 14px}
  #jtRecap .jt-rd-section{grid-template-columns:24px minmax(0,1fr)}

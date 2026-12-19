@@ -4,7 +4,7 @@
 .jtb-radar-companion .jtb-head h3{font-size:17px}
 .jtb-resonance{margin-top:12px;border-top:1px solid #31495e;padding-top:10px}
 .jtb-structure-link{font-size:11px;color:#8ddbcf;border:1px solid #395d66;border-radius:6px;padding:6px 8px;white-space:nowrap}
-.jtb-resonance-body{--jtb-res-tone:#b7c9d8;background:#132232;border:1px solid #30465a;border-left:3px solid var(--jtb-res-tone);padding:12px;border-radius:7px;margin-top:8px}
+.jtb-resonance-body{--jtb-res-tone:#b7c9d8;background:#132232;border:1px solid #30465a;border-left:3px solid #7fd0de;padding:12px;border-radius:7px;margin-top:8px}
 .jtb-resonance-body b{color:var(--jtb-res-tone);font-size:16px}
 .jtb-resonance-body p{color:#a1b7c8;font-size:11px;line-height:1.6;margin-top:8px}
 .jtb-res-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
@@ -14,10 +14,10 @@
 .jtb-res-evidence small{display:block;color:#8eb1c3;font-size:10px;margin-bottom:4px}
 .jtb-res-evidence span{font-size:12px;color:#dbe6ee;overflow-wrap:anywhere}
 .jtb-detail-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0}
-.jtb-detail{border:1px solid #2e4659;background:#111e2b;border-radius:8px;min-width:0;padding:9px}
+.jtb-detail{border:none;background:transparent;border-radius:0;min-width:0;padding:0}
 .jtb-detail>summary{cursor:pointer;list-style-position:inside;color:#c7dae5;font-size:12px}
 .jtb-detail>summary small{display:inline-block;margin-left:8px;color:#89a6b9;font-size:10px}
-.jtb-detail[open]>summary{padding-bottom:7px;border-bottom:1px solid #2e4659}
-.jtb-rules{margin-top:8px;background:transparent;padding:6px 8px}
+.jtb-detail[open]>summary{border-radius:12px 12px 0 0}.jtb-detail>*:not(summary){margin-top:8px}
+.jtb-rules{margin-top:8px;background:transparent;padding:0}
 .jtb-rules>summary{font-size:11px;color:#a3bacb}
 @media(max-width:600px){#sec-breadth.jt-radar-companion{padding:10px}.jtb-res-evidence{grid-template-columns:1fr}.jtb-resonance-body{padding:9px}.jtb-detail>summary small{display:block;margin:3px 0 0 15px}.jtb-resonance-body b{font-size:14px}}

@@ -1,4 +1,3 @@
-
 /* JAMES TERMINAL v3 | responsive workspace, scoped styles */
 :root{--jt-bg:#080e18;--jt-panel:#0d1623;--jt-line:#243548;--jt-muted:#91a8bd;--jt-accent:#42dfc7;--jt-side:192px}
 body{overflow-x:hidden;background-color:var(--jt-bg)}
@@ -148,7 +147,7 @@ details[open]>summary.jt-fold-summary{border-radius:12px 12px 0 0}
 .jt-global-fold .jt-fold-pill{margin-left:auto;flex:none}
 /* Research desk folds: same anchor + pill, index/meta kept. */
 #jtWorkspace #jtRecap .jt-rd-fold{border-left:3px solid #7fd0de}
-#jtWorkspace #jtRecap .jt-rd-fold>summary{grid-template-columns:34px minmax(0,1fr) auto auto}
+#jtWorkspace #jtRecap .jt-rd-fold>summary{grid-template-columns:minmax(0,1fr) auto auto}
 #jtWorkspace #jtRecap .jt-rd-fold-chevron{width:auto;height:auto;border:1px solid #63b3c2;border-radius:999px;background:#1e4658;color:#dcf7fd;padding:8px 16px;font-size:13px;font-weight:700;white-space:nowrap;transform:none;box-shadow:0 0 0 1px rgba(127,208,222,.35),0 0 16px rgba(99,179,194,.35),0 4px 14px rgba(0,0,0,.35)}
 #jtWorkspace #jtRecap .jt-rd-fold-chevron:after{content:"展开研报 ▾"}
 #jtWorkspace #jtRecap #jtRdDialogue .jt-rd-fold-chevron:after{content:"展开研判 ▾"}
@@ -161,7 +160,7 @@ details[open]>summary.jt-fold-summary{border-radius:12px 12px 0 0}
 @media(max-width:759px){
   details>summary.jt-fold-summary{padding:10px 12px;min-height:48px}
   .jt-fold-pill{padding:9px 14px;min-height:40px}
-  #jtWorkspace #jtRecap .jt-rd-fold>summary{grid-template-columns:26px minmax(0,1fr) auto}
+  #jtWorkspace #jtRecap .jt-rd-fold>summary{grid-template-columns:minmax(0,1fr) auto}
   #jtWorkspace #jtRecap .jt-rd-fold-chevron{padding:9px 14px;min-height:40px}
 }
 /* batch4 mobile: fold titles may wrap instead of squeezing the pill */
@@ -234,3 +233,12 @@ section.section-collapsed .jt-fold-head .jt-fold-pill{background:#1e4658;color:#
 
 #inst.jt-street{background:transparent!important;border:none!important;border-radius:0;padding:0!important}
 #inst.jt-street:before{display:none}
+
+/* Title-bar squeeze fix (Jen 2026-12-19): research fold index column removed
+   with 01/02/03 numbering, title must own the 1fr column and stay horizontal;
+   pill stays right without squeezing. Same guard site-wide for fold heads. */
+#jtWorkspace #jtRecap .jt-rd-fold>summary>span:first-child{min-width:0}
+#jtWorkspace #jtRecap .jt-rd-fold>summary b{white-space:nowrap}
+#jtWorkspace #jtRecap .jt-rd-fold-meta,#jtWorkspace #jtRecap .jt-rd-fold-chevron{flex:none}
+details>summary>*:first-child,.jt-fold-head>*:first-child{min-width:0}
+details>summary b,.jt-fold-head b{word-break:keep-all;overflow-wrap:break-word}
