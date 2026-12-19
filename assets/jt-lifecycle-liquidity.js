@@ -166,11 +166,9 @@ function stocksPanel(g,st,radar){
 function renderLifecycle(radar){
   if(!lifeEl)return;
   lastRadar=radar;
-  const sorted=(radar.groups||[]).filter(g=>ok(g.score)).slice().sort((a,b)=>b.score-a.score);
-  const groups=sorted.slice(0,8);
-  // 星系跳来的主线若不在前8，追加一行保证落点有成分股可看
-  if(lifeState.group&&!groups.some(g=>g.name===lifeState.group)){
-    const extra=sorted.find(g=>g.name===lifeState.group);if(extra)groups.push(extra);}
+  // 全部主线按阶段分组展示（Jen 2026-12-19 核心整改）：评分低不得隐藏主线，
+  // 转弱/退潮阶段恰恰要看低分主线；无评分主线排最后但同样可见（强度显示 --）
+  const groups=(radar.groups||[]).slice().sort((a,b)=>(ok(b.score)-ok(a.score))||((b.score??0)-(a.score??0)));
   if(!groups.length){lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-fail">数据拉取失败 · 主线生命周期暂无可用雷达数据</div></div>';return;}
   const rows=groups.map(g=>({g,st:stage(g),p:persistence(g.lifecycle)}));
   const counts={};rows.forEach(r=>{if(r.st)counts[r.st]=(counts[r.st]||0)+1;});
@@ -180,7 +178,7 @@ function renderLifecycle(radar){
   const ebb=rows.filter(r=>r.st==='退潮').map(r=>r.g.name);
   const weak=rows.filter(r=>r.st==='转弱').map(r=>r.g.name);
   const split=rows.filter(r=>r.st==='分化').map(r=>r.g.name);
-  let concl='结论：前 '+rows.length+' 条主线以<b>'+esc(dominant)+'</b>为主';
+  let concl='结论：全部 '+rows.length+' 条主线以<b>'+esc(dominant)+'</b>为主';
   if(hot.length)concl+='；'+esc(hot.join('/'))+' 已进入过热区（强度≥89、5日相对强度陡峭），后续看持续性分数是否回落——回落先于价格转弱，是退潮预警';
   if(split.length)concl+='；'+esc(split.join('/'))+' 进入分化（此前强势、5日动量冷却但未转负）';
   if(weak.length)concl+='；'+esc(weak.join('/'))+' 处于转弱（跑输基准、未确认退潮，不等于下跌）';
@@ -192,7 +190,7 @@ function renderLifecycle(radar){
   const status=!lifeState.open?'已折叠 · 当前选中「'+lifeState.filter+'」· 点阶段展开该阶段'
     :'已展开「'+lifeState.filter+'」'+shown.length+' 条 · 点其他阶段切换';
   lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-head"><div><div class="jtll-en">MAINLINE LIFECYCLE</div><h3>主线生命周期</h3>'
-    +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 按主线强度前 '+rows.length+' 条 · 持续性为当日口径 · 点主线名看成分股、点龙头代码看详情</div></div>'
+    +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 全部 '+rows.length+' 条主线 · 按强度排序 · 持续性为当日口径 · 点主线名看成分股、点龙头代码看详情</div></div>'
     +'<button type="button" class="jtll-toggle'+(lifeState.open?' on':'')+'" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起 ▴':'展开详情 ▾')+'</button></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
     +'<div class="jtll-stages">'+order.map(s=>{const sel=lifeState.filter===s;
@@ -200,13 +198,13 @@ function renderLifecycle(radar){
     +'<div class="jtll-status" aria-live="polite">'+status+'</div>'
     +(lifeState.open?(shown.length?shown.map(({g,st,p})=>{
       const lc=g.lifecycle||{};
-      return '<div class="jtll-row'+(lifeState.group===g.name?' flash':'')+'"><div class="jtll-name"><button type="button" class="jtll-namebtn" data-jtll-members="'+esc(g.name)+'" aria-expanded="'+(lifeState.group===g.name)+'" title="点开成分股">'+esc(g.name)+' <i>'+(lifeState.group===g.name?'▴':'▾')+'</i></button><small>龙头 '+(g.leader?'<button type="button" class="jtll-leaderbtn" data-jtll-group="'+esc(g.name)+'" data-jtll-leader="'+esc(g.leader)+'" title="点开 '+esc(g.leader)+' 详情">'+esc(g.leader)+'</button>':'--')+' · 强度 '+Math.round(g.score)+'</small></div>'
+      return '<div class="jtll-row'+(lifeState.group===g.name?' flash':'')+'"><div class="jtll-name"><button type="button" class="jtll-namebtn" data-jtll-members="'+esc(g.name)+'" aria-expanded="'+(lifeState.group===g.name)+'" title="点开成分股">'+esc(g.name)+' <i>'+(lifeState.group===g.name?'▴':'▾')+'</i></button><small>龙头 '+(g.leader?'<button type="button" class="jtll-leaderbtn" data-jtll-group="'+esc(g.name)+'" data-jtll-leader="'+esc(g.leader)+'" title="点开 '+esc(g.leader)+' 详情">'+esc(g.leader)+'</button>':'--')+' · 强度 '+(ok(g.score)?Math.round(g.score):'--')+'</small></div>'
         +'<span class="jtll-pill '+(pillCls[st]||'jtll-mid')+'">'+esc(st||'--')+'</span>'
         +'<div class="jtll-bar"><i style="width:'+(p??0)+'%"></i></div><b>'+(p??'--')+'</b>'
         +'<div class="jtll-rel"><span>相对强度 5日 '+sgn(lc.relativeMean5)+' · 10日 '+sgn(lc.relativeMean10)+' · 20日 '+sgn(lc.relativeMean20)+'</span>'
         +'<button type="button" class="jtll-mbtn'+(lifeState.group===g.name?' on':'')+'" data-jtll-members="'+esc(g.name)+'" aria-expanded="'+(lifeState.group===g.name)+'">成分股 '+(g.members||[]).length+'只 '+(lifeState.group===g.name?'▴':'▾')+'</button></div>'
         +(lifeState.group===g.name?stocksPanel(g,st,radar):'')+'</div>';
-    }).join(''):'<div class="jtll-empty">前 '+rows.length+' 条主线中暂无「'+esc(lifeState.filter)+'」阶段主线 · 点其他阶段查看</div>')
+    }).join('') :'<div class="jtll-empty">全部 '+rows.length+' 条主线中暂无「'+esc(lifeState.filter)+'」阶段主线 · 点其他阶段查看</div>')
     +'<details><summary>阶段与持续性口径</summary>阶段由相对强度 5/10/20 日均值与主线强度判定：萌芽＝5日相对强度刚转正（&lt;0.5）且10日未强；扩散＝5日相对强度≥0.5；过热＝强度≥89 且5日相对强度&gt;2（拥挤）；分化＝此前强势（10日相对强度≥0.5）但5日相对强度冷却到&lt;0.5 且未转负；转弱＝5日相对强度转负但未确认退潮（只是跑输基准，不等于价格下跌）；退潮＝真退潮单独判定：雷达退潮观察触发（5日均值≤-0.3 且此前5日≥+0.3 的急转）或5日相对强度≤-0.5 且10日同负。持续性 0–100（渐近式）：50 + 5/10/20 日相对强度符号一致性（权重 15/10/5）+ 5日幅度渐近项（上限 ±20，越强越接近 100 但不硬封顶，强弱仍可分辨；到顶不等于价格到顶、更不是必跌，只是趋势一致性接近量满）。数据缺失显示 --，不填模拟值。</details>':'')+'</div>';
 }
 
