@@ -42,7 +42,7 @@
    add('市场结构',x.structure,parse(x.structure?.checkedAt||x.structure?.updated),5*1440,`数据日 ${x.structure?.updated||'--'}${completed?' · 应到 '+completed:''}`);
    add('事件与新闻',x.events,parse(x.events?.updatedAt),300,'后台快照');
    const is=intelState(),ia=age(parse(x.intel?.updatedAt));rows.push({name:'情报采集任务',detail:x.intel?`行情更新状态 · 更新 ${elapsed(ia)} 前`:'请求失败或无数据',tone:!x.intel?'bad':is.stale?'warn':is.open?'ok':'unknown',status:!x.intel?'不可用':is.stale?'滞后':is.open?'可用':'休市保留'});
-   const real=x.intel?.metrics?.real;rows.push({name:'实际利率',detail:`DFII10 · ${real?.asOf||'--'} · ${Number.isFinite(real?.value)?real.value+'%':'--'}`,tone:real?.valid?'ok':real?'warn':'unknown',status:real?.valid?'有效':real?'过期/缺失':'待检查'});
+   const real=x.intel?.metrics?.real;rows.push({name:'实际利率（TIPS）',detail:`10年期TIPS实际收益率 DFII10 · ${real?.asOf||'--'} · ${Number.isFinite(real?.value)?real.value+'%':'--'} · 与宏观卡隐含口径（名义10Y−核心PCE同比）不同`,tone:real?.valid?'ok':real?'warn':'unknown',status:real?.valid?'有效':real?'过期/缺失':'待检查'});
    rows.push({name:'交易日历',detail:'NYSE / HKEX / SSE · 节假日与午休',tone:['XNYS','XHKG','XSHG'].every(k=>x.intel?.calendars?.[k]?.through>=day(k==='XNYS'?'America/New_York':'Asia/Shanghai'))?'ok':'warn',status:['XNYS','XHKG','XSHG'].every(k=>x.intel?.calendars?.[k]?.through>=day(k==='XNYS'?'America/New_York':'Asia/Shanghai'))?'可用':'待更新'});
    const okCount=rows.filter(r=>r.tone==='ok').length,closedCount=rows.filter(r=>r.tone==='unknown'&&/休市/.test(r.status)).length;
    $('jti-health').innerHTML=rows.map(r=>row(r.name,r.detail,r.status,r.tone)).join('');$('jti-health-count').textContent=`${okCount+closedCount}/${rows.length} 可用${closedCount?'（含休市保留 '+closedCount+'）':''}`;
@@ -80,7 +80,7 @@
    const modeLabel={realtime:'实时',delayed:'延迟快照',daily:'日线',unavailable:'不可用'};
    const statusLabel={ok:'数据可用',not_yet_due:'本期未到',stale:'数据滞后',missing:'缺数据',partial:'部分覆盖',failed:'任务失败',unknown:'待确认'};
    const statusTone={ok:'ok',not_yet_due:'unknown',stale:'warn',missing:'bad',partial:'warn',failed:'bad',unknown:'unknown'};
-   const reasonLabel={current:'数据时间为当前期',not_yet_due:'应到期数据已到，下一期未到更新时点',market_closed:'休市，保留最近交易时段数据',monthly_period:'月度周期内',monthly_due_window:'月度数据接近应更新窗口',weekly_period:'每周周期内',lagging_leg:'对齐窗口被滞后资产拖住（见滞后腿）',manual_cadence:'手工/事件更新，无承诺周期',stale_data_date:'数据日早于应到日',stale_data_time:'数据时间超过周期上限',stale_fetch:'采集时间超过周期上限',data_time_missing:'无数据时间，仅有采集时间，不能确认新鲜',data_date_missing:'无数据日期',expected_date_unknown:'应到日未知（日历待更新）',partial_coverage:'覆盖不完整',workflow_failed:'最近后台任务失败（与数据新鲜度分开判断）',workflow_running:'后台任务排队/运行中',workflow_cancelled:'最近后台任务已取消',missing:'文件缺失或无可用数据',source_unavailable:'来源标记不可用',future_timestamp:'时间戳在未来，待核验'};
+   const reasonLabel={current:'数据时间为当前期',not_yet_due:'应到期数据已到，下一期未到更新时点',market_closed:'休市，保留最近交易时段数据',monthly_period:'月度周期内（核心PCE本期已到、下一期未发布；DGS10按FRED次一工作日发布判定）',pce_stale:'核心PCE月频数据早于应发布月份',dgs10_stale:'名义10Y日频数据早于应到日（FRED次一工作日发布）',component_missing:'宏观分项缺数据日期',rss_failed:'RSS所有新闻源抓取失败且无可用旧闻，管线异常',rss_empty:'RSS源正常，本轮无符合条件新闻',rss_stale_fallback:'RSS本轮无新结果，显示时效窗内旧闻',rss_partial:'RSS部分新闻源抓取失败',monthly_due_window:'月度数据接近应更新窗口',weekly_period:'每周周期内',lagging_leg:'对齐窗口被滞后资产拖住（见滞后腿）',manual_cadence:'手工/事件更新，无承诺周期',stale_data_date:'数据日早于应到日',stale_data_time:'数据时间超过周期上限',stale_fetch:'采集时间超过周期上限',data_time_missing:'无数据时间，仅有采集时间，不能确认新鲜',data_date_missing:'无数据日期',expected_date_unknown:'应到日未知（日历待更新）',partial_coverage:'覆盖不完整',workflow_failed:'最近后台任务失败（与数据新鲜度分开判断）',workflow_running:'后台任务排队/运行中',workflow_cancelled:'最近后台任务已取消',missing:'文件缺失或无可用数据',source_unavailable:'来源标记不可用',future_timestamp:'时间戳在未来，待核验'};
    const taskLabel={success:'成功',failure:'失败',timed_out:'超时',cancelled:'已取消',skipped:'已跳过',neutral:'中性',action_required:'需处理',stale:'已过期',running:'排队/运行',unknown:'未取得',not_applicable:'无自动任务'};
    // Freshness is re-judged in the browser from dataDate/dataTime vs the
    // expected period. A green workflow or a fresh fetch never upgrades old
@@ -107,7 +107,8 @@
      if(Number.isFinite(limit)&&basis&&age(parse(basis))>limit&&!(!open&&fromLastSession&&(r.cadence!=='4hour'||r.mode==='daily')))worsen('stale',r.dataTime?'stale_data_time':'stale_fetch');
      // Month-precision dates describe the whole month: age from month end.
      const periodEnd=r.dataDate&&r.dataDate.length===7?Date.UTC(+r.dataDate.slice(0,4),+r.dataDate.slice(5,7),0):parse(r.dataDate);
-     if(r.cadence==='monthly'&&r.dataDate&&(Date.now()-periodEnd)>45*86400000)worsen('stale','stale_data_date');
+     if(Array.isArray(r.components)&&r.components.length){for(const c of r.components){if(c.dataDate&&c.expectedDate&&c.dataDate<c.expectedDate)worsen('stale',/PCEPILFE/.test(c.series||'')?'pce_stale':'dgs10_stale');else if(!c.dataDate)worsen('unknown','component_missing');}}
+     else if(r.cadence==='monthly'&&r.dataDate&&(Date.now()-periodEnd)>45*86400000)worsen('stale','stale_data_date');
      if(r.cadence==='weekly'&&r.dataDate&&age(parse(r.dataDate))>10*1440)worsen('stale','stale_data_date');
      const wf=r.workflowStatus||(r.task?(r.task.conclusion||'running'):null);
      if(['failure','timed_out','action_required'].includes(wf))worsen('failed','workflow_failed');
@@ -131,8 +132,8 @@
      +'<p class="jti-footer">健康清单生成于 '+esc(stamp(manifestAt))+(Number.isFinite(manifestAge)?'（'+esc(elapsed(manifestAge))+' 前）':'')+'；浏览器按数据日/数据时间与应到日独立复核，任务状态截至清单生成时。任务成功不等于数据新鲜，采集时间不等于数据时间。'+(state.site.workflowMetadataAvailable?'':' 后台任务状态暂不可用。')+'</p>'
      +'<table><thead><tr><th>模块 / 来源 / 模式</th><th>数据日 / 数据时间</th><th>应到 / 周期</th><th>采集 / 生成</th><th>后台任务</th><th>数据状态</th></tr></thead><tbody>'
      +assessed.map(([r,a])=>'<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.source||'来源未标注')+' · '+esc(modeLabel[r.mode]||'模式未标注')+'</small></td>'
-       +'<td>'+esc(r.dataDate||'--')+'<small>'+esc(r.dataTime?stamp(r.dataTime):r.mode==='daily'&&r.dataDate?'日线口径 · 无日内数据时间':'数据时间未提供')+(r.laggingAssets?.length?' · 滞后腿 '+esc(r.laggingAssets.join('/')):'')+'</small></td>'
-       +'<td>'+esc(a.expected||'--')+'<small>'+esc(cadence[r.cadence]||'--')+(r.nextDueAt?' · 下期应到 '+stamp(r.nextDueAt):'')+'</small></td>'
+       +'<td>'+esc(r.dataDate||'--')+'<small>'+esc(r.dataTime?stamp(r.dataTime):r.mode==='daily'&&r.dataDate?'日线口径 · 无日内数据时间':'数据时间未提供')+(r.laggingAssets?.length?' · 滞后腿 '+esc(r.laggingAssets.join('/')):'')+'</small>'+(Array.isArray(r.components)?r.components.map(c=>'<small>'+esc(c.label)+' '+esc(c.series)+' · 数据 '+esc(c.dataDate||'--')+' · 应到 '+esc(c.expectedDate||'--')+' · '+esc({current:'本期已到',stale:'滞后',missing:'缺失',unknown:'待确认'}[c.status]||c.status||'')+'</small>').join(''):'')+(r.rssStatus?'<small>RSS状态 '+esc({ok:'正常',partial:'部分源失败',empty:'源正常·本轮无新闻',failed:'管线异常·全源失败',stale_fallback:'无新结果·显示旧闻'}[r.rssStatus]||r.rssStatus)+'</small>':'')+'</td>'
+       +'<td>'+esc(a.expected||'--')+'<small>'+esc(Array.isArray(r.components)&&r.components.length?'核心PCE月频 / DGS10日频':cadence[r.cadence]||'--')+(r.nextDueAt?' · 下期应到 '+stamp(r.nextDueAt):'')+'</small></td>'
        +'<td>'+esc(stamp(r.fetchedAt||r.sourceTime))+'<small>生成 '+esc(stamp(r.generatedAt))+'</small></td>'
        +'<td>'+esc(taskLabel[a.wf]||a.wf||'未取得')+'<small>'+esc(r.task?.updatedAt?stamp(r.task.updatedAt):'--')+'</small></td>'
        +'<td style="color:'+colors[statusTone[a.status]]+'"><b>'+esc(statusLabel[a.status]||a.status)+'</b>'+(r.coverage?'<small>覆盖 '+esc(r.coverage.join('/'))+'</small>':'')+'<small>'+esc(reasonLabel[a.reason]||a.reason||'')+'</small>'
