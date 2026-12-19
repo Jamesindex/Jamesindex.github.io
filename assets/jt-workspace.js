@@ -185,6 +185,18 @@
     });
   }
   decorateFold(main);
+  // .tip tooltip edge clamp: centered tooltip on edge cards overflowed the
+  // viewport on mobile; shift it back inside on hover/focus/tap.
+  document.addEventListener('pointerover',clampTip,{passive:true});
+  document.addEventListener('focusin',clampTip);
+  function clampTip(e){
+    const tip=e.target.closest?.('.tip');if(!tip)return;
+    const r=tip.getBoundingClientRect(),w=Math.min(240,window.innerWidth-32);
+    let shift=0;const cx=r.left+r.width/2;
+    if(cx-w/2<8)shift=8-(cx-w/2);
+    else if(cx+w/2>window.innerWidth-8)shift=(window.innerWidth-8)-(cx+w/2);
+    tip.style.setProperty('--tip-shift',shift+'px');
+  }
   new MutationObserver(mutations=>{
     for(const m of mutations)for(const node of m.addedNodes)
       if(node.nodeType===1)decorateFold(node.matches?.('details')?node.parentElement||node:node);

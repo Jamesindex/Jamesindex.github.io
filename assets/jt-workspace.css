@@ -160,3 +160,5 @@ details[open]>summary.jt-fold-summary{border-radius:12px 12px 0 0}
   #jtWorkspace #jtRecap .jt-rd-fold>summary{grid-template-columns:26px minmax(0,1fr) auto}
   #jtWorkspace #jtRecap .jt-rd-fold-chevron{padding:9px 14px;min-height:40px}
 }
+/* batch4 mobile: fold titles may wrap instead of squeezing the pill */
+@media(max-width:759px){.jt-global-fold{flex-wrap:wrap}.jt-global-fold .jt-fold-title{min-width:0}.jt-fold-head{flex-wrap:wrap;row-gap:6px}}

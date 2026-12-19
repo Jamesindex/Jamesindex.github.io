@@ -27,7 +27,22 @@ style.textContent=`
 .jtll-toggle.on{background:#63b3c2;color:#0e141a;font-weight:700}
 .jtll-status{color:#8fa3b0;font-size:11px;margin:-2px 0 8px}
 .jtll-row{display:grid;grid-template-columns:150px 52px 1fr 34px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #232e39}
-@media(max-width:560px){.jtll-row{grid-template-columns:110px 46px 1fr 30px}.jtll-stages{flex-wrap:wrap}.jtll-stages button{flex:1 1 30%;font-size:11px;padding:7px 0}}
+@media(max-width:759px){
+.jtll-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+.jtll-row .jtll-bar{order:3}
+.jtll-row>b{order:4;text-align:right;min-width:34px}
+.jtll-rel{order:5}
+.jtll-stocks{order:6}
+.jtll-stages{flex-wrap:wrap}.jtll-stages button{flex:1 1 30%;font-size:12px;min-height:44px;padding:7px 0}
+.jtll-toggle{min-height:40px;padding:8px 16px}
+.jtll-namebtn{min-height:40px;padding:8px 10px 8px 0;display:inline-flex;align-items:center;gap:4px}
+.jtll-leaderbtn{min-height:40px;padding:8px 10px;display:inline-flex;align-items:center;background:#12262e;border:1px solid #2c4a5a;border-radius:999px}
+.jtll-mbtn{min-height:40px;padding:8px 14px;font-size:12px}
+.jtll-more{min-height:40px;padding:8px 16px;font-size:12px}
+.jtll-chip{min-height:48px}
+.jtll-dbtns button,.jtll-dbtns a{min-height:40px;display:inline-flex;align-items:center}
+.jtll-card summary{min-height:40px;display:flex;align-items:center;gap:8px}
+}
 .jtll-name{font-size:14px}.jtll-namebtn{background:none;border:none;padding:0;color:#e8eef2;font:inherit;font-weight:700;cursor:pointer;text-align:left}.jtll-namebtn:hover{color:#7df9ff}.jtll-namebtn i{font-style:normal;color:#22d3ee;font-size:11px}.jtll-leaderbtn{background:none;border:none;padding:0;color:#7df9ff;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.jtll-name small{display:block;color:#8fa3b0;font-size:11px;margin-top:2px}
 .jtll-pill{text-align:center;font-size:12px;padding:3px 0;border-radius:12px;border:1px solid}
 .jtll-good{color:#3ddc84;border-color:#3ddc84}.jtll-hot{color:#ffb454;border-color:#ffb454}
@@ -57,7 +72,7 @@ style.textContent=`
 .jtll-chip small{display:block;color:#8fa3b0;font-size:11px;margin-top:2px;font-family:ui-monospace,monospace}
 .jtll-more{margin-top:8px;background:none;border:1px solid #2c4356;color:#9fd3de;border-radius:999px;padding:4px 12px;font-size:11px;cursor:pointer;font-family:inherit}
 .jtll-detail{margin-top:10px;background:#101a26;border:1px solid #2c4356;border-radius:10px;padding:11px}
-.jtll-row.flash{outline:1px solid #22d3ee;outline-offset:-1px;border-radius:8px}
+.jtll-row{scroll-margin-top:84px}.jtll-row.flash{outline:1px solid #22d3ee;outline-offset:-1px;border-radius:8px}
 .jtll-detail h4{margin:0 0 8px;font-size:16px}.jtll-detail h4 small{color:#8fa3b0;font-size:11px;font-weight:400}
 .jtll-kpis{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#8fa3b0}
 .jtll-kpis b{color:#e8eef2;font-family:ui-monospace,monospace}
@@ -96,7 +111,13 @@ function stage(g){
   return'萌芽';
 }
 // 折叠与阶段筛选状态（Jen 2026-12-18：生命周期可折叠、阶段条可点筛选）；刷新重渲染不重置
-const lifeState={open:false,filter:null,group:null,ticker:null,showAll:false};
+// 折叠持久化统一策略（第四批）：与大区 sections、全球17卡一致，localStorage 记住
+// 生命周期展开状态与选中阶段，刷新不忘；成分股展开为临时浏览状态，不持久化。
+const lifeStore={get(){try{return JSON.parse(localStorage.getItem('jt_workspace_lifecycle'))||{};}catch(e){return{};}},
+  set(v){try{localStorage.setItem('jt_workspace_lifecycle',JSON.stringify(v));}catch(e){}}};
+const lifeSaved=lifeStore.get();
+const lifeState={open:lifeSaved.open===true,filter:lifeSaved.filter||null,group:null,ticker:null,showAll:false,pendingJump:null};
+function saveLife(){lifeStore.set({open:lifeState.open,filter:lifeState.filter});}
 let lastRadar=null;
 if(lifeEl)lifeEl.addEventListener('click',e=>{
   const wb=e.target.closest('[data-jtll-workbench]');
@@ -124,16 +145,27 @@ if(lifeEl)lifeEl.addEventListener('click',e=>{
   else if(more){lifeState.showAll=!lifeState.showAll;}
   else if(close){lifeState.ticker=null;}
   else return;
+  saveLife();
   if(lastRadar)renderLifecycle(lastRadar);
 });
 // 星系点跳生命周期（Jen 2026-12-19）：展开该主线成分股并滚动到生命周期
+function scrollToMainlineRow(name){
+  // 跳转落点是该主线行本身（成分股已展开），不是模块顶部：移动端行在下方时
+  // 只滚到模块头会让成分股落在屏幕外，看起来像没打开。
+  const row=lifeEl.querySelector('.jtll-row.flash')||lifeEl;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    row.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+}
 window.addEventListener('jt:open-mainline',e=>{
   const name=e.detail?.name;if(!name||!lifeEl)return;
   lifeState.open=true;lifeState.group=name;lifeState.ticker=null;lifeState.showAll=false;
   const gg=lastRadar&&(lastRadar.groups||[]).find(g=>g.name===name);
-  if(gg&&stage(gg))lifeState.filter=stage(gg);
-  if(lastRadar)renderLifecycle(lastRadar);
-  lifeEl.scrollIntoView({behavior:'smooth',block:'start'});
+  if(gg&&stage(gg)){lifeState.filter=stage(gg);lifeState.pendingJump=null;}
+  else lifeState.pendingJump=name; // 雷达数据未到：先记下，数据渲染时切到该主线阶段再滚
+  saveLife();
+  if(lastRadar){renderLifecycle(lastRadar);scrollToMainlineRow(name);}
+  else lifeEl.scrollIntoView({behavior:'smooth',block:'start'});
 });
 const pillCls={'过热':'jtll-hot','扩散':'jtll-good','萌芽':'jtll-mid','分化':'jtll-split','转弱':'jtll-weak','退潮':'jtll-bad'};
 
@@ -185,7 +217,13 @@ function renderLifecycle(radar){
   if(ebb.length)concl+='；'+esc(ebb.join('/'))+' 已确认退潮（急转或5日相对≤-0.5且10日同负）';
   concl+='。';
   // 始终只展开一个阶段（Jen 2026-12-19：点谁看谁、不显示全部）；首次默认多数阶段
-  if(!lifeState.filter)lifeState.filter=dominant;
+  if(lifeState.pendingJump){
+    const pg=rows.find(r=>r.g.name===lifeState.pendingJump);
+    if(pg&&pg.st){lifeState.filter=pg.st;lifeState.group=pg.g.name;lifeState.open=true;saveLife();}
+    const jumpName=lifeState.pendingJump;lifeState.pendingJump=null;
+    requestAnimationFrame(()=>scrollToMainlineRow(jumpName));
+  }
+  if(!lifeState.filter||!order.includes(lifeState.filter))lifeState.filter=dominant;
   const shown=rows.filter(r=>r.st===lifeState.filter);
   const status=!lifeState.open?'已折叠 · 当前选中「'+lifeState.filter+'」· 点阶段展开该阶段'
     :'已展开「'+lifeState.filter+'」'+shown.length+' 条 · 点其他阶段切换';
