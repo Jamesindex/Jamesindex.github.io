@@ -133,7 +133,7 @@ section{box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){#jtScoreArc{transition:none}.jt-target-track i{animation:none}}
 </style>
 
-<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=25">
+<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=26">
 <link rel="stylesheet" href="./assets/jt-research-desk.css?v=5">
 <link rel="stylesheet" href="./assets/jt-intelligence.css?v=2">
 <link rel="stylesheet" href="./assets/jt-breadth.css?v=2">
@@ -239,7 +239,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$47,265</b><small id="ovBtcMeta">报价 2026-12-19 15:54 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$47,190</b><small id="ovBtcMeta">报价 2026-12-19 15:56 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -488,9 +488,9 @@ section{box-shadow:none!important}
       </div>
     </section>
 
-<section id="sec-gold" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
+<section id="sec-gold" class="space-y-3">
 <div onclick="toggleGoldPanel(event)" role="button" tabindex="0" aria-expanded="true" aria-controls="jt-gold-body" class="jt-gold-head jt-fold-head flex items-center justify-between cursor-pointer select-none">
-<h3 class="font-bold">大宗商品与数字资产 <span class="jt-title-en">COMMODITIES &amp; DIGITAL ASSETS</span> <span class="text-xs text-slate-400">黄金 · 原油 · 比特币（保留原有实时行情卡片）</span></h3>
+<h3 class="text-base sm:text-lg font-bold text-white">大宗商品与数字资产 <span class="jt-title-en">COMMODITIES &amp; DIGITAL ASSETS</span> <span class="text-xs text-slate-400">黄金 · 原油 · 比特币（保留原有实时行情卡片）</span></h3>
 <span class="jt-fold-pill" aria-hidden="true">收起大宗与数字资产 ▴</span>
 </div>
 <div class="section-body" id="jt-gold-body">
@@ -505,9 +505,9 @@ section{box-shadow:none!important}
 <details id="jt-commodity-detail"><summary>扩展行情、价差和近5日统计</summary><div id="jt-commodity-banners"></div></details>
 </div>
 </section>
-<section id="sec-bitcoin" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
+<section id="sec-bitcoin" class="space-y-3">
 <div onclick="toggleBitcoinPanel(event)" role="button" tabindex="0" aria-expanded="true" aria-controls="jt-btc-body" class="jt-btc-head jt-fold-head flex items-center justify-between cursor-pointer select-none">
-<h3 class="font-bold">比特币 <span class="jt-title-en">BITCOIN</span> <span class="text-xs text-slate-400">加密资产 · 实时</span></h3>
+<h3 class="text-base sm:text-lg font-bold text-white">比特币 <span class="jt-title-en">BITCOIN</span> <span class="text-xs text-slate-400">加密资产 · 实时</span></h3>
 <span class="jt-fold-pill" aria-hidden="true">收起数字资产 ▴</span>
 </div>
 <div class="section-body mt-3" id="jt-btc-body">
@@ -548,9 +548,9 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 
     
 
-    <section id="sec-correlation" class="rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5">
+    <section id="sec-correlation" class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none" onclick="toggleSection('sec-correlation')" role="button" tabindex="0" aria-expanded="true">
-        <h3 class="font-bold text-white">跨资产相关性 <span class="jt-title-en">CROSS-ASSET CORRELATION</span> <span class="text-xs text-slate-400">近40个交易日</span></h3>
+        <h3 class="text-base sm:text-lg font-bold text-white">跨资产相关性 <span class="jt-title-en">CROSS-ASSET CORRELATION</span> <span class="text-xs text-slate-400">近40个交易日</span></h3>
         <span id="jtCorrMeta" class="text-[11px] text-slate-500 font-mono-num">收益率口径 · 日线计算 · 数据日 2026-12-18 · 应至 2026-12-18 · 39 组收益变化</span><span class="jt-fold-pill" aria-hidden="true">收起相关性 ▴</span>
       </div><div class="section-body">
       <div class="overflow-x-auto mt-3 font-mono-num text-xs text-center">
@@ -638,7 +638,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     <section id="sec-mag7" class="space-y-4">
       <div onclick="toggleSection('sec-mag7')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
-          <h2 class="text-lg sm:text-xl font-bold text-white">科技七巨头 <span class="jt-title-en">MAGNIFICENT SEVEN</span></h2>
+          <h3 class="text-base sm:text-lg font-bold text-white">科技七巨头 <span class="jt-title-en">MAGNIFICENT SEVEN</span></h3>
           <span class="text-xs text-slate-500 tracking-widest">MAGNIFICENT SEVEN</span>
           <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -703,7 +703,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     <section id="sec-chart" class="space-y-4">
       <div onclick="toggleSection('sec-chart')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
-          <h2 class="text-lg sm:text-xl font-bold text-white">多平台行情终端 <span class="jt-title-en">MARKET TERMINALS</span></h2>
+          <h3 class="text-base sm:text-lg font-bold text-white">多平台行情终端 <span class="jt-title-en">MARKET TERMINALS</span></h3>
           <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
@@ -3092,6 +3092,6 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 <script>document.getElementById('jtRiskVooDetails')?.addEventListener('toggle',function(){if(this.open&&typeof vooChartInstance!=='undefined'&&vooChartInstance)requestAnimationFrame(()=>vooChartInstance.resize());});</script>
 <script src="./assets/jt-market-quotes.js?v=11"></script>
 <script src="./assets/jt-podcast-summary.js?v=12"></script>
-<script src="./assets/jt-lifecycle-liquidity.js?v=20"></script>
+<script src="./assets/jt-lifecycle-liquidity.js?v=21"></script>
 </body>
 </html>

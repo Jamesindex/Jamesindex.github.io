@@ -11,6 +11,7 @@ const sgn=x=>!ok(x)?'--':(x>0?'+':'')+x.toFixed(2);
 const style=document.createElement('style');
 style.textContent=`
 .jtll-card{background:#161d25;border:1px solid #2a3642;border-radius:12px;padding:16px;color:#e8eef2}
+.jtll-flat{background:transparent;border:none;border-radius:0;padding:0}
 .jtll-en{color:#63b3c2;font-size:11px;letter-spacing:.12em}
 .jtll-card h3{font-size:16px;margin:2px 0 0;font-weight:700}
 .jtll-meta{color:#8fa3b0;font-size:11px;margin-top:4px}
@@ -282,7 +283,7 @@ function renderLiquidity(radar,quotes){
   const concl='结论：流动性<b>'+label+'</b>'+(bits.length?'——'+bits.join('、'):'')
     +(score!=null&&score<=60?'，金融条件并未全面宽松。':'。');
   const ind=(name,sub,val)=>'<div class="jtll-ind"><div>'+name+'<small>'+sub+'</small></div><div class="jtll-val">'+val+'</div></div>';
-  liqEl.innerHTML='<div class="jtll-card jtll-compact"><div class="jtll-head"><h3>流动性层 <span class="jt-title-en">LIQUIDITY</span></h3><div class="jtll-score-inline">'+(score??'--')+'<small> /100 '+label+'</small></div></div>'
+  liqEl.innerHTML='<div class="jtll-card jtll-compact jtll-flat"><div class="jtll-head"><h3>流动性层 <span class="jt-title-en">LIQUIDITY</span></h3><div class="jtll-score-inline">'+(score??'--')+'<small> /100 '+label+'</small></div></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
     +'<details class="jtll-liq-detail"><summary>流动性指标与综合分口径 · 已接入 '+parts.length+'/5 项</summary>'
     +'<div class="jtll-meter"><i style="left:'+(score??0)+'%"></i></div><div class="jtll-meta">0 紧缩 — 100 宽松 · 综合分由下方指标等权计算 · 缺失项降权不补模拟值</div>'
