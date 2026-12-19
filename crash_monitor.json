@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-19 04:39 北京时间",
-  "marketDate": "2026-12-17",
+  "updatedAt": "2026-12-19 08:58 北京时间",
+  "marketDate": "2026-12-18",
   "modelVersion": "v1.4-voo-aligned",
   "profileKey": "e2a466809d",
   "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
   "allZeroWeightFallback": false,
   "compositeScore": 72,
-  "linearScore": 72,
-  "nonlinearAdj": 0,
+  "linearScore": 71,
+  "nonlinearAdj": 1,
   "weightCoverage": 100.0,
   "riskLevel": "警戒积聚",
   "badgeClass": "text-amber-400 bg-amber-500/15 border-amber-500/30",
@@ -30,37 +30,32 @@
     "极端估值红线托底（≥72）"
   ],
   "raw": {
-    "buffettRatio": 230.2,
+    "buffettRatio": 229.9,
     "shillerCape": 38.3,
     "hyOas": 3.71,
     "creditMidrankPct": 96.1,
     "creditSampleN": 786,
-    "t10y2y": 0.18,
-    "vooDev200Pct": -2.29,
+    "t10y2y": 0.17,
+    "vooDev200Pct": -0.88,
     "vix": 20.38
   },
   "voo": {
     "symbol": "VOO",
-    "source": "VOO 缓存兜底",
-    "hasFreshData": false,
-    "asOfDate": "2026-12-17",
+    "source": "Finnhub VOO quote",
+    "hasFreshData": true,
+    "asOfDate": "2026-12-18",
     "barCount": 450,
     "has200Dma": true,
-    "close": 660.95,
-    "changePct": 3.3,
-    "ma50": 682.94,
-    "ma200": 676.41,
-    "dev200Pct": -2.29,
+    "close": 670.7,
+    "changePct": 1.48,
+    "ma50": 682.13,
+    "ma200": 676.63,
+    "dev200Pct": -0.88,
     "volume": null,
     "vol20Avg": 13256697,
     "vol20AsOf": "2026-12-16",
     "volRatio": null,
     "series15d": [
-      {
-        "date": "11-27",
-        "close": 669.79,
-        "volume": 5002414
-      },
       {
         "date": "11-30",
         "close": 672.84,
@@ -130,6 +125,11 @@
         "date": "12-17",
         "close": 660.95,
         "volume": null
+      },
+      {
+        "date": "12-18",
+        "close": 670.7,
+        "volume": null
       }
     ],
     "provisional": true,
@@ -146,13 +146,13 @@
     "dev200Pct": -2.45
   },
   "macro": {
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-17",
     "pceText": "3.26%",
     "pceSub": "核心同比",
     "pceAsOf": "2026-10",
     "corePce": 3.26,
-    "nominal10Y": 4.9,
-    "nominalAsOf": "2026-12-16",
+    "nominal10Y": 4.99,
+    "nominalAsOf": "2026-12-17",
     "trendLabels": [
       "26.05",
       "26.06",
@@ -184,7 +184,7 @@
       "id": "buffett",
       "title": "巴菲特指标",
       "subTitle": "SP500 / GDP 映射估值",
-      "value": "230.2%",
+      "value": "229.9%",
       "score": 100,
       "weight": 0.2,
       "effectiveWeight": 0.2,
@@ -226,12 +226,12 @@
       "id": "curve",
       "title": "美债利差",
       "subTitle": "10Y–2Y 期限利差",
-      "value": "+0.18%",
-      "score": 65,
+      "value": "+0.17%",
+      "score": 66,
       "weight": 0.14,
       "effectiveWeight": 0.14,
-      "contribution": 9.1,
-      "dataState": "最新(2026-12-17)",
+      "contribution": 9.2,
+      "dataState": "最新(2026-12-18)",
       "zeroWeightExcluded": false,
       "note": "FRED T10Y2Y",
       "tvSymbol": "TVC:US10Y-TVC:US02Y"
@@ -240,14 +240,14 @@
       "id": "ma_dev",
       "title": "均线乖离",
       "subTitle": "VOO 相对 200 日均线偏离",
-      "value": "-2.29%",
-      "score": 43,
+      "value": "-0.88%",
+      "score": 40,
       "weight": 0.16,
       "effectiveWeight": 0.16,
-      "contribution": 6.9,
-      "dataState": "最新(2026-12-17)",
+      "contribution": 6.4,
+      "dataState": "最新(2026-12-18)",
       "zeroWeightExcluded": false,
-      "note": "200-DMA $676.41 (450日)",
+      "note": "200-DMA $676.63 (450日)",
       "tvSymbol": "AMEX:VOO"
     },
     {
@@ -474,6 +474,32 @@
       "score": 72,
       "linearScore": 72,
       "nonlinearAdj": 0
+    },
+    {
+      "marketDate": "2026-12-18",
+      "recordedAt": "12/19 08:58",
+      "modelVersion": "v1.4-voo-aligned",
+      "profileKey": "e2a466809d",
+      "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
+      "weights": {
+        "buffett": 0.2,
+        "cape": 0.18,
+        "credit": 0.16,
+        "curve": 0.14,
+        "ma_dev": 0.16,
+        "fg": 0.16
+      },
+      "factorScores": {
+        "buffett": 100,
+        "cape": 83,
+        "credit": 78,
+        "curve": 66,
+        "ma_dev": 40,
+        "fg": 52
+      },
+      "score": 72,
+      "linearScore": 71,
+      "nonlinearAdj": 1
     }
   ],
   "scenarios": [
