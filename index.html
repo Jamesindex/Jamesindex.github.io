@@ -468,7 +468,7 @@ section{box-shadow:none!important}
 <div class="grid md:grid-cols-3 gap-3 mt-3">
 <div class="bg-black/30 rounded-lg p-3">伦敦金 XAU/USD <span id="goldLondonBadge" class="text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldLondon">--</div><div class="text-xs text-slate-400">现货 · 美元/盎司 <span id="goldChg"></span></div><div class="text-[11px] text-slate-500" id="gold5d"></div></div>
 <div class="bg-black/30 rounded-lg p-3">黄金主连 COMEX <span id="goldComexBadge" class="text-amber-400 text-[11px] border border-amber-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldComex">--</div><div class="text-xs text-slate-400">期货 · 美元/盎司 · 延迟30分钟</div></div>
-<div class="bg-black/30 rounded-lg p-3">沪金 AU <span id="goldShanghaiBadge" class="text-amber-400 text-[11px] border border-amber-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldShanghai">--</div><div class="text-xs text-slate-400">上海 · 元/克 · 延迟30分钟</div></div><div class="bg-black/30 rounded-lg p-3">布伦特原油 <span id="oilBrentBadge" class="text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="oilBrent">--</div><div class="text-xs text-slate-400">美元/桶 <span id="brentChg"></span></div><div class="text-[11px] text-slate-500" id="brent5d"></div></div><div class="bg-black/30 rounded-lg p-3">原油 WTI <span id="oilWtiBadge" class="text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="oilWti">--</div><div class="text-xs text-slate-400">美元/桶 <span id="oilChg"></span></div><div class="text-[11px] text-slate-500" id="oil5d"></div></div>
+<div class="bg-black/30 rounded-lg p-3">沪金 AU <span id="goldShanghaiBadge" class="text-amber-400 text-[11px] border border-amber-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldShanghai">--</div><div class="text-xs text-slate-400">上海 · 元/克 · 延迟30分钟</div></div><div class="bg-black/30 rounded-lg p-3">布伦特原油 · BZUSDT <span id="oilBrentBadge" class="text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="oilBrent">--</div><div class="text-xs text-slate-400">USDT合约代理价 · 非期货/现货价 · 美元/桶 <span id="brentChg"></span></div><div class="text-[11px] text-slate-500" id="brent5d"></div></div><div class="bg-black/30 rounded-lg p-3">原油 WTI · CLUSDT <span id="oilWtiBadge" class="text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="oilWti">--</div><div class="text-xs text-slate-400">USDT合约代理价 · 非期货/现货价 · 美元/桶 <span id="oilChg"></span></div><div class="text-[11px] text-slate-500" id="oil5d"></div></div>
 </div>
 <div class="text-amber-400 text-sm mt-3" id="goldPremium">沪金溢价：待沪金数据接入后计算</div>
 </section>
@@ -1318,7 +1318,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     const rows=ids.map((id,i)=>{
       const v=current[i],f=factors.find(x=>x.id===id);
       const raw=f?[f.value,f.dataState,valid(f.effectiveWeight*100)?`权重${Number((f.effectiveWeight*100).toFixed(0))}%`:null].filter(Boolean).join(' · '):'数据缺失';
-      return `<button type="button" data-factor="${id}" aria-pressed="${selection===i}" class="jt-risk-row ${delta30?'has-30 ':''}${selection===i?'is-active':''}" title="${labels[i]} ${fmt(v)}分（行情日 ${esc(marketDate)}）；上一行情日 ${fmt(prevScores[i])}分；基准 ${fmt(baseline[i])}分"><span>${labels[i]}<small>${esc(raw)}</small></span><b style="color:${tone(v)}">${fmt(v)}</b>${cell(deltaPrev[i])}${cell(delta[i])}${delta30?cell(delta30[i]):''}</button>`;
+      return `<button type="button" data-factor="${id}" aria-pressed="${selection===i}" class="jt-risk-row ${delta30?'has-30 ':''}${selection===i?'is-active':''}" title="${labels[i]} ${fmt(v)}分（评分行情日 ${esc(marketDate)}，因子数据日见行内标注）；上一行情日 ${fmt(prevScores[i])}分；基准 ${fmt(baseline[i])}分"><span>${labels[i]}<small>${esc(raw)}</small></span><b style="color:${tone(v)}">${fmt(v)}</b>${cell(deltaPrev[i])}${cell(delta[i])}${delta30?cell(delta30[i]):''}</button>`;
     }).join('');
     const comp=valid(data.compositeScore)?data.compositeScore:null;
     const compDelta=h=>comp!==null&&h&&valid(h.score)?comp-h.score:null;
@@ -1326,8 +1326,8 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     const high=ranked.filter(x=>x.v>=70);
     const headline=high.length?`风险结构：${high.length} 个因子 ≥70（${high.map(x=>`${labels[x.i]}${fmt(x.v)}`).join(' / ')}）`:ranked.length?`当前最高：${labels[ranked[0].i]} ${fmt(ranked[0].v)}分`:'当前评分缺失';
     const selected=selection>=0?factors.find(f=>f.id===ids[selection]):null;
-    const detail=selection>=0?`${labels[selection]} · ${esc(selected?.value||'缺失')} · ${esc(selected?.dataState||'数据状态缺失')} · 当前 ${fmt(current[selection])} 分（${esc(marketDate)}）`:`来源 crash_monitor.json${data.modelVersion?` · 模型 ${esc(data.modelVersion)}`:''} · 同口径历史${baseDay?`自 ${esc(baseDay.marketDate)} 起`:''} · 缺失显 --`;
-    const prov=data.voo&&data.voo.provisional?`<p class="jt-risk-note">均线乖离所用 VOO ${esc(data.voo.asOfDate||marketDate)} 收盘为 provisional（${esc(data.voo.source||'quote')}，成交量待官方 bar），官方收盘确认后该因子分可能修正。</p>`:'';
+    const detail=selection>=0?`${labels[selection]} · ${esc(selected?.value||'缺失')} · ${esc(selected?.dataState||'数据状态缺失')} · 当前 ${fmt(current[selection])} 分（评分行情日 ${esc(marketDate)}）`:`来源 crash_monitor.json${data.modelVersion?` · 模型 ${esc(data.modelVersion)}`:''} · 同口径历史${baseDay?`自 ${esc(baseDay.marketDate)} 起`:''} · 缺失显 --`;
+    const prov=data.voo&&data.voo.provisional?`<p class="jt-risk-note">均线乖离所用 VOO ${esc(data.voo.asOfDate||'日期缺失')} 收盘为 provisional（${esc(data.voo.source||'quote')}，成交量待官方 bar），官方收盘确认后该因子分可能修正。</p>`:'';
     momentum.innerHTML=`<div class="jt-risk-head"><span>风险因子动态变化 <small>RISK MOMENTUM</small></span><span class="jt-risk-tag">行情日 ${esc(marketDate)}</span></div><div class="jt-risk-cols ${delta30?'has-30':''}"><span>风险因子（原始值 · 数据日期）</span><span>当前分</span><span>较${shortDate(prevDay?.marketDate)}</span><span>较${shortDate(baseDay?.marketDate)}</span>${delta30?`<span>较${shortDate(day30.marketDate)}</span>`:''}</div>${rows}${compRow}${comparing?'':'<p class="jt-risk-note">尚无同口径历史因子分，变化列显 --。</p>'}${prov}<div class="jt-risk-insight"><strong>${headline}</strong><small>${detail}</small></div>`;
     const motion=radar.querySelector('.jt-risk-motion');
     motion.onclick=()=>{paused=!paused;radar.dataset.paused=paused?'1':'0';radar.classList.toggle('jt-risk-paused',paused);motion.textContent=paused?'▷ 恢复动效':'Ⅱ 暂停动效';motion.setAttribute('aria-pressed',String(paused));};
@@ -1350,7 +1350,8 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
   const dev=cm.spx?.dev200Pct,vix=cm.raw?.vix,hy=cm.raw?.hyOas;
   set("ovSpxDate",cm.spx?.asOfDate?"指数 · "+cm.spx.asOfDate:"指数数据缺失");
   set('ovScore',score??'--');set('ovRisk',risk);set('ovVoo',valid(dev)?`${dev>0?'+':''}${dev.toFixed(1)}%`:'--');set('ovVix',valid(vix)?vix.toFixed(1):'--');set('ovHy',valid(hy)?hy.toFixed(2)+'%':'--');
-  set('ovVixMeta','因子口径 · '+(cm.marketDate||'日期缺失')+' 日频，非盘中值');set('ovHyMeta','因子口径 · '+(cm.marketDate||'日期缺失')+' 日频，非盘中值');
+  const fDate=id=>{const f=(cm.factors||[]).find(x=>x.id===id);const m=String(f?.asOf||f?.asOfDate||f?.dataState||'').match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:null;};
+  set('ovVixMeta','因子口径 · 数据日 '+(fDate('fg')||'缺失')+' 日频，非盘中值');set('ovHyMeta','因子口径 · 数据日 '+(fDate('credit')||'缺失')+' 日频，非盘中值');
   const modelColor=score===null?'#8295aa':score>=75?'#fb7185':score>=55?'#fbbf24':score>=35?'#38bdf8':'#34d399';
   const circle=document.getElementById('jtScoreArc');if(circle)circle.setAttribute('stroke-dashoffset',String(276.46*(1-(score??0)/100)));
   const scorePanel=document.querySelector('.jt-command-score');if(scorePanel)scorePanel.style.color=modelColor;
@@ -2759,7 +2760,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 })();
 </script>
 
-<script>(function(){var m={'sec-gold':'● 伦敦实时 / 其余延迟30分'};Object.keys(m).forEach(function(id){var el=document.getElementById(id);if(el&&!el.querySelector('.fresh')){var d=document.createElement('div');d.className='fresh';d.style.cssText='font-size:11px;color:#fbbf24;margin-top:6px';d.textContent=m[id];el.appendChild(d);}});})();</script>
+<script>(function(){var m={'sec-gold':'● 伦敦金实时 / 原油为USDT合约代理价（非期货/现货）/ COMEX·沪金延迟30分'};Object.keys(m).forEach(function(id){var el=document.getElementById(id);if(el&&!el.querySelector('.fresh')){var d=document.createElement('div');d.className='fresh';d.style.cssText='font-size:11px;color:#fbbf24;margin-top:6px';d.textContent=m[id];el.appendChild(d);}});})();</script>
 
 
 
@@ -2802,9 +2803,9 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <script>fetch('https://standardbullion.com/api/v1/market/history?metal=XAU&range=3m').then(r=>r.json()).then(d=>{var pts=d.points.slice(-6);var prev=pts[pts.length-2].price;window._goldPrev=prev;var g=document.getElementById('gold5d');if(g)g.textContent='近5日XAU收盘: '+pts.slice(-5).map(x=>x.t.slice(5,10)+' $'+x.price.toFixed(0)).join(' · ');var upd=function(){var el=document.getElementById('goldLondon');var e=document.getElementById('goldChg');if(el&&e&&prev){var cur=parseFloat(el.textContent.replace(/[^0-9.]/g,''));if(cur){var chg=(cur-prev)/prev*100;e.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';e.style.color=chg>=0?'#34d399':'#f87171';}}};upd();setInterval(upd,30000);}).catch(()=>{});</script>
 
-<script>function updOil(){window.__jtCommodity=window.__jtCommodity||{};fetch('https://biquote.io/api/CLUSDT/ohlc?interval=1d').then(r=>r.json()).then(d=>{var bars=d.bars;var cur=bars[0].close;var prev=bars[1].close;if(!(cur>0))throw new Error('bad price');window.__jtCommodity.oilWti={ok:true,at:Date.now()};var chg=(cur-prev)/prev*100;var e=document.getElementById('oilWti');if(e)e.textContent='$'+cur.toFixed(2);var c=document.getElementById('oilChg');if(c){c.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';c.style.color=chg>=0?'#34d399':'#f87171';}var g=document.getElementById('oil5d');if(g)g.textContent='近5日收盘: '+bars.slice(1,6).reverse().map(x=>x.openTime.slice(5,10)+' $'+x.close.toFixed(1)).join(' · ');}).catch(()=>{window.__jtCommodity.oilWti={ok:false,at:Date.now()};});}updOil();setInterval(updOil,30000);</script>
+<script>function updOil(){window.__jtCommodity=window.__jtCommodity||{};fetch('https://biquote.io/api/CLUSDT/ohlc?interval=1d').then(r=>r.json()).then(d=>{var bars=d.bars;var cur=bars[0].close;var prev=bars[1].close;if(!(cur>0))throw new Error('bad price');window.__jtCommodity.oilWti={ok:true,at:Date.now()};var chg=(cur-prev)/prev*100;var e=document.getElementById('oilWti');if(e)e.textContent='$'+cur.toFixed(2);var c=document.getElementById('oilChg');if(c){c.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';c.style.color=chg>=0?'#34d399':'#f87171';}var g=document.getElementById('oil5d');if(g)g.textContent='近5日代理收盘（CLUSDT）: '+bars.slice(1,6).reverse().map(x=>x.openTime.slice(5,10)+' $'+x.close.toFixed(1)).join(' · ');}).catch(()=>{window.__jtCommodity.oilWti={ok:false,at:Date.now()};});}updOil();setInterval(updOil,30000);</script>
 
-<script>function updBrent(){window.__jtCommodity=window.__jtCommodity||{};fetch('https://biquote.io/api/BZUSDT/ohlc?interval=1d').then(r=>r.json()).then(d=>{var bars=d.bars;var cur=bars[0].close;var prev=bars[1].close;if(!(cur>0))throw new Error('bad price');window.__jtCommodity.oilBrent={ok:true,at:Date.now()};var chg=(cur-prev)/prev*100;var e=document.getElementById('oilBrent');if(e)e.textContent='$'+cur.toFixed(2);var c=document.getElementById('brentChg');if(c){c.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';c.style.color=chg>=0?'#34d399':'#f87171';}var g=document.getElementById('brent5d');if(g)g.textContent='近5日收盘: '+bars.slice(1,6).reverse().map(x=>x.openTime.slice(5,10)+' $'+x.close.toFixed(1)).join(' · ');}).catch(()=>{window.__jtCommodity.oilBrent={ok:false,at:Date.now()};});}updBrent();setInterval(updBrent,30000);</script>
+<script>function updBrent(){window.__jtCommodity=window.__jtCommodity||{};fetch('https://biquote.io/api/BZUSDT/ohlc?interval=1d').then(r=>r.json()).then(d=>{var bars=d.bars;var cur=bars[0].close;var prev=bars[1].close;if(!(cur>0))throw new Error('bad price');window.__jtCommodity.oilBrent={ok:true,at:Date.now()};var chg=(cur-prev)/prev*100;var e=document.getElementById('oilBrent');if(e)e.textContent='$'+cur.toFixed(2);var c=document.getElementById('brentChg');if(c){c.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';c.style.color=chg>=0?'#34d399':'#f87171';}var g=document.getElementById('brent5d');if(g)g.textContent='近5日代理收盘（BZUSDT）: '+bars.slice(1,6).reverse().map(x=>x.openTime.slice(5,10)+' $'+x.close.toFixed(1)).join(' · ');}).catch(()=>{window.__jtCommodity.oilBrent={ok:false,at:Date.now()};});}updBrent();setInterval(updBrent,30000);</script>
 
 
 
@@ -2884,8 +2885,8 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
     var gold5=chips('goldBanner5d','黄金 近5日XAU收盘');
     var oil=banner('oilBannerFull',
       '<div class="flex items-center justify-center" style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#475569,#020617 75%);box-shadow:0 0 14px rgba(148,163,184,.35)"><svg width="16" height="20" viewBox="0 0 16 20"><path d="M8 1 C8 1 2 9 2 13 a6 6 0 0 0 12 0 C14 9 8 1 8 1Z" fill="#111827"/></svg></div>',
-      'WTI CRUDE · 原油',['近5日高','近5日低','昨收','5日涨跌','布伦特','布伦特涨跌','布-美价差']);
-    var oil5=chips('oilBanner5d','原油WTI 近5日收盘');
+      'WTI · CLUSDT 合约代理',['近5日高','近5日低','昨收','5日涨跌','布伦特 BZUSDT代理','布伦特涨跌','代理价差']);
+    var oil5=chips('oilBanner5d','WTI CLUSDT代理 近5日收盘');
     var host=document.getElementById('jt-commodity-banners');if(!host)return false;
     [gold,gold5,oil,oil5].forEach(function(el){host.appendChild(el);});
     return true;}
@@ -2894,7 +2895,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
   // a failed/stale source degrades the label instead of leaving
   // '实时 · 30秒刷新' beside --. Server ETF quotes (GLD/BNO/USO) are
   // a different caliber and never fill these spot cards.
-  var FRESH={goldLondon:[120,'实时 · 30秒刷新'],oilBrent:[120,'实时 · 30秒刷新'],oilWti:[120,'实时 · 30秒刷新'],goldComex:[3900,'延迟30分钟'],goldShanghai:[3900,'延迟30分钟']};
+  var FRESH={goldLondon:[120,'实时 · 30秒刷新'],oilBrent:[120,'USDT合约代理 · 30秒刷新'],oilWti:[120,'USDT合约代理 · 30秒刷新'],goldComex:[3900,'延迟30分钟'],goldShanghai:[3900,'延迟30分钟']};
   function freshState(k){
     var st=(window.__jtCommodity||{})[k],v=txt(k);
     var has=/[0-9]/.test(v);
@@ -2913,7 +2914,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
       var el=document.getElementById(pair[0]+'Live');if(!el)return;
       var st=freshState(pair[1]);
       var dot=st==='live'?'#34d399':st==='pending'?'#94a3b8':'#f87171';
-      var label=st==='live'?'LIVE · 每30秒刷新':st==='pending'?'数据源确认中':st==='down'?'数据源不可用 · 无实时数据':'数据延迟 · 非实时';
+      var label=st==='live'?(pair[1]==='oilWti'?'USDT合约代理 · 每30秒刷新 · 非期货/现货价':'LIVE · 每30秒刷新'):st==='pending'?'数据源确认中':st==='down'?'数据源不可用 · 无实时数据':'数据延迟 · 非实时';
       el.innerHTML='<span style="width:7px;height:7px;border-radius:50%;background:'+dot+(st==='live'?';box-shadow:0 0 8px #34d399':'')+'"></span>'+label;
     });
   }
