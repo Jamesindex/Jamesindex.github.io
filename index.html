@@ -237,8 +237,8 @@ section{box-shadow:none!important}
     <div class="jt-command-brief"><div class="jt-eyebrow">MARKET REGIME</div><h2 id="ovHeadline">高位脆弱，反弹中保持警惕</h2><p id="ovDetail">模型评级：警戒积聚 · 有效权重覆盖 100.0%</p><p id="ovMeta" class="jt-source">行情日 2026-12-18 · 更新 2026-12-19 08:58 北京时间</p><div id="ovStatus" class="jt-command-status"><span id="ovLight" aria-hidden="true"></span><div><b id="ovStatusTitle">警戒状态</b><p id="ovStatusText">底仓持有 · 交易仓减半 · 不追高</p></div></div></div>
     <div class="jt-command-metrics">
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
-      <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 2026-12-18 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 2026-12-18 日频，非盘中值</small></div>
+      <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
+      <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,293</b><small id="ovBtcMeta">报价 2026-12-19 09:23 北京时间</small></div>
     </div>
   </div>
@@ -340,10 +340,10 @@ section{box-shadow:none!important}
               </div>
               <div class="p-2.5 rounded-lg bg-black/35 border border-white/[0.05]">
                 <div class="text-[10px] text-slate-400">当日成交量 / 20日均量（股）</div>
-                <div id="vooVolumeVal" class="text-xs text-slate-300 mt-1">当日：官方量待发布（暂定收盘） · 上一官方日 12-16 2353.55万股</div>
+                <div id="vooVolumeVal" class="text-xs text-slate-300 mt-1">当日：量能截至 2026-12-16，成交量待发布（上一官方量 12-16 2353.55万股）</div>
                 <div id="vooAvgVolumeVal" class="text-sm font-bold font-mono-num text-emerald-300 mt-1">均量：1325.67万股</div>
                 <div id="vooAvgVolumeDate" class="text-[10px] text-slate-500">截至 2026-12-16</div>
-                <div id="vooVolRatioVal" class="text-xs text-slate-300 mt-1">量比：待官方成交量</div>
+                <div id="vooVolRatioVal" class="text-xs text-slate-300 mt-1">量比：-- 待官方成交量（量能截至 2026-12-16）</div>
               </div>
             </div>
 
@@ -501,7 +501,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     <section id="sec-correlation" class="rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h3 class="font-bold text-white">跨资产相关性 · 近40个交易日</h3>
-        <span id="jtCorrMeta" class="text-[11px] text-slate-500 font-mono-num">收益率口径 · 日线计算 · 数据至 2026-12-17 · 39 组收益变化</span>
+        <span id="jtCorrMeta" class="text-[11px] text-slate-500 font-mono-num">收益率口径 · 日线计算 · 数据日 2026-12-17 · ⚠ 数据滞后（应至 2026-12-18，与健康中心口径一致） · 39 组收益变化</span>
       </div>
       <div class="overflow-x-auto mt-3 font-mono-num text-xs text-center">
         <table class="border-collapse mx-auto" style="width:min(640px,100%)">
