@@ -142,9 +142,10 @@ function setStrategyClosed(host,tone,closed){
  const key=host.id+':'+tone;strategyCollapse.set(key,closed);
  try{localStorage.setItem('jt.strategy.closed.'+key,closed?'1':'0')}catch{}
 }
+const strategyGroupMeta={current:{open:'展开研究 ▾',closed:'收起研究 ▴',stage:''},bull:{open:'展开主线 ▾',closed:'收起主线 ▴',stage:'对应扩散/过热'},bear:{open:'展开回调 ▾',closed:'收起回调 ▴',stage:'对应分化/转弱'},neutral:{open:'展开低位 ▾',closed:'收起低位 ▴',stage:'对应退潮后低位修复'}};
 function strategyGroup(host,tone,title,rule,body){
- const id=host.id+'-group-'+tone,closed=strategyClosed(host,tone);
- return '<div class="jr-strategy-group"><button type="button" class="jr-strategy-title jr-strategy-title-'+tone+'" data-strategy-collapse="'+tone+'" aria-controls="'+id+'" aria-expanded="'+(!closed)+'"><span class="jr-strategy-title-text">'+esc(title)+'</span>'+(rule?'<small>'+esc(rule)+'</small>':'')+'<span class="jr-strategy-pill" aria-hidden="true">'+(closed?'展开详情 ▾':'收起 ▴')+'</span></button><div id="'+id+'" class="jr-strategy-group-body"'+(closed?' hidden':'')+'>'+body+'</div></div>';
+ const id=host.id+'-group-'+tone,closed=strategyClosed(host,tone),meta=strategyGroupMeta[tone]||{open:'展开详情 ▾',closed:'收起 ▴',stage:''};
+ return '<div class="jr-strategy-group"><button type="button" class="jr-strategy-title jr-strategy-title-'+tone+'" data-strategy-collapse="'+tone+'" aria-controls="'+id+'" aria-expanded="'+(!closed)+'"><span class="jr-strategy-title-text">'+esc(title)+'</span>'+(meta.stage?'<span class="jr-strategy-stage">'+esc(meta.stage)+'</span>':'')+(rule?'<small>'+esc(rule)+'</small>':'')+'<span class="jr-strategy-pill" aria-hidden="true">'+(closed?meta.open:meta.closed)+'</span></button><div id="'+id+'" class="jr-strategy-group-body"'+(closed?' hidden':'')+'>'+body+'</div></div>';
 }
 function strategyCollapseClick(e){
  const host=e.currentTarget,b=e.target.closest('[data-strategy-collapse],[data-strategy-collapse-all]');
@@ -152,7 +153,7 @@ function strategyCollapseClick(e){
  const apply=(button,closed)=>{
   setStrategyClosed(host,button.dataset.strategyCollapse,closed);
   button.setAttribute('aria-expanded',String(!closed));
-  const pill=button.querySelector('.jr-strategy-pill');if(pill)pill.textContent=closed?'展开详情 ▾':'收起 ▴';
+  const pill=button.querySelector('.jr-strategy-pill'),meta=strategyGroupMeta[button.dataset.strategyCollapse];if(pill)pill.textContent=closed?(meta?.open||'展开详情 ▾'):(meta?.closed||'收起 ▴');
   const body=$(button.getAttribute('aria-controls'));if(body)body.hidden=closed;
  };
  if(b.hasAttribute('data-strategy-collapse-all')){
@@ -207,8 +208,8 @@ function renderStrategyBase(onlyMarket=false){
   const tones=[...(pinned?['current']:[]),...categories.map(x=>x[2])],openCount=tones.filter(tone=>!strategyClosed(host,tone)).length;
   const markup='<div class="jr-strategy-meta jr-note">'+esc(live?live.label:effective())+' · 正股价日期 '+esc(view?.date||'--')+' · 日线结构/RSI 数据日 '+esc(d?.expectedDate||d?.date||'--')+'（盘中价与组日线分开标注，不混算）'+'</div><div class="jr-note" style="padding:0 2px 6px;line-height:1.5">'+(live?(live.scope==='public_authorized'?'正股：授权公开定时快照；':'正股：私人高频行情；')+'RSI及低位标签：确认日线；策略仅限已有结构的标的。':'正股数据源于公开快照；')+'期权缺失项以 -- 表示。IV30 为平值估算，非实时资金流。多维主题归类。</div><div class="jr-option-mode">'+esc(privateCloud?'私人云 · 按标的采集 Alpaca Indicative 期权，每分钟检查 · 参考报价及延迟成交。':privateLocalToken?'本机自动同步 · 常规交易时段约15分钟采集，页面每分钟检查 · 成交延迟15分钟；参考报价非原始交易所报价。':(publicOptionStatus==='observed'||publicOptionStatus==='partial_or_failed'?'授权公开期权 · 15分钟目标采集 · 参考报价及延迟成交 · 按实际时间与样本覆盖展示。':'正式网页不展示私有期权数据；IV30/ATM 等摘要请在私人云查看。'))+'</div>'+
   '<div class="jr-strategy-toolbar"><span>策略分组 · '+tones.length+' 组 · 期权 '+new Set([...optionCache.keys(),...summaryCache.keys()]).size+' 只'+(privateCloud?'<span class="jr-summary-diag">'+summaryDiagText()+'</span>':'')+'</span><button type="button" data-option-transfer>'+ (privateCloud?'云端自动采集':privateLocalToken?'导出期权快照':'导入期权快照')+'</button><button type="button" data-strategy-collapse-all>'+ (openCount===tones.length&&tones.length?'全部收起':'全部展开')+' · 已展开 '+openCount+'/'+tones.length+'</button></div>'+
-  (pinned?strategyGroup(host,'current','当前研究 · '+pinned[0],'',row(pinned[0],pinned[1],'neutral','当前研究')):'')+
-  categories.map(([name,rule,tone,list])=>strategyGroup(host,tone,name+'（'+list.length+' 只）',rule+(list.length>12?' · 展示前12只':''),list.slice(0,12).map(([k,x])=>row(k,x,tone,label[tone])).join('')||empty('暂无符合条件的标的'))).join('');
+  (pinned?strategyGroup(host,'current','当前研究 · '+pinned[0]+' · 期权观察','',row(pinned[0],pinned[1],'neutral','当前研究')):'')+
+  categories.map(([name,rule,tone,list])=>strategyGroup(host,tone,name+'（'+list.length+' 只）· 期权观察',rule+(list.length>12?' · 展示前12只':''),list.slice(0,12).map(([k,x])=>row(k,x,tone,label[tone])).join('')||empty('暂无符合条件的标的'))).join('');
   if(host.id==='jr-strategy')patchMarkup(host,markup);else host.innerHTML=markup;
  }
 }
