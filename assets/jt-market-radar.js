@@ -54,11 +54,11 @@ const structure='<div class="jr-head"><div><div class="jr-kicker">JAMES TERMINAL
 root.innerHTML=market;
 const tabs=[['overview','结构总览',[1,2]],['chart','专业K线',[3]],['matrix','周期共振',[4]],['rotation','产业轮动',[5,6]],['signals','信号预警',[7]],['features','功能状态',[8]]];
 let activeTab='overview';
-const chunks=structure.split(/(?=<div class="jr-sub">0[1-8] \/)/);
-if(chunks.length!==9)throw Error('Structure panel contract');
+const chunks=structure.split(/(?=<div class="jr-sub">)/);
+if(chunks.length!==9){console.error('Structure panel contract',chunks.length);sr.innerHTML=structure}else{
 const footIndex=chunks[8].indexOf('<div class="jr-note jr-foot">');
 const foot=chunks[8].slice(footIndex);chunks[8]=chunks[8].slice(0,footIndex);
-sr.innerHTML=chunks[0]+'<div class="jr-tabbar" role="tablist" aria-label="结构分析工作台">'+tabs.map(([k,n])=>'<button type="button" role="tab" id="js-tab-'+k+'" aria-controls="js-pane-'+k+'" data-jr-tab="'+k+'" aria-selected="'+(k===activeTab)+'">'+n+'</button>').join('')+'</div>'+tabs.map(([k,n,ids])=>'<div class="jr-tabpane" id="js-pane-'+k+'" role="tabpanel" aria-labelledby="js-tab-'+k+'" '+(k===activeTab?'':'hidden')+'>'+ids.map(i=>chunks[i]).join('')+'</div>').join('')+foot;
+sr.innerHTML=chunks[0]+'<div class="jr-tabbar" role="tablist" aria-label="结构分析工作台">'+tabs.map(([k,n])=>'<button type="button" role="tab" id="js-tab-'+k+'" aria-controls="js-pane-'+k+'" data-jr-tab="'+k+'" aria-selected="'+(k===activeTab)+'">'+n+'</button>').join('')+'</div>'+tabs.map(([k,n,ids])=>'<div class="jr-tabpane" id="js-pane-'+k+'" role="tabpanel" aria-labelledby="js-tab-'+k+'" '+(k===activeTab?'':'hidden')+'>'+ids.map(i=>chunks[i]).join('')+'</div>').join('')+foot;}
 function showTab(k){if(!tabs.some(t=>t[0]===k))return;activeTab=k;for(const [key] of tabs){$('js-tab-'+key).setAttribute('aria-selected',String(key===k));$('js-pane-'+key).hidden=key!==k}renderStructure();if((k==='chart'||k==='features')&&(!detail||lastDetail!==d?.detailVersion))refresh()}
 sr.addEventListener('click',e=>{const t=e.target.closest('[data-jr-tab]');if(t)showTab(t.dataset.jrTab)});
 sr.addEventListener('keydown',e=>{const t=e.target.closest('[data-jr-tab]');if(!t||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let i=tabs.findIndex(x=>x[0]===t.dataset.jrTab);i=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;showTab(tabs[i][0]);$('js-tab-'+tabs[i][0]).focus()});
