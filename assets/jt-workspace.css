@@ -198,3 +198,8 @@ section.section-collapsed .jt-fold-head .jt-fold-pill{background:#1e4658;color:#
 .jt-src-badge{display:inline-block;white-space:nowrap;font-size:10px!important;padding:1px 7px;vertical-align:2px}
 @media(max-width:759px){.jt-global-head .jt-title-en{display:block;margin-left:0;margin-top:1px}}
 .jt-global-head[aria-expanded="true"] .jt-fold-pill{background:#16222f;color:#8fa6b8;border-color:#33475c;box-shadow:none}
+
+/* Global panel single-control: legacy section-collapsed never hides it; pill never intercepts clicks */
+#sec-global.section-collapsed .jt-global-body{display:revert}
+#sec-global .jt-fold-pill{pointer-events:none}
+#grid-global.jt-global-folded{display:none!important}

@@ -133,7 +133,7 @@ section{box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){#jtScoreArc{transition:none}.jt-target-track i{animation:none}}
 </style>
 
-<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=19">
+<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=20">
 <link rel="stylesheet" href="./assets/jt-research-desk.css?v=5">
 <link rel="stylesheet" href="./assets/jt-intelligence.css?v=2">
 <link rel="stylesheet" href="./assets/jt-breadth.css?v=2">
@@ -239,7 +239,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,920</b><small id="ovBtcMeta">报价 2026-12-19 13:44 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$47,060</b><small id="ovBtcMeta">报价 2026-12-19 13:47 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -482,14 +482,15 @@ g();sina();xau();fetch('https://open.er-api.com/v6/latest/USD').then(function(r)
 async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src=jamesindex');var d=await r.json();var rd=d.readings||d;if(rd.gold&&rd.gold.live&&Number(rd.gold.live.last)>0&&Date.now()-comexAt>300000){setComex(Number(rd.gold.live.last),'xaudaily（腾讯行情暂不可用时兜底）');}if(rd.au&&Number(rd.au.last)>0){sh=Number(rd.au.last);document.getElementById('goldShanghai').textContent='¥'+sh.toFixed(2);mark('goldShanghai',true);premium();}else mark('goldShanghai',false);}catch(e){mark('goldShanghai',false);}}})();</script>
     <div id="zone-structure" class="pt-4 scroll-mt-20"><span class="font-bold text-base sm:text-lg" style="color:#a78bfa">市场结构</span> <span class="text-xs text-slate-500">Market Structure</span><div class="mt-2 h-px bg-white/[0.06]"></div></div>
     <section id="sec-global" class="space-y-4">
-      <div onclick="toggleSection('sec-global')" class="jt-global-head flex items-center justify-between cursor-pointer select-none">
+      <div onclick="toggleGlobalPanel(event)" role="button" tabindex="0" aria-expanded="true" aria-controls="grid-global" class="jt-global-head jt-fold-head flex items-center justify-between cursor-pointer select-none">
         <div class="jt-global-titlewrap">
           <h2 class="text-lg sm:text-xl font-bold text-white">全球情绪与流动性 <span class="jt-title-en">GLOBAL SENTIMENT &amp; LIQUIDITY</span></h2>
           <span class="jt-global-note">17 项 · 仪表为52周区间位置（比特币为加密恐惧贪婪）</span>
         </div>
+        <span class="jt-fold-pill" aria-hidden="true">收起面板 ▴</span>
       </div>
-      <div class="section-body" id="jt-liquidity"></div>
-      <div class="section-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-global"></div>
+      <div class="jt-global-body" id="jt-liquidity"></div>
+      <div class="jt-global-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-global"></div>
     </section>
 
     <!-- ==================== 2. 美债收益率曲线 ==================== -->
@@ -2079,6 +2080,26 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       window.jtWorkspace?.saveSections();
     }
 
+    // Global panel has ONE inline control, independent of cached workspace JS:
+    // legacy section-collapsed / jt-global-folded / saved state can never lock
+    // it shut — first click from any hidden state always shows the 17 cards.
+    function toggleGlobalPanel(event) {
+      if (event?.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+      event?.preventDefault();
+      const sec = document.getElementById('sec-global');
+      const grid = document.getElementById('grid-global');
+      const head = sec?.querySelector('.jt-global-head');
+      if (!sec || !grid || !head) return;
+      const visible = !sec.classList.contains('section-collapsed') && !grid.classList.contains('jt-global-folded') && getComputedStyle(grid).display !== 'none';
+      sec.classList.remove('section-collapsed');
+      grid.classList.toggle('jt-global-folded', visible);
+      const nowVisible = !visible;
+      head.setAttribute('aria-expanded', String(nowVisible));
+      const pill = head.querySelector('.jt-fold-pill');
+      if (pill) pill.textContent = nowVisible ? '收起面板 ▴' : '展开面板 ▾';
+      try { localStorage.setItem('jt_workspace_globalFold_v2', JSON.stringify(!nowVisible)); } catch (e) {}
+    }
+
     function toggleAllSections(expand) {
       document.querySelectorAll('#jtWorkspace > section').forEach(sec => {
         if (!sec.querySelector(':scope > .section-body') || sec.id === 'sec-global') return; // 全球情绪面板由自身胶囊控制，不随大区折叠
@@ -3005,7 +3026,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <style>canvas{max-height:320px}#sec-market-radar canvas{max-height:none}</style>
 
-<script src="./assets/jt-workspace.js?v=24"></script>
+<script src="./assets/jt-workspace.js?v=25"></script>
 <script src="./assets/jt-intelligence.js?v=17"></script>
 <script src="./assets/jt-breadth.js?v=5"></script>
 <script src="./assets/jt-technical-core.js?v=14"></script>
@@ -3013,6 +3034,6 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 <script>document.getElementById('jtRiskVooDetails')?.addEventListener('toggle',function(){if(this.open&&typeof vooChartInstance!=='undefined'&&vooChartInstance)requestAnimationFrame(()=>vooChartInstance.resize());});</script>
 <script src="./assets/jt-market-quotes.js?v=11"></script>
 <script src="./assets/jt-podcast-summary.js?v=11"></script>
-<script src="./assets/jt-lifecycle-liquidity.js?v=16"></script>
+<script src="./assets/jt-lifecycle-liquidity.js?v=17"></script>
 </body>
 </html>

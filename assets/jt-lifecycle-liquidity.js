@@ -115,9 +115,9 @@ function stage(g){
 // 生命周期展开状态与选中阶段，刷新不忘；成分股展开为临时浏览状态，不持久化。
 const lifeStore={get(){try{return JSON.parse(localStorage.getItem('jt_workspace_lifecycle'))||{};}catch(e){return{};}},
   set(v){try{localStorage.setItem('jt_workspace_lifecycle',JSON.stringify(v));}catch(e){}}};
-const lifeSaved=lifeStore.get();
+const lifeSavedRaw=lifeStore.get();const lifeSaved=lifeSavedRaw&&lifeSavedRaw.v===2?lifeSavedRaw:{};
 const lifeState={open:lifeSaved.open===true,filter:lifeSaved.filter||null,group:null,ticker:null,showAll:false,pendingJump:null};
-function saveLife(){lifeStore.set({open:lifeState.open,filter:lifeState.filter});}
+function saveLife(){lifeStore.set({v:2,open:lifeState.open,filter:lifeState.filter});}
 let lastRadar=null;
 if(lifeEl)lifeEl.addEventListener('click',e=>{
   const wb=e.target.closest('[data-jtll-workbench]');
