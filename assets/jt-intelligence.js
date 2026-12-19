@@ -44,7 +44,8 @@
    const prevSession=dueSessions[1]?.date;
    const dailyLag=['credit','fg'].some(id=>prevSession&&factorDate(id)!=='--'&&factorDate(id)<prevSession);
    rows.push({name:'六因子风险模型',detail:`行情日 ${cmDate||'--'}${completed?' · 应到 '+completed:''} · 输入 巴菲特 ${factorDate('buffett')}（季频GDP）· CAPE ${factorDate('cape')}（月频）· HY利差 ${factorDate('credit')} · VIX ${factorDate('fg')}${prevSession?'（FRED日频应到 '+prevSession+'）':''} · 采集 ${elapsed(age(parse(x.cm?.updatedAt)))} 前`,tone:!x.cm?'bad':cmLag||dailyLag?'warn':age(parse(x.cm?.updatedAt))>300?'warn':'ok',status:!x.cm?'不可用':cmLag?'数据滞后':dailyLag?'输入滞后':age(parse(x.cm?.updatedAt))>300?'采集滞后':'可用'});
-   add('市场结构',x.structure,parse(x.structure?.checkedAt||x.structure?.updated),5*1440,`数据日 ${x.structure?.updated||'--'}${completed?' · 应到 '+completed:''}`);
+   const stDate=x.structure?.updated,stLag=!!(stDate&&completed&&stDate<completed)||x.structure?.status==='lagging',stAge=age(parse(x.structure?.checkedAt||x.structure?.updated));
+   rows.push({name:'市场结构',detail:`数据日 ${stDate||'--'}${completed?' · 应到 '+completed:''} · 检查 ${elapsed(stAge)} 前`,tone:!x.structure?'bad':stLag?'warn':stAge>5*1440?'warn':'ok',status:!x.structure?'不可用':stLag?'数据滞后':stAge>5*1440?'检查滞后':'可用'});
    add('事件与新闻',x.events,parse(x.events?.updatedAt),300,'后台快照');
    const is=intelState(),ia=age(parse(x.intel?.updatedAt));rows.push({name:'情报采集任务',detail:x.intel?`行情更新状态 · 更新 ${elapsed(ia)} 前`:'请求失败或无数据',tone:!x.intel?'bad':is.stale?'warn':is.open?'ok':'unknown',status:!x.intel?'不可用':is.stale?'滞后':is.open?'可用':'休市保留'});
    const real=x.intel?.metrics?.real;rows.push({name:'实际利率（TIPS）',detail:`10年期TIPS实际收益率 DFII10 · ${real?.asOf||'--'} · ${Number.isFinite(real?.value)?real.value+'%':'--'} · 与宏观卡隐含口径（名义10Y−核心PCE同比）不同`,tone:real?.valid?'ok':real?'warn':'unknown',status:real?.valid?'有效':real?'过期/缺失':'待检查'});
