@@ -60,7 +60,7 @@
   // Compact first view; details are still reachable by navigation and original IDs.
   if($('jt-data-health'))$('jt-data-health').classList.add('jt-v4-health-primary');
   const risk=$('sec-crash-monitor');if(risk&&!Object.prototype.hasOwnProperty.call(saved,'sec-crash-monitor'))risk.classList.add('section-collapsed');
-  const globalGrid=$('grid-global');
+  const globalGrid=$('jt-liquidity');
   // Global 17 fold lives on the section title row (pill 展开面板/收起面板)
   // and toggles only the 17 cards; liquidity conclusion stays visible.
   // No separate mobile fold bar (that duplicated the title pill).
@@ -210,7 +210,7 @@
       const existingHead=head.querySelectorAll(':scope > .jt-fold-pill');existingHead.forEach((p,i)=>{if(i>0)p.remove();});
       let pill=existingHead[0];
       if(sec.id==='sec-global'){
-        const grid=document.getElementById('grid-global');
+        const grid=document.getElementById('jt-liquidity');
         if(!pill){pill=foldPill(true,'风险');head.append(pill);}
         sec.classList.remove('section-collapsed');
         const paint=()=>{const visible=!sec.classList.contains('section-collapsed')&&!grid.classList.contains('jt-global-folded');pill.textContent=foldPillText(visible,'风险');head.setAttribute('aria-expanded',String(visible));};

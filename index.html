@@ -239,7 +239,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$47,190</b><small id="ovBtcMeta">报价 2026-12-19 15:56 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$47,205</b><small id="ovBtcMeta">报价 2026-12-19 15:58 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -698,9 +698,9 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       </div>
     </section>
 
-<section id="watchStrip" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-3"><div class="flex flex-wrap items-baseline gap-x-2"><span class="text-base font-bold text-white">跨资产市场快照</span><span class="text-[10px] tracking-[0.14em] text-slate-500">CROSS-ASSET SNAPSHOT</span><span class="text-[11px] text-slate-500">行情可能延迟</span></div><div class="flex flex-wrap gap-4 mt-2 text-sm" id="watchVals">加载中…</div></section>
+<section id="watchStrip" class="space-y-3"><div class="flex flex-wrap items-baseline gap-x-2"><h3 class="text-base sm:text-lg font-bold text-white">跨资产市场快照</h3><span class="text-[10px] tracking-[0.14em] text-slate-500">CROSS-ASSET SNAPSHOT</span><span class="text-[11px] text-slate-500">行情可能延迟</span></div><div class="flex flex-wrap gap-4 mt-2 text-sm" id="watchVals">加载中…</div></section>
     <!-- ==================== 7. 多平台行情终端 ==================== -->
-    <section id="sec-chart" class="space-y-4">
+    <section id="sec-chart" class="space-y-3">
       <div onclick="toggleSection('sec-chart')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
           <h3 class="text-base sm:text-lg font-bold text-white">多平台行情终端 <span class="jt-title-en">MARKET TERMINALS</span></h3>
@@ -744,7 +744,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         </div>
 
         <div class="rounded-2xl border border-white/[0.08] bg-[#0d1322] overflow-hidden">
-          <div id="tvChartContainer" class="w-full h-[460px]"><div class="flex h-full items-center justify-center px-4 text-center text-xs text-slate-400">TradingView 图表加载中（默认标的 NASDAQ:NVDA）…若长时间空白，可能是 TradingView 脚本被网络或浏览器拦截，可用上方直达看盘链接。</div></div>
+          <div id="tvChartContainer" class="w-full h-[380px]"><div class="flex h-full items-center justify-center px-4 text-center text-xs text-slate-400">TradingView 图表加载中（默认标的 NASDAQ:NVDA）…若长时间空白，可能是 TradingView 脚本被网络或浏览器拦截，可用上方直达看盘链接。</div></div>
         </div>
       </div>
     </section>
@@ -3084,7 +3084,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <style>canvas{max-height:320px}#sec-market-radar canvas{max-height:none}</style>
 
-<script src="./assets/jt-workspace.js?v=31"></script>
+<script src="./assets/jt-workspace.js?v=32"></script>
 <script src="./assets/jt-intelligence.js?v=18"></script>
 <script src="./assets/jt-breadth.js?v=5"></script>
 <script src="./assets/jt-technical-core.js?v=14"></script>
