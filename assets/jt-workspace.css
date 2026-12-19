@@ -218,3 +218,12 @@ section.section-collapsed .jt-fold-head .jt-fold-pill{background:#1e4658;color:#
 #sec-discipline .jt-discipline-note{font-size:11px;color:#7d93a8}
 #sec-discipline>div:first-child{border-left:3px solid #34d399}
 #sec-chart>div:first-child{border-left:3px solid #7fd0de;padding-left:14px}
+
+/* Cross-asset 5 subcategories + research hierarchy (2026-12-19) */
+.jt-v4-zone{font-size:17px;font-weight:800;color:#fff;margin-top:18px}
+.jt-v4-zone span:last-child{font-size:11px;font-weight:400}
+.jt-sub-index{color:#7fd0de;font-family:'JetBrains Mono',monospace;font-size:12px;margin-right:6px}
+.jt-idx-group{font-size:12px;font-weight:700;color:#cbd5e1;margin:2px 0 8px}
+.jt-idx-group span{color:#64748b;font-weight:400;font-size:11px;margin-left:6px}
+.jt-sub-title{font-size:16px;font-weight:700;color:#fff}
+@media(max-width:759px){.jt-v4-zone{font-size:15px}.jt-sub-title{font-size:15px}}

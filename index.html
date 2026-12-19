@@ -133,7 +133,7 @@ section{box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){#jtScoreArc{transition:none}.jt-target-track i{animation:none}}
 </style>
 
-<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=22">
+<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=23">
 <link rel="stylesheet" href="./assets/jt-research-desk.css?v=5">
 <link rel="stylesheet" href="./assets/jt-intelligence.css?v=2">
 <link rel="stylesheet" href="./assets/jt-breadth.css?v=2">
@@ -239,7 +239,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,932</b><small id="ovBtcMeta">报价 2026-12-19 14:33 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,988</b><small id="ovBtcMeta">报价 2026-12-19 14:49 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -258,7 +258,7 @@ section{box-shadow:none!important}
  </section>
 <section id="sec-structure-intelligence" aria-label="多周期市场结构分析"><div class="jr-head"><div><div class="jr-kicker">多周期结构分析 · STRUCTURE ANALYSIS</div><h2>多周期结构分析 <span class="jt-title-en">STRUCTURE INTELLIGENCE</span></h2></div></div><div class="jr-note">正在初始化动态结构力场、全股票池及专业K线。</div></section>
 
-<section id="inst" class="jt-street scroll-mt-20" aria-label="机构观点跟踪"><details class="jt-inst-fold"><summary><div class="jt-street-heading"><div><div class="jt-eyebrow">机构观点 · INSTITUTIONAL VIEWS</div><h2>华尔街机构共识 <span class="jt-title-en">INSTITUTIONAL CONSENSUS</span></h2></div><span class="jt-inst-fold-side"><span id="jtInstMeta" class="jt-source">等待机构数据</span><span class="jt-inst-fold-toggle" aria-hidden="true">展开共识</span></span></div></summary><div id="jtInstBody"><p class="jt-source">加载机构观点…</p></div></details></section>
+<section id="inst" class="jt-street scroll-mt-20" aria-label="机构观点跟踪"><details class="jt-inst-fold"><summary><div class="jt-street-heading"><div><div class="jt-eyebrow">机构观点 · INSTITUTIONAL VIEWS</div><h3 class="jt-sub-title">华尔街机构共识 <span class="jt-title-en">INSTITUTIONAL CONSENSUS</span></h3></div><span class="jt-inst-fold-side"><span id="jtInstMeta" class="jt-source">等待机构数据</span><span class="jt-inst-fold-toggle" aria-hidden="true">展开共识</span></span></div></summary><div id="jtInstBody"><p class="jt-source">加载机构观点…</p></div></details></section>
 <!-- ==================== 3.5 对齐 US_Stock_Crash_Monitor 规则的独立模块 ==================== -->
     <section id="sec-crash-monitor" class="space-y-4">
       <div onclick="toggleSection('sec-crash-monitor')" class="flex items-center justify-between cursor-pointer select-none">
@@ -467,21 +467,38 @@ section{box-shadow:none!important}
     <section id="sec-global" class="space-y-3">
       <div onclick="toggleGlobalPanel(event)" role="button" tabindex="0" aria-expanded="true" aria-controls="grid-global" class="jt-global-head jt-fold-head flex items-center justify-between cursor-pointer select-none">
         <div class="jt-global-titlewrap">
-          <h2 class="text-lg sm:text-xl font-bold text-white">全球情绪与流动性 <span class="jt-title-en">GLOBAL SENTIMENT &amp; LIQUIDITY</span></h2>
-          <span class="jt-global-note">17 项 · 仪表为52周区间位置（比特币为加密恐惧贪婪）</span>
+          <h3 class="text-base sm:text-lg font-bold text-white"><span class="jt-sub-index">01</span> 全球风险与流动性 <span class="jt-title-en">GLOBAL RISK &amp; LIQUIDITY</span></h3>
+          <span class="jt-global-note">流动性综合分 · VIX / 美元指数 / 信用利差 · 仪表为52周区间位置</span>
         </div>
-        <span class="jt-fold-pill" aria-hidden="true">收起面板 ▴</span>
+        <span class="jt-fold-pill" aria-hidden="true">收起风险 ▴</span>
       </div>
       <div class="jt-global-body" id="jt-liquidity"></div>
       <div class="jt-global-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-global"></div>
     </section>
 
+    <section id="sec-global-indices" class="space-y-3">
+      <div onclick="toggleSection('sec-global-indices')" role="button" tabindex="0" aria-expanded="true" class="jt-fold-head flex items-center justify-between cursor-pointer select-none">
+        <div class="jt-global-titlewrap">
+          <h3 class="text-base sm:text-lg font-bold text-white"><span class="jt-sub-index">02</span> 全球主要股指 <span class="jt-title-en">GLOBAL EQUITY INDICES</span></h3>
+          <span class="jt-global-note">仪表为52周区间位置（0低–100高）· 按市场分组</span>
+        </div>
+        <span class="jt-fold-pill" aria-hidden="true">收起股指 ▴</span>
+      </div>
+      <div class="section-body space-y-3">
+        <div><div class="jt-idx-group">美国市场 <span>4 项股指</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-idx-us"></div></div>
+        <div><div class="jt-idx-group">中国市场 <span>1 项股指</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-idx-cn"></div></div>
+        <div><div class="jt-idx-group">亚太市场 <span>3 项股指</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-idx-apac"></div></div>
+        <div><div class="jt-idx-group">欧洲市场 <span>1 项股指</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-idx-eu"></div></div>
+      </div>
+    </section>
+
 <section id="sec-bitcoin" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
 <div onclick="toggleBitcoinPanel(event)" role="button" tabindex="0" aria-expanded="true" aria-controls="jt-btc-body" class="jt-btc-head jt-fold-head flex items-center justify-between cursor-pointer select-none">
-<h3 class="font-bold">比特币 <span class="jt-title-en">BITCOIN</span> <span class="text-xs text-slate-400">加密资产 · 实时</span></h3>
-<span class="jt-fold-pill" aria-hidden="true">收起比特币 ▴</span>
+<h3 class="font-bold"><span class="jt-sub-index">04</span> 数字资产 <span class="jt-title-en">DIGITAL ASSETS</span> <span class="text-xs text-slate-400">比特币 · 加密资产 · 实时</span></h3>
+<span class="jt-fold-pill" aria-hidden="true">收起数字资产 ▴</span>
 </div>
 <div class="section-body mt-3" id="jt-btc-body">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-3" id="grid-crypto"></div>
 <div id="btcBanner" class="rounded-xl border border-amber-400/35 mb-3 px-3.5 py-2.5 flex items-center gap-4 flex-wrap" style="background:linear-gradient(90deg,#160f02,#0d1322 35%,#0d1322 75%,#04120c)">
           <div class="flex items-center gap-2.5">
             <div class="flex items-center justify-center font-extrabold text-white" style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fcd34d,#d97706 72%);font-size:17px;box-shadow:0 0 14px rgba(245,158,11,.55)">₿</div>
@@ -507,10 +524,12 @@ section{box-shadow:none!important}
 
     <section id="sec-gold" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
 <div onclick="toggleGoldPanel(event)" role="button" tabindex="0" aria-expanded="true" aria-controls="jt-gold-body" class="jt-gold-head jt-fold-head flex items-center justify-between cursor-pointer select-none">
-<h3 class="font-bold">黄金与原油 <span class="jt-title-en">GOLD &amp; OIL</span> <span class="text-xs text-slate-400">避险锚 · 能源</span></h3>
-<span class="jt-fold-pill" aria-hidden="true">收起金油 ▴</span>
+<h3 class="font-bold"><span class="jt-sub-index">03</span> 大宗商品 <span class="jt-title-en">COMMODITIES</span> <span class="text-xs text-slate-400">黄金 · 铜 · 原油 · 避险锚与能源</span></h3>
+<span class="jt-fold-pill" aria-hidden="true">收起大宗 ▴</span>
 </div>
 <div class="section-body" id="jt-gold-body">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-3" id="grid-commodity"></div>
+<div class="jt-idx-group" style="margin-top:14px">实时行情与价差监测 <span>LIVE MONITOR · 黄金与原油原卡</span></div>
 <div class="grid md:grid-cols-3 gap-3 mt-3">
 <div class="bg-black/30 rounded-lg p-3">伦敦金 XAU/USD <span id="goldLondonBadge" class="jt-src-badge text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldLondon">--</div><div class="text-xs text-slate-400">现货 · 美元/盎司 <span id="goldChg"></span></div><div class="text-[11px] text-slate-500" id="gold5d"></div></div>
 <div class="bg-black/30 rounded-lg p-3">黄金主连 COMEX <span id="goldComexBadge" class="jt-src-badge text-amber-400 text-[11px] border border-amber-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldComex">--</div><div class="text-xs text-slate-400">期货 · 美元/盎司 · 延迟30分钟 · <span id="goldComexSrc">来源确认中</span></div></div>
@@ -535,7 +554,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 
     <section id="sec-correlation" class="rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none" onclick="toggleSection('sec-correlation')" role="button" tabindex="0" aria-expanded="true">
-        <h3 class="font-bold text-white">跨资产相关性 <span class="jt-title-en">CROSS-ASSET CORRELATION</span> <span class="text-xs text-slate-400">近40个交易日</span></h3>
+        <h3 class="font-bold text-white"><span class="jt-sub-index">05</span> 跨资产相关性 <span class="jt-title-en">CROSS-ASSET CORRELATION</span> <span class="text-xs text-slate-400">近40个交易日</span></h3>
         <span id="jtCorrMeta" class="text-[11px] text-slate-500 font-mono-num">收益率口径 · 日线计算 · 数据日 2026-12-18 · 应至 2026-12-18 · 39 组收益变化</span><span class="jt-fold-pill" aria-hidden="true">收起相关性 ▴</span>
       </div><div class="section-body">
       <div class="overflow-x-auto mt-3 font-mono-num text-xs text-center">
@@ -739,7 +758,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 <section id="sec-podcast" class="space-y-4 w-full">
       <div onclick="toggleSection('sec-podcast')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
-          <h2 class="text-lg sm:text-xl font-bold text-white">收盘播客 <span class="jt-title-en">CLOSING PODCAST</span></h2>
+          <h3 class="jt-sub-title">收盘播客 <span class="jt-title-en">CLOSING PODCAST</span></h3>
           <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
@@ -750,7 +769,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       <div class="section-body space-y-3">
         <div class="rounded-2xl border border-white/[0.08] bg-[#0d1322] p-3">
           <div id="jtRecap" class="jt-rd">
-            <header class="jt-rd-header"><div><div class="jt-rd-brand">JAMES TERMINAL <span> / </span> RESEARCH</div><h2>投研中心 <span class="jt-rd-en">RESEARCH DESK</span></h2><p>全球宏观策略 · 市场复盘 · 每日深度播客</p></div><button id="jtRecapRefresh" type="button" class="jt-rd-refresh">↻ 刷新总结</button></header>
+            <header class="jt-rd-header"><div><div class="jt-rd-brand">JAMES TERMINAL <span> / </span> RESEARCH</div><p>全球宏观策略 · 市场复盘 · 每日深度播客</p></div><button id="jtRecapRefresh" type="button" class="jt-rd-refresh">↻ 刷新总结</button></header>
             <div id="jtRecapMeta" class="jt-rd-meta" role="status">研究复盘加载中…</div>
             <div class="jt-rd-thesis jt-rd-conclusion"><div class="jt-rd-kicker">结论 · TODAY'S THESIS</div><h3 id="jtRecapHeadline">研究观点加载中…</h3><div id="jtRecapMarket" class="jt-rd-market"></div><div class="jt-rd-riskbar" aria-label="风险评分色条"><div class="jt-rd-riskbar-track"><span id="jtRdRiskMarker" class="jt-rd-riskbar-marker" hidden></span></div><div class="jt-rd-riskbar-labels"><span>低风险</span><span id="jtRdRiskLabel">风险评分 --</span><span>高风险</span></div></div></div>
             <button type="button" class="jt-rd-more" id="jtRdMoreBtn" aria-expanded="false" aria-controls="jtRdMore">展开投研 ▾</button>
@@ -1994,7 +2013,8 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     }
 
     function renderAllGrids() {
-      document.getElementById('grid-global').innerHTML = globalMarkets.map((item, i) => buildCardHTML(item, i, 'glb')).join('');
+      const jtGroups={'grid-global':['VIX','美元','信用'],'grid-idx-us':['标普','纳指','道指','罗素'],'grid-idx-cn':['港股'],'grid-idx-apac':['韩国','日本','印度'],'grid-idx-eu':['欧洲'],'grid-commodity':['黄金','铜','布油','美油'],'grid-crypto':['比特币']};
+      for(const [gid,badges] of Object.entries(jtGroups)){const el=document.getElementById(gid);if(el)el.innerHTML=globalMarkets.map((item,i)=>badges.includes(item.badge)?buildCardHTML(item,i,'glb'):'').join('');}
       document.getElementById('grid-treasury').innerHTML = treasuryCurve.map((item, i) => buildCardHTML(item, i, 'tsy')).join('');
       document.getElementById('grid-mag7').innerHTML = mag7Companies.map((item, i) => buildCardHTML(item, i, 'mag')).join('');
       window.jtWorkspace?.renderMag(mag7Companies);
@@ -2110,7 +2130,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       const nowVisible = !visible;
       head.setAttribute('aria-expanded', String(nowVisible));
       const pill = head.querySelector('.jt-fold-pill');
-      if (pill) pill.textContent = nowVisible ? '收起面板 ▴' : '展开面板 ▾';
+      if (pill) pill.textContent = nowVisible ? '收起风险 ▴' : '展开风险 ▾';
       try { localStorage.setItem('jt_workspace_globalFold_v2', JSON.stringify(!nowVisible)); } catch (e) {}
     }
 
@@ -2125,7 +2145,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       const nowVisible = sec.classList.toggle('section-collapsed') === false;
       head.setAttribute('aria-expanded', String(nowVisible));
       const pill = head.querySelector('.jt-fold-pill');
-      if (pill) pill.textContent = nowVisible ? '收起金油 ▴' : '展开金油 ▾';
+      if (pill) pill.textContent = nowVisible ? '收起大宗 ▴' : '展开大宗 ▾';
       window.jtWorkspace?.saveSections();
     }
 
@@ -2138,7 +2158,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       const nowVisible = sec.classList.toggle('section-collapsed') === false;
       head.setAttribute('aria-expanded', String(nowVisible));
       const pill = head.querySelector('.jt-fold-pill');
-      if (pill) pill.textContent = nowVisible ? '收起比特币 ▴' : '展开比特币 ▾';
+      if (pill) pill.textContent = nowVisible ? '收起数字资产 ▴' : '展开数字资产 ▾';
       window.jtWorkspace?.saveSections();
     }
 
@@ -2919,7 +2939,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <script>fetch('https://api.nasdaq.com/api/quote/USO/historical?assetclass=etf&fromdate=2026-12-01&limit=5').then(r=>r.json()).then(d=>{var rows=d.data.tradesTable.rows;var c=rows.map(x=>parseFloat(x.close));var chg=(c[0]-c[1])/c[1]*100;var e=document.getElementById('podKeyOil');if(e){e.textContent='$'+c[0].toFixed(2)+' '+(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';e.style.color=chg>=0?'#34d399':'#f87171';}}).catch(()=>{});</script>
 
-<script>fetch('https://standardbullion.com/api/v1/market/history?metal=XAU&range=3m').then(r=>r.json()).then(d=>{var pts=d.points.slice(-6);var prev=pts[pts.length-2].price;window._goldPrev=prev;var g=document.getElementById('gold5d');if(g)g.textContent='近5日XAU收盘: '+pts.slice(-5).map(x=>x.t.slice(5,10)+' $'+x.price.toFixed(0)).join(' · ');var upd=function(){var el=document.getElementById('goldLondon');var e=document.getElementById('goldChg');if(el&&e&&prev){var cur=parseFloat(el.textContent.replace(/[^0-9.]/g,''));if(cur){var chg=(cur-prev)/prev*100;e.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';e.style.color=chg>=0?'#34d399':'#f87171';}}};upd();setInterval(upd,30000);}).catch(()=>{});</script>
+<script>fetch('https://standardbullion.com/api/v1/market/history?metal=XAU&range=3m').then(r=>r.json()).then(d=>{var pts=d.points.slice(-6);var prev=pts[pts.length-2].price;window._goldPrev=prev;var g=document.getElementById('gold5d');if(g)g.textContent='昨收 $'+prev.toFixed(0)+'（'+pts[pts.length-2].t.slice(5,10)+'）· 近5日XAU收盘: '+pts.slice(-5).map(x=>x.t.slice(5,10)+' $'+x.price.toFixed(0)).join(' · ');var upd=function(){var el=document.getElementById('goldLondon');var e=document.getElementById('goldChg');if(el&&e&&prev){var cur=parseFloat(el.textContent.replace(/[^0-9.]/g,''));if(cur){var chg=(cur-prev)/prev*100;e.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';e.style.color=chg>=0?'#34d399':'#f87171';}}};upd();setInterval(upd,30000);}).catch(()=>{});</script>
 
 <script>function updOil(){window.__jtCommodity=window.__jtCommodity||{};fetch('https://biquote.io/api/CLUSDT/ohlc?interval=1d').then(r=>r.json()).then(d=>{var bars=d.bars;var cur=bars[0].close;var prev=bars[1].close;if(!(cur>0))throw new Error('bad price');window.__jtCommodity.oilWti={ok:true,at:Date.now()};var chg=(cur-prev)/prev*100;var e=document.getElementById('oilWti');if(e)e.textContent='$'+cur.toFixed(2);var c=document.getElementById('oilChg');if(c){c.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';c.style.color=chg>=0?'#34d399':'#f87171';}var g=document.getElementById('oil5d');if(g)g.textContent='近5日代理收盘（CLUSDT）: '+bars.slice(1,6).reverse().map(x=>x.openTime.slice(5,10)+' $'+x.close.toFixed(1)).join(' · ');}).catch(()=>{window.__jtCommodity.oilWti={ok:false,at:Date.now()};});}updOil();setInterval(updOil,30000);</script>
 
@@ -3068,7 +3088,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <style>canvas{max-height:320px}#sec-market-radar canvas{max-height:none}</style>
 
-<script src="./assets/jt-workspace.js?v=28"></script>
+<script src="./assets/jt-workspace.js?v=29"></script>
 <script src="./assets/jt-intelligence.js?v=18"></script>
 <script src="./assets/jt-breadth.js?v=5"></script>
 <script src="./assets/jt-technical-core.js?v=14"></script>

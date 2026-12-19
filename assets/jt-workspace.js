@@ -49,7 +49,7 @@
   zone('zone-assets','CORE ASSETS','核心资产与交易工具');
   zone('zone-podcast','RESEARCH DESK','投研中心');
   zone('zone-health','DATA HEALTH','数据运维');
-  const order=['zone-risk','sec-overview','sec-live-quotes','jt-intelligence','zone-radar','sec-market-radar','jt-lifecycle','sec-breadth','zone-structure','sec-structure-intelligence','zone-macro','sec-crash-monitor','sec-treasury','sec-macro-anchor','sec-aaii','zone-cross','sec-global','sec-bitcoin','sec-gold','sec-correlation','zone-assets','sec-mag7','watchStrip','zone-tools','sec-chart','sec-discipline','zone-podcast','inst','sec-podcast','zone-health','sec-data-health'];
+  const order=['zone-risk','sec-overview','sec-live-quotes','jt-intelligence','zone-radar','sec-market-radar','jt-lifecycle','sec-breadth','zone-structure','sec-structure-intelligence','zone-macro','sec-crash-monitor','sec-treasury','sec-macro-anchor','sec-aaii','zone-cross','sec-global','sec-global-indices','sec-gold','sec-bitcoin','sec-correlation','zone-assets','sec-mag7','watchStrip','zone-tools','sec-chart','sec-discipline','zone-podcast','inst','sec-podcast','zone-health','sec-data-health'];
   const footer=main.querySelector(':scope > footer');
   for(const id of order){const el=$(id);if(el&&footer)main.insertBefore(el,footer)}
   const chart=$('sec-chart'),pod=$('sec-podcast'),discipline=$('sec-discipline');
@@ -207,13 +207,13 @@
       let pill=existingHead[0];
       if(sec.id==='sec-global'){
         const grid=document.getElementById('grid-global');
-        if(!pill){pill=foldPill(true,'面板');head.append(pill);}
+        if(!pill){pill=foldPill(true,'风险');head.append(pill);}
         sec.classList.remove('section-collapsed');
-        const paint=()=>{const visible=!sec.classList.contains('section-collapsed')&&!grid.classList.contains('jt-global-folded');pill.textContent=foldPillText(visible,'面板');head.setAttribute('aria-expanded',String(visible));};
+        const paint=()=>{const visible=!sec.classList.contains('section-collapsed')&&!grid.classList.contains('jt-global-folded');pill.textContent=foldPillText(visible,'风险');head.setAttribute('aria-expanded',String(visible));};
         if(!head.dataset.jtGlobalPaint){head.dataset.jtGlobalPaint='1';new MutationObserver(paint).observe(sec,{attributes:true,attributeFilter:['class']});new MutationObserver(paint).observe(grid,{attributes:true,attributeFilter:['class']});}
         paint();return;
       }
-      const secLabel={'sec-crash-monitor':'风险','sec-treasury':'曲线','sec-macro-anchor':'宏观','sec-aaii':'配置','sec-mag7':'巨头','sec-discipline':'纪律','sec-chart':'终端','sec-podcast':'播客','sec-gold':'金油','sec-bitcoin':'比特币','sec-correlation':'相关性'}[sec.id]||'详情';
+      const secLabel={'sec-crash-monitor':'风险','sec-treasury':'曲线','sec-macro-anchor':'宏观','sec-aaii':'配置','sec-mag7':'巨头','sec-discipline':'纪律','sec-chart':'终端','sec-podcast':'播客','sec-gold':'大宗','sec-bitcoin':'数字资产','sec-global-indices':'股指','sec-correlation':'相关性'}[sec.id]||'详情';
       if(pill){const paintPill=()=>{pill.textContent=foldPillText(!sec.classList.contains('section-collapsed'),secLabel);head.setAttribute('aria-expanded',String(!sec.classList.contains('section-collapsed')));};paintPill();if(!head.dataset.jtPillPaint){head.dataset.jtPillPaint='1';new MutationObserver(paintPill).observe(sec,{attributes:true,attributeFilter:['class']});}return;}
       pill=foldPill(!sec.classList.contains('section-collapsed'),secLabel);head.append(pill);
       new MutationObserver(()=>{pill.textContent=foldPillText(!sec.classList.contains('section-collapsed'),secLabel);})
