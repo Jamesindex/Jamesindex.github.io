@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19 12:43 北京时间",
-  "fetchedAt": "2026-12-19T04:43:05.511571+00:00",
+  "updatedAt": "2026-12-19 12:51 北京时间",
+  "fetchedAt": "2026-12-19T04:51:17.459733+00:00",
   "baseDate": "2026-12-19",
   "macros": [
     {
@@ -52,16 +52,6 @@
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-f4a014",
-      "channel": "Yahoo 聚合",
-      "title": "AI Jan 2027 10.000 call (AI270122C00010000) stock price, news, quote and history - Yahoo Finance Australia",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1CRmxGZU04ZVUtWC1vMG5NVjBCaFZUdWJNVnU0UjFRQ2x5QklRM0tDUTlYOFJoSlc1MkFIZUdMQkI2MFVJaktNNDBGcVFJSTZrQTVLcjRieDQ5UGRGU0c5TTgzdw?oc=5",
-      "displayTime": "12/19 11:04",
-      "publishedAt": "2026-12-19T03:04:32+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
       "id": "news-195b78",
       "channel": "Yahoo 聚合",
       "title": "SK hynix Inc. (SKHY) Stock Price, News, Quote & History",
@@ -92,17 +82,35 @@
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-5f4276",
+      "id": "news-484675",
       "channel": "Yahoo 聚合",
-      "title": "AI Jan 2027 6.000 call (AI270108C00006000) stock price, news, quote and history - Yahoo Finance UK",
+      "title": "Does AI Server Demand Change The Bull Case For Dell (DELL)?",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9VOEhEY3lvXzQ3V3JqMGUtTWhpWXJnd3piQkZjYzhPQVhxa1ItWjVBWlU1YWNHMjJ6bzdBdW1OTl9FT0N1M21BdzhNYWpDbzl3ZG9TVjdLdmp1dERiWTkwMFctRQ?oc=5",
-      "displayTime": "12/19 08:46",
-      "publishedAt": "2026-12-19T00:46:37+00:00",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNd1dZVHdTa0RIV3YtUXZIOTV2NzhGTjl1UlYwUFcyOFcxelByOWFCbThwUGJtLU41TlRtNmR3cTRJWXR2Q0tLRWRnQkVYeERlZXc3MHkyaXk0SEoyVWF6LXZzOGkyRllVRnB3dEtsZ3J2dUN1cUkyOEFKeDdOdW55SDNUUTFOSE5IQ08tM3NobjdFVDZPWFY4?oc=5",
+      "displayTime": "12/19 08:25",
+      "publishedAt": "2026-12-19T00:25:00+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-200bf8",
+      "channel": "Yahoo 聚合",
+      "title": "Meta's AI ambitions circle back to advertising",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeENQZzI2WU85WWhoVl9Ja3ZJaEVLRmMtalNqckQzNWRLa05XRHlQdDNrMTY5cmtqaVpVb3hwQngyZzlaRUxZX0FJbTV6YURqbDZpRTRNbzRSZC1lcXpxOTJsVXVmeWNVSmxaZFhJVXpmcUU4NFFFdHFaa0cwUGtLcTFTZ2k5OXQ1N3hRa3pQYk90Zjd2azZiUDJuaGo4Z2M?oc=5",
+      "displayTime": "12/19 08:00",
+      "publishedAt": "2026-12-19T00:00:00+00:00",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
+    {
+      "id": "wire-742a7d",
+      "source": "Benzinga",
+      "title": "Trump Administration Blacklists Megaspeed’s Indonesian Unit and 46 Firms Amid Nvidia Chip-Diversion Probe",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPa0dOQ3B5Sk83M1RFMFI2M3ZQQjF0Z0lkYlJQWDJQZmdqRHltMnBGRVJUN2FDcnFVYWtKLWFUOGJiNkNrV3lfZDRzc1pqSnB0UC1aOGN4enFsTlpaT3g5bHNZVlo3TzNGX2xjWWYxc216V0pDMkMyWlZncFR6NWpaTUV5QjJ5UkpsSE14dQ?oc=5",
+      "displayTime": "12/19 12:37",
+      "publishedAt": "2026-12-19T04:37:43+00:00"
+    },
     {
       "id": "wire-089075",
       "source": "BigGo Finance",
@@ -136,26 +144,18 @@
       "publishedAt": "2026-12-19T04:33:09+00:00"
     },
     {
-      "id": "wire-0aee64",
-      "source": "Yahoo Finance",
-      "title": "HTZ S-8 & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBFRF8wZXNQVmZMTFVSZFBUNmlBbXZETXRCWmVTZ3UzeXozVTdkTjlDbjZBanFiZHJTbWhHaUFTMExLaGVpZWxxX200a3NyYTByOGJkUW5CLXc1WldyMllTdy1ZVnF0UnlPb0wzQ3R6c2czRjBncWYtdQ?oc=5",
+      "id": "wire-0811c3",
+      "source": "ESPN",
+      "title": "Steve Sarkisian says the SEC Championship game prepared Texas for CFP",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9icUZYTW5yMVZnbjNncW9XRzVNVmd4dHVYU1pyUk9pcFZ3MHpFVENHcF8xTG1wVTZUQ3lyMTN6aHFBQ2lISkF4eFlEU2xWQl9XYTk3YkFxdV91QQ?oc=5",
       "displayTime": "12/19 12:26",
-      "publishedAt": "2026-12-19T04:26:21+00:00"
-    },
-    {
-      "id": "wire-5ab6ae",
-      "source": "Tech in Asia",
-      "title": "Broadcom outpaces Nvidia’s Q3 growth on custom AI chips: source",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWngzdmxWcUx3bzg3LVBrYU5XUDlTQkxoRWJ2aklKejREZWhxUW51VGR0dkw2SktPemRUdlFNcjhHejJSR29FbW1BQ2hUT0EwNmRQcjZYUlN5LUp2c0J3ZEpoQWpZS3RMb2xYeGR3NEFlc3A5SmRUc05tbGZneF9CcU9xeHg5c3ZKOHNJOXpTbGZPYTk5?oc=5",
-      "displayTime": "12/19 12:23",
-      "publishedAt": "2026-12-19T04:23:00+00:00"
+      "publishedAt": "2026-12-19T04:26:47+00:00"
     }
   ],
-  "dataTime": "2026-12-19T04:35:00+00:00",
+  "dataTime": "2026-12-19T04:37:43+00:00",
   "rss": {
     "status": "ok",
-    "fetchedAt": "2026-12-19T04:43:05.511571+00:00",
+    "fetchedAt": "2026-12-19T04:51:17.459733+00:00",
     "feedsOk": 4,
     "feedsTotal": 4,
     "freshNews": 6,
