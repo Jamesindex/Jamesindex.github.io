@@ -54,7 +54,7 @@
   if($('jt-data-health'))$('jt-data-health').classList.add('jt-v4-health-primary');
   const risk=$('sec-crash-monitor');if(risk&&!Object.prototype.hasOwnProperty.call(saved,'sec-crash-monitor'))risk.classList.add('section-collapsed');
   const globalGrid=$('grid-global');
-  // Global 17 fold lives on the section title row (pill 展开17卡/收起17卡)
+  // Global 17 fold lives on the section title row (pill 展开面板/收起面板)
   // and toggles only the 17 cards; liquidity conclusion stays visible.
   // No separate mobile fold bar (that duplicated the title pill).
   if(globalGrid&&window.matchMedia('(max-width:759px)').matches&&storage.get('globalFold',true))globalGrid.classList.add('jt-global-folded');
@@ -201,13 +201,13 @@
       let pill=existingHead[0];
       if(sec.id==='sec-global'){
         const grid=document.getElementById('grid-global');
-        if(!pill){pill=foldPill(false,'17卡');head.append(pill);}
+        if(!pill){pill=foldPill(false,'面板');head.append(pill);}
         // The 17-card pill is the single control for this section: a legacy
         // section-collapsed state (from 折叠大区 / saved sections) must never
-        // hide the grid while the pill says 收起17卡. Visibility = section
+        // hide the grid while the pill says 收起面板. Visibility = section
         // open AND grid unfolded; first click from any hidden state shows it.
         sec.classList.remove('section-collapsed');
-        const paint=()=>{const visible=!sec.classList.contains('section-collapsed')&&!grid.classList.contains('jt-global-folded');pill.textContent=foldPillText(visible,'17卡');head.setAttribute('aria-expanded',String(visible));};
+        const paint=()=>{const visible=!sec.classList.contains('section-collapsed')&&!grid.classList.contains('jt-global-folded');pill.textContent=foldPillText(visible,'面板');head.setAttribute('aria-expanded',String(visible));};
         if(!head.dataset.jtGlobalBound){head.dataset.jtGlobalBound='1';head.removeAttribute('onclick');head.addEventListener('click',()=>{const visible=!sec.classList.contains('section-collapsed')&&!grid.classList.contains('jt-global-folded');sec.classList.remove('section-collapsed');grid.classList.toggle('jt-global-folded',visible);storage.set('globalFold',visible);saveSections();paint();});new MutationObserver(paint).observe(sec,{attributes:true,attributeFilter:['class']});}
         paint();return;
       }

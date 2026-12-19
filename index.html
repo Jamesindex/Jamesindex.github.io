@@ -206,8 +206,8 @@ section{box-shadow:none!important}
           <span id="refreshSpinner">↻</span><span class="hidden sm:inline">刷新</span>
         </button>
         
-        <button onclick="toggleAllSections(true)" title="展开全部大区（不含生命周期/全球17卡/详情折叠）" class="px-2.5 py-1 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-slate-400">展开大区</button>
-        <button onclick="toggleAllSections(false)" title="折叠全部大区（不含生命周期/全球17卡/详情折叠）" class="px-2.5 py-1 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-slate-400">折叠大区</button>
+        <button onclick="toggleAllSections(true)" title="展开全部大区（不含生命周期/全球情绪面板/详情折叠）" class="px-2.5 py-1 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-slate-400">展开大区</button>
+        <button onclick="toggleAllSections(false)" title="折叠全部大区（不含生命周期/全球情绪面板/详情折叠）" class="px-2.5 py-1 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-slate-400">折叠大区</button>
       </div>
     </div>
   </header>
@@ -239,7 +239,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,909</b><small id="ovBtcMeta">报价 2026-12-19 13:27 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,955</b><small id="ovBtcMeta">报价 2026-12-19 13:30 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -2081,7 +2081,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 
     function toggleAllSections(expand) {
       document.querySelectorAll('#jtWorkspace > section').forEach(sec => {
-        if (!sec.querySelector(':scope > .section-body') || sec.id === 'sec-global') return; // 全球17卡由自身胶囊控制，不随大区折叠
+        if (!sec.querySelector(':scope > .section-body') || sec.id === 'sec-global') return; // 全球情绪面板由自身胶囊控制，不随大区折叠
         expand ? sec.classList.remove('section-collapsed') : sec.classList.add('section-collapsed');
       });
       window.jtWorkspace?.saveSections();
@@ -3005,7 +3005,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <style>canvas{max-height:320px}#sec-market-radar canvas{max-height:none}</style>
 
-<script src="./assets/jt-workspace.js?v=22"></script>
+<script src="./assets/jt-workspace.js?v=23"></script>
 <script src="./assets/jt-intelligence.js?v=17"></script>
 <script src="./assets/jt-breadth.js?v=5"></script>
 <script src="./assets/jt-technical-core.js?v=14"></script>
