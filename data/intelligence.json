@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-18T22:52:19.705742+00:00",
+  "updatedAt": "2026-12-19T01:23:39.667901+00:00",
   "metrics": {
     "score": {
       "value": 72,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "六因子模型",
       "valid": true
     },
@@ -53,7 +53,7 @@
     },
     {
       "id": "real",
-      "label": "10Y 实际利率",
+      "label": "10Y TIPS实际利率（DFII10）",
       "priority": 2,
       "unit": "%",
       "direction": "above",
@@ -84,8 +84,8 @@
       "active": false,
       "status": "normal",
       "value": 72,
-      "asOf": "2026-12-17",
-      "lastValid": "2026-12-17"
+      "asOf": "2026-12-18",
+      "lastValid": "2026-12-18"
     },
     "vix": {
       "active": false,
@@ -160,9 +160,9 @@
       "kind": "quote"
     },
     "BTC": {
-      "price": 45732.88,
-      "changePct": -0.07,
-      "quoteTs": 1797634359,
+      "price": 46292.51,
+      "changePct": 2.25,
+      "quoteTs": 1797643439,
       "kind": "24h",
       "source": "Bitstamp"
     }
