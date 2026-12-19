@@ -49,6 +49,7 @@ style.textContent=`
 .jtll-mid{color:#63b3c2;border-color:#63b3c2}.jtll-bad{color:#ff6b6b;border-color:#ff6b6b}.jtll-weak{color:#ffb454;border-color:#ffb454}.jtll-split{color:#c792ea;border-color:#c792ea}
 .jtll-bar{height:6px;background:#232e39;border-radius:3px}.jtll-bar i{display:block;height:100%;background:#63b3c2;border-radius:3px}
 .jtll-rel{grid-column:1/-1;color:#8fa3b0;font-size:11px;font-family:ui-monospace,monospace}
+.jtll-compact{padding:12px 16px}.jtll-compact .jtll-concl{margin:8px 0 4px;padding:8px 12px}.jtll-score-inline{font-size:26px;font-family:ui-monospace,monospace;font-weight:700}.jtll-score-inline small{font-size:12px;color:#8fa3b0}.jtll-liq-detail summary{cursor:pointer;color:#63b3c2;font-size:12px;padding:6px 0}
 .jtll-big{font-size:40px;font-family:ui-monospace,monospace}.jtll-big small{font-size:13px;color:#8fa3b0}
 .jtll-meter{height:8px;border-radius:4px;background:linear-gradient(90deg,#ff6b6b,#ffb454,#3ddc84);position:relative;margin:10px 0 4px}
 .jtll-meter i{position:absolute;top:-4px;width:3px;height:16px;background:#fff}
@@ -281,11 +282,10 @@ function renderLiquidity(radar,quotes){
   const concl='结论：流动性<b>'+label+'</b>'+(bits.length?'——'+bits.join('、'):'')
     +(score!=null&&score<=60?'，金融条件并未全面宽松。':'。');
   const ind=(name,sub,val)=>'<div class="jtll-ind"><div>'+name+'<small>'+sub+'</small></div><div class="jtll-val">'+val+'</div></div>';
-  liqEl.innerHTML='<div class="jtll-card"><h3>流动性层 <span class="jt-title-en">LIQUIDITY</span></h3>'
-    +'<div class="jtll-meta">综合分由下方指标等权计算 · 已接入 '+parts.length+'/5 项 · 缺失项降权不补模拟值</div>'
+  liqEl.innerHTML='<div class="jtll-card jtll-compact"><div class="jtll-head"><h3>流动性层 <span class="jt-title-en">LIQUIDITY</span></h3><div class="jtll-score-inline">'+(score??'--')+'<small> /100 '+label+'</small></div></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
-    +'<div class="jtll-big">'+(score??'--')+'<small> /100 '+label+'</small></div>'
-    +'<div class="jtll-meter"><i style="left:'+(score??0)+'%"></i></div><div class="jtll-meta">0 紧缩 — 100 宽松</div>'
+    +'<details class="jtll-liq-detail"><summary>流动性指标与综合分口径 · 已接入 '+parts.length+'/5 项</summary>'
+    +'<div class="jtll-meter"><i style="left:'+(score??0)+'%"></i></div><div class="jtll-meta">0 紧缩 — 100 宽松 · 综合分由下方指标等权计算 · 缺失项降权不补模拟值</div>'
     +ind('信用利差','高收益债 OAS · 日频 · '+esc(hy?.asOfDate||'--'),
       hy&&ok(hy.price)?hy.price.toFixed(2)+'% '+(ok(hy.changeBps)?'<span class="'+(hy.changeBps<=0?'jtll-up':'jtll-down')+'">'+sgn(hy.changeBps)+'bp '+(hy.changeBps<0?'放松':hy.changeBps>0?'走阔':'持平')+'</span>':''):'--')
     +ind('美元指数','DXY · 52周区间位置 '+(dxy&&ok(dxy.week52Position)?Math.round(dxy.week52Position):'--')+'（高位=偏紧）· '+esc(dxy?.asOfDate||'--'),
@@ -295,7 +295,7 @@ function renderLiquidity(radar,quotes){
     +ind('股票池参与度','雷达股票池上涨 '+(ok(radar.up)?radar.up:'--')+'/'+(ok(radar.coverage)?radar.coverage:'--')+' · '+esc(radar.date||'--'),
       ok(breadth)?'<span class="'+(breadth>=55?'jtll-up':breadth<45?'jtll-down':'')+'">广度 '+breadth.toFixed(1)+'%</span>':'--')
     +ind('成交参与','量比/换手综合 · 待接入真实量能序列','-- 待接入')
-    +'<details><summary>综合分口径</summary>五项等权：信用利差水平（2.5%→100 分、6%→0 分，反向）、美元 52 周区间位置（反向）、VIX 水平（12→100 分、40→0 分，反向）、股票池参与度（雷达股票池上涨广度）、成交参与（待接入）。任一项缺失则标注缺失并降权，不用模拟值补齐；日频项标注数据日期，不冒充实时。下方 17 张卡为证据层。</details></div>';
+    +'<div class="jtll-meta">五项等权：信用利差水平（2.5%→100 分、6%→0 分，反向）、美元 52 周区间位置（反向）、VIX 水平（12→100 分、40→0 分，反向）、股票池参与度（雷达股票池上涨广度）、成交参与（待接入）。任一项缺失则标注缺失并降权，不用模拟值补齐；日频项标注数据日期，不冒充实时。下方 17 张卡为证据层。</div></details></div>';
 }
 
 async function load(path){
