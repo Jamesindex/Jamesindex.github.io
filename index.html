@@ -239,7 +239,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,988</b><small id="ovBtcMeta">报价 2026-12-19 14:49 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$47,024</b><small id="ovBtcMeta">报价 2026-12-19 14:53 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -492,6 +492,23 @@ section{box-shadow:none!important}
       </div>
     </section>
 
+<section id="sec-gold" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
+<div onclick="toggleGoldPanel(event)" role="button" tabindex="0" aria-expanded="true" aria-controls="jt-gold-body" class="jt-gold-head jt-fold-head flex items-center justify-between cursor-pointer select-none">
+<h3 class="font-bold"><span class="jt-sub-index">03</span> 大宗商品 <span class="jt-title-en">COMMODITIES</span> <span class="text-xs text-slate-400">黄金 · 铜 · 原油 · 避险锚与能源</span></h3>
+<span class="jt-fold-pill" aria-hidden="true">收起大宗 ▴</span>
+</div>
+<div class="section-body" id="jt-gold-body">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-3" id="grid-commodity"></div>
+<div class="jt-idx-group" style="margin-top:14px">实时行情与价差监测 <span>LIVE MONITOR · 黄金与原油原卡</span></div>
+<div class="grid md:grid-cols-3 gap-3 mt-3">
+<div class="bg-black/30 rounded-lg p-3">伦敦金 XAU/USD <span id="goldLondonBadge" class="jt-src-badge text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldLondon">--</div><div class="text-xs text-slate-400">现货 · 美元/盎司 <span id="goldChg"></span></div><div class="text-[11px] text-slate-500" id="gold5d"></div></div>
+<div class="bg-black/30 rounded-lg p-3">黄金主连 COMEX <span id="goldComexBadge" class="jt-src-badge text-amber-400 text-[11px] border border-amber-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldComex">--</div><div class="text-xs text-slate-400">期货 · 美元/盎司 · 延迟30分钟 · <span id="goldComexSrc">来源确认中</span></div></div>
+<div class="bg-black/30 rounded-lg p-3">沪金 AU <span id="goldShanghaiBadge" class="jt-src-badge text-amber-400 text-[11px] border border-amber-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldShanghai">--</div><div class="text-xs text-slate-400">上海 · 元/克 · 延迟30分钟</div></div><div class="bg-black/30 rounded-lg p-3">布伦特原油 · BZUSDT <span id="oilBrentBadge" class="jt-src-badge text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="oilBrent">--</div><div class="text-xs text-slate-400">USDT合约代理价 · 非期货/现货价 · 美元/桶 <span id="brentChg"></span></div><div class="text-[11px] text-slate-500" id="brent5d"></div></div><div class="bg-black/30 rounded-lg p-3">原油 WTI · CLUSDT <span id="oilWtiBadge" class="jt-src-badge text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="oilWti">--</div><div class="text-xs text-slate-400">USDT合约代理价 · 非期货/现货价 · 美元/桶 <span id="oilChg"></span></div><div class="text-[11px] text-slate-500" id="oil5d"></div></div>
+</div>
+<div class="text-amber-400 text-sm mt-3" id="goldPremium">沪金溢价：待沪金数据接入后计算</div>
+<details id="jt-commodity-detail"><summary>扩展行情、价差和近5日统计</summary><div id="jt-commodity-banners"></div></details>
+</div>
+</section>
 <section id="sec-bitcoin" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
 <div onclick="toggleBitcoinPanel(event)" role="button" tabindex="0" aria-expanded="true" aria-controls="jt-btc-body" class="jt-btc-head jt-fold-head flex items-center justify-between cursor-pointer select-none">
 <h3 class="font-bold"><span class="jt-sub-index">04</span> 数字资产 <span class="jt-title-en">DIGITAL ASSETS</span> <span class="text-xs text-slate-400">比特币 · 加密资产 · 实时</span></h3>
@@ -522,24 +539,7 @@ section{box-shadow:none!important}
         <div id="podcastBtc5d" class="flex gap-2 flex-wrap mb-3 text-[11px] font-mono-num text-slate-400"></div></div>
 </section>
 
-    <section id="sec-gold" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
-<div onclick="toggleGoldPanel(event)" role="button" tabindex="0" aria-expanded="true" aria-controls="jt-gold-body" class="jt-gold-head jt-fold-head flex items-center justify-between cursor-pointer select-none">
-<h3 class="font-bold"><span class="jt-sub-index">03</span> 大宗商品 <span class="jt-title-en">COMMODITIES</span> <span class="text-xs text-slate-400">黄金 · 铜 · 原油 · 避险锚与能源</span></h3>
-<span class="jt-fold-pill" aria-hidden="true">收起大宗 ▴</span>
-</div>
-<div class="section-body" id="jt-gold-body">
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-3" id="grid-commodity"></div>
-<div class="jt-idx-group" style="margin-top:14px">实时行情与价差监测 <span>LIVE MONITOR · 黄金与原油原卡</span></div>
-<div class="grid md:grid-cols-3 gap-3 mt-3">
-<div class="bg-black/30 rounded-lg p-3">伦敦金 XAU/USD <span id="goldLondonBadge" class="jt-src-badge text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldLondon">--</div><div class="text-xs text-slate-400">现货 · 美元/盎司 <span id="goldChg"></span></div><div class="text-[11px] text-slate-500" id="gold5d"></div></div>
-<div class="bg-black/30 rounded-lg p-3">黄金主连 COMEX <span id="goldComexBadge" class="jt-src-badge text-amber-400 text-[11px] border border-amber-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldComex">--</div><div class="text-xs text-slate-400">期货 · 美元/盎司 · 延迟30分钟 · <span id="goldComexSrc">来源确认中</span></div></div>
-<div class="bg-black/30 rounded-lg p-3">沪金 AU <span id="goldShanghaiBadge" class="jt-src-badge text-amber-400 text-[11px] border border-amber-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="goldShanghai">--</div><div class="text-xs text-slate-400">上海 · 元/克 · 延迟30分钟</div></div><div class="bg-black/30 rounded-lg p-3">布伦特原油 · BZUSDT <span id="oilBrentBadge" class="jt-src-badge text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="oilBrent">--</div><div class="text-xs text-slate-400">USDT合约代理价 · 非期货/现货价 · 美元/桶 <span id="brentChg"></span></div><div class="text-[11px] text-slate-500" id="brent5d"></div></div><div class="bg-black/30 rounded-lg p-3">原油 WTI · CLUSDT <span id="oilWtiBadge" class="jt-src-badge text-emerald-400 text-[11px] border border-emerald-400 rounded-full px-2">数据源确认中</span><div class="text-xl font-bold" id="oilWti">--</div><div class="text-xs text-slate-400">USDT合约代理价 · 非期货/现货价 · 美元/桶 <span id="oilChg"></span></div><div class="text-[11px] text-slate-500" id="oil5d"></div></div>
-</div>
-<div class="text-amber-400 text-sm mt-3" id="goldPremium">沪金溢价：待沪金数据接入后计算</div>
-<details id="jt-commodity-detail"><summary>扩展行情、价差和近5日统计</summary><div id="jt-commodity-banners"></div></details>
-</div>
-</section>
-<script>(function(){var london=null,sh=null;window.__jtCommodity=window.__jtCommodity||{};
+    <script>(function(){var london=null,sh=null;window.__jtCommodity=window.__jtCommodity||{};
 function mark(k,ok){window.__jtCommodity[k]={ok:ok,at:Date.now()};}
 async function g(){try{var r=await fetch('https://api.gold-api.com/price/XAU');var d=await r.json();london=Number(d.price);if(!(london>0))throw new Error('bad price');document.getElementById('goldLondon').textContent='$'+london.toLocaleString(undefined,{maximumFractionDigits:2});mark('goldLondon',true);premium();}catch(e){mark('goldLondon',false);}}
 function premium(){if(london&&sh){if(!(window.__usdcny>0)){document.getElementById('goldPremium').textContent='沪金溢价：美元/人民币汇率暂不可用，溢价暂不可算（不以估算汇率冒充实时）';return;}var fair=london*window.__usdcny/31.1035;var p=(sh/fair-1)*100;document.getElementById('goldPremium').textContent='沪金溢价 '+(p>=0?'+':'')+p.toFixed(2)+'%（按美元/人民币汇率 '+window.__usdcny.toFixed(4)+' 换算）'+(p>1?' · 国内买盘偏热':p<-1?' · 国内偏冷':' · 价差正常');}}
