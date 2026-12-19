@@ -19,8 +19,8 @@
   body.classList.toggle('jt-dense',storage.get('dense',false));
   const saved=storage.get('sections',{});
   const collapsible=()=>Array.from(main.querySelectorAll(':scope > section')).filter(e=>e.querySelector(':scope > .section-body'));
-  for(const sec of collapsible())if(typeof saved[sec.id]==='boolean')sec.classList.toggle('section-collapsed',saved[sec.id]);
-  function saveSections(){storage.set('sections',Object.fromEntries(collapsible().map(e=>[e.id,e.classList.contains('section-collapsed')])));}
+  for(const sec of collapsible())if(sec.id!=='sec-global'&&typeof saved[sec.id]==='boolean')sec.classList.toggle('section-collapsed',saved[sec.id]);
+  function saveSections(){storage.set('sections',Object.fromEntries(collapsible().map(e=>[e.id,e.id==='sec-global'?false:e.classList.contains('section-collapsed')])));}
   function setMenu(open){menu.hidden=!open;mobile.querySelector('button').setAttribute('aria-expanded',String(open));}
   function setFocus(on){body.classList.toggle('jt-focus',on);setMenu(false);if(on&&document.documentElement.requestFullscreen){try{const p=document.documentElement.requestFullscreen();if(p?.catch)p.catch(()=>{});}catch(e){}}else if(!on&&document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen().catch(()=>{});}}
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)body.classList.remove('jt-focus');});
@@ -202,8 +202,13 @@
       if(sec.id==='sec-global'){
         const grid=document.getElementById('grid-global');
         if(!pill){pill=foldPill(false,'17卡');head.append(pill);}
-        const paint=()=>{const folded=grid.classList.contains('jt-global-folded');pill.textContent=foldPillText(!folded,'17卡');head.setAttribute('aria-expanded',String(!folded));};
-        if(!head.dataset.jtGlobalBound){head.dataset.jtGlobalBound='1';head.removeAttribute('onclick');head.addEventListener('click',()=>{storage.set('globalFold',grid.classList.toggle('jt-global-folded'));paint();});}
+        // The 17-card pill is the single control for this section: a legacy
+        // section-collapsed state (from 折叠大区 / saved sections) must never
+        // hide the grid while the pill says 收起17卡. Visibility = section
+        // open AND grid unfolded; first click from any hidden state shows it.
+        sec.classList.remove('section-collapsed');
+        const paint=()=>{const visible=!sec.classList.contains('section-collapsed')&&!grid.classList.contains('jt-global-folded');pill.textContent=foldPillText(visible,'17卡');head.setAttribute('aria-expanded',String(visible));};
+        if(!head.dataset.jtGlobalBound){head.dataset.jtGlobalBound='1';head.removeAttribute('onclick');head.addEventListener('click',()=>{const visible=!sec.classList.contains('section-collapsed')&&!grid.classList.contains('jt-global-folded');sec.classList.remove('section-collapsed');grid.classList.toggle('jt-global-folded',visible);storage.set('globalFold',visible);saveSections();paint();});new MutationObserver(paint).observe(sec,{attributes:true,attributeFilter:['class']});}
         paint();return;
       }
       if(pill)return;
