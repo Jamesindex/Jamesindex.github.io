@@ -307,7 +307,9 @@
       },
       "score": 78,
       "linearScore": 78,
-      "nonlinearAdj": 0
+      "nonlinearAdj": 0,
+      "isolated": true,
+      "note": "孤立历史点，与近期序列间隔逾一年；历史图已断开，不与近期同口径连线"
     },
     {
       "marketDate": "2026-12-09",
@@ -447,7 +449,15 @@
       },
       "score": 75,
       "linearScore": 75,
-      "nonlinearAdj": 0
+      "nonlinearAdj": 0,
+      "frozen": true,
+      "revisions": [
+        {
+          "publishedScore": 76,
+          "revisedScore": 75,
+          "note": "播客已发布76分，后续重算为75分；差异在此标注，已发布分数不回改"
+        }
+      ]
     },
     {
       "marketDate": "2026-12-17",
@@ -473,7 +483,15 @@
       },
       "score": 72,
       "linearScore": 72,
-      "nonlinearAdj": 0
+      "nonlinearAdj": 0,
+      "frozen": true,
+      "revisions": [
+        {
+          "publishedScore": 73,
+          "revisedScore": 72,
+          "note": "播客已发布73分，后续重算（12/19）为72分；差异在此标注，已发布分数不回改"
+        }
+      ]
     },
     {
       "marketDate": "2026-12-18",

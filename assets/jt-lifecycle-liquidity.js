@@ -174,20 +174,26 @@ const pillCls={'过热':'jtll-hot','扩散':'jtll-good','萌芽':'jtll-mid','分
 function memberRows(g,stocks){
   const ms=(g.members||[]).map(t=>({t,d:(stocks||{})[t]||{}}));
   ms.sort((a,b)=>(b.t===g.leader)-(a.t===g.leader)||((b.d.ret5??-999)-(a.d.ret5??-999)));
-  return ms.map((m,i)=>({...m,role:m.t===g.leader?'龙头':i<=2?'跟随':'补涨'}));
+  // 无日线日期=新成员尚未被管线采集（非历史不足），不给跟随/补涨角色标签
+  return ms.map((m,i)=>({...m,pending:!m.d.date,role:!m.d.date?'新成员·待采集':m.t===g.leader?'龙头':i<=2?'跟随':'补涨'}));
 }
+const etTime=ts=>new Intl.DateTimeFormat('zh-CN',{timeZone:'America/New_York',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ts*1000))+' ET';
+// 成分股现价时间与组日线时间分开标注：盘中价标美东报价时刻，日线价标收盘日期
+function priceTime(m){return ok(m.d.quoteTs)?'盘中价 '+etTime(m.d.quoteTs):m.d.date?'日线收盘 '+m.d.date:'待管线采集';}
+function pendingOf(g,radar){return (g.pendingMembers&&g.pendingMembers.length?g.pendingMembers:(g.members||[]).filter(s=>!(radar.stocks||{})[s]?.date));}
 function pct(x){return ok(x)?'<span class="'+(x>=0?'jtll-up':'jtll-down')+'">'+sgn(x)+'%</span>':'--';}
 function stocksPanel(g,st,radar){
   const all=memberRows(g,radar.stocks),shown=lifeState.showAll?all:all.slice(0,8);
   const sel=all.find(m=>m.t===lifeState.ticker);
-  let h='<div class="jtll-stocks"><div class="jtll-cap">成分股 '+all.length+' 只 · 龙头第一、其余按 5 日收益排 · 数据日 '+esc(radar.date||'--')+' · 点代码看详情</div>'
+  let h='<div class="jtll-stocks"><div class="jtll-cap">成分股 '+all.length+' 只 · 龙头第一、其余按 5 日收益排 · 组日线/结构数据日 '+esc(radar.expectedDate||radar.date||'--')+' · 成分股现价：'+(radar.mode==='intraday'?'盘中报价（每只标注美东时间）':'日线收盘（每只标注日期）')+' · 5日/RSI 为组日线口径 · 点代码看详情</div>'
     +'<div class="jtll-chips">'+shown.map(m=>'<button type="button" class="jtll-chip'+(lifeState.ticker===m.t?' sel':'')
       +'" data-jtll-group="'+esc(g.name)+'" data-jtll-ticker="'+esc(m.t)+'" aria-expanded="'+(lifeState.ticker===m.t)+'"><b>'+esc(m.t)+'</b><em>'+m.role+'</em>'
-      +'<small>'+(ok(m.d.price)?m.d.price.toFixed(2):'--')+' '+pct(m.d.change)+' · 5日 '+pct(m.d.ret5)+'</small></button>').join('')+'</div>';
+      +'<small>'+(m.pending&&!ok(m.d.price)?'待管线采集':(ok(m.d.price)?m.d.price.toFixed(2):'--')+' '+pct(m.d.change)+' · 5日 '+pct(m.d.ret5))+' · '+esc(priceTime(m))+'</small></button>').join('')+'</div>';
   if(all.length>8)h+='<button type="button" class="jtll-more" data-jtll-more>'+(lifeState.showAll?'收起至 8 只 ▴':'展开全部 '+all.length+' 只 ▾')+'</button>';
   if(sel){const d=sel.d,priv=location.hostname.endsWith('workers.dev');
-    h+='<div class="jtll-detail"><h4>'+esc(sel.t)+' <small>'+esc(g.name)+' · '+sel.role+' · 阶段 '+esc(st||'--')+' · 数据日 '+esc(d.date||radar.date||'--')+'</small></h4>'
-      +'<div class="jtll-kpis"><span>现价 <b>'+(ok(d.price)?d.price.toFixed(2):'--')+'</b></span><span>当日 '+pct(d.change)+'</span>'
+    h+='<div class="jtll-detail"><h4>'+esc(sel.t)+' <small>'+esc(g.name)+' · '+sel.role+' · 阶段 '+esc(st||'待采集')+' · 组日线 '+esc(radar.expectedDate||radar.date||'--')+' · 现价 '+esc(priceTime(sel))+'</small></h4>'
+      +(sel.pending?'<div class="jtll-cap">新成员待管线采集：本站日线/结构/5日数据尚未采集（非该股历史不足），采集完成后自动纳入组评分与生命周期。</div>':'')
+      +'<div class="jtll-kpis"><span>现价（'+esc(priceTime(sel))+'） <b>'+(ok(d.price)?d.price.toFixed(2):'--')+'</b></span><span>当日 '+pct(d.change)+'</span>'
       +'<span>5日 '+pct(d.ret5)+'</span><span>RSI <b>'+(ok(d.rsi)?d.rsi.toFixed(0):'--')+'</b></span>'
       +'<span>量比 <b>'+(ok(d.rvol)?d.rvol.toFixed(2)+'x':'--')+'</b></span><span title="52周区间位置：0=52周低点，100=52周高点；按确认日线收盘计算，盘中不乱跳">52周分 <b>'+(ok(d.week52Position)?Math.round(d.week52Position):'--')+'</b></span><span>期权 IV30 <b>'+(priv?'工作台查看':'私人云查看')+'</b></span></div>'
       +'<div class="jtll-dbtns"><button type="button" class="jtll-structure" data-jtll-structure="'+esc(sel.t)+'" title="先看 '+esc(sel.t)+' 多周期结构（专业K线/周期共振）">多周期结构 ↓</button>'
@@ -215,20 +221,22 @@ function renderLifecycle(radar){
   if(split.length)concl+='；'+esc(split.join('/'))+' 进入分化（此前强势、5日动量冷却但未转负）';
   if(weak.length)concl+='；'+esc(weak.join('/'))+' 处于转弱（跑输基准、未确认退潮，不等于下跌）';
   if(ebb.length)concl+='；'+esc(ebb.join('/'))+' 已确认退潮（急转或5日相对≤-0.5且10日同负）';
+  const pendingRows=rows.filter(r=>!r.st);
+  if(pendingRows.length)concl+='；另有 '+pendingRows.length+' 条主线暂未定阶段：'+esc(pendingRows.map(r=>r.g.name+'（新成员 '+pendingOf(r.g,radar).join('/')+' 待管线采集，非历史不足）').join('、'));
   concl+='。';
   // 始终只展开一个阶段（Jen 2026-12-19：点谁看谁、不显示全部）；首次默认多数阶段
   if(lifeState.pendingJump){
     const pg=rows.find(r=>r.g.name===lifeState.pendingJump);
-    if(pg&&pg.st){lifeState.filter=pg.st;lifeState.group=pg.g.name;lifeState.open=true;saveLife();}
+    if(pg){if(pg.st)lifeState.filter=pg.st;lifeState.group=pg.g.name;lifeState.open=true;saveLife();}
     const jumpName=lifeState.pendingJump;lifeState.pendingJump=null;
     requestAnimationFrame(()=>scrollToMainlineRow(jumpName));
   }
   if(!lifeState.filter||!order.includes(lifeState.filter))lifeState.filter=dominant;
   const shown=rows.filter(r=>r.st===lifeState.filter);
   const status=!lifeState.open?'已折叠 · 当前选中「'+lifeState.filter+'」· 点阶段展开该阶段'
-    :'已展开「'+lifeState.filter+'」'+shown.length+' 条 · 点其他阶段切换';
+    :'已展开「'+lifeState.filter+'」'+shown.length+' 条'+(pendingRows.length?' · 另有 '+pendingRows.length+' 条待采集主线在下方':'')+' · 点其他阶段切换';
   lifeEl.innerHTML='<div class="jtll-card"><div class="jtll-head"><div><h3>主线生命周期 <span class="jt-title-en">MAINLINE LIFECYCLE</span></h3>'
-    +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 全部 '+rows.length+' 条主线 · 按强度排序 · 持续性为当日口径 · 点主线名看成分股、点龙头代码看详情</div></div>'
+    +'<div class="jtll-meta">雷达数据日 '+esc(radar.date||'--')+' · 全部 '+rows.length+' 条主线（已定阶段 '+(rows.length-pendingRows.length)+' · 待采集 '+pendingRows.length+'）· 按强度排序 · 持续性为当日口径 · 点主线名看成分股、点龙头代码看详情</div></div>'
     +'<button type="button" class="jtll-toggle'+(lifeState.open?' on':'')+'" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起 ▴':'展开详情 ▾')+'</button></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
     +'<div class="jtll-stages">'+order.map(s=>{const sel=lifeState.filter===s;
@@ -239,11 +247,18 @@ function renderLifecycle(radar){
       return '<div class="jtll-row'+(lifeState.group===g.name?' flash':'')+'"><div class="jtll-name"><button type="button" class="jtll-namebtn" data-jtll-members="'+esc(g.name)+'" aria-expanded="'+(lifeState.group===g.name)+'" title="点开成分股">'+esc(g.name)+' <i>'+(lifeState.group===g.name?'▴':'▾')+'</i></button><small>龙头 '+(g.leader?'<button type="button" class="jtll-leaderbtn" data-jtll-group="'+esc(g.name)+'" data-jtll-leader="'+esc(g.leader)+'" title="点开 '+esc(g.leader)+' 详情">'+esc(g.leader)+'</button>':'--')+' · 强度 '+(ok(g.score)?Math.round(g.score):'--')+'</small></div>'
         +'<span class="jtll-pill '+(pillCls[st]||'jtll-mid')+'">'+esc(st||'--')+'</span>'
         +'<div class="jtll-bar"><i style="width:'+(p??0)+'%"></i></div><b>'+(p??'--')+'</b>'
-        +'<div class="jtll-rel"><span>相对强度 5日 '+sgn(lc.relativeMean5)+' · 10日 '+sgn(lc.relativeMean10)+' · 20日 '+sgn(lc.relativeMean20)+'</span>'
+        +'<div class="jtll-rel"><span>相对强度 5日 '+sgn(lc.relativeMean5)+' · 10日 '+sgn(lc.relativeMean10)+' · 20日 '+sgn(lc.relativeMean20)+(ok(g.breadth)?' · 组内上涨广度 '+g.breadth.toFixed(0)+'%（组内有效成员上涨占比）':'')+(pendingOf(g,radar).length?' · 新成员 '+esc(pendingOf(g,radar).join('/'))+' 待管线采集':'')+'</span>'
         +'<button type="button" class="jtll-mbtn'+(lifeState.group===g.name?' on':'')+'" data-jtll-members="'+esc(g.name)+'" aria-expanded="'+(lifeState.group===g.name)+'">成分股 '+(g.members||[]).length+'只 '+(lifeState.group===g.name?'▴':'▾')+'</button></div>'
         +(lifeState.group===g.name?stocksPanel(g,st,radar):'')+'</div>';
     }).join('') :'<div class="jtll-empty">全部 '+rows.length+' 条主线中暂无「'+esc(lifeState.filter)+'」阶段主线 · 点其他阶段查看</div>')
-    +'<details><summary>阶段与持续性口径</summary>阶段由相对强度 5/10/20 日均值与主线强度判定：萌芽＝5日相对强度刚转正（&lt;0.5）且10日未强；扩散＝5日相对强度≥0.5；过热＝强度≥89 且5日相对强度&gt;2（拥挤）；分化＝此前强势（10日相对强度≥0.5）但5日相对强度冷却到&lt;0.5 且未转负；转弱＝5日相对强度转负但未确认退潮（只是跑输基准，不等于价格下跌）；退潮＝真退潮单独判定：雷达退潮观察触发（5日均值≤-0.3 且此前5日≥+0.3 的急转）或5日相对强度≤-0.5 且10日同负。持续性 0–100（渐近式）：50 + 5/10/20 日相对强度符号一致性（权重 15/10/5）+ 5日幅度渐近项（上限 ±20，越强越接近 100 但不硬封顶，强弱仍可分辨；到顶不等于价格到顶、更不是必跌，只是趋势一致性接近量满）。数据缺失显示 --，不填模拟值。</details>':'')+'</div>';
+    +(pendingRows.length?pendingRows.map(({g})=>{const pend=pendingOf(g,radar);
+      return '<div class="jtll-row'+(lifeState.group===g.name?' flash':'')+'"><div class="jtll-name"><button type="button" class="jtll-namebtn" data-jtll-members="'+esc(g.name)+'" aria-expanded="'+(lifeState.group===g.name)+'" title="点开成分股">'+esc(g.name)+' <i>'+(lifeState.group===g.name?'▴':'▾')+'</i></button><small>龙头 -- · 强度 -- · 覆盖 '+(g.coverage??'--')+'/'+(g.members||[]).length+'</small></div>'
+        +'<span class="jtll-pill jtll-mid">待采集</span>'
+        +'<div class="jtll-bar"><i style="width:0%"></i></div><b>--</b>'
+        +'<div class="jtll-rel"><span>暂未定阶段：新成员 '+esc(pend.join('/'))+' 待管线采集（本站日线尚未采集，非历史不足）；采集完成后自动纳入组评分与生命周期</span>'
+        +'<button type="button" class="jtll-mbtn'+(lifeState.group===g.name?' on':'')+'" data-jtll-members="'+esc(g.name)+'" aria-expanded="'+(lifeState.group===g.name)+'">成分股 '+(g.members||[]).length+'只 '+(lifeState.group===g.name?'▴':'▾')+'</button></div>'
+        +(lifeState.group===g.name?stocksPanel(g,null,radar):'')+'</div>';}).join(''):'')
+    +'<details><summary>阶段与持续性口径</summary>阶段由相对强度 5/10/20 日均值与主线强度判定：萌芽＝5日相对强度刚转正（&lt;0.5）且10日未强；扩散＝5日相对强度≥0.5；过热＝强度≥89 且5日相对强度&gt;2（拥挤）；分化＝此前强势（10日相对强度≥0.5）但5日相对强度冷却到&lt;0.5 且未转负；转弱＝5日相对强度转负但未确认退潮（只是跑输基准，不等于价格下跌）；退潮＝真退潮单独判定：雷达退潮观察触发（5日均值≤-0.3 且此前5日≥+0.3 的急转）或5日相对强度≤-0.5 且10日同负。持续性 0–100（渐近式）：50 + 5/10/20 日相对强度符号一致性（权重 15/10/5）+ 5日幅度渐近项（上限 ±20，越强越接近 100 但不硬封顶，强弱仍可分辨；到顶不等于价格到顶、更不是必跌，只是趋势一致性接近量满）。数据缺失显示 --，不填模拟值。新成员待管线采集的主线暂未定阶段并单独列出，原因标待采集而非历史不足；组内上涨广度为组内有效成员上涨占比，不是全市场参与度。</details>':'')+'</div>';
 }
 
 function renderLiquidity(radar,quotes){
@@ -260,7 +275,7 @@ function renderLiquidity(radar,quotes){
   const label=score==null?'--':score<40?'偏紧':score<=60?'中性':'偏宽松';
   const bits=[];
   if(hy&&ok(hy.changeBps))bits.push('信用利差'+(hy.changeBps<0?'边际放松':hy.changeBps>0?'边际走阔':'持平'));
-  if(ok(breadth))bits.push('参与度'+(breadth>=80?'极强':breadth>=55?'偏强':breadth>=45?'中性':'偏弱'));
+  if(ok(breadth))bits.push('股票池参与度'+(breadth>=80?'极强':breadth>=55?'偏强':breadth>=45?'中性':'偏弱'));
   if(dxy&&ok(dxy.week52Position)&&dxy.week52Position>=85)bits.push('美元处 52 周高位');
   if(vix&&ok(vix.price)&&vix.price>=20)bits.push('VIX 仍在 20 上方');
   const concl='结论：流动性<b>'+label+'</b>'+(bits.length?'——'+bits.join('、'):'')
@@ -277,10 +292,10 @@ function renderLiquidity(radar,quotes){
       dxy&&ok(dxy.price)?dxy.price.toFixed(2)+' '+(ok(dxy.changePct)?'<span class="'+(dxy.changePct>=0?'jtll-up':'jtll-down')+'">'+sgn(dxy.changePct)+'%</span>':''):'--')
     +ind('波动率','VIX · '+esc(vix?.asOfDate||'--'),
       vix&&ok(vix.price)?vix.price.toFixed(2)+(vix.price>=20?' <span class="jtll-warn">仍偏高</span>':''):'--')
-    +ind('参与度','雷达股票池上涨 '+(ok(radar.up)?radar.up:'--')+'/'+(ok(radar.coverage)?radar.coverage:'--')+' · '+esc(radar.date||'--'),
+    +ind('股票池参与度','雷达股票池上涨 '+(ok(radar.up)?radar.up:'--')+'/'+(ok(radar.coverage)?radar.coverage:'--')+' · '+esc(radar.date||'--'),
       ok(breadth)?'<span class="'+(breadth>=55?'jtll-up':breadth<45?'jtll-down':'')+'">广度 '+breadth.toFixed(1)+'%</span>':'--')
     +ind('成交参与','量比/换手综合 · 待接入真实量能序列','-- 待接入')
-    +'<details><summary>综合分口径</summary>五项等权：信用利差水平（2.5%→100 分、6%→0 分，反向）、美元 52 周区间位置（反向）、VIX 水平（12→100 分、40→0 分，反向）、市场参与度（雷达股票池上涨广度）、成交参与（待接入）。任一项缺失则标注缺失并降权，不用模拟值补齐；日频项标注数据日期，不冒充实时。下方 17 张卡为证据层。</details></div>';
+    +'<details><summary>综合分口径</summary>五项等权：信用利差水平（2.5%→100 分、6%→0 分，反向）、美元 52 周区间位置（反向）、VIX 水平（12→100 分、40→0 分，反向）、股票池参与度（雷达股票池上涨广度）、成交参与（待接入）。任一项缺失则标注缺失并降权，不用模拟值补齐；日频项标注数据日期，不冒充实时。下方 17 张卡为证据层。</details></div>';
 }
 
 async function load(path){

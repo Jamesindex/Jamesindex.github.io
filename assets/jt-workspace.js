@@ -8,7 +8,7 @@
   const entries=[['overview','市场总览','zone-risk'],['radar','主线雷达','sec-market-radar'],['structure','结构扫描','sec-structure-intelligence'],['macro','宏观风险','zone-macro'],['globe','跨资产','zone-cross'],['stock','核心资产','zone-assets'],['pod','投研中心','zone-podcast'],['shield','数据健康','sec-data-health']];
   const link=([k,t,id])=>`<a class="jt-nav-link" href="#${id}" data-jt-target="${id}" title="${t}">${icon(k)}<span>${t}</span></a>`;
   const side=document.createElement('aside');side.className='jt-side';side.setAttribute('aria-label','桌面工作台导航');
-  side.innerHTML=`<div class="jt-side-brand"><div class="jt-side-logo">JT</div><div><b>JAMES TERMINAL</b><small>RESEARCH WORKSTATION V4</small></div></div><div class="jt-nav-label">INTELLIGENCE</div>${entries.slice(0,5).map(link).join('')}<div class="jt-nav-label">WORKSTATION</div>${entries.slice(5).map(link).join('')}<div class="jt-side-tools"><button class="jt-control" data-jt-action="collapse" title="折叠侧栏">${icon('collapse')}<span>折叠侧栏</span></button><button class="jt-control" data-jt-action="focus" title="沉浸式监控">${icon('focus')}<span>全屏监控</span></button><button class="jt-control" data-jt-action="density" title="切换紧凑布局">${icon('density')}<span>紧凑布局</span></button></div>`;
+  side.innerHTML=`<div class="jt-side-brand"><div class="jt-side-logo">JT</div><div><b>JAMES TERMINAL</b><small>RESEARCH WORKSTATION V5</small></div></div><div class="jt-nav-label">INTELLIGENCE</div>${entries.slice(0,5).map(link).join('')}<div class="jt-nav-label">WORKSTATION</div>${entries.slice(5).map(link).join('')}<div class="jt-side-tools"><button class="jt-control" data-jt-action="collapse" title="折叠侧栏">${icon('collapse')}<span>折叠侧栏</span></button><button class="jt-control" data-jt-action="focus" title="沉浸式监控">${icon('focus')}<span>全屏监控</span></button><button class="jt-control" data-jt-action="density" title="切换紧凑布局">${icon('density')}<span>紧凑布局</span></button></div>`;
   const mobile=document.createElement('nav');mobile.className='jt-mobile-nav';mobile.setAttribute('aria-label','移动终端导航');
   mobile.innerHTML=(['zone-risk','sec-market-radar','sec-structure-intelligence','zone-podcast'].map(id=>entries.find(x=>x[2]===id)).map(([k,t,id],i)=>`<a href="#${id}" data-jt-target="${id}">${icon(k)}<span>${['总览','雷达','结构','研究'][i]}</span></a>`).join(''))+`<button type="button" data-jt-action="more" aria-expanded="false">${icon('menu')}<span>更多</span></button>`;
   const menu=document.createElement('div');menu.className='jt-mobile-menu';menu.hidden=true;menu.innerHTML=entries.map(link).join('')+`<button class="jt-control" data-jt-action="focus">${icon('focus')}<span>沉浸监控</span></button><button class="jt-control" data-jt-action="density">${icon('density')}<span>切换布局密度</span></button>`;
@@ -172,13 +172,13 @@
     root.querySelectorAll('details>summary').forEach(summary=>{
       const details=summary.parentElement;
       if(details.matches('.jt-rd-fold,.jt-rd-past,.jt-inst-fold'))return;
-      if(summary.querySelector(':scope > .jt-fold-pill'))return;
+      const existing=summary.querySelectorAll(':scope > .jt-fold-pill');existing.forEach((p,i)=>{if(i>0)p.remove();});if(existing.length)return;
       summary.classList.add('jt-fold-summary');
       const pill=foldPill(details.open);summary.append(pill);
       details.addEventListener('toggle',()=>{pill.textContent=details.open?'收起 ▴':'展开详情 ▾';});
     });
     root.querySelectorAll('[onclick*="toggleSection"]').forEach(head=>{
-      if(head.querySelector(':scope > .jt-fold-pill'))return;
+      const existingHead=head.querySelectorAll(':scope > .jt-fold-pill');existingHead.forEach((p,i)=>{if(i>0)p.remove();});if(existingHead.length)return;
       const sec=head.closest('section');if(!sec)return;
       head.classList.add('jt-fold-head');
       const pill=foldPill(!sec.classList.contains('section-collapsed'));head.append(pill);
