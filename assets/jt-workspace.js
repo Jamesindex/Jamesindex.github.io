@@ -67,7 +67,7 @@
   // MAG7: preserve the original gauges in an expandable panel; use real market cap only when all seven are available.
   let lastMag=[],caps=storage.get('caps',null),capLoading=false;
   const mag=$('grid-mag7'),magWrap=document.createElement('div');magWrap.id='jtMagHeat';
-  if(mag){const details=document.createElement('details');details.className='jt-mag-original';details.open=storage.get('magOpen',false);const summary=document.createElement('summary');summary.textContent='展开原始52周区间仪表与完整报价';mag.before(magWrap,details);details.append(summary,mag);details.addEventListener('toggle',()=>storage.set('magOpen',details.open));}
+  if(mag){const details=document.createElement('details');details.className='jt-mag-original';details.open=storage.get('magOpen',false);const summary=document.createElement('summary');summary.className='jt-fold-summary';const paintSummary=()=>{summary.innerHTML='<span class="jt-fold-title">价格区间与行情</span><small class="jt-title-en">PRICE RANGE &amp; QUOTES</small><small class="jt-title-note">52周价格区间 · 完整报价</small><span class="jt-fold-pill">'+(details.open?'收起 ▴':'展开详情 ▾')+'</span>';};paintSummary();mag.before(magWrap,details);details.append(summary,mag);details.addEventListener('toggle',()=>{storage.set('magOpen',details.open);paintSummary();});}
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   const quoteTime=x=>Number.isFinite(x.quoteTs)&&x.quoteTs>0?new Intl.DateTimeFormat('zh-CN',{timeZone:'America/New_York',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(x.quoteTs*1000))+' ET':(x.quoteDate||'');
@@ -89,7 +89,9 @@
     if(!q||!Number.isFinite(q.price)||q.price<=0||!Number.isFinite(q.changePct)||!Number.isFinite(q.quoteTs)||q.quoteTs<=0||q.quoteTs>Date.now()/1000+120||q.quoteTs<(item.quoteTs||0))return false;
     item.price='$'+q.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
     item.change=(q.changePct>=0?'+':'')+q.changePct.toFixed(2)+'%';item.quoteTs=q.quoteTs;item.quoteKind=q.kind;item.source=q.source;
-    item.rangeText=(q.kind==='close'?'日收盘':'最近报价')+' · '+quoteTime(item);return true;
+    if(Number.isFinite(q.week52Position)){item.score=Math.round(Math.max(0,Math.min(100,q.week52Position)));item.rangeText='52周 $'+Number(q.week52Low).toLocaleString('en-US',{maximumFractionDigits:2})+'–$'+Number(q.week52High).toLocaleString('en-US',{maximumFractionDigits:2})+' · 截至 '+(q.week52AsOf||'');}
+    else item.rangeText=(Number.isFinite(item.score)?'':'52周位置缺失 · ')+(q.kind==='close'?'日收盘':'最近报价')+' · '+quoteTime(item);
+    return true;
   }
   async function fetchWithLimit(url,headers){
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);

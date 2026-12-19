@@ -133,7 +133,7 @@ section{box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){#jtScoreArc{transition:none}.jt-target-track i{animation:none}}
 </style>
 
-<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=15">
+<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=16">
 <link rel="stylesheet" href="./assets/jt-research-desk.css?v=5">
 <link rel="stylesheet" href="./assets/jt-intelligence.css?v=2">
 <link rel="stylesheet" href="./assets/jt-breadth.css?v=2">
@@ -294,7 +294,7 @@ section{box-shadow:none!important}
             <div id="crashScenariosList" class="space-y-2 text-xs"></div>
           </div>
         </div>
-        <details class="jt-risk-detail" id="jtRiskFactorDetails"><summary><span>六因子原始明细与权重</span><small>原始值 · 数据状态 · 有效权重 · 点击联动行情</small></summary><div id="crashFactorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div><p class="jt-risk-note">缺失保持缺失；零权重因子不计分。原有数据口径不变。</p></details>
+        <details class="jt-risk-detail" id="jtRiskFactorDetails"><summary><span>六因子明细与权重</span><small>原始值 · 数据状态 · 有效权重</small></summary><div id="crashFactorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div><p class="jt-risk-note">缺失保持缺失；零权重因子不计分。原有数据口径不变。</p></details>
         <div id="jtCreditMonitor" class="rounded-xl border border-white/10 bg-black/30 p-3 space-y-3">
   <div class="flex flex-wrap justify-between items-center gap-2"><div><b class="text-sm text-white">信用风险监控</b><span class="ml-2 text-[10px] text-slate-400">CREDIT RISK</span></div><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener" class="text-[11px] text-sky-300">查看原始观测 ↗</a></div>
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -608,13 +608,13 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       </div>
     </section>
 
-    <div id="zone-tools" class="pt-4 scroll-mt-20"><span class="font-bold text-base sm:text-lg" style="color:#fbbf24">纪律与工具</span> <span class="text-xs text-slate-500">Discipline & Tools</span><div class="mt-2 h-px bg-white/[0.06]"></div></div>
+    <div id="zone-tools" class="pt-4 scroll-mt-20"><span class="font-bold text-base sm:text-lg text-white">纪律与工具</span> <span class="text-[10px] tracking-[0.14em] text-slate-500">DISCIPLINE &amp; TOOLS</span><div class="mt-2 h-px bg-white/[0.06]"></div></div>
 <!-- ==================== 6. 仓位纪律自检（默认折叠 + 实时建议） ==================== -->
     <section id="sec-discipline" class="section-collapsed space-y-3">
       <div onclick="toggleSection('sec-discipline')" class="flex items-center justify-between cursor-pointer select-none px-4 py-2.5 rounded-xl bg-[#0d1322] border border-white/[0.08]">
         <div class="flex items-center gap-2">
           <span class="text-xs font-semibold text-emerald-400">仓位与风控纪律</span>
-          <span class="text-xs text-slate-500">底仓 / 交易仓分账 + 情绪建议（点击展开）</span>
+          <span class="text-xs text-slate-500">底仓 / 交易仓分账 + 情绪建议</span>
           <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
@@ -648,7 +648,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       </div>
     </section>
 
-<section id="watchStrip" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-3"><div class="text-sm font-bold">核心指标 <span class="text-xs text-slate-400">行情快照 · 可能延迟</span></div><div class="flex flex-wrap gap-4 mt-2 text-sm" id="watchVals">加载中…</div></section>
+<section id="watchStrip" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-3"><div class="flex flex-wrap items-baseline gap-x-2"><span class="text-base font-bold text-white">跨资产市场快照</span><span class="text-[10px] tracking-[0.14em] text-slate-500">CROSS-ASSET SNAPSHOT</span><span class="text-[11px] text-slate-500">行情可能延迟</span></div><div class="flex flex-wrap gap-4 mt-2 text-sm" id="watchVals">加载中…</div></section>
     <!-- ==================== 7. 多平台行情终端 ==================== -->
     <section id="sec-chart" class="space-y-4">
       <div onclick="toggleSection('sec-chart')" class="flex items-center justify-between cursor-pointer select-none">
@@ -762,7 +762,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 <section id="sec-data-health" class="jt-intelligence"><div class="jti-head"><div><small>DATA HEALTH CENTER / 数据运维</small><h2>全站数据健康与更新状态</h2></div><button id="jt-health-refresh" type="button">↻ 检查数据</button></div><div class="jti-panel" id="jt-data-health"><div class="jti-sub"><b>数据健康中心</b><span id="jti-health-count">--</span></div><div id="jti-health">等待检查…</div></div><div id="jt-options-health" class="jt-v4-health jti-panel" aria-live="polite">期权数据状态待确认</div><div id="jt-pipeline-health" class="jt-v4-health"></div><details class="jt-data-details"><summary>数据口径与连接设置</summary><p>市场行情、宏观观测和研究资料的更新周期不同。报价与确认日线独立标注；ETF代理不等同于原生指数或现货。供应商及来源元数据保留于数据记录，以供核验。健康中心状态口径：数据可用 / 本期未到（应到期已到、下一期未到更新时点）/ 数据滞后 / 部分覆盖 / 任务失败 / 缺数据 / 待确认，分别判断、互不遮蔽；模式标注为实时 / 延迟快照 / 日线 / 不可用，未标注来源或数据时间时不推测。</p><div class="jt-data-settings"><button type="button" onclick="openApiModal()">行情连接设置</button><span>本轮直接报价请求：<span id="quotaUsedCount">0</span> / 60 次/分</span></div><div class="jt-data-source-links"><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener">信用利差原始观测</a><a href="https://www.aaii.com/assetallocationsurvey" target="_blank" rel="noopener">散户配置原始调查</a></div></details><div class="jti-footer">数据日/数据时间、应到日、采集/生成时间与后台任务状态分别标注、独立判断：任务成功不等于数据新鲜，采集时间不等于数据时间；旧数据标注滞后，缺失显示 --。计划周期不代表实际更新承诺。</div></section>
     <!-- 极简页脚 -->
     <footer class="pt-2 pb-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 border-t border-white/[0.05]">
-      <div>标尺说明：仪表大数字为 52 周区间位置（0 = 52周低点，100 = 52周高点，服务端日线计算）；比特币卡分数为 Alternative.me 加密市场恐惧贪婪指数（价格为 BTC）；黄金/布油/美油为 GLD/BNO/USO ETF 代理价，非现货/期货价；铜为 COMEX HG 期货价；信用利差为 FRED 高收益债 OAS 日线（BAMLH0A0HYM2），非实时；无足够历史时显示 -- 待接入，不使用硬编码分数。</div>
+      <div>标尺说明：仪表大数字为 52 周区间位置（0 = 52周低点，100 = 52周高点，服务端日线计算）；比特币卡分数为 Alternative.me 加密市场恐惧贪婪指数（价格为 BTC）；黄金/布油/美油为 GLD/BNO/USO ETF 代理价，非现货/期货价；铜为 COMEX HG 期货价；信用利差为 FRED 高收益债 OAS 日线（BAMLH0A0HYM2），非实时；无足够历史时显示 -- 并标注缺失，不使用硬编码分数。</div>
       
     </footer>
   </main>
@@ -864,7 +864,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     }
 
     function getGaugeStyle(score, mode = 'range') {
-      if (!Number.isFinite(score)) return { color: '#94a3b8', label: '分数待接入' };
+      if (!Number.isFinite(score)) return { color: '#94a3b8', label: mode === 'sentiment' ? '恐惧贪婪缺失' : '52周位置缺失' };
       if (score <= 25) return { color: '#ef4444', label: mode === 'sentiment' ? '极度恐慌' : '52周低位' };
       if (score <= 45) return { color: '#f97316', label: mode === 'sentiment' ? '恐慌' : '区间偏低' };
       if (score <= 60) return { color: '#eab308', label: mode === 'sentiment' ? '中性' : '区间中位' };
@@ -2981,13 +2981,13 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <style>canvas{max-height:320px}#sec-market-radar canvas{max-height:none}</style>
 
-<script src="./assets/jt-workspace.js?v=17"></script>
+<script src="./assets/jt-workspace.js?v=18"></script>
 <script src="./assets/jt-intelligence.js?v=16"></script>
 <script src="./assets/jt-breadth.js?v=5"></script>
 <script src="./assets/jt-technical-core.js?v=14"></script>
 <script src="./assets/jt-market-radar.js?v=53"></script>
 <script>document.getElementById('jtRiskVooDetails')?.addEventListener('toggle',function(){if(this.open&&typeof vooChartInstance!=='undefined'&&vooChartInstance)requestAnimationFrame(()=>vooChartInstance.resize());});</script>
-<script src="./assets/jt-market-quotes.js?v=9"></script>
+<script src="./assets/jt-market-quotes.js?v=10"></script>
 <script src="./assets/jt-podcast-summary.js?v=11"></script>
 <script src="./assets/jt-lifecycle-liquidity.js?v=13"></script>
 </body>
