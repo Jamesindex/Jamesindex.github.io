@@ -239,7 +239,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,865</b><small id="ovBtcMeta">报价 2026-12-19 12:54 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,882</b><small id="ovBtcMeta">报价 2026-12-19 12:55 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -251,7 +251,7 @@ section{box-shadow:none!important}
 <section id="sec-breadth" class="jt-breadth-v2 jt-radar-companion rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5" aria-label="市场广度与趋势确认">
  <div class="jtb-head"><div><h3>02 · 大盘广度与趋势确认 <span class="jt-title-en">MARKET BREADTH</span></h3></div><button id="jtb-refresh" type="button">↻ 检查广度</button></div>
  <div id="jtb-status" class="jtb-note">等待行情快照…</div><div id="jtb-kpis" class="jtb-kpis"></div><div id="jtb-summary" class="jtb-summary"></div>
- <div class="jtb-resonance"><div class="jtb-head"><div><h3>03 · 市场共振与背离 <span class="jt-title-en">MARKET RESONANCE</span></h3></div><a href="#sec-structure-intelligence" class="jtb-structure-link">结构验证 ↗</a></div><div id="jtb-resonance-body" aria-live="polite" class="jtb-resonance-body">等待同口径数据…</div><details class="jtb-detail jtb-rules"><summary>判断口径与阈值</summary><p class="jtb-note">只比较同交易日、同口径数据；盘中报价均须有效，最早报价时间差不超过15分钟。核心股票覆盖至少90%；11行业ETF全部有效。领涨产业须有至少75%成员覆盖、有效评分权重至少70%、评分≥70、平均涨幅与相对QQQ收益均为正、领涨组内上涨广度≥60%（组内有效成员上涨占比）。大盘强：MA50及MA200上方行业均≥8；大盘弱：两者均≤4。核心股参与较强/较弱：上涨比例≥60%/≤40%。广度变化只比较前一完整交易日，至少2个行业变化才提示改善或转弱。日线结构单独标明确认日期，不视为盘中反转。价格与相对收益不是资金净流入，结论不是交易指令。</p></details></div>
+ <div class="jtb-resonance"><div class="jtb-head"><div><h3>03 · 市场共振与背离 <span class="jt-title-en">MARKET RESONANCE</span></h3></div><a href="#sec-structure-intelligence" class="jtb-structure-link">结构验证 ↗</a></div><div id="jtb-resonance-body" aria-live="polite" class="jtb-resonance-body">等待同口径数据…</div><details class="jtb-detail jtb-rules"><summary>判断口径与阈值</summary><p class="jtb-note">只比较同交易日、同口径数据；盘中报价均须有效，最早报价时间差不超过15分钟。核心股票覆盖至少90%；11行业ETF全部有效。领涨产业须有至少75%成员覆盖、有效评分权重至少70%、评分≥70、平均涨幅与相对QQQ收益均为正、上涨参与度≥60%。大盘强：MA50及MA200上方行业均≥8；大盘弱：两者均≤4。核心股参与较强/较弱：上涨比例≥60%/≤40%。广度变化只比较前一完整交易日，至少2个行业变化才提示改善或转弱。日线结构单独标明确认日期，不视为盘中反转。价格与相对收益不是资金净流入，结论不是交易指令。</p></details></div>
  <div class="jtb-detail-grid"><details class="jtb-detail" id="jtb-etf-detail"><summary><b>美股行业全景 · 宏观结构</b><small>MA50 / MA200 / 日涨跌</small></summary><div class="jtb-head jtb-sub"><div><small>GICS · 11 SECTORS / US SECTOR OVERVIEW</small></div><div><button data-jtb-mode="dev50" aria-pressed="true">MA50</button> <button data-jtb-mode="dev200" aria-pressed="false">MA200</button> <button data-jtb-mode="changePct" aria-pressed="false">日涨跌</button></div></div><div class="jtb-note" style="margin:-2px 0 8px">11 GICS 行业板块 · 中期趋势结构；与热点主线（主题动量，短期）互补，两者背离提示行情集中度偏高、扩散不足。</div><div id="jtb-tiles" class="jtb-tiles"></div></details>
  <details class="jtb-detail" id="jtb-history-detail"><summary><b>历史市场参与度</b><small>30 / 90 / 120 个交易日</small></summary><div class="jtb-head jtb-sub"><b>完整日线 · 行业参与度</b><div><button data-jtb-range="30" aria-pressed="true">30日</button> <button data-jtb-range="90" aria-pressed="false">90日</button> <button data-jtb-range="120" aria-pressed="false">120日</button></div></div><div id="jtb-trend" class="jtb-note"></div><div id="jtb-history-meta" class="jtb-note"></div></details></div>
  <div class="jtb-note">行业ETF参与度不等于全体个股广度。RSP − VOO 为收益差（百分点）；盘中估算与确认日线独立标记，覆盖不全不混算。历史趋势使用完整日线。</div>
@@ -520,7 +520,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 
 <!-- ==================== 4. AAII 散户资产配置 + 固定宏观日程 + 滚动资讯 + 高频突发快讯 ==================== -->
     
-<section id="sec-aaii" class="space-y-4">
+<section id="sec-aaii" class="space-y-4" data-aaii-period="2026-11">
       <div onclick="toggleSection('sec-aaii')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
           <h2 class="text-lg sm:text-xl font-bold text-white">AAII 散户配置与事件窗口 <span class="jt-title-en">AAII ALLOCATION &amp; EVENTS</span></h2>
@@ -535,17 +535,18 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         <div class="grid grid-cols-3 gap-3">
           <div class="p-3 rounded-xl bg-black/30 border border-white/[0.06]">
             <div class="text-[11px] text-slate-400"><span class="tip" tabindex="0" data-tip="散户股票仓位占比，越高越乐观，高位常是反向指标">股票配置</span></div>
-            <div class="text-lg sm:text-xl font-bold font-mono-num text-emerald-400 mt-0.5">68.35% <span class="text-[11px] text-rose-400">-1.72%</span></div>
+            <div class="text-lg sm:text-xl font-bold font-mono-num text-emerald-400 mt-0.5">68.35% <span class="text-[11px] text-rose-400">-1.72pp</span></div>
           </div>
           <div class="p-3 rounded-xl bg-black/30 border border-white/[0.06]">
             <div class="text-[11px] text-slate-400"><span class="tip" tabindex="0" data-tip="散户债券仓位占比，上升说明避险情绪升温">债券配置</span></div>
-            <div class="text-lg sm:text-xl font-bold font-mono-num text-sky-400 mt-0.5">15.89% <span class="text-[11px] text-rose-400">-0.73%</span></div>
+            <div class="text-lg sm:text-xl font-bold font-mono-num text-sky-400 mt-0.5">15.89% <span class="text-[11px] text-rose-400">-0.73pp</span></div>
           </div>
           <div class="p-3 rounded-xl bg-black/30 border border-white/[0.06]">
             <div class="text-[11px] text-slate-400"><span class="tip" tabindex="0" data-tip="散户现金占比，上升说明观望、等待机会">现金配置</span></div>
-            <div class="text-lg sm:text-xl font-bold font-mono-num text-amber-400 mt-0.5">15.76% <span class="text-[11px] text-emerald-400">+2.45%</span></div>
+            <div class="text-lg sm:text-xl font-bold font-mono-num text-amber-400 mt-0.5">15.76% <span class="text-[11px] text-emerald-400">+2.45pp</span></div>
           </div>
         </div>
+        <p class="text-[11px] text-slate-500">最新一期：2026年11月（2026-11）· 来源：AAII Asset Allocation Survey（美国个人投资者协会资产配置调查，月度发布）· 配置占比为 %，较上月变动为百分点（pp）· 本页为手工更新快照，健康中心按月度周期监测，逾期未更新将标注滞后</p>
 
         <div class="h-[230px] w-full">
           <canvas id="aaiiTrendChart"></canvas>
@@ -3007,7 +3008,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 <style>canvas{max-height:320px}#sec-market-radar canvas{max-height:none}</style>
 
 <script src="./assets/jt-workspace.js?v=20"></script>
-<script src="./assets/jt-intelligence.js?v=16"></script>
+<script src="./assets/jt-intelligence.js?v=17"></script>
 <script src="./assets/jt-breadth.js?v=5"></script>
 <script src="./assets/jt-technical-core.js?v=14"></script>
 <script src="./assets/jt-market-radar.js?v=55"></script>
