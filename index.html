@@ -239,7 +239,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$47,127</b><small id="ovBtcMeta">报价 2026-12-19 15:49 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$47,265</b><small id="ovBtcMeta">报价 2026-12-19 15:54 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -465,15 +465,14 @@ section{box-shadow:none!important}
 
     <div id="zone-structure" class="pt-4 scroll-mt-20"><span class="font-bold text-base sm:text-lg" style="color:#a78bfa">市场结构</span> <span class="text-xs text-slate-500">Market Structure</span><div class="mt-2 h-px bg-white/[0.06]"></div></div>
     <section id="sec-global" class="space-y-3">
-      <div onclick="toggleGlobalPanel(event)" role="button" tabindex="0" aria-expanded="true" aria-controls="grid-global" class="jt-global-head jt-fold-head flex items-center justify-between cursor-pointer select-none">
+      <div onclick="toggleGlobalPanel(event)" role="button" tabindex="0" aria-expanded="true" aria-controls="jt-liquidity" class="jt-global-head jt-fold-head flex items-center justify-between cursor-pointer select-none">
         <div class="jt-global-titlewrap">
           <h3 class="text-base sm:text-lg font-bold text-white">市场风险与流动性 <span class="jt-title-en">RISK &amp; LIQUIDITY</span></h3>
-          <span class="jt-global-note">流动性评分 · 综合研判 · VIX / 美元指数 / 信用利差 · 仪表为52周区间位置</span>
+          <span class="jt-global-note">流动性评分 · 综合研判 · 结论与口径</span>
         </div>
         <span class="jt-fold-pill" aria-hidden="true">收起风险 ▴</span>
       </div>
       <div class="jt-global-body" id="jt-liquidity"></div>
-      <div class="jt-global-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-global"></div>
     </section>
 
     <section id="sec-global-indices" class="space-y-3">
@@ -485,10 +484,7 @@ section{box-shadow:none!important}
         <span class="jt-fold-pill" aria-hidden="true">收起股指 ▴</span>
       </div>
       <div class="section-body space-y-3">
-        <div><div class="jt-idx-group">美国市场 <span>4 项股指</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-idx-us"></div></div>
-        <div><div class="jt-idx-group">中国市场 <span>1 项股指</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-idx-cn"></div></div>
-        <div><div class="jt-idx-group">亚太市场 <span>3 项股指</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-idx-apac"></div></div>
-        <div><div class="jt-idx-group">欧洲市场 <span>1 项股指</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-idx-eu"></div></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-idx-all"></div>
       </div>
     </section>
 
@@ -2013,7 +2009,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     }
 
     function renderAllGrids() {
-      const jtGroups={'grid-global':['VIX','美元','信用'],'grid-idx-us':['标普','纳指','道指','罗素'],'grid-idx-cn':['港股'],'grid-idx-apac':['韩国','日本','印度'],'grid-idx-eu':['欧洲'],'grid-commodity':['黄金','铜','布油','美油'],'grid-crypto':['比特币']};
+      const jtGroups={'grid-idx-all':['标普','纳指','道指','罗素','VIX','美元','信用','韩国','日本','欧洲','港股','印度'],'grid-commodity':['黄金','铜','布油','美油'],'grid-crypto':['比特币']};
       for(const [gid,badges] of Object.entries(jtGroups)){const el=document.getElementById(gid);if(el)el.innerHTML=globalMarkets.map((item,i)=>badges.includes(item.badge)?buildCardHTML(item,i,'glb'):'').join('');}
       document.getElementById('grid-treasury').innerHTML = treasuryCurve.map((item, i) => buildCardHTML(item, i, 'tsy')).join('');
       document.getElementById('grid-mag7').innerHTML = mag7Companies.map((item, i) => buildCardHTML(item, i, 'mag')).join('');
@@ -2121,7 +2117,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       if (event?.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
       event?.preventDefault();
       const sec = document.getElementById('sec-global');
-      const grid = document.getElementById('grid-global');
+      const grid = document.getElementById('jt-liquidity');
       const head = sec?.querySelector('.jt-global-head');
       if (!sec || !grid || !head) return;
       const visible = !sec.classList.contains('section-collapsed') && !grid.classList.contains('jt-global-folded') && getComputedStyle(grid).display !== 'none';
