@@ -296,3 +296,13 @@ body.jt-dense #jtWorkspace>section:has(>.jt-fold-head){padding-left:0!important;
 /* v172 mobile topbar: brand never truncates */
 .jt-brand-name{white-space:nowrap;flex:none}
 @media(max-width:640px){.jt-feed-pill{display:none!important}.jt-brand-name{font-size:13px;letter-spacing:.02em}#jtTopFoldSwitch{white-space:nowrap;padding:6px 8px!important;font-size:11px!important}header .max-w-7xl{padding-left:10px;padding-right:10px;gap:8px}}
+
+/* v174 AAII header compact one row on mobile: title block + 官网 + fold pill */
+@media(max-width:759px){
+ #sec-aaii>.jt-fold-head{flex-wrap:nowrap;gap:8px;align-items:center}
+ #sec-aaii>.jt-fold-head>div{min-width:0;flex:1 1 auto}
+ #sec-aaii>.jt-fold-head h2{font-size:15px;line-height:1.3}
+ #sec-aaii>.jt-fold-head .jt-title-en{display:block;margin:2px 0 0;font-size:9px;white-space:normal}
+ #sec-aaii>.jt-fold-head>a{flex:none;font-size:11px;white-space:nowrap}
+ #sec-aaii>.jt-fold-head .jt-fold-pill{flex:none;margin-left:0}
+}

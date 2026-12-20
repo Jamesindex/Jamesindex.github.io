@@ -137,7 +137,7 @@ section{box-shadow:none!important}
 </style>
 
 <meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=38">
-<link rel="stylesheet" href="./assets/jt-research-desk.css?v=9">
+<link rel="stylesheet" href="./assets/jt-research-desk.css?v=11">
 <link rel="stylesheet" href="./assets/jt-intelligence.css?v=2">
 <link rel="stylesheet" href="./assets/jt-breadth.css?v=3">
 <link rel="stylesheet" href="./assets/jt-market-radar.css?v=20">
@@ -241,7 +241,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,409</b><small id="ovBtcMeta">报价 2026-12-20 13:55 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,541</b><small id="ovBtcMeta">报价 2026-12-20 14:51 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -418,7 +418,7 @@ section{box-shadow:none!important}
               <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">利率路径</span>
             </div>
             <div class="text-xl font-bold font-mono-num text-white"><span id="dotPlotVal">--</span> <span id="dotPlotSub" class="text-xs font-normal text-slate-400">SEP来源日期待确认</span></div>
-            <p id="dotPlotNote" class="text-[11px] text-slate-400 leading-relaxed">关注下次 FOMC 点阵图对未来降息节奏的修正；路径上移会直接抬高长端利率中枢。</p>
+            <p id="dotPlotNote" class="text-[11px] text-slate-400 leading-relaxed">点阵路径上移会直接抬高长端利率中枢；下次SEP为2027年3月会议。</p>
           </div>
 
           <div class="p-3.5 rounded-xl bg-black/30 border border-white/[0.06] space-y-1.5">
@@ -453,7 +453,7 @@ section{box-shadow:none!important}
 
           <div class="p-3.5 rounded-xl bg-black/25 border border-white/[0.06] space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-slate-200">对比图：名义10Y vs 核心PCE vs 隐含实际利率</span>
+              <span class="text-xs font-semibold text-slate-200">对比图：名义10Y vs 点阵中枢 vs 核心PCE vs 隐含实际利率</span>
               <span class="text-[10px] font-mono-num text-slate-500">当前水平对比</span>
             </div>
             <div class="h-[220px] w-full">
@@ -754,10 +754,10 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 
       <div class="section-body space-y-3">
         <div class="rounded-2xl border border-white/[0.08] bg-[#0d1322] p-3">
-          <div id="jtRecap" class="jt-rd">
+          <div id="jtRecap" class="jt-rd" data-v6-tab="listen">
             <header class="jt-rd-header"><div><div class="jt-rd-brand">JAMES TERMINAL <span> / </span> RESEARCH</div><p>全球宏观策略 · 市场复盘 · 每日深度播客</p></div><button id="jtRecapRefresh" type="button" class="jt-rd-refresh">↻ 刷新总结</button></header>
             <div id="jtRecapMeta" class="jt-rd-meta" role="status">研究复盘加载中…</div>
-            <div class="jt-rd-thesis jt-rd-conclusion"><div class="jt-rd-kicker">结论 · TODAY'S THESIS</div><h3 id="jtRecapHeadline">研究观点加载中…</h3><div id="jtRecapMarket" class="jt-rd-market"></div><div class="jt-rd-riskbar" aria-label="风险评分色条"><div class="jt-rd-riskbar-track"><span id="jtRdRiskMarker" class="jt-rd-riskbar-marker" hidden></span></div><div class="jt-rd-riskbar-labels"><span>低风险</span><span id="jtRdRiskLabel">风险评分 --</span><span>高风险</span></div></div></div>
+            <nav class="jt-rd-nav jt-v6-nav" aria-label="投研中心"><button type="button" data-v6-tab="listen" aria-pressed="true">每日播客</button><button type="button" data-v6-tab="insights" aria-pressed="false">核心研判</button><button type="button" data-v6-tab="report" aria-pressed="false">深度研报</button><button type="button" data-v6-tab="archive" aria-pressed="false">历史档案</button></nav><div class="jt-rd-thesis jt-rd-conclusion"><div class="jt-rd-kicker">结论 · TODAY'S THESIS</div><h3 id="jtRecapHeadline">研究观点加载中…</h3><div id="jtRecapMarket" class="jt-rd-market"></div><div class="jt-rd-riskbar" aria-label="风险评分色条"><div class="jt-rd-riskbar-track"><span id="jtRdRiskMarker" class="jt-rd-riskbar-marker" hidden></span></div><div class="jt-rd-riskbar-labels"><span>低风险</span><span id="jtRdRiskLabel">风险评分 --</span><span>高风险</span></div></div></div>
             <div class="jt-rd-listen" id="jtRdListen"><div class="jt-rd-kicker">市场收盘播客 · MARKET BRIEFING</div><div id="jtVoiceSync" class="jt-rd-voice" role="status" hidden></div><div class="jt-rd-update-slot"><button id="jtPodcastUpdateHint" type="button" hidden onclick="loadPodcastFromJSON(true)" title="当前节目播放完成后可切换">新一期可用 · 更新节目</button></div><div id="podcastList" class="jt-rd-playlist"><p>播客加载中…</p></div><div id="jtPodcastArchive" class="jt-rd-archive"></div></div>
             <button type="button" class="jt-rd-more" id="jtRdMoreBtn" aria-expanded="false" aria-controls="jtRdMore">展开投研 ▾</button>
             <div id="jtRdMore" class="jt-rd-more-wrap">
@@ -766,7 +766,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
               <div class="jt-rd-brief-col"><h4>风险变化</h4><ul id="jtRdBriefRisk"><li>--</li></ul></div>
               <div class="jt-rd-brief-col"><h4>明日看点</h4><ul id="jtRdBriefNext"><li>--</li></ul></div>
             </div>
-            <div id="jtRecapCards" class="jt-rd-grid" aria-label="四大研究观察"></div><nav class="jt-rd-nav" aria-label="投研中心快捷导航"><button type="button" data-rd-target="jtRdReport">完整研报</button><button type="button" data-rd-target="jtRdListen">每日播客</button><button type="button" data-rd-target="jtRdDialogue">收盘研判</button><button type="button" data-rd-target="jtRdArchive">历史档案</button></nav>
+            <div id="jtRecapCards" class="jt-rd-grid" aria-label="四大研究观察"></div>
                         <div class="jt-rd-folds">
               <details id="jtRdReport" class="jt-rd-fold"><summary><span><b>收盘研判与策略复盘</b> <span class="jt-sub-en">MARKET &amp; STRATEGY REVIEW</span><small id="jtRecapChapterCount">深度市场分析</small></span><span class="jt-rd-fold-meta" id="jtRdReportMeta"></span><span class="jt-rd-fold-chevron" aria-hidden="true"></span></summary><div id="jtRecapBody" class="jt-rd-body"></div></details>
               <details id="jtRdDialogue" class="jt-rd-fold"><summary><span><b>收盘研判对话全文</b> <span class="jt-sub-en">CLOSING REVIEW</span><small>James 与小北 · 对话全文</small></span><span class="jt-rd-fold-meta" id="jtRdDialogueMeta"></span><span class="jt-rd-fold-chevron" aria-hidden="true"></span></summary><div id="jtResearchDialogue" class="jt-rd-transcript"></div></details>
@@ -833,7 +833,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       updatedAt: null,
       dotPlotText: null,
       dotPlotSub: "中位路径",
-      dotPlotNote: "关注下次 FOMC 点阵图对未来降息节奏的修正；路径上移会直接抬高长端利率中枢。",
+      dotPlotNote: "点阵路径上移会直接抬高长端利率中枢；下次SEP为2027年3月会议。",
       pceText: null,
       pceSub: "核心同比",
       pceNote: "通胀若降速放缓或反弹，会削弱政策宽松空间，使美债端维持高位震荡。",
@@ -1192,6 +1192,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 
     async function loadMacroFromJSON() {
       let m = FALLBACK_MACRO;
+      let sepFile = null;
       let loadedFromFile = false;
       try {
         const res = await fetch('./macro.json', { cache: 'no-store' });
@@ -1199,6 +1200,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           const data = await res.json();
           if (data && typeof data === 'object') {
             m = { ...FALLBACK_MACRO, ...data };
+            sepFile = data;
             loadedFromFile = true;
           }
         }
@@ -1208,7 +1210,16 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         if (res.ok) { const cm = await res.json(); if (cm && typeof cm.macro === 'object' && cm.macro) { m = { ...m, ...cm.macro }; loadedFromFile = true; } }
       } catch (e) {}
 
-      const hasDot = !!(m.dotPlotAsOf && m.dotPlotText);
+      // JT_SEP_V63: dated official fallback, independent of daily macro overlay.
+      const sepSeed = {dotPlotAsOf:'2026-12-09',dotForecastYear:2026,dotMedian:4.1,dotPlotText:'4.1% → 4.6% → 4.1% → 3.6%',dotPlotSub:'2026–2029 年末政策利率预测中位数',dotPlotNote:'SEP 政策利率预测，非当前利率；官方来源 federalreserve.gov',dotSource:'https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm',dotHistory:[{asOf:'2026-12-09',year:2026,median:4.1}]};
+      const validSep = x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.dotPlotAsOf||'') && x.dotPlotAsOf<=new Date().toISOString().slice(0,10) && x.dotMedian!=null && Number.isFinite(Number(x.dotMedian)) && Number(x.dotMedian)>=0 && Number(x.dotMedian)<=20 && x.dotPlotText && Number.isInteger(x.dotForecastYear) && /^https:\/\/www\.federalreserve\.gov\//.test(x.dotSource||'');
+      const sep = [sepFile,m,sepSeed].filter(validSep).sort((a,b)=>b.dotPlotAsOf.localeCompare(a.dotPlotAsOf))[0];
+      if(sep){
+        for(const k of Object.keys(sepSeed)) m[k]=sep[k]??(k==='dotHistory'?[]:k==='dotPlotNote'?'SEP 政策利率预测，非当前利率。':'');
+        const history=Array.isArray(m.dotHistory)?m.dotHistory:[];
+        m.dotSeries=(m.trendLabels||[]).map(label=>{const match=String(label).match(/^(?:20)?(\d{2})[.-](\d{2})$/);if(!match)return null;const month='20'+match[1]+'-'+match[2];const rows=history.filter(x=>x&&typeof x.asOf==='string'&&x.asOf.slice(0,7)<=month&&x.year===m.dotForecastYear&&x.median!=null&&Number.isFinite(Number(x.median))).sort((a,b)=>b.asOf.localeCompare(a.asOf));return rows.length?Number(rows[0].median):null;});
+      }
+      const hasDot = !!sep;
       const hasPce = !!(m.pceAsOf && Number.isFinite(Number(m.corePce)) && m.corePce !== null);
       const hasNominal = !!(m.nominalAsOf && Number.isFinite(Number(m.nominal10Y)) && m.nominal10Y !== null);
       const impliedReal = (hasPce && hasNominal) ? (Number(m.nominal10Y) - Number(m.corePce)).toFixed(2) : null;
@@ -1223,7 +1234,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       document.getElementById('realRateSub').textContent = impliedReal !== null ? `10Y ${Number(m.nominal10Y).toFixed(2)}%（${m.nominalAsOf}） - 核心PCE ${Number(m.corePce).toFixed(2)}%（${m.pceAsOf}） · 隐含实际利率` : '待带日期的10Y与核心PCE · 显示 --';
       document.getElementById('realRateNote').textContent = (m.realRateNote||'') + ' 口径：名义10Y（FRED DGS10，日频）减核心PCE同比（FRED PCEPILFE，月频）的隐含值，与10年期TIPS实际收益率（DFII10，见预警/健康区）口径不同、数值不可直接比较。';
 
-      renderMacroAnchorCharts(m, Number(impliedReal));
+      renderMacroAnchorCharts(m, impliedReal === null ? null : Number(impliedReal));
     }
 
     function renderMacroAnchorCharts(m, impliedReal) {
@@ -1259,7 +1270,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         macroCompareInstance = new Chart(cmpCtx, {
           type: 'bar',
           data: {
-            labels: ['10Y美债名义', '点阵中枢参考', '核心PCE同比', '隐含实际利率'],
+            labels: ['10Y美债名义', m.dotForecastYear ? `点阵 ${m.dotForecastYear}年末` : '点阵中枢（缺失）', '核心PCE同比', '隐含实际利率'],
             datasets: [{
               label: '当前水平 (%)',
               data: [m.nominalAsOf&&m.nominal10Y!==null?Number(m.nominal10Y):null, m.dotPlotAsOf&&m.dotMedian!==null?Number(m.dotMedian):null, m.pceAsOf&&m.corePce!==null?Number(m.corePce):null, impliedReal],
@@ -1275,7 +1286,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
             plugins: { legend: { display: false } },
             scales: {
               x: { grid: { display: false }, ticks: { color: '#cbd5e1', font: { size: 10 } } },
-              y: { beginAtZero: true, max: 6.5, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 10 } } }
+              y: { beginAtZero: true, suggestedMax: 6, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 10 } } }
             }
           }
         });
@@ -2323,9 +2334,28 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       const status=wrap.querySelector('.jt-rd-play-status');
       if(status)status.textContent=audio.ended?'FINISHED · 播放完成':!audio.paused?'PLAYING · 正在播放':audio.currentTime>0?'PAUSED · 已暂停':'READY · 准备播放';
     }
-    function skipPodcast(btn,delta) {
-      const a=btn.closest('.jt-rd-audio')?.querySelector('audio');
-      if(a&&Number.isFinite(a.duration)&&a.duration>0){a.currentTime=Math.min(a.duration,Math.max(0,a.currentTime+delta));updatePodcastBar(a);}
+    async function skipPodcast(btn,delta) {
+      const audio=btn.closest('.jt-rd-audio')?.querySelector('audio');
+      if(!audio||!Number.isFinite(delta))return;
+      const status=audio.parentElement.querySelector('.jt-rd-play-status');
+      const fail=()=>{if(status)status.textContent='音频暂不可跳转 · 请重试';};
+      try {
+        if(!(await ensurePodcastSrc(audio))){fail();return;}
+        if(!(Number.isFinite(audio.duration)&&audio.duration>0)){
+          await new Promise((resolve,reject)=>{
+            let timer;
+            const clean=()=>{clearTimeout(timer);audio.removeEventListener('loadedmetadata',ready);audio.removeEventListener('durationchange',ready);audio.removeEventListener('error',error);};
+            const ready=()=>{if(Number.isFinite(audio.duration)&&audio.duration>0){clean();resolve();}};
+            const error=()=>{clean();reject(Error('metadata unavailable'));};
+            audio.addEventListener('loadedmetadata',ready);audio.addEventListener('durationchange',ready);audio.addEventListener('error',error);
+            timer=setTimeout(error,10000);ready();
+          });
+        }
+        const target=Math.max(0,Math.min(audio.duration,audio.currentTime+delta));
+        audio.currentTime=target;
+        updatePodcastBar(audio);
+        syncPodcastPlayer(audio);
+      }catch(e){fail();}
     }
     function podcastAudioHTML(ep) {
       return `<div class="jt-rd-audio">
@@ -2335,6 +2365,8 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           <button type="button" class="jt-rd-skip" onclick="skipPodcast(this,-15)" aria-label="后退15秒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg><small>15</small></button>
           <button type="button" onclick="togglePodcastPlay(this)" class="jt-rd-play" data-state="ready" aria-label="播放">${podcastPlayIcon('ready')}</button>
           <button type="button" class="jt-rd-skip" onclick="skipPodcast(this,15)" aria-label="前进15秒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg><small>15</small></button>
+          <select class="jt-rd-rate-select" aria-label="播放倍速" onchange="window.jtSetPodcastRate(this.value)"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+          <a class="jt-rd-download" href="./${escPodcastText(ep.file)}" download aria-label="下载音频" title="下载音频"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
         </div>
         <audio preload="metadata" data-podcast-file="${escPodcastText(ep.file)}" ontimeupdate="updatePodcastBar(this)" onloadedmetadata="updatePodcastBar(this)" onplay="syncPodcastPlayer(this)" onpause="syncPodcastPlayer(this)" onended="syncPodcastPlayer(this)"></audio>
       </div>`;
@@ -2819,16 +2851,12 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         <div class="jt-rd-episode" data-podcast-ep>
           ${podcastCoverHTML(latest)}
           <div class="jt-rd-episode-main">
-            <div class="jt-rd-episode-date">${escPodcastText(podcastMeta(latest))}</div>
+            <div class="jt-rd-episode-date">${escPodcastText([fmtPodcastDate(latest.date),latest.autoGenerated?'\u81ea\u52a8\u7248':'\u624b\u52a8\u7248',fmtPodcastDur(latest.durationSec)].filter(Boolean).join(' \u00b7 '))}</div>
             <h4>${escPodcastText(latest.title)}</h4>
-            <div class="jt-rd-host">James / 小北 · ${escPodcastText(fmtPodcastDur(latest.durationSec))}${Number.isFinite(latest.score)?` · 风险评分 <b class="jt-rd-score">${latest.score}</b>${history[0]&&Number.isFinite(history[0].score)?` <span class="jt-rd-delta">${latest.score-history[0].score<=0?'↓':'↑'} ${Math.abs(latest.score-history[0].score)}</span>`:''}`:''}</div>
+            <div class="jt-rd-host">James / 小北${Number.isFinite(latest.score)?` · 风险评分 <b class="jt-rd-score">${latest.score}</b>${history[0]&&Number.isFinite(history[0].score)?` <span class="jt-rd-delta">${latest.score-history[0].score<=0?'↓':'↑'} ${Math.abs(latest.score-history[0].score)}</span>`:''}`:''}</div>
             ${latest.description?`<div class="jt-rd-takeaway"><span>核心观点 · KEY TAKEAWAY</span><p>${escPodcastText(latest.description)}</p></div>`:''}
             ${podcastNotesHTML(latest)}
             ${podcastAudioHTML(latest)}
-            <div class="jt-rd-rates"><span>倍速</span>
-              ${[1,1.25,1.5,2].map(r=>`<button type="button" onclick="setPodcastRate(this,${r})" class="podcast-rate ${r===1?'text-emerald-400 font-bold':''}">${r}x</button>`).join('')}
-              <a href="./${escPodcastText(latest.file)}" download>下载</a>
-            </div>
             <div class="jt-rd-chapters">${(Array.isArray(latest.chapters)&&latest.durationSec>0?latest.chapters:[]).filter(c=>Number.isFinite(c.t)&&c.t>=0&&c.t<latest.durationSec).map((c,i)=>`<button type="button" onclick="seekPodcastChapter(this,${c.t/latest.durationSec})">${String(i+1).padStart(2,'0')} · ${escPodcastText(c.label)}</button>`).join('')}</div>
             ${Array.isArray(latest.captions)&&latest.captions.length?`<details class="jt-rd-captions"><summary>同步字幕</summary>${podcastCaptionsHTML(latest).replace('max-h-[68px]','max-h-[180px]')}</details>`:''}
           </div>
@@ -3139,7 +3167,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 <script src="./assets/jt-market-radar.js?v=58-obs1"></script>
 <script>document.getElementById('jtRiskVooDetails')?.addEventListener('toggle',function(){if(this.open&&typeof vooChartInstance!=='undefined'&&vooChartInstance)requestAnimationFrame(()=>vooChartInstance.resize());});</script>
 <script src="./assets/jt-market-quotes.js?v=11"></script>
-<script src="./assets/jt-podcast-summary.js?v=14"></script>
+<script src="./assets/jt-podcast-summary.js?v=16"></script>
 <script src="./assets/jt-lifecycle-liquidity.js?v=24-obs1"></script>
 <!-- jt-podcast-runtime-v2 -->
 <style>
@@ -3153,6 +3181,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
   'use strict';
   const rates=[1,1.25,1.5,2];
   let chosen=1;
+  const ratePainted=new WeakMap();
   try{const n=Number(localStorage.getItem('jt_podcast_rate_v2'));if(rates.includes(n))chosen=n;}catch(e){}
   const isAudio=a=>a instanceof HTMLAudioElement&&a.closest('#sec-podcast');
   const audios=()=>Array.from(document.querySelectorAll('#sec-podcast audio'));
@@ -3163,7 +3192,13 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
       b.classList.toggle('text-emerald-400',n===chosen);b.classList.toggle('font-bold',n===chosen);
       b.setAttribute('aria-pressed',String(n===chosen));
     });
-    const select=document.getElementById('jtMiniRate');if(select)select.value=String(chosen);
+    document.querySelectorAll('#sec-podcast .jt-rd-rate-select, #jtMiniRate').forEach(select=>{
+      // JT_RATE_V73: refresh only initializes new controls or reflects a committed rate.
+      // Never overwrite a pending native dropdown selection during DOM refresh.
+      if(ratePainted.get(select)===chosen)return;
+      if(select.value!==String(chosen))select.value=String(chosen);
+      ratePainted.set(select,chosen);
+    });
   }
   window.jtSetPodcastRate=function(rate){
     const n=Number(rate);if(!rates.includes(n))return;
@@ -3202,6 +3237,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
     refresh();miniRate();
     const list=document.getElementById('podcastList');
     if(list)new MutationObserver(refresh).observe(list,{childList:true,subtree:true});
+    const archive=document.getElementById('jtPodcastArchive');if(archive)new MutationObserver(refresh).observe(archive,{childList:true,subtree:true});
     window.addEventListener('jt:podcast-list',refresh);
     window.addEventListener('hashchange',()=>{if(['sec-research','sec-podcast','zone-podcast','jtRdListen'].includes(location.hash.slice(1)))showPodcast();});
     document.addEventListener('click',e=>{
@@ -3213,5 +3249,6 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
-</body>
+<!-- JT_STABILITY_V72 -->
+<div style="text-align:center;font-size:11px;color:#64748b;padding:10px 0 18px">James Terminal · V7.3 · fdfb17b · 2026-12-20 22:49 北京时间部署包</div></body>
 </html>

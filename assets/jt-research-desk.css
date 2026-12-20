@@ -197,3 +197,73 @@
 #jtRecap .jt-rd-riskbar-labels>span{white-space:nowrap;flex:none}
 #jtRecap .jt-rd-riskbar-labels>#jtRdRiskLabel{flex:1 1 auto;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){#jtRecap .jt-rd-listen{display:grid!important}}
+
+/* v174 mobile overflow: grid/flex children must shrink (min-width:auto pushed
+   conclusion card, meta line and refresh button past the right edge) */
+#jtRecap.jt-rd{box-sizing:border-box;max-width:100%}
+#jtRecap.jt-rd>*{min-width:0;max-width:100%;box-sizing:border-box}
+#jtRecap .jt-rd-header{min-width:0}
+#jtRecap .jt-rd-header>div{min-width:0;flex:1 1 auto}
+#jtRecap .jt-rd-brand,#jtRecap .jt-rd-header p{overflow-wrap:anywhere}
+#jtRecap .jt-rd-refresh{flex:none}
+#jtRecap .jt-rd-meta{overflow-wrap:anywhere}
+#jtRecap .jt-rd-conclusion{min-width:0}
+#jtRecap .jt-rd-market{overflow-wrap:anywhere}
+@media(max-width:760px){
+ #jtRecap .jt-rd-header{gap:8px}
+ #jtRecap .jt-rd-refresh{padding:6px 9px}
+ #jtRecap .jt-rd-conclusion{padding:12px}
+}
+/* James Terminal — phase 04 candidate. Load after existing workspace/research CSS. */
+#jtWorkspace > section, #jtRecap.jt-rd, #jtRecap .jt-rd-header, #jtRecap .jt-rd-meta, #jtRecap .jt-rd-episode, #jtRecap .jt-rd-listen { min-width: 0; max-width: 100%; box-sizing: border-box; }
+#jtRecap audio { display: block; width: 100%; max-width: 100%; min-width: 0; }
+#jtRecap .jt-rd-riskbar-labels { flex-wrap: wrap; }
+#jtRecap #jtRdRiskLabel { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  #jtWorkspace #jtRecap .jt-rd-fold > summary b, #jtWorkspace .jt-fold-head b { white-space: normal; word-break: normal; overflow-wrap: anywhere; min-width: 0; }
+  #jtWorkspace h2 .jt-title-en, #jtWorkspace h3 .jt-title-en { white-space: normal; overflow-wrap: anywhere; }
+  #jtRecap .jt-rd-header h2 { font-size: clamp(19px, 5vw, 25px); line-height: 1.3; }
+  #jtRecap .jt-rd-meta { flex-wrap: wrap; gap: 6px; }
+  #jtRecap .jt-rd-brief { grid-template-columns: minmax(0, 1fr); }
+  #jtRecap .jt-rd-riskbar-labels > span { white-space: normal; flex: 0 1 auto; }
+  #jtRecap .jt-rd-episode > *, #jtRecap .jt-rd-listen > * { min-width: 0; max-width: 100%; }
+}
+
+/* JT Phase04 V2: podcast visual refinement */
+#sec-podcast > .section-body > div:has(> #jtRecap) {border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;}
+#sec-podcast #jtRecap.jt-rd {border:0!important;box-shadow:none!important;background:transparent!important;padding:clamp(8px,1.4vw,18px);}
+#sec-podcast #jtRecap .jt-rd-listen {border:0!important;background:transparent!important;box-shadow:none!important;padding:0;}
+#sec-podcast #jtRecap #podcastList > .jt-rd-episode {border:1px solid #304454!important;border-radius:8px;background:#151f2b!important;box-shadow:none!important;padding:clamp(12px,1.5vw,20px);gap:12px;--rd-cover-size:76px;}
+#sec-podcast #jtRecap .jt-rd-cover {background:#172733!important;border:1px solid #304454!important;box-shadow:none!important;border-radius:6px;}
+#sec-podcast #jtRecap .jt-rd-cover::before {content:none!important;}
+#sec-podcast #jtRecap .jt-rd-takeaway {border:0!important;background:#101a24!important;box-shadow:none!important;border-radius:4px;padding:12px;}
+#sec-podcast #jtRecap .jt-rd-audio {border:0!important;background:transparent!important;box-shadow:none!important;padding:6px 0;gap:2px;}
+#sec-podcast #jtRecap .jt-rd-track {height:24px;}
+#sec-podcast #jtRecap .jt-rd-wave {height:20px;}
+#sec-podcast #jtRecap .jt-rd-transport {min-height:48px;gap:18px;}
+#sec-podcast #jtRecap .jt-rd-play {background:#63b3c2!important;border:0!important;box-shadow:none!important;animation:none!important;width:44px;height:44px;}
+#sec-podcast #jtRecap .jt-rd-captions {border:0!important;border-top:1px solid #304454!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin-top:10px;}
+#sec-podcast #jtRecap .jt-rd-captions > summary {border:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0!important;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;}
+#sec-podcast #jtRecap .jt-rd-captions .jt-fold-pill {border:0!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;color:#8fc8d2!important;padding:4px 8px!important;}
+#sec-podcast #jtRecap .jt-rd-episode h4 {font-size:clamp(17px,1.5vw,22px);line-height:1.4;}
+@media(max-width:760px){#sec-podcast #jtRecap #podcastList > .jt-rd-episode {grid-template-columns:minmax(0,1fr)!important;padding:12px;}#sec-podcast #jtRecap .jt-rd-cover {display:none!important;}#sec-podcast #jtRecap .jt-rd-episode-main {min-width:0;width:100%;}#sec-podcast #jtRecap .jt-rd-rates {flex-wrap:wrap;}}
+
+/* JT Phase04 V3: compact transport */
+#sec-podcast #jtRecap .jt-rd-transport {justify-content:flex-start;gap:8px;min-height:44px;flex-wrap:nowrap;width:100%;}
+#sec-podcast #jtRecap .jt-rd-transport .jt-rd-skip {flex:0 0 44px;width:44px;height:44px;min-width:44px;}
+#sec-podcast #jtRecap .jt-rd-transport .jt-rd-play {flex:0 0 44px;}
+#sec-podcast #jtRecap .jt-rd-rate-select {min-width:62px;width:auto;max-width:84px;height:36px;padding:0 4px;background:#151f2b;color:#b7dce2;border:1px solid #304454;border-radius:5px;font:inherit;}
+#sec-podcast #jtRecap .jt-rd-download {margin-left:auto;display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;color:#63b3c2;}
+#sec-podcast #jtRecap .jt-rd-download svg {width:18px;height:18px;}
+@media(max-width:360px){#sec-podcast #jtRecap .jt-rd-transport{gap:2px;}}
+
+/* JT Phase04 V6: research tabs, keep audio DOM mounted */
+#jtRecap .jt-v6-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 8px;min-width:0}
+#jtRecap .jt-v6-nav button{min-width:0;min-height:44px;padding:6px 2px;border:0;border-bottom:2px solid #304454;border-radius:0;background:transparent;box-shadow:none;color:#94a3b8;font-size:clamp(12px,1.1vw,15px);white-space:nowrap}
+#jtRecap .jt-v6-nav button[aria-pressed=true]{color:#63b3c2;border-bottom-color:#63b3c2}
+#jtRecap #jtRdMoreBtn{display:none!important}
+#jtRecap #jtRdMore{display:contents!important}
+#jtRecap[data-v6-tab] .jt-rd-conclusion,#jtRecap[data-v6-tab] #jtRdListen,#jtRecap[data-v6-tab] .jt-rd-brief,#jtRecap[data-v6-tab] #jtRecapCards,#jtRecap[data-v6-tab] #jtRdReport,#jtRecap[data-v6-tab] #jtRdDialogue,#jtRecap[data-v6-tab] #jtRdArchive{display:none!important}
+#jtRecap[data-v6-tab=listen] #jtRdListen,#jtRecap[data-v6-tab=insights] .jt-rd-conclusion,#jtRecap[data-v6-tab=insights] .jt-rd-brief,#jtRecap[data-v6-tab=insights] #jtRecapCards{display:grid!important}
+#jtRecap[data-v6-tab=insights] #jtRdDialogue,#jtRecap[data-v6-tab=report] #jtRdReport,#jtRecap[data-v6-tab=archive] #jtRdArchive{display:block!important}
+#jtRecap[data-v6-tab=listen] .jt-rd-folds{display:none!important}
