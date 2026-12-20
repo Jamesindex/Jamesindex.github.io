@@ -28,7 +28,7 @@
       transform: translateY(-2px);
       border-color: rgba(56, 189, 248, 0.35);
     }
-    .section-collapsed .section-body { display: none; }
+    .section-collapsed > .section-body { display: none; }
     .jt-inner-collapsed { display: none !important; }
     .jt-inner-head { display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none; }
     .jt-inner-head .jt-fold-pill { margin-left:12px; flex:none; }
@@ -128,7 +128,7 @@ section{box-shadow:none!important}
 .jt-street-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.jt-street-panel{border:1px solid #26394a;border-radius:11px;padding:14px;background:#090f1a88;min-width:0}.jt-street-panel h3{font-size:13px;color:#d4e2ee;font-weight:650;margin-bottom:11px}.jt-street-panel h3 small{display:block;font:10px 'JetBrains Mono',monospace;color:#8da6b9;margin-top:4px}
 .jt-target-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:12px 0}.jt-target-row span{font-size:12px;color:#bacbd9}.jt-target-row b{font:700 24px 'JetBrains Mono',monospace;color:#6fe5cf}.jt-target-track{grid-column:1/-1;background:#263748;border-radius:4px;height:5px;overflow:hidden}.jt-target-track i{height:100%;display:block;background:linear-gradient(90deg,#245e71,#6fe5cf);border-radius:4px;animation:jtStreetReveal .85s ease-out;transform-origin:left}.jt-target-axis{display:flex;justify-content:space-between;font:10px 'JetBrains Mono',monospace;color:#8296aa;margin-top:5px}.jt-target-spread{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:11px;border-top:1px solid #293c4d;font-size:11px;color:#a7bdcc}.jt-target-spread b{font:700 15px 'JetBrains Mono',monospace;color:#e7f5f9}
 .jt-street-risks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jt-street-risk{padding:10px;border:1px solid #423344;background:linear-gradient(130deg,#271d2b90,#101722);border-radius:8px;min-width:0}.jt-street-risk>span{display:block;font-size:10px;color:#f0a0aa;font-weight:650;margin-bottom:5px}.jt-street-risk p{font-size:11px;color:#c4cfdb;line-height:1.65;overflow-wrap:anywhere}.jt-street-risk strong{display:block;color:#fb8795;font:700 22px 'JetBrains Mono',monospace;margin-bottom:4px}
-.jt-consensus-head{font-size:14px;line-height:1.7;color:#e6f0f8;font-weight:650;margin-bottom:10px}.jt-consensus-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.jt-consensus-stat{border:1px solid #26394a;border-radius:8px;padding:8px;background:#0d1622}.jt-consensus-stat span{display:block;font-size:10px;color:#8da6b9}.jt-consensus-stat b{font:700 17px 'JetBrains Mono',monospace;color:#edf5fc}.jt-target-row{display:grid;grid-template-columns:92px 64px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:5px 0;font-size:11px;color:#c4cfdb}.jt-target-row b{font:700 13px 'JetBrains Mono',monospace;color:#edf5fc;text-align:right}.jt-target-row small{color:#71879a}.jt-target-track{height:6px;border-radius:3px;background:#1b2a3a;overflow:hidden}.jt-target-track i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#63b3c2);border-radius:3px}.jt-stance{text-align:right;font-size:10px}.jt-stance.up{color:#4ade80}.jt-stance.mid{color:#a6cbd2}.jt-stance.down{color:#fb8795}.jt-analysis{margin-top:12px;border-top:1px solid #26394a;padding-top:10px}.jt-analysis p{font-size:11.5px;line-height:1.75;color:#b9c9d8;margin:0 0 7px}.jt-analysis b{color:#dbe9f4}@media(max-width:560px){.jt-consensus-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.jt-target-row{grid-template-columns:76px 56px minmax(0,1fr) 38px}}.jt-street-details{margin-top:12px;color:#99acbf;font-size:11px;line-height:1.65}.jt-street-details summary{cursor:pointer;color:#a6cbd2}.jt-street-details p{margin-top:5px}.jt-inst-fold>summary{list-style:none;cursor:pointer}.jt-inst-fold>summary::-webkit-details-marker{display:none}.jt-inst-fold .jt-street-heading{margin-bottom:0}.jt-inst-fold[open] .jt-street-heading{margin-bottom:16px}.jt-inst-fold-side{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.jt-inst-fold-toggle{font-size:11px;color:#63b3c2;border:1px solid #2b4a5a;border-radius:999px;padding:4px 10px;white-space:nowrap}.jt-inst-fold-toggle:after{content:" ▾"}.jt-inst-fold[open] .jt-inst-fold-toggle{font-size:0}.jt-inst-fold[open] .jt-inst-fold-toggle:after{content:"收起共识 ▴";font-size:11px}
+.jt-consensus-head{font-size:14px;line-height:1.7;color:#e6f0f8;font-weight:650;margin-bottom:10px}.jt-consensus-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.jt-consensus-stat{border:1px solid #26394a;border-radius:8px;padding:8px;background:#0d1622}.jt-consensus-stat span{display:block;font-size:10px;color:#8da6b9}.jt-consensus-stat b{font:700 17px 'JetBrains Mono',monospace;color:#edf5fc}.jt-target-row{display:grid;grid-template-columns:92px 64px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:5px 0;font-size:11px;color:#c4cfdb}.jt-target-row b{font:700 13px 'JetBrains Mono',monospace;color:#edf5fc;text-align:right}.jt-target-row small{color:#71879a}.jt-target-track{height:6px;border-radius:3px;background:#1b2a3a;overflow:hidden}.jt-target-track i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#63b3c2);border-radius:3px}.jt-stance{text-align:right;font-size:10px}.jt-stance.up{color:#4ade80}.jt-stance.mid{color:#a6cbd2}.jt-stance.down{color:#fb8795}.jt-analysis{margin-top:12px;border-top:1px solid #26394a;padding-top:10px}.jt-analysis p{font-size:11.5px;line-height:1.75;color:#b9c9d8;margin:0 0 7px}.jt-analysis b{color:#dbe9f4}@media(max-width:560px){.jt-consensus-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.jt-target-row{grid-template-columns:76px 56px minmax(0,1fr) 38px}}.jt-street-details{margin-top:12px;color:#99acbf;font-size:11px;line-height:1.65}.jt-street-details summary{cursor:pointer;color:#a6cbd2}.jt-street-details p{margin-top:5px}.jt-inst-fold>summary{list-style:none;cursor:pointer}.jt-inst-fold>summary::-webkit-details-marker{display:none}.jt-inst-fold .jt-street-heading{margin-bottom:0}.jt-inst-fold[open] .jt-street-heading{margin-bottom:16px}.jt-inst-fold-side{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.jt-inst-fold-toggle{font-size:11px;color:#63b3c2;border:1px solid #2b4a5a;border-radius:999px;padding:4px 10px;white-space:nowrap}.jt-inst-fold .jt-inst-label-open{display:none}.jt-inst-fold[open] .jt-inst-label-open{display:inline}.jt-inst-fold[open] .jt-inst-label-closed{display:none}
 @keyframes jtStreetReveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(min-width:680px){.jt-command-grid{grid-template-columns:150px minmax(0,1fr)}.jt-command-metrics{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}.jt-street-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
 @media(min-width:1024px){.jt-command-grid{grid-template-columns:150px minmax(0,1fr) minmax(0,1.05fr)}.jt-command-metrics{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -136,8 +136,8 @@ section{box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){#jtScoreArc{transition:none}.jt-target-track i{animation:none}}
 </style>
 
-<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=33">
-<link rel="stylesheet" href="./assets/jt-research-desk.css?v=7">
+<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=38">
+<link rel="stylesheet" href="./assets/jt-research-desk.css?v=9">
 <link rel="stylesheet" href="./assets/jt-intelligence.css?v=2">
 <link rel="stylesheet" href="./assets/jt-breadth.css?v=3">
 <link rel="stylesheet" href="./assets/jt-market-radar.css?v=20">
@@ -184,10 +184,10 @@ section{box-shadow:none!important}
         <div class="w-7 h-7 rounded-md bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-xs shrink-0">
           JT
         </div>
-        <span class="font-bold tracking-tight text-white text-sm sm:text-base truncate">JAMES TERMINAL</span>
+        <span class="jt-brand-name font-bold tracking-tight text-white text-sm sm:text-base">JAMES TERMINAL</span>
         <span class="hidden sm:inline text-slate-600">/</span>
         <span class="hidden sm:inline text-xs text-emerald-400 truncate">全球宏观·跨资产风险监控</span>
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono-num bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+        <span class="jt-feed-pill inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono-num bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="feedModeText">5m</span>
         </span>
@@ -241,7 +241,7 @@ section{box-shadow:none!important}
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-2.5%</b><small id="ovSpxDate">指数 · 2026-12-17</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">20.4</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.71%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-17 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">--</b><small id="ovBtcMeta">种子报价已过期 · 等待实时更新</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$46,409</b><small id="ovBtcMeta">报价 2026-12-20 13:55 北京时间</small></div>
     </div>
   </div>
   <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
@@ -260,7 +260,7 @@ section{box-shadow:none!important}
  </section>
 <section id="sec-structure-intelligence" aria-label="多周期市场结构分析"><div class="jr-head"><div><div class="jr-kicker">量化结构</div><h2>多周期结构分析 <span class="jt-title-en">STRUCTURE INTELLIGENCE</span></h2></div></div><div class="jr-note">正在初始化动态结构力场、全股票池及专业K线。</div></section>
 
-<section id="inst" class="jt-street scroll-mt-20" aria-label="机构观点跟踪"><details class="jt-inst-fold"><summary><div class="jt-street-heading"><div><div class="jt-eyebrow">机构观点</div><h3 class="jt-sub-title">机构研究与市场共识 <span class="jt-title-en">INSTITUTIONAL CONSENSUS</span></h3></div><span class="jt-inst-fold-side"><span id="jtInstMeta" class="jt-source">等待机构数据</span><span class="jt-inst-fold-toggle" aria-hidden="true">展开共识</span></span></div></summary><div id="jtInstBody"><p class="jt-source">加载机构观点…</p></div></details></section>
+<section id="inst" class="jt-street scroll-mt-20" aria-label="机构观点跟踪"><details class="jt-inst-fold"><summary><div class="jt-street-heading"><div><div class="jt-eyebrow">机构观点</div><h3 class="jt-sub-title">机构研究与市场共识 <span class="jt-title-en">INSTITUTIONAL CONSENSUS</span></h3></div><span class="jt-inst-fold-side"><span id="jtInstMeta" class="jt-source">等待机构数据</span><span class="jt-inst-fold-toggle" aria-hidden="true"><span class="jt-inst-label-closed">展开共识 ▾</span><span class="jt-inst-label-open">收起共识 ▴</span></span></span></div></summary><div id="jtInstBody"><p class="jt-source">加载机构观点…</p></div></details></section>
 <!-- ==================== 3.5 对齐 US_Stock_Crash_Monitor 规则的独立模块 ==================== -->
     <section id="sec-crash-monitor" class="space-y-4">
       <div onclick="toggleSection('sec-crash-monitor')" class="flex items-center justify-between cursor-pointer select-none">
@@ -744,7 +744,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 <section id="sec-podcast" class="space-y-3 w-full">
       <div onclick="toggleSection('sec-podcast')" class="jt-fold-head flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2">
-          <h3 class="jt-sub-title">收盘播客 <span class="jt-title-en">MARKET PODCAST</span></h3>
+          <h3 class="jt-sub-title">市场收盘播客 <span class="jt-title-en">MARKET BRIEFING</span></h3>
           <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
@@ -758,6 +758,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
             <header class="jt-rd-header"><div><div class="jt-rd-brand">JAMES TERMINAL <span> / </span> RESEARCH</div><p>全球宏观策略 · 市场复盘 · 每日深度播客</p></div><button id="jtRecapRefresh" type="button" class="jt-rd-refresh">↻ 刷新总结</button></header>
             <div id="jtRecapMeta" class="jt-rd-meta" role="status">研究复盘加载中…</div>
             <div class="jt-rd-thesis jt-rd-conclusion"><div class="jt-rd-kicker">结论 · TODAY'S THESIS</div><h3 id="jtRecapHeadline">研究观点加载中…</h3><div id="jtRecapMarket" class="jt-rd-market"></div><div class="jt-rd-riskbar" aria-label="风险评分色条"><div class="jt-rd-riskbar-track"><span id="jtRdRiskMarker" class="jt-rd-riskbar-marker" hidden></span></div><div class="jt-rd-riskbar-labels"><span>低风险</span><span id="jtRdRiskLabel">风险评分 --</span><span>高风险</span></div></div></div>
+            <div class="jt-rd-listen" id="jtRdListen"><div class="jt-rd-kicker">市场收盘播客 · MARKET BRIEFING</div><div id="jtVoiceSync" class="jt-rd-voice" role="status" hidden></div><div class="jt-rd-update-slot"><button id="jtPodcastUpdateHint" type="button" hidden onclick="loadPodcastFromJSON(true)" title="当前节目播放完成后可切换">新一期可用 · 更新节目</button></div><div id="podcastList" class="jt-rd-playlist"><p>播客加载中…</p></div><div id="jtPodcastArchive" class="jt-rd-archive"></div></div>
             <button type="button" class="jt-rd-more" id="jtRdMoreBtn" aria-expanded="false" aria-controls="jtRdMore">展开投研 ▾</button>
             <div id="jtRdMore" class="jt-rd-more-wrap">
             <div class="jt-rd-brief" aria-label="关键数据、风险变化、明日看点">
@@ -766,11 +767,10 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
               <div class="jt-rd-brief-col"><h4>明日看点</h4><ul id="jtRdBriefNext"><li>--</li></ul></div>
             </div>
             <div id="jtRecapCards" class="jt-rd-grid" aria-label="四大研究观察"></div><nav class="jt-rd-nav" aria-label="投研中心快捷导航"><button type="button" data-rd-target="jtRdReport">完整研报</button><button type="button" data-rd-target="jtRdListen">每日播客</button><button type="button" data-rd-target="jtRdDialogue">收盘研判</button><button type="button" data-rd-target="jtRdArchive">历史档案</button></nav>
-            <div class="jt-rd-listen" id="jtRdListen"><div class="jt-rd-kicker">每日收盘播客 · DAILY BRIEFING</div><div id="jtVoiceSync" class="jt-rd-voice" role="status" hidden></div><div class="jt-rd-update-slot"><button id="jtPodcastUpdateHint" type="button" hidden onclick="loadPodcastFromJSON(true)" title="当前节目播放完成后可切换">新一期可用 · 更新节目</button></div><div id="podcastList" class="jt-rd-playlist"><p>播客加载中…</p></div></div>
-            <div class="jt-rd-folds">
+                        <div class="jt-rd-folds">
               <details id="jtRdReport" class="jt-rd-fold"><summary><span><b>收盘研判与策略复盘</b> <span class="jt-sub-en">MARKET &amp; STRATEGY REVIEW</span><small id="jtRecapChapterCount">深度市场分析</small></span><span class="jt-rd-fold-meta" id="jtRdReportMeta"></span><span class="jt-rd-fold-chevron" aria-hidden="true"></span></summary><div id="jtRecapBody" class="jt-rd-body"></div></details>
               <details id="jtRdDialogue" class="jt-rd-fold"><summary><span><b>收盘研判对话全文</b> <span class="jt-sub-en">CLOSING REVIEW</span><small>James 与小北 · 对话全文</small></span><span class="jt-rd-fold-meta" id="jtRdDialogueMeta"></span><span class="jt-rd-fold-chevron" aria-hidden="true"></span></summary><div id="jtResearchDialogue" class="jt-rd-transcript"></div></details>
-              <details id="jtRdArchive" class="jt-rd-fold"><summary><span><b>历史研究档案</b> <span class="jt-sub-en">RESEARCH ARCHIVE</span><small>往期文字复盘与节目</small></span><span class="jt-rd-fold-meta" id="jtRdArchiveMeta"></span><span class="jt-rd-fold-chevron" aria-hidden="true"></span></summary><div class="jt-rd-archive-wrap"><div class="jt-rd-archive-tools"><label for="jtRdSearch">检索历史文字研报</label><input id="jtRdSearch" type="search" placeholder="日期、标题、研究关键词"><span id="jtRdSearchCount" role="status"></span></div><div id="jtRecapHistory" class="jt-rd-archive"></div><div id="jtPodcastArchive" class="jt-rd-archive"></div></div></details>
+              <details id="jtRdArchive" class="jt-rd-fold"><summary><span><b>历史研究档案</b> <span class="jt-sub-en">RESEARCH ARCHIVE</span><small>往期文字复盘与节目</small></span><span class="jt-rd-fold-meta" id="jtRdArchiveMeta"></span><span class="jt-rd-fold-chevron" aria-hidden="true"></span></summary><div class="jt-rd-archive-wrap"><div class="jt-rd-archive-tools"><label for="jtRdSearch">检索历史文字研报</label><input id="jtRdSearch" type="search" placeholder="日期、标题、研究关键词"><span id="jtRdSearchCount" role="status"></span></div><div id="jtRecapHistory" class="jt-rd-archive"></div></div></details>
             </div>
             </div>
           </div>
@@ -910,7 +910,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           <path d="M 26 92 A 74 74 0 0 1 174 92" fill="none" stroke="url(#grad-${uid})" stroke-width="10" stroke-linecap="round" />
           <text x="14" y="96" fill="#64748b" font-size="9" font-family="JetBrains Mono">0</text>
           <text x="178" y="96" fill="#64748b" font-size="9" font-family="JetBrains Mono">100</text>
-          <circle cx="${dotX}" cy="${dotY}" r="7" fill="#ffffff" stroke="${scoreColor}" stroke-width="3" />
+          ${Number.isFinite(score) ? `<circle cx="${dotX}" cy="${dotY}" r="7" fill="#ffffff" stroke="${scoreColor}" stroke-width="3" />` : ''}
         </svg>
       `;
     }
@@ -932,7 +932,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
                 ${item.badge}
               </div>
               <div class="min-w-0">
-                <div class="font-bold text-white text-sm truncate">${item.title}</div>
+                <div class="font-bold text-white text-sm" title="${item.title}">${item.title}</div>
                 <div class="text-[10px] text-slate-400 truncate">${item.subTitle}</div>
               </div>
             </div>
@@ -943,7 +943,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           </div>
 
           <div class="my-2 relative">
-            ${renderArcSVG(Number.isFinite(item.score) ? item.score : 0, st.color, uid)}
+            ${renderArcSVG(item.score, st.color, uid)}
             <div class="text-center -mt-8">
               <div class="text-2xl sm:text-3xl font-extrabold font-mono-num" style="color: ${st.color}">${Number.isFinite(item.score) ? item.score : '--'}</div>
               <div class="text-[10px] text-slate-400">${scoreCaption}</div>
@@ -2190,7 +2190,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       const secs = topFoldSections();
       const open = secs.filter(topFoldExpanded).length;
       const allOpen = secs.length > 0 && open === secs.length;
-      btn.textContent = (allOpen ? '收起大区' : '展开大区') + ' · 已展开 ' + open + '/' + secs.length;
+      btn.textContent = window.innerWidth<640 ? (allOpen?'收起':'展开') : (allOpen ? '收起大区' : '展开大区') + ' · 已展开 ' + open + '/' + secs.length;
       btn.setAttribute('aria-pressed', String(allOpen));
     }
     window.updateTopFoldSwitch = updateTopFoldSwitch;
@@ -2336,7 +2336,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           <button type="button" onclick="togglePodcastPlay(this)" class="jt-rd-play" data-state="ready" aria-label="播放">${podcastPlayIcon('ready')}</button>
           <button type="button" class="jt-rd-skip" onclick="skipPodcast(this,15)" aria-label="前进15秒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg><small>15</small></button>
         </div>
-        <audio preload="none" data-podcast-file="${escPodcastText(ep.file)}" ontimeupdate="updatePodcastBar(this)" onloadedmetadata="updatePodcastBar(this)" onplay="syncPodcastPlayer(this);loadRealPodcastWave(this)" onpause="syncPodcastPlayer(this)" onended="syncPodcastPlayer(this)"></audio>
+        <audio preload="metadata" data-podcast-file="${escPodcastText(ep.file)}" ontimeupdate="updatePodcastBar(this)" onloadedmetadata="updatePodcastBar(this)" onplay="syncPodcastPlayer(this)" onpause="syncPodcastPlayer(this)" onended="syncPodcastPlayer(this)"></audio>
       </div>`;
     }
     async function loadRealPodcastWave(audio) {
@@ -2372,11 +2372,12 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       if(audio.duration)apply();else audio.addEventListener('loadedmetadata',apply,{once:true});
     }
     async function ensurePodcastSrc(audio) {
-      if (audio.src) return true;
+      if (audio.getAttribute('src')) return true;
       const file = audio.dataset.podcastFile || '';
       try {
         if (file.endsWith('.mp3')) { audio.src = './' + file; return true; }
         const res = await fetch('./' + file, { cache: 'no-store' });
+        if(!res.ok)throw Error('Audio unavailable');
         const b64 = (await res.text()).trim();
         const bin = atob(b64);
         const bytes = new Uint8Array(bin.length);
@@ -2436,11 +2437,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       window.addEventListener('pointerup', up);
     }
     function setPodcastRate(btn, rate) {
-      const box = btn.closest('[data-podcast-ep]');
-      const audio = box ? box.querySelector('audio') : null;
-      if (audio) audio.playbackRate = rate;
-      box.querySelectorAll('.podcast-rate').forEach(b => b.classList.remove('text-emerald-400','font-bold'));
-      btn.classList.add('text-emerald-400','font-bold');
+      window.jtSetPodcastRate(rate);
     }
     async function seekPodcastChapter(btn, ratio) {
       const box = btn.closest('[data-podcast-ep]');
@@ -2824,7 +2821,8 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           <div class="jt-rd-episode-main">
             <div class="jt-rd-episode-date">${escPodcastText(podcastMeta(latest))}</div>
             <h4>${escPodcastText(latest.title)}</h4>
-            <div class="jt-rd-host">主持：James 与小北</div>
+            <div class="jt-rd-host">James / 小北 · ${escPodcastText(fmtPodcastDur(latest.durationSec))}${Number.isFinite(latest.score)?` · 风险评分 <b class="jt-rd-score">${latest.score}</b>${history[0]&&Number.isFinite(history[0].score)?` <span class="jt-rd-delta">${latest.score-history[0].score<=0?'↓':'↑'} ${Math.abs(latest.score-history[0].score)}</span>`:''}`:''}</div>
+            ${latest.description?`<div class="jt-rd-takeaway"><span>核心观点 · KEY TAKEAWAY</span><p>${escPodcastText(latest.description)}</p></div>`:''}
             ${podcastNotesHTML(latest)}
             ${podcastAudioHTML(latest)}
             <div class="jt-rd-rates"><span>倍速</span>
@@ -2836,10 +2834,12 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           </div>
         </div>`;
       listEl.innerHTML=html;
-      if(archive)archive.innerHTML=history.length?'<div class="jt-rd-kicker">历史播客 · '+history.length+' 期</div>'+history.map(ep=>`
-        <details class="jt-rd-past" data-podcast-ep><summary><span>${escPodcastText(ep.title)}</span><small>${escPodcastText(podcastMeta(ep))}</small></summary>
-        ${podcastNotesHTML(ep)}${podcastAudioHTML(ep)}${podcastCaptionsHTML(ep)}</details>`).join(''):'';
+      if(archive)archive.innerHTML=history.length?'<div class="jt-rd-kicker">历史回顾 · ARCHIVE · '+String(history.length+1).padStart(2,'0')+'</div>'+history.map((ep,hi)=>`
+        <details class="jt-rd-past" data-podcast-ep ${hi>=3?'hidden data-archive-extra':''}><summary><span>${escPodcastText(ep.title)}</span><small>${escPodcastText(podcastMeta(ep))}</small></summary>
+        ${podcastNotesHTML(ep)}${podcastAudioHTML(ep)}${podcastCaptionsHTML(ep)}</details>`).join('')+(history.length>3?'<button type="button" class="jt-rd-archive-more" onclick="this.parentElement.querySelectorAll(\'[data-archive-extra]\').forEach(n=>n.hidden=false);this.remove()">全部记录 · 展开其余 '+(history.length-3)+' 期</button>':''):'';
       listEl.dataset.episodeSignature = episodeSignature;
+      const warm=listEl.querySelector('audio');
+      if(warm&&/\.mp3$/i.test(warm.dataset.podcastFile||''))ensurePodcastSrc(warm);
       window.dispatchEvent(new CustomEvent('jt:podcast-list',{detail:eps}));
       loadPodcastTicker();
     }
@@ -3132,14 +3132,86 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <style>canvas{max-height:320px}#sec-market-radar canvas{max-height:none}</style>
 
-<script src="./assets/jt-workspace.js?v=41"></script>
+<script src="./assets/jt-workspace.js?v=43"></script>
 <script src="./assets/jt-intelligence.js?v=18"></script>
 <script src="./assets/jt-breadth.js?v=5"></script>
 <script src="./assets/jt-technical-core.js?v=14"></script>
-<script src="./assets/jt-market-radar.js?v=58"></script>
+<script src="./assets/jt-market-radar.js?v=58-obs1"></script>
 <script>document.getElementById('jtRiskVooDetails')?.addEventListener('toggle',function(){if(this.open&&typeof vooChartInstance!=='undefined'&&vooChartInstance)requestAnimationFrame(()=>vooChartInstance.resize());});</script>
 <script src="./assets/jt-market-quotes.js?v=11"></script>
-<script src="./assets/jt-podcast-summary.js?v=13"></script>
-<script src="./assets/jt-lifecycle-liquidity.js?v=24"></script>
+<script src="./assets/jt-podcast-summary.js?v=14"></script>
+<script src="./assets/jt-lifecycle-liquidity.js?v=24-obs1"></script>
+<!-- jt-podcast-runtime-v2 -->
+<style>
+#sec-podcast,#sec-research{min-width:0;max-width:100%}
+#sec-podcast:not(.section-collapsed)>.section-body{display:block}
+#jtRdListen[hidden]{display:none!important}
+#jtMiniRate{background:#142833;color:#d7f4ee;border:1px solid #3c8b7d;border-radius:6px;padding:4px;max-width:65px}
+@media(max-width:759px){#sec-podcast .jt-rd-episode{display:flex;flex-direction:column;min-width:0}#sec-podcast .jt-rd-episode-main{min-width:0;width:100%}#sec-podcast .jt-rd-rates{display:flex;flex-wrap:wrap;gap:8px}#sec-podcast .podcast-rate{min-width:44px;min-height:44px}}
+</style>
+<script>(function(){
+  'use strict';
+  const rates=[1,1.25,1.5,2];
+  let chosen=1;
+  try{const n=Number(localStorage.getItem('jt_podcast_rate_v2'));if(rates.includes(n))chosen=n;}catch(e){}
+  const isAudio=a=>a instanceof HTMLAudioElement&&a.closest('#sec-podcast');
+  const audios=()=>Array.from(document.querySelectorAll('#sec-podcast audio'));
+  function apply(a){if(!a)return;a.defaultPlaybackRate=chosen;a.playbackRate=chosen;if('preservesPitch' in a)a.preservesPitch=true;}
+  function paint(){
+    document.querySelectorAll('#sec-podcast .podcast-rate').forEach(b=>{
+      const n=Number(b.textContent.trim().replace(/[x×]/g,''));
+      b.classList.toggle('text-emerald-400',n===chosen);b.classList.toggle('font-bold',n===chosen);
+      b.setAttribute('aria-pressed',String(n===chosen));
+    });
+    const select=document.getElementById('jtMiniRate');if(select)select.value=String(chosen);
+  }
+  window.jtSetPodcastRate=function(rate){
+    const n=Number(rate);if(!rates.includes(n))return;
+    chosen=n;try{localStorage.setItem('jt_podcast_rate_v2',String(n));}catch(e){}
+    audios().forEach(apply);paint();
+  };
+  for(const type of ['loadstart','loadedmetadata','play'])document.addEventListener(type,e=>{if(isAudio(e.target))apply(e.target);},true);
+  function refresh(){
+    audios().forEach(a=>{if(!a.dataset.jtRateBound){a.dataset.jtRateBound='1';apply(a);}});
+    paint();
+  }
+  function showPodcast(){
+    const pod=document.getElementById('sec-podcast');if(!pod)return;
+    for(let el=pod;el&&el!==document.body;el=el.parentElement){
+      el.hidden=false;el.classList.remove('section-collapsed');
+      if(el.tagName==='DETAILS')el.open=true;
+    }
+    const listen=document.getElementById('jtRdListen');if(listen)listen.hidden=false;
+    window.jtWorkspace?.saveSections?.();
+    window.dispatchEvent(new Event('resize'));
+  }
+  function miniRate(){
+    const mini=document.getElementById('jtMiniPlayer');
+    if(!mini||document.getElementById('jtMiniRate'))return;
+    const select=document.createElement('select');select.id='jtMiniRate';select.setAttribute('aria-label','播放倍速');
+    rates.forEach(n=>{const o=document.createElement('option');o.value=String(n);o.textContent=n+'×';select.append(o);});
+    select.value=String(chosen);select.onchange=()=>window.jtSetPodcastRate(select.value);
+    mini.insertBefore(select,mini.querySelector('.jt-mini-close'));
+  }
+  function start(){
+    // Invalidate only podcast visibility once, keep other saved fold preferences.
+    let repaired=false;try{repaired=localStorage.getItem('jt_podcast_visibility_v2')==='1';}catch(e){}
+    if(!repaired){showPodcast();try{localStorage.setItem('jt_podcast_visibility_v2','1');}catch(e){}}
+    const hash=location.hash.slice(1);
+    if(['sec-research','sec-podcast','zone-podcast','jtRdListen'].includes(hash))showPodcast();
+    refresh();miniRate();
+    const list=document.getElementById('podcastList');
+    if(list)new MutationObserver(refresh).observe(list,{childList:true,subtree:true});
+    window.addEventListener('jt:podcast-list',refresh);
+    window.addEventListener('hashchange',()=>{if(['sec-research','sec-podcast','zone-podcast','jtRdListen'].includes(location.hash.slice(1)))showPodcast();});
+    document.addEventListener('click',e=>{
+      const a=e.target.closest('a[data-jt-target],a[href="#sec-podcast"],a[href="#sec-research"]');
+      const b=e.target.closest('[data-rd-target="jtRdListen"]');
+      if(a&&['sec-research','sec-podcast','zone-podcast'].includes(a.dataset.jtTarget||a.hash.slice(1))||b)showPodcast();
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
 </body>
 </html>
