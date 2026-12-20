@@ -69,6 +69,7 @@ style.textContent=`
 .jtll-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 @media(max-width:560px){.jtll-chips{grid-template-columns:repeat(2,1fr)}}
 .jtll-chip{text-align:left;background:#141e2a;border:1px solid #2c4356;border-radius:9px;padding:7px 9px;color:#e8eef2;cursor:pointer;font-family:inherit}
+.jtll-pool-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.jtll-pool-tab{background:transparent;color:#8fa3b0;border:0;border-bottom:2px solid transparent;padding:8px 10px;min-height:40px;font:inherit;font-size:12px;cursor:pointer}.jtll-pool-tab.on{color:#8cdae2;border-bottom-color:#63b3c2}.jtll-pool-tab:focus-visible{outline:2px solid #63b3c2;outline-offset:2px}
 .jtll-chip:hover,.jtll-chip.sel{border-color:#22d3ee;box-shadow:0 0 0 1px rgba(34,211,238,.35)}
 .jtll-chip b{font-size:13px}.jtll-chip em{font-style:normal;font-size:10px;color:#9fd3de;border:1px solid #2c4a5a;border-radius:4px;padding:0 4px;margin-left:4px}
 .jtll-chip small{display:block;color:#8fa3b0;font-size:11px;margin-top:2px;font-family:ui-monospace,monospace}
@@ -121,7 +122,15 @@ const lifeSavedRaw=lifeStore.get();const lifeSaved=lifeSavedRaw&&lifeSavedRaw.v=
 const lifeState={open:lifeSaved.open===true,filter:lifeSaved.filter||null,group:null,ticker:null,showAll:false,pendingJump:null};
 function saveLife(){lifeStore.set({v:2,open:lifeState.open,filter:lifeState.filter});}
 let lastRadar=null;
+// jt-observation-pool-v1
+const OBS_CONFIG={"AI 云计算":[{"symbol":"DOCN","reason":"开发者云平台","reference":"https://www.digitalocean.com/"},{"symbol":"AKAM","reason":"分布式云与边缘计算","reference":"https://www.akamai.com/cloud"}],"AI 算力芯片":[{"symbol":"QCOM","reason":"端侧 AI 芯片","reference":"https://www.qualcomm.com/"},{"symbol":"NXPI","reason":"嵌入式与边缘 AI","reference":"https://www.nxp.com/"}],"存储与硬盘":[{"symbol":"NTAP","reason":"企业数据存储","reference":"https://www.netapp.com/"},{"symbol":"SIMO","reason":"NAND 闪存控制器","reference":"https://www.siliconmotion.com/company/overview"}],"光通信与网络":[{"symbol":"AAOI","reason":"光器件与光模块","reference":"https://ao-inc.com/"},{"symbol":"CIEN","reason":"光网络与互联","reference":"https://www.ciena.com/about"}],"半导体设备":[{"symbol":"TER","reason":"半导体测试设备","reference":"https://www.teradyne.com/semiconductor-testing/"},{"symbol":"ONTO","reason":"半导体检测与量测","reference":"https://ontoinnovation.com/"}],"AI 电力能源":[{"symbol":"TLN","reason":"独立发电商","reference":"https://www.talenenergy.com/about-us/"},{"symbol":"NRG","reason":"电力与能源服务","reference":"https://www.nrg.com/"}],"数据中心配套":[{"symbol":"NVT","reason":"电气连接与液冷配套","reference":"https://www.nvent.com/"},{"symbol":"TT","reason":"数据中心制冷","reference":"https://www.trane.com/commercial/north-america/us/en/markets/data-centers/products.html"}],"企业软件":[{"symbol":"MDB","reason":"数据库平台","reference":"https://www.mongodb.com/company"},{"symbol":"DDOG","reason":"云可观测性平台","reference":"https://www.datadoghq.com/monitoring/cloud-observability/"}],"网络安全":[{"symbol":"FTNT","reason":"网络安全平台","reference":"https://www.fortinet.com/"},{"symbol":"S","reason":"终端与云安全","reference":"https://www.sentinelone.com/platform/"}],"科技巨头":[{"symbol":"SAP","reason":"企业应用与云软件同行","reference":"https://www.sap.com/about/company.html"},{"symbol":"NFLX","reason":"大型流媒体科技同行","reference":"https://ir.netflix.net/"}],"量子计算":[{"symbol":"QUBT","reason":"光子与量子计算相关","reference":"https://www.qci-us.com/investor-relations"}],"医疗健康":[{"symbol":"TMO","reason":"生命科学工具与服务","reference":"https://www.thermofisher.com/"},{"symbol":"MRK","reason":"制药与医疗","reference":"https://www.merck.com/"}],"必需消费":[{"symbol":"CL","reason":"日化与口腔护理","reference":"https://www.colgatepalmolive.com/"},{"symbol":"MDLZ","reason":"食品与零食","reference":"https://www.mondelezinternational.com/"}],"金融资本":[{"symbol":"BAC","reason":"银行与金融服务","reference":"https://www.bankofamerica.com/"},{"symbol":"C","reason":"银行与金融服务","reference":"https://www.citigroup.com/"}],"贵金属":[{"symbol":"WPM","reason":"贵金属流协议业务","reference":"https://www.wheatonpm.com/"},{"symbol":"FNV","reason":"贵金属特许权与流协议","reference":"https://www.franco-nevada.com/"}]};
+let obsData=null,obsAttempted=false;
+const memberModes=Object.create(null);
+const obsItems=g=>{const core=new Set((lastRadar?.groups||[g]).flatMap(x=>x.members||[]));return(OBS_CONFIG[g.name]||[]).filter(x=>!core.has(x.symbol));};
+const isExtended=g=>memberModes[g.name]==='observation';
 if(lifeEl)lifeEl.addEventListener('click',e=>{
+  const pool=e.target.closest('[data-jtll-pool]');
+  if(pool){const name=pool.getAttribute('data-jtll-group');memberModes[name]=pool.getAttribute('data-jtll-pool');lifeState.ticker=null;lifeState.showAll=false;if(lastRadar)renderLifecycle(lastRadar);return;}
   const wb=e.target.closest('[data-jtll-workbench]');
   if(wb){window.dispatchEvent(new CustomEvent('jt:open-workbench',{detail:{symbol:wb.getAttribute('data-jtll-workbench')}}));return;}
   const stc=e.target.closest('[data-jtll-structure]');
@@ -137,13 +146,16 @@ if(lifeEl)lifeEl.addEventListener('click',e=>{
   else if(lead){const gn=lead.getAttribute('data-jtll-group'),tk=lead.getAttribute('data-jtll-leader');
     // 点龙头代码（Jen 2026-12-19）：直接展开成分股并打开该股详情；再点收起详情
     if(lifeState.group===gn&&lifeState.ticker===tk)lifeState.ticker=null;
-    else{lifeState.group=gn;lifeState.ticker=tk;lifeState.showAll=false;}
+    else{lifeState.group=gn;memberModes[gn]='core';lifeState.ticker=tk;lifeState.showAll=false;}
     lifeState.open=true;}
   else if(mb){const v=mb.getAttribute('data-jtll-members');
     lifeState.group=lifeState.group===v?null:v;lifeState.ticker=null;lifeState.showAll=false;}
   else if(chip){lifeState.group=chip.getAttribute('data-jtll-group');
     const v=chip.getAttribute('data-jtll-ticker');
-    lifeState.ticker=lifeState.ticker===v?null:v;}
+    lifeState.ticker=lifeState.ticker===v?null:v;
+    if(lifeState.ticker&&memberModes[lifeState.group]==='observation'){
+      window.dispatchEvent(new CustomEvent('jt:open-observation',{detail:{symbol:lifeState.ticker,group:lifeState.group}}));
+    }}
   else if(more){lifeState.showAll=!lifeState.showAll;}
   else if(close){lifeState.ticker=null;}
   else return;
@@ -185,16 +197,26 @@ function priceTime(m){return ok(m.d.quoteTs)?'盘中价 '+etTime(m.d.quoteTs):m.
 function pendingOf(g,radar){return (g.pendingMembers&&g.pendingMembers.length?g.pendingMembers:(g.members||[]).filter(s=>!(radar.stocks||{})[s]?.date));}
 function pct(x){return ok(x)?'<span class="'+(x>=0?'jtll-up':'jtll-down')+'">'+sgn(x)+'%</span>':'--';}
 function stocksPanel(g,st,radar){
-  const all=memberRows(g,radar.stocks),shown=lifeState.showAll?all:all.slice(0,8);
+  const extended=isExtended(g),items=obsItems(g);
+  const all=extended?items.map(item=>{
+    const v=obsData?.stocks?.[item.symbol],b=v?.bars||[],ind=v?.indicators||{},fresh=!!v?.date&&v.date===(radar.expectedDate||radar.date);
+    return {t:item.symbol,pending:!v?.date,role:'扩展观察',reason:item.reason,reference:item.reference,
+      d:{date:v?.date,price:b.at(-1)?.[4],change:b.length>1&&b.at(-2)[4]>0?(b.at(-1)[4]/b.at(-2)[4]-1)*100:null,ret5:ind.ret5,rsi:ind.rsi,rvol:ind.rvol,structureFresh:fresh,week52Position:ok(ind.high52)&&ok(ind.low52)&&ind.high52>ind.low52?cl(100*(b.at(-1)[4]-ind.low52)/(ind.high52-ind.low52),0,100):null}};
+  }):memberRows(g,radar.stocks);
+  const shown=lifeState.showAll?all:all.slice(0,8);
   const sel=all.find(m=>m.t===lifeState.ticker);
-  let h='<div class="jtll-stocks"><div class="jtll-cap">成分股 '+all.length+' 只 · 龙头第一、其余按 5 日收益排 · 组日线/结构数据日 '+esc(radar.expectedDate||radar.date||'--')+' · 成分股现价：'+(radar.mode==='intraday'?'盘中报价（每只标注美东时间）':'日线收盘（每只标注日期）')+' · 5日/RSI 为组日线口径 · 点代码看详情</div>'
+  const tab=(mode,label,on)=>'<button type="button" class="jtll-pool-tab'+(on?' on':'')+'" data-jtll-pool="'+mode+'" data-jtll-group="'+esc(g.name)+'" aria-pressed="'+on+'">'+label+'</button>';
+  let h='<div class="jtll-stocks"><div class="jtll-pool-tabs" role="group" aria-label="成员范围">'
+    +tab('core','核心成员 '+(g.members||[]).length,!extended)+tab('observation','扩展观察 '+items.length,extended)+'</div><div class="jtll-cap">'
+    +(extended?'仅对应本主线 · 不参与核心评分/阶段/广度 · 独立已完成日线；目标 '+esc(radar.expectedDate||radar.date||'--')+' · '+(obsAttempted?(obsData?'采集数据已读取':'采集文件暂不可用'):'等待采集文件'):'核心成员 '+all.length+' 只 · 龙头第一、其余按 5 日收益排 · 组日线/结构数据日 '+esc(radar.expectedDate||radar.date||'--')+' · 成分股现价：'+(radar.mode==='intraday'?'盘中报价（每只标注美东时间）':'日线收盘（每只标注日期）')+' · 5日/RSI 为组日线口径 · 点代码看详情')+'</div>'
+    +(extended&&!items.length?'<div class="jtll-cap">本主线暂无额外观察成员。</div>':'')
     +'<div class="jtll-chips">'+shown.map(m=>'<button type="button" class="jtll-chip'+(lifeState.ticker===m.t?' sel':'')
       +'" data-jtll-group="'+esc(g.name)+'" data-jtll-ticker="'+esc(m.t)+'" aria-expanded="'+(lifeState.ticker===m.t)+'"><b>'+esc(m.t)+'</b><em>'+m.role+'</em>'
-      +'<small>'+(m.pending&&!ok(m.d.price)?'待管线采集':(ok(m.d.price)?m.d.price.toFixed(2):'--')+' '+pct(m.d.change)+' · 5日 '+pct(m.d.ret5))+' · '+esc(priceTime(m))+'</small></button>').join('')+'</div>';
+      +'<small>'+(m.pending&&!ok(m.d.price)?(extended?'待独立采集':'待管线采集'):(ok(m.d.price)?m.d.price.toFixed(2):'--')+' '+pct(m.d.change)+' · 5日 '+pct(m.d.ret5))+' · '+esc(priceTime(m))+(extended&&m.d.date&&!m.d.structureFresh?' · 日线滞后':'')+'</small>'+(extended?'<small>'+esc(m.reason)+'</small>':'')+'</button>').join('')+'</div>';
   if(all.length>8)h+='<button type="button" class="jtll-more" data-jtll-more>'+(lifeState.showAll?'收起至 8 只 ▴':'展开全部 '+all.length+' 只 ▾')+'</button>';
-  if(sel){const d=sel.d,priv=location.hostname.endsWith('workers.dev');
-    h+='<div class="jtll-detail"><h4>'+esc(sel.t)+' <small>'+esc(g.name)+' · '+sel.role+' · 阶段 '+esc(st||'待采集')+' · 组日线 '+esc(radar.expectedDate||radar.date||'--')+' · 现价 '+esc(priceTime(sel))+'</small></h4>'
-      +(sel.pending?'<div class="jtll-cap">新成员待管线采集：本站日线/结构/5日数据尚未采集（非该股历史不足），采集完成后自动纳入组评分与生命周期。</div>':'')
+  if(sel){const d=sel.d,priv=location.hostname.endsWith('workers.dev')||location.hostname==='127.0.0.1'||location.hostname==='localhost'||!!document.querySelector('meta[name="jt-private-origin"]');
+    h+='<div class="jtll-detail"><h4>'+esc(sel.t)+' <small>'+esc(g.name)+' · '+sel.role+' · 所属主线阶段 '+esc(st||'待采集')+' · 组日线 '+esc(radar.expectedDate||radar.date||'--')+' · 现价 '+esc(priceTime(sel))+'</small></h4>'
+      +(extended?'<div class="jtll-cap">扩展观察 · '+esc(sel.reason)+' · 不自动继承主线阶段、不参与核心评分。<a href="'+esc(sel.reference)+'" target="_blank" rel="noopener noreferrer">业务依据</a>'+(sel.pending?' · 待独立日线采集':!d.structureFresh?' · 历史日线已滞后':' · 已完成日线')+'</div>':sel.pending?'<div class="jtll-cap">核心成员待原管线采集。</div>':'')
       +'<div class="jtll-kpis"><span>现价（'+esc(priceTime(sel))+'） <b>'+(ok(d.price)?d.price.toFixed(2):'--')+'</b></span><span>当日 '+pct(d.change)+'</span>'
       +'<span>5日 '+pct(d.ret5)+'</span><span>RSI <b>'+(ok(d.rsi)?d.rsi.toFixed(0):'--')+'</b></span>'
       +'<span>量比 <b>'+(ok(d.rvol)?d.rvol.toFixed(2)+'x':'--')+'</b></span><span title="52周区间位置：0=52周低点，100=52周高点；按确认日线收盘计算，盘中不乱跳">52周分 <b>'+(ok(d.week52Position)?Math.round(d.week52Position):'--')+'</b></span><span>期权 IV30 <b>'+(priv?'工作台查看':'私人云查看')+'</b></span></div>'
@@ -304,6 +326,22 @@ async function load(path){
   if(!r.ok)throw new Error('HTTP '+r.status);
   return r.json();
 }
+async function refreshObservations(){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  try{
+    const local=location.hostname==='127.0.0.1'||location.hostname==='localhost'||!!document.querySelector('meta[name="jt-private-origin"]');
+    const r=await fetch(local?'/_observations':'./data/mainline_observations.json?v='+Math.floor(Date.now()/60000),{cache:'no-cache',signal:controller.signal});
+    if(!r.ok)throw Error('Observation data unavailable');
+    const v=await r.json();
+    if(v.schema!==1||v.scope!=='public_daily_observation'||!v.stocks||typeof v.stocks!=='object')throw Error('Observation schema');
+    if(!obsData||Date.parse(v.updatedAt)>=Date.parse(obsData.updatedAt))obsData=v;
+    window.dispatchEvent(new CustomEvent('jt:observation-data',{detail:{groups:OBS_CONFIG,stocks:obsData.stocks,expectedDate:obsData.expectedDate}}));
+  }catch(e){/* Keep a dated prior snapshot, never mark it fresh. */}
+  finally{obsAttempted=true;clearTimeout(timer);if(lastRadar)renderLifecycle(lastRadar);}
+}
+window.dispatchEvent(new CustomEvent('jt:observation-data',{detail:{groups:OBS_CONFIG,stocks:{},expectedDate:null}}));
+refreshObservations();
+setInterval(refreshObservations,5*60*1000);
 async function refresh(){
   try{
     const [radar,quotes]=await Promise.all([load('market_radar.json'),load('market_quotes.json')]);

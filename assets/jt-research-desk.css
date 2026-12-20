@@ -177,3 +177,23 @@
 
 #jtRecap .jt-rd-nav button.is-open{background:#1e4658;border-color:#63b3c2;color:#dcf7fd;box-shadow:0 0 0 1px rgba(127,208,222,.35)}
 #jtRecap .jt-rd-fold>summary{cursor:pointer}
+
+@media(max-width:760px){#jtRecap .jt-rd-listen{display:grid!important}#jtRecap #podcastList,#jtRecap #jtPodcastArchive{display:block!important;min-height:0}#jtRecap .jt-rd-episode{grid-template-columns:minmax(0,1fr)!important}#jtRecap .jt-rd-cover{display:none!important}#jtRecap .jt-rd-audio{display:grid!important}}
+
+/* Scheme D podcast */
+#sec-podcast .jt-rd-listen{background:#111D29;border-radius:8px}
+#sec-podcast .jt-rd-takeaway{background:#0B1119;border:1px solid rgba(56,213,237,.25);border-radius:8px;padding:12px;margin:10px 0}
+#sec-podcast .jt-rd-takeaway span{color:#38D5ED;font-size:11px;font-weight:700;letter-spacing:.08em}
+#sec-podcast .jt-rd-takeaway p{color:#e6eef7;font-size:14px;line-height:1.6;margin:6px 0 0}
+#sec-podcast .jt-rd-score{color:#FFBA49;font-size:20px;font-variant-numeric:tabular-nums}
+#sec-podcast .jt-rd-delta{color:#36C6A0}
+#sec-podcast .jt-rd-past{border-bottom:1px solid rgba(140,165,184,.18);border-radius:0;padding:10px 2px}
+#sec-podcast .jt-rd-archive-more{color:#38D5ED;background:none;border:0;padding:12px 2px;font-size:13px;cursor:pointer}
+@media(max-width:639px){#sec-podcast .jt-rd-cover{display:none}#sec-podcast .jt-rd-episode{grid-template-columns:1fr!important}}
+
+/* v172: player outside collapsed wrap; risk labels never break */
+#jtRecap .jt-rd-more-wrap.jt-rd-more-open{display:grid}
+#jtRecap .jt-rd-riskbar-labels{gap:8px;align-items:baseline}
+#jtRecap .jt-rd-riskbar-labels>span{white-space:nowrap;flex:none}
+#jtRecap .jt-rd-riskbar-labels>#jtRdRiskLabel{flex:1 1 auto;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){#jtRecap .jt-rd-listen{display:grid!important}}
