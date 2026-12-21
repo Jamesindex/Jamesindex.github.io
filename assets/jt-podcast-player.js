@@ -4,7 +4,7 @@
    must not break the main page. Rollback: remove this script tag. */
 (function () {
   'use strict';
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var RATES = [1, 1.25, 1.5, 2];
   var STORE_KEY = 'jt_podcast_rate_v2';
   var chosen = 1;
@@ -26,15 +26,30 @@
   function apply(a) {
     if (!a) return;
     safe(function () {
-      if (a.defaultPlaybackRate !== chosen) a.defaultPlaybackRate = chosen;
       if (a.playbackRate !== chosen) a.playbackRate = chosen;
+      if (a.defaultPlaybackRate !== chosen) a.defaultPlaybackRate = chosen;
       if ('preservesPitch' in a) a.preservesPitch = true;
+      if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = true;
+    });
+  }
+  function syncFromUI(a) {
+    safe(function () {
+      var wrap = a && a.closest ? a.closest('.jt-rd-audio') : null;
+      var select = wrap ? wrap.querySelector('.jt-rd-rate-select') : null;
+      if (!select || !select.dataset.jtRateTouched) return;
+      var n = Number(select.value);
+      if (RATES.indexOf(n) >= 0 && n !== chosen) {
+        chosen = n;
+        safe(function () { localStorage.setItem(STORE_KEY, String(n)); });
+      }
     });
   }
   function correctDrift(a) {
     // WebKit (Safari/iOS) resets playbackRate to 1 on src load and seek;
     // desktop Chrome keeps it. Correct any drift, whatever the cause.
-    if (isAudio(a) && a.playbackRate !== chosen) apply(a);
+    if (!isAudio(a)) return;
+    syncFromUI(a);
+    if (a.playbackRate !== chosen || a.defaultPlaybackRate !== chosen) apply(a);
   }
   function paint() {
     safe(function () {
@@ -67,6 +82,7 @@
     // audio nodes and restore the chosen rate. Playback state of
     // existing nodes is never touched.
     safe(function () {
+      paint();
       audios().forEach(function (a) {
         if (!a.dataset.jtRateBound) { a.dataset.jtRateBound = '1'; }
         correctDrift(a);
@@ -119,16 +135,16 @@
       if (['sec-research', 'sec-podcast', 'zone-podcast', 'jtRdListen'].indexOf(hash) >= 0) showPodcast();
       refresh();
 
-      ['loadstart', 'loadedmetadata', 'canplay', 'play', 'playing', 'seeked', 'ratechange', 'timeupdate']
+      ['loadstart', 'loadedmetadata', 'canplay', 'canplaythrough', 'play', 'playing', 'seeking', 'seeked', 'ratechange', 'timeupdate', 'waiting', 'durationchange', 'emptied']
         .forEach(function (type) {
           document.addEventListener(type, function (e) { correctDrift(e.target); }, true);
         });
 
-      // Safety net: while playing, drift is corrected within a second
+      // Safety net: while playing, drift is corrected within 250ms
       // even if no media event fires.
       setInterval(function () {
         audios().forEach(function (a) { if (!a.paused && !a.ended) correctDrift(a); });
-      }, 1000);
+      }, 250);
 
       var pending = false;
       var observer = new MutationObserver(function () {
@@ -144,6 +160,11 @@
       window.addEventListener('hashchange', function () {
         if (['sec-research', 'sec-podcast', 'zone-podcast', 'jtRdListen'].indexOf(location.hash.slice(1)) >= 0) showPodcast();
       });
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.classList && e.target.classList.contains('jt-rd-rate-select')) {
+          e.target.dataset.jtRateTouched = '1';
+        }
+      }, true);
       document.addEventListener('click', function (e) {
         safe(function () {
           var a = e.target.closest('a[data-jt-target],a[href="#sec-podcast"],a[href="#sec-research"]');
@@ -162,7 +183,15 @@
     getRate: function () { return chosen; },
     setRate: setRate,
     refresh: refresh,
-    showPodcast: showPodcast
+    showPodcast: showPodcast,
+    applyTo: function (a) { if (isAudio(a)) { syncFromUI(a); apply(a); } },
+    getState: function () {
+      return { version: VERSION, chosen: chosen,
+        audios: audios().map(function (a) {
+          return { rate: a.playbackRate, def: a.defaultPlaybackRate,
+                   paused: a.paused, t: a.currentTime, src: a.currentSrc ? a.currentSrc.slice(0, 5) : '' };
+        }) };
+    }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
