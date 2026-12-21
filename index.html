@@ -2332,33 +2332,20 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       wrap.classList.toggle('jt-audio-playing',!audio.paused&&!audio.ended);
       setPodcastPlayButton(wrap.querySelector('.jt-rd-play'),!audio.paused&&!audio.ended?'playing':'ready');
       const status=wrap.querySelector('.jt-rd-play-status');
-      if(status)status.textContent=(audio.ended?'FINISHED · 播放完成':!audio.paused?'PLAYING · 正在播放':audio.currentTime>0?'PAUSED · 已暂停':'READY · 准备播放')+' · '+(audio.playbackRate||1)+'x';
+      if(status){const sel=wrap.querySelector('.jt-rd-rate-select');const want=sel?Number(sel.value):audio.playbackRate;const actual=audio.playbackRate||1;status.textContent=(audio.ended?'FINISHED · 播放完成':!audio.paused?'PLAYING · 正在播放':audio.currentTime>0?'PAUSED · 已暂停':'READY · 准备播放')+' · '+actual+'x'+(want&&want!==actual?'（所选'+want+'x未生效）':'');}
     }
-    async function skipPodcast(btn,delta) {
-      const audio=btn.closest('.jt-rd-audio')?.querySelector('audio');
+    function skipPodcast(btn,delta) {
+      const wrap=btn.closest('.jt-rd-audio');
+      const audio=podcastAudioFor(wrap);
       if(!audio||!Number.isFinite(delta))return;
-      const status=audio.parentElement.querySelector('.jt-rd-play-status');
-      const fail=()=>{if(status)status.textContent='音频暂不可跳转 · 请重试';};
-      try {
-        if(!(await ensurePodcastSrc(audio))){fail();return;}
-        if(!(Number.isFinite(audio.duration)&&audio.duration>0)){
-          await new Promise((resolve,reject)=>{
-            let timer;
-            const clean=()=>{clearTimeout(timer);audio.removeEventListener('loadedmetadata',ready);audio.removeEventListener('durationchange',ready);audio.removeEventListener('error',error);};
-            const ready=()=>{if(Number.isFinite(audio.duration)&&audio.duration>0){clean();resolve();}};
-            const error=()=>{clean();reject(Error('metadata unavailable'));};
-            audio.addEventListener('loadedmetadata',ready);audio.addEventListener('durationchange',ready);audio.addEventListener('error',error);
-            timer=setTimeout(error,10000);ready();
-          });
-        }
-        const target=Math.max(0,Math.min(audio.duration,audio.currentTime+delta));
-        audio.currentTime=target;window.jtPodcastPlayer?.applyTo?.(audio);
-        updatePodcastBar(audio);
-        syncPodcastPlayer(audio);
-      }catch(e){fail();}
+      if(window.jtPodcastPlayer?.seekBy&&audio===window.jtPodcastPlayer.audio)window.jtPodcastPlayer.seekBy(delta);
+      else if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+delta));
+      else audio.addEventListener('loadedmetadata',()=>{audio.currentTime=Math.max(0,Math.min(audio.duration||0,delta));},{once:true});
+      updatePodcastBar(audio);
+      syncPodcastPlayer(audio);
     }
     function podcastAudioHTML(ep) {
-      return `<div class="jt-rd-audio">
+      return `<div class="jt-rd-audio" data-podcast-file="${escPodcastText(ep.file)}">
         ${podcastWaveHTML(ep)}
         <div class="jt-rd-audio-meta"><span class="jt-rd-play-status">READY · 准备播放</span><span class="podcast-time jt-rd-time">0:00 / ${fmtPodcastTime(ep.durationSec)}</span></div>
         <div class="jt-rd-transport">
@@ -2368,7 +2355,6 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           <select class="jt-rd-rate-select" aria-label="播放倍速" onchange="window.jtSetPodcastRate(this.value)"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
           <a class="jt-rd-download" href="./${escPodcastText(ep.file)}" download aria-label="下载音频" title="下载音频"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
         </div>
-        <audio preload="metadata" data-podcast-file="${escPodcastText(ep.file)}" ontimeupdate="updatePodcastBar(this)" onloadedmetadata="updatePodcastBar(this)" onplay="syncPodcastPlayer(this)" onpause="syncPodcastPlayer(this)" onended="syncPodcastPlayer(this)"></audio>
       </div>`;
     }
     async function loadRealPodcastWave(audio) {
@@ -2396,36 +2382,49 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       }catch(e){/* Keep the honest progress track on unsupported browsers or network failure. */}
       finally{if(ctx)ctx.close().catch(()=>{});}
     }
-    async function seekPodcastRange(input){
-      const audio=input.closest('.jt-rd-audio')?.querySelector('audio');
-      if(!audio||!(await ensurePodcastSrc(audio)))return;
+    function seekPodcastRange(input){
+      const audio=podcastAudioFor(input.closest('.jt-rd-audio'));
+      if(!audio)return;
       const ratio=Number(input.value)/1000;
-      const apply=()=>{if(Number.isFinite(audio.duration)&&audio.duration>0){audio.currentTime=ratio*audio.duration;window.jtPodcastPlayer?.applyTo?.(audio);updatePodcastBar(audio);}};
-      if(audio.duration)apply();else audio.addEventListener('loadedmetadata',apply,{once:true});
+      if(window.jtPodcastPlayer?.seekRatio&&audio===window.jtPodcastPlayer.audio)window.jtPodcastPlayer.seekRatio(ratio);
+      else if(audio.duration)audio.currentTime=ratio*audio.duration;
+      updatePodcastBar(audio);
     }
-    async function ensurePodcastSrc(audio) {
-      if (audio.getAttribute('src')) return true;
-      const file = audio.dataset.podcastFile || '';
-      try {
-        if (file.endsWith('.mp3')) { audio.src = './' + file; window.jtPodcastPlayer?.applyTo?.(audio); return true; }
-        const res = await fetch('./' + file, { cache: 'no-store' });
-        if(!res.ok)throw Error('Audio unavailable');
-        const b64 = (await res.text()).trim();
-        const bin = atob(b64);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        audio.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
-        window.jtPodcastPlayer?.applyTo?.(audio);
-        return true;
-      } catch (e) { return false; }
+    function podcastAudioFor(wrap) {
+      if(!wrap)return null;
+      const file=wrap.dataset.podcastFile||'';
+      const prev=document.querySelector('#jtRecap audio');
+      if(prev&&prev.parentElement&&prev.parentElement!==wrap){
+        const oldWrap=prev.parentElement;
+        setPodcastPlayButton(oldWrap.querySelector('.jt-rd-play'),'ready');
+        const st=oldWrap.querySelector('.jt-rd-play-status');if(st)st.textContent='READY · 准备播放';
+        oldWrap.classList.remove('jt-audio-playing');
+      }
+      let audio=null;
+      if(window.jtPodcastPlayer?.ensure)audio=window.jtPodcastPlayer.ensure(wrap,file);
+      if(!audio){
+        // Module failed to load: direct-mp3 fallback, still no Blob.
+        audio=wrap.querySelector('audio');
+        if(!audio){audio=document.createElement('audio');audio.preload='metadata';wrap.appendChild(audio);}
+        const mp3=file.replace(/\.b64$/i,'.mp3');
+        if(audio.dataset.podcastFile!==mp3){audio.dataset.podcastFile=mp3;audio.src='./'+mp3;}
+        const rate=Number(localStorage.getItem('jt_podcast_rate_v2'))||1;
+        try{audio.playbackRate=rate;audio.defaultPlaybackRate=rate;}catch(e){}
+      }
+      if(audio&&!audio.dataset.jtUiBound){
+        audio.dataset.jtUiBound='1';
+        audio.addEventListener('timeupdate',()=>updatePodcastBar(audio));
+        audio.addEventListener('loadedmetadata',()=>updatePodcastBar(audio));
+        ['play','pause','ended','seeked','ratechange'].forEach(t=>audio.addEventListener(t,()=>syncPodcastPlayer(audio)));
+      }
+      return audio;
     }
     async function togglePodcastPlay(btn) {
-      const audio = btn.closest('.jt-rd-audio')?.querySelector('audio');
+      const wrap=btn.closest('.jt-rd-audio');
+      const audio=podcastAudioFor(wrap);
       if(!audio||btn.dataset.state==='loading')return;
-      if(!audio.paused){audio.pause();return;}
+      if(!audio.paused&&audio.parentElement===wrap){audio.pause();return;}
       setPodcastPlayButton(btn,'loading');
-      if(!(await ensurePodcastSrc(audio))){syncPodcastPlayer(audio);return;}
-      document.querySelectorAll('#jtRecap audio').forEach(a=>{if(a!==audio&&!a.paused)a.pause();});
       try{await audio.play();}catch(e){syncPodcastPlayer(audio);}
     }
     function fmtPodcastTime(sec) {
@@ -2444,40 +2443,41 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       label.textContent = `${fmtPodcastTime(audio.currentTime)}/${fmtPodcastTime(audio.duration)}`;
       syncPodcastCaptions(audio);
     }
-    async function seekPodcast(track, ev) {
-      const audio = track.parentElement.querySelector('audio');
-      if (!(await ensurePodcastSrc(audio))) return;
-      const rect = track.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (ev.clientX - rect.left) / rect.width));
-      const apply = () => { audio.currentTime = ratio * audio.duration; window.jtPodcastPlayer?.applyTo?.(audio); };
-      if (audio.duration) apply(); else audio.addEventListener('loadedmetadata', apply, { once: true });
+    function seekPodcast(track, ev) {
+      const audio=podcastAudioFor(track.closest('.jt-rd-audio'));
+      if(!audio)return;
+      const rect=track.getBoundingClientRect();
+      const ratio=Math.min(1,Math.max(0,(ev.clientX-rect.left)/rect.width));
+      if(window.jtPodcastPlayer?.seekRatio&&audio===window.jtPodcastPlayer.audio)window.jtPodcastPlayer.seekRatio(ratio);
+      else if(audio.duration)audio.currentTime=ratio*audio.duration;
     }
-
-
-    async function dragPodcastSeek(track, ev) {
+    function dragPodcastSeek(track, ev) {
       ev.preventDefault();
-      const audio = track.parentElement.querySelector('audio');
-      if (!(await ensurePodcastSrc(audio))) return;
-      const seekTo = (clientX) => {
-        const rect = track.getBoundingClientRect();
-        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-        if (audio.duration) { audio.currentTime = ratio * audio.duration; window.jtPodcastPlayer?.applyTo?.(audio); updatePodcastBar(audio); }
+      const audio=podcastAudioFor(track.closest('.jt-rd-audio'));
+      if(!audio)return;
+      const seekTo=(clientX)=>{
+        const rect=track.getBoundingClientRect();
+        const ratio=Math.min(1,Math.max(0,(clientX-rect.left)/rect.width));
+        if(window.jtPodcastPlayer?.seekRatio&&audio===window.jtPodcastPlayer.audio)window.jtPodcastPlayer.seekRatio(ratio);
+        else if(audio.duration)audio.currentTime=ratio*audio.duration;
+        updatePodcastBar(audio);
       };
       seekTo(ev.clientX);
-      const move = (e) => seekTo(e.clientX);
-      const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
-      window.addEventListener('pointermove', move);
-      window.addEventListener('pointerup', up);
+      const move=(e)=>seekTo(e.clientX);
+      const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);};
+      window.addEventListener('pointermove',move);
+      window.addEventListener('pointerup',up);
     }
     function setPodcastRate(btn, rate) {
       window.jtSetPodcastRate(rate);
     }
     async function seekPodcastChapter(btn, ratio) {
-      const box = btn.closest('[data-podcast-ep]');
-      const audio = box ? box.querySelector('audio') : null;
-      if (!audio || !(await ensurePodcastSrc(audio))) return;
-      const apply = async () => { audio.currentTime = ratio * audio.duration; window.jtPodcastPlayer?.applyTo?.(audio); document.querySelectorAll('#jtRecap audio').forEach(a=>{if(a!==audio&&!a.paused)a.pause();}); try { await audio.play(); } catch(e){syncPodcastPlayer(audio);} };
-      if (audio.duration) apply(); else audio.addEventListener('loadedmetadata', apply, { once: true });
+      const box=btn.closest('[data-podcast-ep]');
+      const audio=podcastAudioFor(box?box.querySelector('.jt-rd-audio'):null);
+      if(!audio)return;
+      if(window.jtPodcastPlayer?.seekRatio&&audio===window.jtPodcastPlayer.audio)window.jtPodcastPlayer.seekRatio(ratio);
+      else if(audio.duration)audio.currentTime=ratio*audio.duration;
+      try{await audio.play();}catch(e){syncPodcastPlayer(audio);}
     }
     function podcastCoverHTML(ep) {
       return '<div class="jt-rd-cover" aria-hidden="true"><div class="jt-rd-cover-mark">JT</div><div class="jt-rd-cover-name">DAILY<br>BRIEFING</div><div class="jt-rd-cover-date">'+escPodcastText(ep.date||'')+'</div></div>';
@@ -2773,13 +2773,13 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     }
     function pausePodcastFollow(pane){const b=pane.closest('.jt-rd-caption-wrap')?.querySelector('.jt-rd-follow');if(b?.getAttribute('aria-pressed')==='true')setPodcastFollow(b,false);}
     async function seekPodcastCaption(line) {
-      const box = line.closest('[data-podcast-ep]');
-      const audio = box ? box.querySelector('audio') : null;
-      if (!audio) return;
-      if (!(await ensurePodcastSrc(audio))) return;
-      const t = Number(line.dataset.t) || 0;
-      const apply = () => { audio.currentTime = t; window.jtPodcastPlayer?.applyTo?.(audio); audio.play().catch(()=>syncPodcastPlayer(audio)); };
-      if (audio.duration) apply(); else audio.addEventListener('loadedmetadata', apply, { once: true });
+      const box=line.closest('[data-podcast-ep]');
+      const audio=podcastAudioFor(box?box.querySelector('.jt-rd-audio'):null);
+      if(!audio)return;
+      const t=Number(line.dataset.t)||0;
+      if(window.jtPodcastPlayer?.seekTo&&audio===window.jtPodcastPlayer.audio)window.jtPodcastPlayer.seekTo(t);
+      else if(audio.duration)audio.currentTime=t;
+      try{await audio.play();}catch(e){syncPodcastPlayer(audio);}
     }
     function syncPodcastCaptions(audio) {
       const box = audio.closest('[data-podcast-ep]');
@@ -2813,7 +2813,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       return r.height>0&&r.bottom>80&&r.top<window.innerHeight-40;
     }
     function jtPodcastSessionActive() {
-      return Array.from(document.querySelectorAll('#jtRecap audio')).some(a=>!a.ended&&(!a.paused||a.currentTime>0||a.parentElement.querySelector('.jt-rd-play')?.dataset.state==='loading'));
+      return Array.from(document.querySelectorAll('#jtRecap audio')).some(a=>!a.ended&&(!a.paused||a.currentTime>0||a.parentElement?.querySelector('.jt-rd-play')?.dataset.state==='loading'));
     }
     function jtPodcastUpdateHint(on){const el=document.getElementById('jtPodcastUpdateHint');if(el)el.hidden=!on;}
     async function loadPodcastFromJSON(manual=false) {
@@ -2867,8 +2867,8 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         <details class="jt-rd-past" data-podcast-ep ${hi>=3?'hidden data-archive-extra':''}><summary><span>${escPodcastText(ep.title)}</span><small>${escPodcastText(podcastMeta(ep))}</small></summary>
         ${podcastNotesHTML(ep)}${podcastAudioHTML(ep)}${podcastCaptionsHTML(ep)}</details>`).join('')+(history.length>3?'<button type="button" class="jt-rd-archive-more" onclick="this.parentElement.querySelectorAll(\'[data-archive-extra]\').forEach(n=>n.hidden=false);this.remove()">全部记录 · 展开其余 '+(history.length-3)+' 期</button>':''):'';
       listEl.dataset.episodeSignature = episodeSignature;
-      const warm=listEl.querySelector('audio');
-      if(warm&&/\.mp3$/i.test(warm.dataset.podcastFile||''))ensurePodcastSrc(warm);
+      const warm=listEl.querySelector('.jt-rd-audio');
+      if(warm)podcastAudioFor(warm);
       window.dispatchEvent(new CustomEvent('jt:podcast-list',{detail:eps}));
       loadPodcastTicker();
     }
@@ -3182,7 +3182,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
    external player module fails to load (mature players keep rate control
    in the same unit as the audio element). Module overwrites this. */
 window.jtSetPodcastRate=window.jtSetPodcastRate||function(rate){var n=Number(rate);if([1,1.25,1.5,2].indexOf(n)<0)return n;try{localStorage.setItem('jt_podcast_rate_v2',String(n));}catch(e){}document.querySelectorAll('#sec-podcast audio').forEach(function(a){try{a.playbackRate=n;a.defaultPlaybackRate=n;}catch(e){}});return n;};</script>
-<script src="./assets/jt-podcast-player.js?v=2"></script>
+<script src="./assets/jt-podcast-player.js?v=3"></script>
 <!-- JT_STABILITY_V72 -->
-<div style="text-align:center;font-size:11px;color:#64748b;padding:10px 0 18px">James Terminal · V7.3 · fdfb17b · 2026-12-21 播客播放器独立模块 v179</div></body>
+<div style="text-align:center;font-size:11px;color:#64748b;padding:10px 0 18px">James Terminal · V7.3 · fdfb17b · 2026-12-21 播客直链mp3持久播放器 v180</div></body>
 </html>

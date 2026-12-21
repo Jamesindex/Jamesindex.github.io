@@ -1,14 +1,27 @@
-/* James Terminal podcast player runtime — independent module.
-   Scope: playback-rate state, podcast visibility repair, mini-player rate
-   control. No market/options/risk logic. Fault-isolated: any error here
-   must not break the main page. Rollback: remove this script tag. */
+/* James Terminal podcast player v2.0.0 — single persistent Audio, direct
+   mp3 src (Shikwasa-style). Root-cause route after v179 still failed in
+   Jen's Chrome: no .b64 Blob lazy-load, no per-card audio elements.
+   - One Audio element created once, never recreated; list re-renders
+     cannot destroy it or reset its rate.
+   - src is a direct .mp3 URL assigned once per episode switch; seek /
+     skip only change currentTime on the same element+src, so nothing
+     resets playbackRate. Pending seek before canplay is stored and
+     applied on canplay (Shikwasa _initSeek pattern).
+   - Rate: chosen is the single source of truth; setter writes
+     playbackRate then defaultPlaybackRate; re-applied on
+     loadedmetadata/canplay/play/seeked as a safety net only.
+   - Fault-isolated: errors here must not break the main page.
+   Rollback: remove this script tag (index inline fallback still plays
+   direct mp3 per card). */
 (function () {
   'use strict';
-  var VERSION = '1.1.0';
+  var VERSION = '2.0.0';
   var RATES = [1, 1.25, 1.5, 2];
   var STORE_KEY = 'jt_podcast_rate_v2';
   var chosen = 1;
-  var ratePainted = new WeakMap();
+  var currentFile = '';
+  var currentWrap = null;
+  var pendingSeek = null; // seconds, applied when metadata/canplay ready
 
   function safe(fn) { try { return fn(); } catch (e) { try { console.warn('[jt-podcast-player]', e); } catch (_) {} } }
 
@@ -17,80 +30,118 @@
     if (RATES.indexOf(n) >= 0) chosen = n;
   });
 
-  function isAudio(a) {
-    return !!a && a instanceof HTMLAudioElement && !!a.closest('#sec-podcast');
-  }
-  function audios() {
-    return Array.prototype.slice.call(document.querySelectorAll('#sec-podcast audio'));
-  }
-  function apply(a) {
-    if (!a) return;
+  // The one persistent element.
+  var audio = new Audio();
+  audio.preload = 'metadata';
+  audio.setAttribute('data-jt-persistent-audio', '1');
+  safe(function () {
+    audio.playbackRate = chosen;
+    audio.defaultPlaybackRate = chosen;
+    if ('preservesPitch' in audio) audio.preservesPitch = true;
+    if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
+  });
+
+  function applyRate() {
     safe(function () {
-      if (a.playbackRate !== chosen) a.playbackRate = chosen;
-      if (a.defaultPlaybackRate !== chosen) a.defaultPlaybackRate = chosen;
-      if ('preservesPitch' in a) a.preservesPitch = true;
-      if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = true;
+      if (audio.playbackRate !== chosen) audio.playbackRate = chosen;
+      if (audio.defaultPlaybackRate !== chosen) audio.defaultPlaybackRate = chosen;
+      if ('preservesPitch' in audio) audio.preservesPitch = true;
+      if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
     });
   }
-  function syncFromUI(a) {
-    safe(function () {
-      var wrap = a && a.closest ? a.closest('.jt-rd-audio') : null;
-      var select = wrap ? wrap.querySelector('.jt-rd-rate-select') : null;
-      if (!select || !select.dataset.jtRateTouched) return;
-      var n = Number(select.value);
-      if (RATES.indexOf(n) >= 0 && n !== chosen) {
-        chosen = n;
-        safe(function () { localStorage.setItem(STORE_KEY, String(n)); });
-      }
-    });
-  }
-  function correctDrift(a) {
-    // WebKit (Safari/iOS) resets playbackRate to 1 on src load and seek;
-    // desktop Chrome keeps it. Correct any drift, whatever the cause.
-    if (!isAudio(a)) return;
-    syncFromUI(a);
-    if (a.playbackRate !== chosen || a.defaultPlaybackRate !== chosen) apply(a);
-  }
+
   function paint() {
     safe(function () {
+      document.querySelectorAll('#sec-podcast .jt-rd-rate-select, #jtMiniRate').forEach(function (select) {
+        if (document.activeElement === select) return;
+        if (select.value !== String(chosen)) select.value = String(chosen);
+      });
       document.querySelectorAll('#sec-podcast .podcast-rate').forEach(function (b) {
         var n = Number(b.textContent.trim().replace(/[x×]/g, ''));
         b.classList.toggle('text-emerald-400', n === chosen);
         b.classList.toggle('font-bold', n === chosen);
         b.setAttribute('aria-pressed', String(n === chosen));
       });
-      document.querySelectorAll('#sec-podcast .jt-rd-rate-select, #jtMiniRate').forEach(function (select) {
-        // Never overwrite a pending native dropdown selection during refresh.
-        if (document.activeElement === select) return;
-        if (ratePainted.get(select) === chosen && select.value === String(chosen)) return;
-        if (select.value !== String(chosen)) select.value = String(chosen);
-        ratePainted.set(select, chosen);
-      });
     });
   }
+
   function setRate(rate) {
     var n = Number(rate);
     if (RATES.indexOf(n) < 0) return chosen;
     chosen = n;
     safe(function () { localStorage.setItem(STORE_KEY, String(n)); });
-    audios().forEach(apply);
+    applyRate();
     paint();
+    // Status line shows actual rate; refresh it immediately.
+    safe(function () { if (currentWrap && window.syncPodcastPlayer) window.syncPodcastPlayer(audio); });
     return chosen;
   }
-  function refresh() {
-    // Market/data refresh may re-render the episode list; rebind new
-    // audio nodes and restore the chosen rate. Playback state of
-    // existing nodes is never touched.
+
+  // Attach the persistent element to an episode card and point it at the
+  // card's direct mp3. Same file => src untouched (rate/seek preserved).
+  function ensure(wrap, file) {
+    if (!wrap || !file) return null;
+    return safe(function () {
+      // Legacy .b64 entries map to the direct mp3 twin published in v180.
+      var mp3 = String(file).replace(/\.b64$/i, '.mp3');
+      if (audio.parentElement !== wrap) wrap.appendChild(audio);
+      currentWrap = wrap;
+      if (currentFile !== mp3) {
+        currentFile = mp3;
+        pendingSeek = null;
+        audio.src = './' + mp3;
+        applyRate();
+      }
+      audio.dataset.podcastFile = mp3;
+      paint();
+      return audio;
+    }) || null;
+  }
+
+  function seekTo(seconds) {
+    if (!Number.isFinite(seconds)) return;
     safe(function () {
-      paint();
-      audios().forEach(function (a) {
-        if (!a.dataset.jtRateBound) { a.dataset.jtRateBound = '1'; }
-        correctDrift(a);
-      });
-      paint();
-      miniRate();
+      if (Number.isFinite(audio.duration) && audio.duration > 0 && audio.readyState >= 1) {
+        audio.currentTime = Math.max(0, Math.min(audio.duration, seconds));
+        applyRate();
+      } else {
+        pendingSeek = Math.max(0, seconds);
+      }
     });
   }
+  function seekBy(delta) {
+    if (!Number.isFinite(delta)) return;
+    safe(function () {
+      var base = pendingSeek !== null ? pendingSeek : (audio.currentTime || 0);
+      seekTo(base + delta);
+    });
+  }
+  function seekRatio(ratio) {
+    if (!Number.isFinite(ratio)) return;
+    safe(function () {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) seekTo(ratio * audio.duration);
+      else pendingSeek = { ratio: Math.max(0, Math.min(1, ratio)) };
+    });
+  }
+  function flushPendingSeek() {
+    if (pendingSeek === null) return;
+    if (!(Number.isFinite(audio.duration) && audio.duration > 0)) return;
+    var target = (typeof pendingSeek === 'object') ? pendingSeek.ratio * audio.duration : pendingSeek;
+    pendingSeek = null;
+    safe(function () {
+      audio.currentTime = Math.max(0, Math.min(audio.duration, target));
+      applyRate();
+    });
+  }
+
+  ['loadedmetadata', 'canplay', 'play', 'playing', 'seeked'].forEach(function (type) {
+    audio.addEventListener(type, function () { flushPendingSeek(); applyRate(); });
+  });
+  audio.addEventListener('ratechange', function () {
+    // Safety net only: primary mechanism is never resetting src/element.
+    if (audio.playbackRate !== chosen) applyRate();
+  });
+
   function showPodcast() {
     safe(function () {
       var pod = document.getElementById('sec-podcast');
@@ -106,6 +157,7 @@
       window.dispatchEvent(new Event('resize'));
     });
   }
+
   function miniRate() {
     safe(function () {
       var mini = document.getElementById('jtMiniPlayer');
@@ -123,6 +175,13 @@
       mini.insertBefore(select, mini.querySelector('.jt-mini-close'));
     });
   }
+
+  function refresh() {
+    // List re-render: repaint rate UI + mini control only. The persistent
+    // element and its playback state are never touched here.
+    safe(function () { paint(); miniRate(); });
+  }
+
   function start() {
     safe(function () {
       var repaired = false;
@@ -134,18 +193,6 @@
       var hash = location.hash.slice(1);
       if (['sec-research', 'sec-podcast', 'zone-podcast', 'jtRdListen'].indexOf(hash) >= 0) showPodcast();
       refresh();
-
-      ['loadstart', 'loadedmetadata', 'canplay', 'canplaythrough', 'play', 'playing', 'seeking', 'seeked', 'ratechange', 'timeupdate', 'waiting', 'durationchange', 'emptied']
-        .forEach(function (type) {
-          document.addEventListener(type, function (e) { correctDrift(e.target); }, true);
-        });
-
-      // Safety net: while playing, drift is corrected within 250ms
-      // even if no media event fires.
-      setInterval(function () {
-        audios().forEach(function (a) { if (!a.paused && !a.ended) correctDrift(a); });
-      }, 250);
-
       var pending = false;
       var observer = new MutationObserver(function () {
         if (pending) return;
@@ -160,11 +207,6 @@
       window.addEventListener('hashchange', function () {
         if (['sec-research', 'sec-podcast', 'zone-podcast', 'jtRdListen'].indexOf(location.hash.slice(1)) >= 0) showPodcast();
       });
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.classList && e.target.classList.contains('jt-rd-rate-select')) {
-          e.target.dataset.jtRateTouched = '1';
-        }
-      }, true);
       document.addEventListener('click', function (e) {
         safe(function () {
           var a = e.target.closest('a[data-jt-target],a[href="#sec-podcast"],a[href="#sec-research"]');
@@ -175,22 +217,24 @@
     });
   }
 
-  // Public API + backward-compatible entry used by inline onchange handlers.
   window.jtSetPodcastRate = setRate;
   window.jtPodcastPlayer = {
     version: VERSION,
     rates: RATES.slice(),
+    audio: audio,
+    ensure: ensure,
+    seekTo: seekTo,
+    seekBy: seekBy,
+    seekRatio: seekRatio,
     getRate: function () { return chosen; },
     setRate: setRate,
     refresh: refresh,
     showPodcast: showPodcast,
-    applyTo: function (a) { if (isAudio(a)) { syncFromUI(a); apply(a); } },
+    applyTo: function () { applyRate(); },
     getState: function () {
-      return { version: VERSION, chosen: chosen,
-        audios: audios().map(function (a) {
-          return { rate: a.playbackRate, def: a.defaultPlaybackRate,
-                   paused: a.paused, t: a.currentTime, src: a.currentSrc ? a.currentSrc.slice(0, 5) : '' };
-        }) };
+      return { version: VERSION, chosen: chosen, actual: audio.playbackRate,
+        def: audio.defaultPlaybackRate, paused: audio.paused, t: audio.currentTime,
+        file: currentFile, src: audio.currentSrc || '' };
     }
   };
 
