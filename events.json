@@ -1,17 +1,8 @@
 {
-  "updatedAt": "2026-12-19 12:51 北京时间",
-  "fetchedAt": "2026-12-19T04:51:17.459733+00:00",
-  "baseDate": "2026-12-19",
+  "updatedAt": "2026-12-30 19:32 北京时间",
+  "fetchedAt": "2026-12-30T11:32:06.008368+00:00",
+  "baseDate": "2026-12-30",
   "macros": [
-    {
-      "id": "pce-2026-11",
-      "title": "美国 PCE 物价指数",
-      "startDate": "2026-12-23",
-      "endDate": "2026-12-23",
-      "displayTime": "12/23 08:30 ET",
-      "tagClass": "text-emerald-300",
-      "summary": "联储核心通胀锚点与年末流动性窗口交汇，观察实际消费与通胀降温节奏。"
-    },
     {
       "id": "cpi-2026-12",
       "title": "美国 12 月 CPI 发布",
@@ -42,120 +33,120 @@
   ],
   "news": [
     {
-      "id": "news-21c05d",
-      "channel": "CNBC 财经",
-      "title": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
-      "summary": "Gannon Ken Van Dyke was acquitted of four other charges related to trades he was accused of placing.",
-      "link": "https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html",
-      "displayTime": "12/19 12:28",
-      "publishedAt": "2026-12-19T04:28:46+00:00",
+      "id": "news-43ef11",
+      "channel": "Yahoo 聚合",
+      "title": "Microsoft Corporation (MSFT.TO) stock price, news, quote and history - Yahoo Finance New Zealand",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9naXZnV3A5RUhScFQtNENJRGFNalo3Tk0xYmRNd21OcElXdjFVRmtkNlhtS2lRUVhraldOZHV5R2lRUC0zaWtXQVpmM2tMQnpSbHI4cXlqTXRhcndraExQUXZscFF3QQ?oc=5",
+      "displayTime": "12/30 17:27",
+      "publishedAt": "2026-12-30T09:27:17+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-aef978",
+      "channel": "Yahoo 聚合",
+      "title": "Asian stocks mixed as traders weigh AI outlook, Cuba and Fed",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZ1VZc0F3a2ZUZldiV3VyVU5WNjVsclBiVUZzazU0anhtTWxWQmllMW5mMEY2MnpZT1hiNGpzOVI2TmhsZGVNbTdrQ0tycUhhaGlZWXJQRGIwN1lhcnF3QU5zMjk5UjlUMkZQeE90NW50M1ZGcVlwMzFyTUUzQkRIMV9tdElVQXo3X0k1Nm9ONmFWLXVKMkNUVFdFWTJQV3RRM29aM0hfUQ?oc=5",
+      "displayTime": "12/30 15:17",
+      "publishedAt": "2026-12-30T07:17:00+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-81c367",
+      "channel": "Yahoo 聚合",
+      "title": "3 Cybersecurity Stocks Gaining Attention as AI Security Spending Comes Into Focus",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPY0N6T2cyUFBzZ2FsTlpwV3hzTTNWX2s0Vk1mUzBsa082ajdyMnJqVUU4MndPM3Fxb1NINml0b2pueXIyQlYtNUJ5YnktV2oyc2FRakJJZlZQNC12eFlMMmtvN015MU9YZE5KQkVPVTNvSkFGWExydGszTWp6ZG5mUVk0bHRGbW85NU5hUFF0S01iTUtlTXc0QjFMOFIzX3V1LVVHQlBsSQ?oc=5",
+      "displayTime": "12/30 15:08",
+      "publishedAt": "2026-12-30T07:08:00+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-43fffa",
+      "channel": "CNBC 科技",
+      "title": "The boldest bitcoin predictions for 2027 are in — from $25,000 to $150,000",
+      "summary": "Many commentators saw bitcoin hitting new highs in 2026, but that did not materialize due to security concerns a...",
+      "link": "https://www.cnbc.com/2026/12/30/bitcoin-price-predictions-2027.html",
+      "displayTime": "12/30 14:44",
+      "publishedAt": "2026-12-30T06:44:35+00:00",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-195b78",
+      "id": "news-ba51e4",
       "channel": "Yahoo 聚合",
-      "title": "SK hynix Inc. (SKHY) Stock Price, News, Quote & History",
+      "title": "Bill Ackman Flags ‘Massive Global Cyber Security Problem’ As Palantir Security Chief Posts Tips After Google Gemini AI Hack — CRWD, PANW, OKTA Inch Higher",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBqMlJFOVVWU19ReVN1Y1ZqcDlvaEx3dmhZZmt6Q1RFcUluTXdxWWNJVTJrT2MzNW41UVlRVTg2Ty1aVTVJaE9GVThKSUhLUQ?oc=5",
-      "displayTime": "12/19 10:03",
-      "publishedAt": "2026-12-19T02:03:34+00:00",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPN2NoYjFpdjNRSlg3UDM5c0xLSXBzNGpZMC1RUW5EN2lmem11bC04dHhaM2x3WnYzOUpxLUdXa3FPNk5zY1A0aHo5N2xrVDMxQnM2eVlwWEFZNTBUNXk1NGJhWnNzQTI3cGJxWTlfXy1EeTMzOXhpNmlwZURDN0oyYUo1dGhldmh5WXpKcndCaWNTSURGZjBqR2lDMnI?oc=5",
+      "displayTime": "12/30 14:44",
+      "publishedAt": "2026-12-30T06:44:00+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-621bba",
-      "channel": "Yahoo 聚合",
-      "title": "US Stock Indices End Week Higher Amid Rebound In AI Trade— ANT, BB, MSFT, NKE In Focus",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPOThLenQ2RWdkNzZfUm1KVWJoRjhwYVpETzN2NUJZYWtmanBwUkcyN09OREtyb1JuNVk4RDNVTVpYckRRU1FWeHlCWlhKaC11N2Z0RzJjdFlvZnFGUVJidkhFdHpPQ2ItdlNTVENJVXByRUlLZ2p0SmxOYkdGb29WV0t2RzhEaUJJVUhOUWh4b05HcXgz?oc=5",
-      "displayTime": "12/19 09:02",
-      "publishedAt": "2026-12-19T01:02:00+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-82014f",
-      "channel": "Yahoo 聚合",
-      "title": "If You Had Invested $10,000 in Nvidia Stock 20 Years Ago, Here's How Much You'd Have Today",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQM0oySFpKWUh4aGUtXy04bllrQjM4Z1U5UThfamE0UUtWT2o0YnhfQTI4Q2p1blhyVk9uRG5odVV5MTlBU19xdS1EMHd5TDc2U1VaVDB2cUszSlA3TnVHazZGOWpWRWxEY0ktMkNOQVZuSzcwbndoRVU1V21kS2ZNNVNuZldSOFZzZGVlWmEzajVvdDhreXc?oc=5",
-      "displayTime": "12/19 08:53",
-      "publishedAt": "2026-12-19T00:53:00+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-484675",
-      "channel": "Yahoo 聚合",
-      "title": "Does AI Server Demand Change The Bull Case For Dell (DELL)?",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNd1dZVHdTa0RIV3YtUXZIOTV2NzhGTjl1UlYwUFcyOFcxelByOWFCbThwUGJtLU41TlRtNmR3cTRJWXR2Q0tLRWRnQkVYeERlZXc3MHkyaXk0SEoyVWF6LXZzOGkyRllVRnB3dEtsZ3J2dUN1cUkyOEFKeDdOdW55SDNUUTFOSE5IQ08tM3NobjdFVDZPWFY4?oc=5",
-      "displayTime": "12/19 08:25",
-      "publishedAt": "2026-12-19T00:25:00+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-200bf8",
-      "channel": "Yahoo 聚合",
-      "title": "Meta's AI ambitions circle back to advertising",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeENQZzI2WU85WWhoVl9Ja3ZJaEVLRmMtalNqckQzNWRLa05XRHlQdDNrMTY5cmtqaVpVb3hwQngyZzlaRUxZX0FJbTV6YURqbDZpRTRNbzRSZC1lcXpxOTJsVXVmeWNVSmxaZFhJVXpmcUU4NFFFdHFaa0cwUGtLcTFTZ2k5OXQ1N3hRa3pQYk90Zjd2azZiUDJuaGo4Z2M?oc=5",
-      "displayTime": "12/19 08:00",
-      "publishedAt": "2026-12-19T00:00:00+00:00",
-      "tagClass": "text-emerald-300"
+      "id": "news-6209ea",
+      "channel": "CNBC 科技",
+      "title": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
+      "summary": "Oracle could buy the chips and lease them to OpenAI, The Information reported. The custom processors could reduc...",
+      "link": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+      "displayTime": "12/30 14:23",
+      "publishedAt": "2026-12-30T06:23:11+00:00",
+      "tagClass": "text-sky-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-742a7d",
-      "source": "Benzinga",
-      "title": "Trump Administration Blacklists Megaspeed’s Indonesian Unit and 46 Firms Amid Nvidia Chip-Diversion Probe",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPa0dOQ3B5Sk83M1RFMFI2M3ZQQjF0Z0lkYlJQWDJQZmdqRHltMnBGRVJUN2FDcnFVYWtKLWFUOGJiNkNrV3lfZDRzc1pqSnB0UC1aOGN4enFsTlpaT3g5bHNZVlo3TzNGX2xjWWYxc216V0pDMkMyWlZncFR6NWpaTUV5QjJ5UkpsSE14dQ?oc=5",
-      "displayTime": "12/19 12:37",
-      "publishedAt": "2026-12-19T04:37:43+00:00"
+      "id": "wire-c8530f",
+      "source": "Quantisnow",
+      "title": "CPIX: SEC Form EFFECT filed by Cumberland Pharmaceuticals Inc.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPTVd6WjV6RkxVd0t5elpSU1JaVnlLTHVTT0hnbWM5RnF1cXNtYjdPYUdtRGtmZlhZZlBHOTNxYlRKeWpmUEYwMUxsalppN3JKTFVKWGJhLVBFazhGMmRfbmFJYWJtTFlHUGR2SnQyRktPY2pQTE1ub0w3TERqdWJjVHpUdThwWmgydXpMdTdLQkp2NzRGdG1jRGZR?oc=5",
+      "displayTime": "12/30 19:11",
+      "publishedAt": "2026-12-30T11:11:01+00:00"
     },
     {
-      "id": "wire-089075",
-      "source": "BigGo Finance",
-      "title": "SEC Scraps 20-Year-Old Stock Trading Rule, Clears Bullish-Equiniti Tokenization Plan",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE00emFRanNnVmpuU1RqVkFUdXRDYmU3dTdab2p6cGRBMFgweTZkSmR4bkZnZWlZVVI1Ym5GRlJDbWFoUkNjVnJYaW5lWjhJYXBuazlFZ1V6RVN4OUI2clJTdS11SF85Wm8yazNsRzYybXFrd2NEZEE?oc=5",
-      "displayTime": "12/19 12:35",
-      "publishedAt": "2026-12-19T04:35:00+00:00"
+      "id": "wire-77d9bb",
+      "source": "Phoronix",
+      "title": "NVIDIA Develops Open-Source VA-API Driver Built Atop Vulkan Video",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE00WGRTU3JhS1JBckdKMVNtbl8xaVpHdm93cktUNzA3NF9nS1ljLVp0S3BTSWhxU3VtQ3VDdU1XNUpZTnFnUVNqamRRZER2aDBFaFhfWmtMaC02dnZiY1paa3BLWQ?oc=5",
+      "displayTime": "12/30 19:11",
+      "publishedAt": "2026-12-30T11:11:00+00:00"
     },
     {
-      "id": "wire-3985b1",
-      "source": "Yahoo Finance",
-      "title": "ICE 8-K & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5Pem5RMklTcVQ0Tk5hM0lLbVBJRjA3ZC1NM2pjWTNKMVE5eGNhMHFBYjdldjBzcWlXMERWcTM2dUd2OVdIaENCcWk3WHRCWFZ0U0xiOWdoNU5Ha1EtZkN2WlZNTjVNRU81dDBieV9wZm9Uem0yems1Qg?oc=5",
-      "displayTime": "12/19 12:34",
-      "publishedAt": "2026-12-19T04:34:44+00:00"
+      "id": "wire-8fa68d",
+      "source": "Quantisnow",
+      "title": "EPRT: SEC Form EFFECT filed by Essential Properties Realty Trust Inc.",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZ1ZYY3BwaW1UaEt5Szh0cy1GM2R2YnZKWUdBR2dIZUFSZFRzckowdTRpRUJaQTFlWnpZVnR5WXFXY3c5X0RiUV9fT3BNWDJBeUsxOFB5ZnowSng4ODBWc280OENPdWlxeTZqTWl2WDhpdWtmaGdHVXhzZ29pcTZkbTMtZERiN3pTSnY0Qk9BQ3pRZjBOcXBPT05BbFBMMWI1Y19GdHpUWHQ?oc=5",
+      "displayTime": "12/30 19:10",
+      "publishedAt": "2026-12-30T11:10:49+00:00"
     },
     {
-      "id": "wire-8dce82",
-      "source": "Cryptonews.net",
-      "title": "SEC Repeals 21-Year-Old Rule to Ease Tokenized Stock Trading",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBTdTI5S0lMTWZQR18wNDJSZkJxVUFweUs4LVVxZjQwa3VpTS1YaC1BQ05IU1o4QzI4enI0RVM4TnZXckZMNFpBd3FxWU9IMjdqS1pLV1d3?oc=5",
-      "displayTime": "12/19 12:33",
-      "publishedAt": "2026-12-19T04:33:18+00:00"
+      "id": "wire-c1257e",
+      "source": "Quantisnow",
+      "title": "TMS: SEC Form EFFECT filed by Teamshares Inc.",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdzZ0djU1VDBhNUpjQ1NaVXgtc1IwQ0Vla2FGXzVrSGc0WEEzVS1tUXh0MTVpbUNaYjRLTWFVVHhJbFE1Z3d3X2FzeDhqOFZGRGphZTZqUkV2aHpQX0FvX0tQS1l6VFRxUjNJWUY1SDhWcnFDUDMxQjd2TDZLQzluUTIxTUE?oc=5",
+      "displayTime": "12/30 19:10",
+      "publishedAt": "2026-12-30T11:10:35+00:00"
     },
     {
-      "id": "wire-8db7ea",
-      "source": "Bloomberg",
-      "title": "Lutnick Points Fingers, Intensifies Pressure on Nvidia Over Chip Smuggling",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQcEpxTWVfMTFfUFpmY2tKeDZxcjFNeHRtU08wT0FXSkZaQ3VJVWppdF9oWmJSZEdaSEo0bzBBZjEwUU9raW9wN3Q5blQ5RVZ2a3QxUHZfYnNGbENQRzJET3VtMjRTNmVZRHJIME0xMU5VY1FGMFE3aXhmbmp3SVNqVkZCaVpncFFYdjlxMTJrNy1waWtVX3ltOVpBcG5fX2tl?oc=5",
-      "displayTime": "12/19 12:33",
-      "publishedAt": "2026-12-19T04:33:09+00:00"
+      "id": "wire-f5bbc9",
+      "source": "Quantisnow",
+      "title": "ABCB: SEC Form EFFECT filed by Ameris Bancorp",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQZGU2Z0dWQ2VBU0NoYlQ3ZHp1TE0taXJaV2RnbWlEMTN0dTVRbmk5VkFsQXpOSkFZLUhxM1M5RWE1UVVoVDUyOE9DWjQyU2x1Wi1zTl9fSUJmVXF2ZFUzaG9BaXR6dmNIaUpSWWQwRVBFQWloSWNpY05QclFrT2xOSjg4WW1rV01UckE?oc=5",
+      "displayTime": "12/30 19:10",
+      "publishedAt": "2026-12-30T11:10:13+00:00"
     },
     {
-      "id": "wire-0811c3",
-      "source": "ESPN",
-      "title": "Steve Sarkisian says the SEC Championship game prepared Texas for CFP",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9icUZYTW5yMVZnbjNncW9XRzVNVmd4dHVYU1pyUk9pcFZ3MHpFVENHcF8xTG1wVTZUQ3lyMTN6aHFBQ2lISkF4eFlEU2xWQl9XYTk3YkFxdV91QQ?oc=5",
-      "displayTime": "12/19 12:26",
-      "publishedAt": "2026-12-19T04:26:47+00:00"
+      "id": "wire-307d06",
+      "source": "Quantisnow",
+      "title": "ETH: SEC Form EFFECT filed by Ethan Allen Interiors Inc.",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQ055cnU4X0llamFsUDFHRy01d09XZG44TmlpSFJPeHhSMlg3NWhDTENFQ0JjUHQ2V0p0aHNPYWRhNGRrZDhpODdoaFl1NW4yNnR1dWk2amd1bUVVSGsyc2tlTmdyZVBWVll4dFVIdXhBN01KM0ppMGRKR0pRdTdNRVNpYXlNTmV2Qms1RHZPNFRLTjQ4aUI4NQ?oc=5",
+      "displayTime": "12/30 19:10",
+      "publishedAt": "2026-12-30T11:10:13+00:00"
     }
   ],
-  "dataTime": "2026-12-19T04:37:43+00:00",
+  "dataTime": "2026-12-30T11:11:01+00:00",
   "rss": {
     "status": "ok",
-    "fetchedAt": "2026-12-19T04:51:17.459733+00:00",
+    "fetchedAt": "2026-12-30T11:32:06.008368+00:00",
     "feedsOk": 4,
     "feedsTotal": 4,
     "freshNews": 6,

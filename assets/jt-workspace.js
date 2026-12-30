@@ -5,7 +5,7 @@
   const storage={get(k,d){try{return JSON.parse(localStorage.getItem('jt_workspace_'+k))??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem('jt_workspace_'+k,JSON.stringify(v));}catch(e){}}};
   const icons={overview:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7"/><circle cx="12" cy="12" r="1"/>',street:'<path d="M3 10l9-6 9 6M5 10h14M6 10v8m6-8v8m6-8v8M3 20h18"/>',macro:'<path d="M3 16l5-6 5 3 8-8M17 5h4v4"/>',globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',structure:'<path d="M4 19V9m5 10V5m6 14v-7m5 7V3"/>',stock:'<path d="M6 3v5m0 7v6m-3-13h6v7H3zm15-5v6m0 7v5m-3-12h6v7h-6z"/>',shield:'<path d="M12 3l8 4v6c0 4-8 8-8 8s-8-4-8-8V7zM8 12l3 3 5-5"/>',pod:'<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13h4v7H5a1 1 0 0 1-1-1zm12 0h4v6a1 1 0 0 1-1 1h-3z"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',focus:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',density:'<path d="M4 5h16M4 9h16M4 13h16M4 17h16"/>',collapse:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-11l-3 3 3 3"/>'};
   const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]||icons.menu}</svg>`;
-  const entries=[['overview','市场总览','zone-risk'],['radar','主线雷达','sec-market-radar'],['structure','结构扫描','sec-structure-intelligence'],['macro','宏观风险','zone-macro'],['globe','全球市场','zone-cross'],['pod','投研中心','sec-research'],['shield','数据质量','sec-data-health']];
+  const entries=[['overview','市场总览','zone-risk'],['radar','主线雷达','sec-market-radar'],['structure','结构扫描','sec-structure-intelligence'],['macro','宏观风险','zone-macro'],['globe','全球市场','zone-cross'],['pod','投研中心','sec-research'],['shield','数据状态','sec-data-health']];
   const link=([k,t,id])=>`<a class="jt-nav-link" href="#${id}" data-jt-target="${id}" title="${t}">${icon(k)}<span>${t}</span></a>`;
   const side=document.createElement('aside');side.className='jt-side';side.setAttribute('aria-label','桌面工作台导航');
   side.innerHTML=`<div class="jt-side-brand"><div class="jt-side-logo">JT</div><div><b>JAMES TERMINAL</b><small>RESEARCH WORKSTATION V5</small></div></div><div class="jt-nav-label">INTELLIGENCE</div>${entries.slice(0,5).map(link).join('')}<div class="jt-nav-label">WORKSTATION</div>${entries.slice(5).map(link).join('')}<div class="jt-side-tools"><button class="jt-control" data-jt-action="collapse" title="折叠侧栏">${icon('collapse')}<span>折叠侧栏</span></button><button class="jt-control" data-jt-action="focus" title="沉浸式监控">${icon('focus')}<span>全屏监控</span></button><button class="jt-control" data-jt-action="density" title="切换紧凑布局">${icon('density')}<span>紧凑布局</span></button></div>`;
@@ -39,7 +39,15 @@
   let lastHighlight='';function highlight(id){if(id===lastHighlight)return;lastHighlight=id;document.querySelectorAll('[data-jt-target]').forEach(e=>{const active=e.dataset.jtTarget===id;e.classList.toggle('is-active',active);if(active){e.setAttribute('aria-current','location');if(e.closest('.jt-side'))e.scrollIntoView({block:'nearest'});}else e.removeAttribute('aria-current');});}
   function hash(){const id=location.hash.slice(1);if(id){openTarget(id);highlight(id);}}
   window.addEventListener('hashchange',hash);hash();
-  let scrollPending=false;window.addEventListener('scroll',()=>{if(scrollPending)return;scrollPending=true;requestAnimationFrame(()=>{scrollPending=false;let active='zone-risk';for(const [,,id] of entries){const el=$(id);if(el&&el.getBoundingClientRect().top<=130)active=id;}highlight(active);});},{passive:true});
+  // Scroll-spy reading line: a section counts as current once its top
+  // reaches the upper ~42% of the viewport (the old fixed 130px line left
+  // the sidebar stuck on the previous zone, e.g. 投研中心, while the
+  // 数据状态监测 section already filled most of the screen). At page
+  // bottom the last entry always wins, since the final section may never
+  // scroll up to the line.
+  function updateHighlight(){const line=Math.max(160,Math.min(window.innerHeight*0.42,420));let active='zone-risk';for(const [,,id] of entries){const el=$(id);if(el&&el.getBoundingClientRect().top<=line)active=id;}if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)active=entries[entries.length-1][2];highlight(active);}
+  let scrollPending=false;window.addEventListener('scroll',()=>{if(scrollPending)return;scrollPending=true;requestAnimationFrame(()=>{scrollPending=false;updateHighlight();});},{passive:true});
+  window.addEventListener('resize',updateHighlight,{passive:true});
   // One deterministic DOM move; retain original nodes, IDs, listeners and source fallbacks.
   const zone=(id,n,cn)=>{let el=$(id);if(!el){el=document.createElement('div');el.id=id;main.append(el)}el.className='jt-command-label jt-v4-zone';el.replaceChildren();const a=document.createElement('span'),b=document.createElement('span');a.textContent=cn;b.textContent=n;b.className='jt-title-en';el.append(a,b);return el};
   zone('zone-risk','MARKET OVERVIEW','市场总览');
@@ -224,7 +232,7 @@
     root.querySelectorAll('[onclick*="toggleSection"],.jt-global-head,.jt-gold-head').forEach(head=>{
       const sec=head.closest('section');if(!sec)return;
       head.classList.add('jt-fold-head');
-      const existingHead=head.querySelectorAll(':scope > .jt-fold-pill');existingHead.forEach((p,i)=>{if(i>0)p.remove();});
+      const existingHead=head.querySelectorAll('.jt-fold-pill');existingHead.forEach((p,i)=>{if(i>0)p.remove();});
       let pill=existingHead[0];
       if(sec.id==='sec-global'){
         const grid=document.getElementById('jt-liquidity');
@@ -234,7 +242,7 @@
         if(!head.dataset.jtGlobalPaint){head.dataset.jtGlobalPaint='1';new MutationObserver(paint).observe(sec,{attributes:true,attributeFilter:['class']});new MutationObserver(paint).observe(grid,{attributes:true,attributeFilter:['class']});}
         paint();return;
       }
-      const secLabel={'sec-crash-monitor':'风险','sec-treasury':'曲线','sec-macro-anchor':'政策','sec-aaii':'AAII','sec-mag7':'巨头','sec-linkage-risk':'联动','sec-podcast':'播客','sec-gold':'大宗与数字资产','sec-global-indices':'权益','sec-chart':'终端'}[sec.id]||'详情';
+      const secLabel={'sec-crash-monitor':'风险','sec-treasury':'曲线','sec-macro-anchor':'政策','sec-aaii':'AAII','sec-mag7':'巨头','sec-linkage-risk':'联动','sec-podcast':'播客','sec-gold':'大宗与数字资产','sec-global-indices':'权益','sec-chart':'终端','sec-data-health':'状态'}[sec.id]||'详情';
       if(pill){const paintPill=()=>{pill.textContent=foldPillText(!sec.classList.contains('section-collapsed'),secLabel);head.setAttribute('aria-expanded',String(!sec.classList.contains('section-collapsed')));};paintPill();if(!head.dataset.jtPillPaint){head.dataset.jtPillPaint='1';new MutationObserver(paintPill).observe(sec,{attributes:true,attributeFilter:['class']});}return;}
       pill=foldPill(!sec.classList.contains('section-collapsed'),secLabel);head.append(pill);
       new MutationObserver(()=>{pill.textContent=foldPillText(!sec.classList.contains('section-collapsed'),secLabel);})
@@ -258,6 +266,7 @@
     for(const m of mutations)for(const node of m.addedNodes)
       if(node.nodeType===1)decorateFold(node.matches?.('details')?node.parentElement||node:node);
   }).observe(main,{childList:true,subtree:true});
+  updateHighlight();
   window.jtWorkspace={saveSections,renderMag};
   if(typeof mag7Companies!=='undefined'){renderMag(mag7Companies);refreshMag(true);setInterval(()=>refreshMag(false),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMag(false);});}
   if('serviceWorker' in navigator)navigator.serviceWorker.register('./jt-sw.js?v=2',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
