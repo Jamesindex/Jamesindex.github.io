@@ -93,21 +93,29 @@
    1.0
   ]
  ],
- "checkedAt": "2026-12-30T11:31:05.633908+00:00",
- "expectedDate": "2026-12-29",
+ "checkedAt": "2026-12-31T01:49:43.798764+00:00",
+ "expectedDate": "2026-12-30",
  "latestByAsset": {
   "VOO": "2026-12-29",
-  "10Y": "2026-12-29",
+  "10Y": "2026-12-30",
   "GLD": "2026-12-29",
   "USO": "2026-12-29",
-  "BTC": "2026-12-29"
+  "BTC": "2026-12-30"
  },
- "errors": {},
+ "errors": {
+  "VOO": "TimeoutError",
+  "GLD": "TimeoutError",
+  "USO": "TimeoutError"
+ },
  "observations": 39,
  "windowStart": "2026-10-30",
  "calculation": "US session date; BTC UTC completed daily close; 39 aligned changes; 10Y leg: Treasury Daily Par Yield",
- "status": "current",
+ "status": "lagging",
  "breadthDate": "2026-12-29",
  "tenYearSource": "Treasury Daily Par Yield",
- "laggingAssets": []
+ "laggingAssets": [
+  "VOO",
+  "GLD",
+  "USO"
+ ]
 }

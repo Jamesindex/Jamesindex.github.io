@@ -1,387 +1,388 @@
 {
- "updatedAt": "2026-12-30T11:31:40.242740+00:00",
- "metrics": {
-  "score": {
-   "value": 72,
-   "asOf": "2026-12-29",
-   "source": "六因子模型",
-   "valid": true
-  },
-  "vix": {
-   "value": 15.55,
-   "asOf": "2026-12-29",
-   "source": "FRED VIXCLS",
-   "valid": true
-  },
-  "credit": {
-   "value": 3.71,
-   "asOf": "2026-12-17",
-   "source": "FRED BAMLH0A0HYM2",
-   "valid": false
-  },
-  "breadth": {
-   "value": -0.7459,
-   "asOf": "2026-12-29",
-   "source": "行业广度日线",
-   "valid": true
-  },
-  "real": {
-   "value": 2.87,
-   "asOf": "2026-12-28",
-   "source": "FRED DFII10",
-   "valid": true
-  }
- },
- "rules": [
-  {
-   "id": "score",
-   "label": "综合风险评分",
-   "priority": 1,
-   "unit": "分",
-   "direction": "above",
-   "trigger": 80,
-   "recover": 77
-  },
-  {
-   "id": "vix",
-   "label": "VIX 波动率",
-   "priority": 1,
-   "unit": "",
-   "direction": "above",
-   "trigger": 30,
-   "recover": 28
-  },
-  {
-   "id": "real",
-   "label": "10Y TIPS实际利率（DFII10）",
-   "priority": 2,
-   "unit": "%",
-   "direction": "above",
-   "trigger": 3,
-   "recover": 2.8
-  },
-  {
-   "id": "credit",
-   "label": "高收益债 OAS",
-   "priority": 2,
-   "unit": "%",
-   "direction": "above",
-   "trigger": 5,
-   "recover": 4.5
-  },
-  {
-   "id": "breadth",
-   "label": "RSP − VOO 20日收益差",
-   "priority": 3,
-   "unit": "百分点",
-   "direction": "below",
-   "trigger": -2,
-   "recover": -1
-  }
- ],
- "states": {
-  "score": {
-   "active": false,
-   "status": "normal",
-   "value": 72,
-   "asOf": "2026-12-29",
-   "lastValid": "2026-12-29"
-  },
-  "vix": {
-   "active": false,
-   "status": "normal",
-   "value": 15.55,
-   "asOf": "2026-12-29",
-   "lastValid": "2026-12-29"
-  },
-  "real": {
-   "active": false,
-   "status": "normal",
-   "value": 2.87,
-   "asOf": "2026-12-28",
-   "lastValid": "2026-12-28"
-  },
-  "credit": {
-   "active": false,
-   "status": "unknown",
-   "value": 3.71,
-   "asOf": "2026-12-17",
-   "lastValid": "2026-12-17"
-  },
-  "breadth": {
-   "active": false,
-   "status": "normal",
-   "value": -0.7459,
-   "asOf": "2026-12-29",
-   "lastValid": "2026-12-29"
-  }
- },
- "transitions": [],
- "history": [],
- "assets": {
-  "VOO": {
-   "price": 676.87,
-   "previousClose": 679.22,
-   "changePct": -0.346,
-   "quoteTs": 1798554600,
-   "source": "Yahoo Finance",
-   "kind": "quote"
-  },
-  "TLT": {
-   "price": 79.45,
-   "previousClose": 79.67,
-   "changePct": -0.2761,
-   "quoteTs": 1798554600,
-   "source": "Yahoo Finance",
-   "kind": "quote"
-  },
-  "GLD": {
-   "price": 324.24,
-   "previousClose": 329.02,
-   "changePct": -1.4528,
-   "quoteTs": 1798554600,
-   "source": "Yahoo Finance",
-   "kind": "quote"
-  },
-  "USO": {
-   "price": 133.13,
-   "previousClose": 135.5,
-   "changePct": -1.7491,
-   "quoteTs": 1798554600,
-   "source": "Yahoo Finance",
-   "kind": "quote"
-  },
-  "UUP": {
-   "price": 29.92,
-   "previousClose": 29.78,
-   "changePct": 0.4701,
-   "quoteTs": 1798554600,
-   "source": "Yahoo Finance",
-   "kind": "quote"
-  },
-  "BTC": {
-   "price": 48865.64,
-   "changePct": 1.25,
-   "quoteTs": 1798630324,
-   "kind": "24h",
-   "source": "Bitstamp"
-  }
- },
- "regime": {
-  "label": "数据不同步",
-  "reason": "五个 ETF 报价日期或时间不一致，不判定风险偏好"
- },
- "calendars": {
-  "XNYS": {
-   "through": "2027-01-13",
-   "sessions": [
-    {
-     "date": "2026-12-28",
-     "open": 1798468200,
-     "close": 1798491600,
-     "breakStart": null,
-     "breakEnd": null
+  "updatedAt": "2026-12-31T01:49:55.302850+00:00",
+  "metrics": {
+    "score": {
+      "value": 72,
+      "asOf": "2026-12-29",
+      "source": "六因子模型",
+      "valid": true
     },
-    {
-     "date": "2026-12-29",
-     "open": 1798554600,
-     "close": 1798578000,
-     "breakStart": null,
-     "breakEnd": null
+    "vix": {
+      "value": 15.55,
+      "asOf": "2026-12-29",
+      "source": "FRED VIXCLS",
+      "valid": true
     },
-    {
-     "date": "2026-12-30",
-     "open": 1798641000,
-     "close": 1798664400,
-     "breakStart": null,
-     "breakEnd": null
+    "credit": {
+      "value": 3.71,
+      "asOf": "2026-12-17",
+      "source": "FRED BAMLH0A0HYM2",
+      "valid": false
     },
-    {
-     "date": "2026-12-31",
-     "open": 1798727400,
-     "close": 1798750800,
-     "breakStart": null,
-     "breakEnd": null
+    "breadth": {
+      "value": -0.7459,
+      "asOf": "2026-12-29",
+      "source": "行业广度日线",
+      "valid": false
     },
-    {
-     "date": "2027-01-04",
-     "open": 1799073000,
-     "close": 1799096400,
-     "breakStart": null,
-     "breakEnd": null
-    },
-    {
-     "date": "2027-01-05",
-     "open": 1799159400,
-     "close": 1799182800,
-     "breakStart": null,
-     "breakEnd": null
-    },
-    {
-     "date": "2027-01-06",
-     "open": 1799245800,
-     "close": 1799269200,
-     "breakStart": null,
-     "breakEnd": null
-    },
-    {
-     "date": "2027-01-07",
-     "open": 1799332200,
-     "close": 1799355600,
-     "breakStart": null,
-     "breakEnd": null
-    },
-    {
-     "date": "2027-01-08",
-     "open": 1799418600,
-     "close": 1799442000,
-     "breakStart": null,
-     "breakEnd": null
-    },
-    {
-     "date": "2027-01-11",
-     "open": 1799677800,
-     "close": 1799701200,
-     "breakStart": null,
-     "breakEnd": null
-    },
-    {
-     "date": "2027-01-12",
-     "open": 1799764200,
-     "close": 1799787600,
-     "breakStart": null,
-     "breakEnd": null
-    },
-    {
-     "date": "2027-01-13",
-     "open": 1799850600,
-     "close": 1799874000,
-     "breakStart": null,
-     "breakEnd": null
+    "real": {
+      "value": 2.89,
+      "asOf": "2026-12-29",
+      "source": "FRED DFII10",
+      "valid": true
     }
-   ]
   },
-  "XHKG": {
-   "through": "2027-01-13",
-   "sessions": [
+  "rules": [
     {
-     "date": "2026-12-28",
-     "open": 1798421400,
-     "close": 1798444800,
-     "breakStart": 1798430400,
-     "breakEnd": 1798434000
+      "id": "score",
+      "label": "综合风险评分",
+      "priority": 1,
+      "unit": "分",
+      "direction": "above",
+      "trigger": 80,
+      "recover": 77
     },
     {
-     "date": "2026-12-29",
-     "open": 1798507800,
-     "close": 1798531200,
-     "breakStart": 1798516800,
-     "breakEnd": 1798520400
+      "id": "vix",
+      "label": "VIX 波动率",
+      "priority": 1,
+      "unit": "",
+      "direction": "above",
+      "trigger": 30,
+      "recover": 28
     },
     {
-     "date": "2026-12-30",
-     "open": 1798594200,
-     "close": 1798617600,
-     "breakStart": 1798603200,
-     "breakEnd": 1798606800
+      "id": "real",
+      "label": "10Y TIPS实际利率（DFII10）",
+      "priority": 2,
+      "unit": "%",
+      "direction": "above",
+      "trigger": 3,
+      "recover": 2.8
     },
     {
-     "date": "2026-12-31",
-     "open": 1798680600,
-     "close": 1798689600,
-     "breakStart": null,
-     "breakEnd": null
+      "id": "credit",
+      "label": "高收益债 OAS",
+      "priority": 2,
+      "unit": "%",
+      "direction": "above",
+      "trigger": 5,
+      "recover": 4.5
     },
     {
-     "date": "2027-01-04",
-     "open": 1799026200,
-     "close": 1799049600,
-     "breakStart": 1799035200,
-     "breakEnd": 1799038800
-    },
-    {
-     "date": "2027-01-05",
-     "open": 1799112600,
-     "close": 1799136000,
-     "breakStart": 1799121600,
-     "breakEnd": 1799125200
-    },
-    {
-     "date": "2027-01-06",
-     "open": 1799199000,
-     "close": 1799222400,
-     "breakStart": 1799208000,
-     "breakEnd": 1799211600
-    },
-    {
-     "date": "2027-01-07",
-     "open": 1799285400,
-     "close": 1799308800,
-     "breakStart": 1799294400,
-     "breakEnd": 1799298000
-    },
-    {
-     "date": "2027-01-08",
-     "open": 1799371800,
-     "close": 1799395200,
-     "breakStart": 1799380800,
-     "breakEnd": 1799384400
-    },
-    {
-     "date": "2027-01-11",
-     "open": 1799631000,
-     "close": 1799654400,
-     "breakStart": 1799640000,
-     "breakEnd": 1799643600
-    },
-    {
-     "date": "2027-01-12",
-     "open": 1799717400,
-     "close": 1799740800,
-     "breakStart": 1799726400,
-     "breakEnd": 1799730000
-    },
-    {
-     "date": "2027-01-13",
-     "open": 1799803800,
-     "close": 1799827200,
-     "breakStart": 1799812800,
-     "breakEnd": 1799816400
+      "id": "breadth",
+      "label": "RSP − VOO 20日收益差",
+      "priority": 3,
+      "unit": "百分点",
+      "direction": "below",
+      "trigger": -2,
+      "recover": -1
     }
-   ]
+  ],
+  "states": {
+    "score": {
+      "active": false,
+      "status": "normal",
+      "value": 72,
+      "asOf": "2026-12-29",
+      "lastValid": "2026-12-29"
+    },
+    "vix": {
+      "active": false,
+      "status": "normal",
+      "value": 15.55,
+      "asOf": "2026-12-29",
+      "lastValid": "2026-12-29"
+    },
+    "real": {
+      "active": false,
+      "status": "normal",
+      "value": 2.89,
+      "asOf": "2026-12-29",
+      "lastValid": "2026-12-29"
+    },
+    "credit": {
+      "active": false,
+      "status": "unknown",
+      "value": 3.71,
+      "asOf": "2026-12-17",
+      "lastValid": "2026-12-17"
+    },
+    "breadth": {
+      "active": false,
+      "status": "unknown",
+      "value": -0.7459,
+      "asOf": "2026-12-29",
+      "lastValid": "2026-12-29"
+    }
   },
-  "XSHG": {
-   "through": "2026-12-31",
-   "sessions": [
-    {
-     "date": "2026-12-28",
-     "open": 1798421400,
-     "close": 1798441200,
-     "breakStart": 1798428600,
-     "breakEnd": 1798434000
+  "transitions": [],
+  "history": [],
+  "assets": {
+    "VOO": {
+      "price": 676.87,
+      "previousClose": 679.22,
+      "changePct": -0.346,
+      "quoteTs": 1798554600,
+      "source": "Yahoo Finance",
+      "kind": "quote"
     },
-    {
-     "date": "2026-12-29",
-     "open": 1798507800,
-     "close": 1798527600,
-     "breakStart": 1798515000,
-     "breakEnd": 1798520400
+    "TLT": {
+      "price": 79.45,
+      "previousClose": 79.67,
+      "changePct": -0.2761,
+      "quoteTs": 1798554600,
+      "source": "Yahoo Finance",
+      "kind": "quote"
     },
-    {
-     "date": "2026-12-30",
-     "open": 1798594200,
-     "close": 1798614000,
-     "breakStart": 1798601400,
-     "breakEnd": 1798606800
+    "GLD": {
+      "price": 324.24,
+      "previousClose": 329.02,
+      "changePct": -1.4528,
+      "quoteTs": 1798554600,
+      "source": "Yahoo Finance",
+      "kind": "quote"
     },
-    {
-     "date": "2026-12-31",
-     "open": 1798680600,
-     "close": 1798700400,
-     "breakStart": 1798687800,
-     "breakEnd": 1798693200
+    "USO": {
+      "price": 133.13,
+      "previousClose": 135.5,
+      "changePct": -1.7491,
+      "quoteTs": 1798554600,
+      "source": "Yahoo Finance",
+      "kind": "quote"
+    },
+    "UUP": {
+      "price": 29.92,
+      "previousClose": 29.78,
+      "changePct": 0.4701,
+      "quoteTs": 1798554600,
+      "source": "Yahoo Finance",
+      "kind": "quote"
+    },
+    "BTC": {
+      "price": 50709.17,
+      "changePct": 5.32,
+      "quoteTs": 1798681819,
+      "kind": "24h",
+      "source": "Bitstamp"
     }
-   ]
+  },
+  "regime": {
+    "label": "混合 / 中性",
+    "reason": "尚未满足预设跨资产组合条件",
+    "asOf": "2026-12-29"
+  },
+  "calendars": {
+    "XNYS": {
+      "through": "2027-01-13",
+      "sessions": [
+        {
+          "date": "2026-12-28",
+          "open": 1798468200,
+          "close": 1798491600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-29",
+          "open": 1798554600,
+          "close": 1798578000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-30",
+          "open": 1798641000,
+          "close": 1798664400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-31",
+          "open": 1798727400,
+          "close": 1798750800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-04",
+          "open": 1799073000,
+          "close": 1799096400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-05",
+          "open": 1799159400,
+          "close": 1799182800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-06",
+          "open": 1799245800,
+          "close": 1799269200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-07",
+          "open": 1799332200,
+          "close": 1799355600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-08",
+          "open": 1799418600,
+          "close": 1799442000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-11",
+          "open": 1799677800,
+          "close": 1799701200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-12",
+          "open": 1799764200,
+          "close": 1799787600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-13",
+          "open": 1799850600,
+          "close": 1799874000,
+          "breakStart": null,
+          "breakEnd": null
+        }
+      ]
+    },
+    "XHKG": {
+      "through": "2027-01-13",
+      "sessions": [
+        {
+          "date": "2026-12-28",
+          "open": 1798421400,
+          "close": 1798444800,
+          "breakStart": 1798430400,
+          "breakEnd": 1798434000
+        },
+        {
+          "date": "2026-12-29",
+          "open": 1798507800,
+          "close": 1798531200,
+          "breakStart": 1798516800,
+          "breakEnd": 1798520400
+        },
+        {
+          "date": "2026-12-30",
+          "open": 1798594200,
+          "close": 1798617600,
+          "breakStart": 1798603200,
+          "breakEnd": 1798606800
+        },
+        {
+          "date": "2026-12-31",
+          "open": 1798680600,
+          "close": 1798689600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-04",
+          "open": 1799026200,
+          "close": 1799049600,
+          "breakStart": 1799035200,
+          "breakEnd": 1799038800
+        },
+        {
+          "date": "2027-01-05",
+          "open": 1799112600,
+          "close": 1799136000,
+          "breakStart": 1799121600,
+          "breakEnd": 1799125200
+        },
+        {
+          "date": "2027-01-06",
+          "open": 1799199000,
+          "close": 1799222400,
+          "breakStart": 1799208000,
+          "breakEnd": 1799211600
+        },
+        {
+          "date": "2027-01-07",
+          "open": 1799285400,
+          "close": 1799308800,
+          "breakStart": 1799294400,
+          "breakEnd": 1799298000
+        },
+        {
+          "date": "2027-01-08",
+          "open": 1799371800,
+          "close": 1799395200,
+          "breakStart": 1799380800,
+          "breakEnd": 1799384400
+        },
+        {
+          "date": "2027-01-11",
+          "open": 1799631000,
+          "close": 1799654400,
+          "breakStart": 1799640000,
+          "breakEnd": 1799643600
+        },
+        {
+          "date": "2027-01-12",
+          "open": 1799717400,
+          "close": 1799740800,
+          "breakStart": 1799726400,
+          "breakEnd": 1799730000
+        },
+        {
+          "date": "2027-01-13",
+          "open": 1799803800,
+          "close": 1799827200,
+          "breakStart": 1799812800,
+          "breakEnd": 1799816400
+        }
+      ]
+    },
+    "XSHG": {
+      "through": "2026-12-31",
+      "sessions": [
+        {
+          "date": "2026-12-28",
+          "open": 1798421400,
+          "close": 1798441200,
+          "breakStart": 1798428600,
+          "breakEnd": 1798434000
+        },
+        {
+          "date": "2026-12-29",
+          "open": 1798507800,
+          "close": 1798527600,
+          "breakStart": 1798515000,
+          "breakEnd": 1798520400
+        },
+        {
+          "date": "2026-12-30",
+          "open": 1798594200,
+          "close": 1798614000,
+          "breakStart": 1798601400,
+          "breakEnd": 1798606800
+        },
+        {
+          "date": "2026-12-31",
+          "open": 1798680600,
+          "close": 1798700400,
+          "breakStart": 1798687800,
+          "breakEnd": 1798693200
+        }
+      ]
+    }
   }
- }
 }

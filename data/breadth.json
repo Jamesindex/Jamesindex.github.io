@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T11:29:40.838446+00:00",
-  "expectedDailyDate": "2026-12-29",
+  "updatedAt": "2026-12-31T01:48:58.294664+00:00",
+  "expectedDailyDate": "2026-12-30",
   "daily": {
     "date": "2026-12-29",
     "above50": 5,
@@ -1022,7 +1022,123 @@
     "source": "Yahoo Finance"
   },
   "live": null,
-  "closeSnapshot": null,
+  "closeSnapshot": {
+    "date": "2026-12-30",
+    "open": 1798641000,
+    "close": 1798664400,
+    "rows": [
+      {
+        "symbol": "XLK",
+        "name": "科技",
+        "price": 165.25,
+        "changePct": -0.6314,
+        "dev50": -1.5601,
+        "dev200": -5.0965,
+        "quoteTs": 1798664400
+      },
+      {
+        "symbol": "XLF",
+        "name": "金融",
+        "price": 55.43,
+        "changePct": -0.9648,
+        "dev50": -1.483,
+        "dev200": 1.6065,
+        "quoteTs": 1798664400
+      },
+      {
+        "symbol": "XLV",
+        "name": "医疗",
+        "price": 180.7,
+        "changePct": -0.5558,
+        "dev50": -0.8833,
+        "dev200": 10.0709,
+        "quoteTs": 1798664400
+      },
+      {
+        "symbol": "XLE",
+        "name": "能源",
+        "price": 62.67,
+        "changePct": -0.6972,
+        "dev50": -0.7236,
+        "dev200": 3.6335,
+        "quoteTs": 1798664400
+      },
+      {
+        "symbol": "XLY",
+        "name": "可选消费",
+        "price": 117.68,
+        "changePct": -0.6249,
+        "dev50": 0.1547,
+        "dev200": 1.797,
+        "quoteTs": 1798664400
+      },
+      {
+        "symbol": "XLP",
+        "name": "必需消费",
+        "price": 88.1,
+        "changePct": -1.2775,
+        "dev50": -2.0911,
+        "dev200": 3.2031,
+        "quoteTs": 1798664400
+      },
+      {
+        "symbol": "XLI",
+        "name": "工业",
+        "price": 167.89,
+        "changePct": -0.7332,
+        "dev50": 0.854,
+        "dev200": -2.6138,
+        "quoteTs": 1798664400
+      },
+      {
+        "symbol": "XLB",
+        "name": "材料",
+        "price": 49.13,
+        "changePct": -1.7007,
+        "dev50": -3.6659,
+        "dev200": -3.698,
+        "quoteTs": 1798664400
+      },
+      {
+        "symbol": "XLU",
+        "name": "公用",
+        "price": 43.0,
+        "changePct": -1.3535,
+        "dev50": -0.6065,
+        "dev200": -2.1618,
+        "quoteTs": 1798664400
+      },
+      {
+        "symbol": "XLRE",
+        "name": "地产",
+        "price": 44.29,
+        "changePct": -1.2926,
+        "dev50": 1.2158,
+        "dev200": 1.448,
+        "quoteTs": 1798664400
+      },
+      {
+        "symbol": "XLC",
+        "name": "通讯",
+        "price": 114.5,
+        "changePct": -1.3101,
+        "dev50": 5.8969,
+        "dev200": 2.8661,
+        "quoteTs": 1798664400
+      }
+    ],
+    "coverage": 11,
+    "complete": true,
+    "oldestTs": 1798664400,
+    "above50": 4,
+    "above200": 7,
+    "relative": {
+      "rspDiff1": -0.0321,
+      "rspDiff20": -0.2217,
+      "quoteTs": 1798664400
+    },
+    "source": "Yahoo Finance"
+  },
   "dailyDiagnostics": {
     "Nasdaq": {
       "latest": {
