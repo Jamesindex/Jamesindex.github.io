@@ -1,33 +1,33 @@
 {
-  "updatedAt": "2026-12-19T01:23:39.667901+00:00",
+  "updatedAt": "2027-01-01T02:51:44.504309+00:00",
   "metrics": {
     "score": {
       "value": 72,
       "asOf": "2026-12-18",
       "source": "六因子模型",
-      "valid": true
+      "valid": false
     },
     "vix": {
       "value": 20.38,
       "asOf": "2026-12-17",
       "source": "FRED VIXCLS",
-      "valid": true
+      "valid": false
     },
     "credit": {
       "value": 3.71,
       "asOf": "2026-12-17",
       "source": "FRED BAMLH0A0HYM2",
-      "valid": true
+      "valid": false
     },
     "breadth": {
-      "value": -0.3172,
-      "asOf": "2026-12-18",
+      "value": -0.7837,
+      "asOf": "2026-12-31",
       "source": "行业广度日线",
       "valid": true
     },
     "real": {
-      "value": 2.86,
-      "asOf": "2026-12-17",
+      "value": 2.9,
+      "asOf": "2026-12-30",
       "source": "FRED DFII10",
       "valid": true
     }
@@ -82,14 +82,14 @@
   "states": {
     "score": {
       "active": false,
-      "status": "normal",
+      "status": "unknown",
       "value": 72,
       "asOf": "2026-12-18",
       "lastValid": "2026-12-18"
     },
     "vix": {
       "active": false,
-      "status": "normal",
+      "status": "unknown",
       "value": 20.38,
       "asOf": "2026-12-17",
       "lastValid": "2026-12-17"
@@ -97,13 +97,13 @@
     "real": {
       "active": false,
       "status": "normal",
-      "value": 2.86,
-      "asOf": "2026-12-17",
-      "lastValid": "2026-12-17"
+      "value": 2.9,
+      "asOf": "2026-12-30",
+      "lastValid": "2026-12-30"
     },
     "credit": {
       "active": false,
-      "status": "normal",
+      "status": "unknown",
       "value": 3.71,
       "asOf": "2026-12-17",
       "lastValid": "2026-12-17"
@@ -111,127 +111,71 @@
     "breadth": {
       "active": false,
       "status": "normal",
-      "value": -0.3172,
-      "asOf": "2026-12-18",
-      "lastValid": "2026-12-18"
+      "value": -0.7837,
+      "asOf": "2026-12-31",
+      "lastValid": "2026-12-31"
     }
   },
   "transitions": [],
   "history": [],
   "assets": {
     "VOO": {
-      "price": 670.7,
-      "previousClose": 660.95,
-      "changePct": 1.4751,
-      "quoteTs": 1797627600,
+      "price": 665.01,
+      "previousClose": 670.86,
+      "changePct": -0.872,
+      "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote"
     },
     "TLT": {
-      "price": 80.34,
-      "previousClose": 80.58,
-      "changePct": -0.2978,
-      "quoteTs": 1797627600,
+      "price": 77.79,
+      "previousClose": 79.17,
+      "changePct": -1.7431,
+      "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote"
     },
     "GLD": {
-      "price": 333.99,
-      "previousClose": 339.19,
-      "changePct": -1.5331,
-      "quoteTs": 1797627600,
+      "price": 326.88,
+      "previousClose": 322.23,
+      "changePct": 1.4431,
+      "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote"
     },
     "USO": {
-      "price": 136.62,
-      "previousClose": 136.02,
-      "changePct": 0.4411,
-      "quoteTs": 1797627600,
+      "price": 136.25,
+      "previousClose": 130.31,
+      "changePct": 4.5584,
+      "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote"
     },
     "UUP": {
-      "price": 30.49,
-      "previousClose": 30.34,
-      "changePct": 0.4944,
-      "quoteTs": 1797627600,
+      "price": 30.12,
+      "previousClose": 29.96,
+      "changePct": 0.534,
+      "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote"
     },
     "BTC": {
-      "price": 46292.51,
-      "changePct": 2.25,
-      "quoteTs": 1797643439,
+      "price": 49236.1,
+      "changePct": -3.43,
+      "quoteTs": 1798771925,
       "kind": "24h",
       "source": "Bitstamp"
     }
   },
   "regime": {
-    "label": "混合 / 中性",
-    "reason": "尚未满足预设跨资产组合条件",
-    "asOf": "2026-12-18"
+    "label": "Risk OFF · 通胀压力并存",
+    "reason": "股票 ETF 下跌、长债或黄金 ETF 上涨；同时原油 ETF 上涨、长债 ETF 下跌（单日信号）",
+    "asOf": "2026-12-31"
   },
   "calendars": {
     "XNYS": {
-      "through": "2027-01-01",
+      "through": "2027-01-14",
       "sessions": [
-        {
-          "date": "2026-12-15",
-          "open": 1797345000,
-          "close": 1797368400,
-          "breakStart": null,
-          "breakEnd": null
-        },
-        {
-          "date": "2026-12-16",
-          "open": 1797431400,
-          "close": 1797454800,
-          "breakStart": null,
-          "breakEnd": null
-        },
-        {
-          "date": "2026-12-17",
-          "open": 1797517800,
-          "close": 1797541200,
-          "breakStart": null,
-          "breakEnd": null
-        },
-        {
-          "date": "2026-12-18",
-          "open": 1797604200,
-          "close": 1797627600,
-          "breakStart": null,
-          "breakEnd": null
-        },
-        {
-          "date": "2026-12-21",
-          "open": 1797863400,
-          "close": 1797886800,
-          "breakStart": null,
-          "breakEnd": null
-        },
-        {
-          "date": "2026-12-22",
-          "open": 1797949800,
-          "close": 1797973200,
-          "breakStart": null,
-          "breakEnd": null
-        },
-        {
-          "date": "2026-12-23",
-          "open": 1798036200,
-          "close": 1798059600,
-          "breakStart": null,
-          "breakEnd": null
-        },
-        {
-          "date": "2026-12-24",
-          "open": 1798122600,
-          "close": 1798135200,
-          "breakStart": null,
-          "breakEnd": null
-        },
         {
           "date": "2026-12-28",
           "open": 1798468200,
@@ -259,68 +203,75 @@
           "close": 1798750800,
           "breakStart": null,
           "breakEnd": null
+        },
+        {
+          "date": "2027-01-04",
+          "open": 1799073000,
+          "close": 1799096400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-05",
+          "open": 1799159400,
+          "close": 1799182800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-06",
+          "open": 1799245800,
+          "close": 1799269200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-07",
+          "open": 1799332200,
+          "close": 1799355600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-08",
+          "open": 1799418600,
+          "close": 1799442000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-11",
+          "open": 1799677800,
+          "close": 1799701200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-12",
+          "open": 1799764200,
+          "close": 1799787600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-13",
+          "open": 1799850600,
+          "close": 1799874000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-14",
+          "open": 1799937000,
+          "close": 1799960400,
+          "breakStart": null,
+          "breakEnd": null
         }
       ]
     },
     "XHKG": {
-      "through": "2027-01-01",
+      "through": "2027-01-14",
       "sessions": [
-        {
-          "date": "2026-12-15",
-          "open": 1797298200,
-          "close": 1797321600,
-          "breakStart": 1797307200,
-          "breakEnd": 1797310800
-        },
-        {
-          "date": "2026-12-16",
-          "open": 1797384600,
-          "close": 1797408000,
-          "breakStart": 1797393600,
-          "breakEnd": 1797397200
-        },
-        {
-          "date": "2026-12-17",
-          "open": 1797471000,
-          "close": 1797494400,
-          "breakStart": 1797480000,
-          "breakEnd": 1797483600
-        },
-        {
-          "date": "2026-12-18",
-          "open": 1797557400,
-          "close": 1797580800,
-          "breakStart": 1797566400,
-          "breakEnd": 1797570000
-        },
-        {
-          "date": "2026-12-21",
-          "open": 1797816600,
-          "close": 1797840000,
-          "breakStart": 1797825600,
-          "breakEnd": 1797829200
-        },
-        {
-          "date": "2026-12-22",
-          "open": 1797903000,
-          "close": 1797926400,
-          "breakStart": 1797912000,
-          "breakEnd": 1797915600
-        },
-        {
-          "date": "2026-12-23",
-          "open": 1797989400,
-          "close": 1798012800,
-          "breakStart": 1797998400,
-          "breakEnd": 1798002000
-        },
-        {
-          "date": "2026-12-24",
-          "open": 1798075800,
-          "close": 1798084800,
-          "breakStart": null,
-          "breakEnd": null
-        },
         {
           "date": "2026-12-28",
           "open": 1798421400,
@@ -348,75 +299,75 @@
           "close": 1798689600,
           "breakStart": null,
           "breakEnd": null
+        },
+        {
+          "date": "2027-01-04",
+          "open": 1799026200,
+          "close": 1799049600,
+          "breakStart": 1799035200,
+          "breakEnd": 1799038800
+        },
+        {
+          "date": "2027-01-05",
+          "open": 1799112600,
+          "close": 1799136000,
+          "breakStart": 1799121600,
+          "breakEnd": 1799125200
+        },
+        {
+          "date": "2027-01-06",
+          "open": 1799199000,
+          "close": 1799222400,
+          "breakStart": 1799208000,
+          "breakEnd": 1799211600
+        },
+        {
+          "date": "2027-01-07",
+          "open": 1799285400,
+          "close": 1799308800,
+          "breakStart": 1799294400,
+          "breakEnd": 1799298000
+        },
+        {
+          "date": "2027-01-08",
+          "open": 1799371800,
+          "close": 1799395200,
+          "breakStart": 1799380800,
+          "breakEnd": 1799384400
+        },
+        {
+          "date": "2027-01-11",
+          "open": 1799631000,
+          "close": 1799654400,
+          "breakStart": 1799640000,
+          "breakEnd": 1799643600
+        },
+        {
+          "date": "2027-01-12",
+          "open": 1799717400,
+          "close": 1799740800,
+          "breakStart": 1799726400,
+          "breakEnd": 1799730000
+        },
+        {
+          "date": "2027-01-13",
+          "open": 1799803800,
+          "close": 1799827200,
+          "breakStart": 1799812800,
+          "breakEnd": 1799816400
+        },
+        {
+          "date": "2027-01-14",
+          "open": 1799890200,
+          "close": 1799913600,
+          "breakStart": 1799899200,
+          "breakEnd": 1799902800
         }
       ]
     },
     "XSHG": {
-      "through": "2026-12-31",
+      "through": "2027-01-14",
       "sessions": [
-        {
-          "date": "2026-12-15",
-          "open": 1797298200,
-          "close": 1797318000,
-          "breakStart": 1797305400,
-          "breakEnd": 1797310800
-        },
-        {
-          "date": "2026-12-16",
-          "open": 1797384600,
-          "close": 1797404400,
-          "breakStart": 1797391800,
-          "breakEnd": 1797397200
-        },
-        {
-          "date": "2026-12-17",
-          "open": 1797471000,
-          "close": 1797490800,
-          "breakStart": 1797478200,
-          "breakEnd": 1797483600
-        },
-        {
-          "date": "2026-12-18",
-          "open": 1797557400,
-          "close": 1797577200,
-          "breakStart": 1797564600,
-          "breakEnd": 1797570000
-        },
-        {
-          "date": "2026-12-21",
-          "open": 1797816600,
-          "close": 1797836400,
-          "breakStart": 1797823800,
-          "breakEnd": 1797829200
-        },
-        {
-          "date": "2026-12-22",
-          "open": 1797903000,
-          "close": 1797922800,
-          "breakStart": 1797910200,
-          "breakEnd": 1797915600
-        },
-        {
-          "date": "2026-12-23",
-          "open": 1797989400,
-          "close": 1798009200,
-          "breakStart": 1797996600,
-          "breakEnd": 1798002000
-        },
-        {
-          "date": "2026-12-24",
-          "open": 1798075800,
-          "close": 1798095600,
-          "breakStart": 1798083000,
-          "breakEnd": 1798088400
-        },
-        {
-          "date": "2026-12-25",
-          "open": 1798162200,
-          "close": 1798182000,
-          "breakStart": 1798169400,
-          "breakEnd": 1798174800
-        },
         {
           "date": "2026-12-28",
           "open": 1798421400,
@@ -444,6 +395,69 @@
           "close": 1798700400,
           "breakStart": 1798687800,
           "breakEnd": 1798693200
+        },
+        {
+          "date": "2027-01-04",
+          "open": 1799026200,
+          "close": 1799046000,
+          "breakStart": 1799033400,
+          "breakEnd": 1799038800
+        },
+        {
+          "date": "2027-01-05",
+          "open": 1799112600,
+          "close": 1799132400,
+          "breakStart": 1799119800,
+          "breakEnd": 1799125200
+        },
+        {
+          "date": "2027-01-06",
+          "open": 1799199000,
+          "close": 1799218800,
+          "breakStart": 1799206200,
+          "breakEnd": 1799211600
+        },
+        {
+          "date": "2027-01-07",
+          "open": 1799285400,
+          "close": 1799305200,
+          "breakStart": 1799292600,
+          "breakEnd": 1799298000
+        },
+        {
+          "date": "2027-01-08",
+          "open": 1799371800,
+          "close": 1799391600,
+          "breakStart": 1799379000,
+          "breakEnd": 1799384400
+        },
+        {
+          "date": "2027-01-11",
+          "open": 1799631000,
+          "close": 1799650800,
+          "breakStart": 1799638200,
+          "breakEnd": 1799643600
+        },
+        {
+          "date": "2027-01-12",
+          "open": 1799717400,
+          "close": 1799737200,
+          "breakStart": 1799724600,
+          "breakEnd": 1799730000
+        },
+        {
+          "date": "2027-01-13",
+          "open": 1799803800,
+          "close": 1799823600,
+          "breakStart": 1799811000,
+          "breakEnd": 1799816400
+        },
+        {
+          "date": "2027-01-14",
+          "open": 1799890200,
+          "close": 1799910000,
+          "breakStart": 1799897400,
+          "breakEnd": 1799902800
         }
       ]
     }

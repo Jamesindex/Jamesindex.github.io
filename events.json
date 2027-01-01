@@ -1,17 +1,8 @@
 {
-  "updatedAt": "2026-12-19 12:51 北京时间",
-  "fetchedAt": "2026-12-19T04:51:17.459733+00:00",
-  "baseDate": "2026-12-19",
+  "updatedAt": "2027-01-01 14:43 北京时间",
+  "fetchedAt": "2027-01-01T06:43:34.878240+00:00",
+  "baseDate": "2027-01-01",
   "macros": [
-    {
-      "id": "pce-2026-11",
-      "title": "美国 PCE 物价指数",
-      "startDate": "2026-12-23",
-      "endDate": "2026-12-23",
-      "displayTime": "12/23 08:30 ET",
-      "tagClass": "text-emerald-300",
-      "summary": "联储核心通胀锚点与年末流动性窗口交汇，观察实际消费与通胀降温节奏。"
-    },
     {
       "id": "cpi-2026-12",
       "title": "美国 12 月 CPI 发布",
@@ -42,120 +33,120 @@
   ],
   "news": [
     {
-      "id": "news-21c05d",
-      "channel": "CNBC 财经",
-      "title": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
-      "summary": "Gannon Ken Van Dyke was acquitted of four other charges related to trades he was accused of placing.",
-      "link": "https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html",
-      "displayTime": "12/19 12:28",
-      "publishedAt": "2026-12-19T04:28:46+00:00",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-195b78",
+      "id": "news-bcd434",
       "channel": "Yahoo 聚合",
-      "title": "SK hynix Inc. (SKHY) Stock Price, News, Quote & History",
+      "title": "META_TITLE_QUOTE",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBqMlJFOVVWU19ReVN1Y1ZqcDlvaEx3dmhZZmt6Q1RFcUluTXdxWWNJVTJrT2MzNW41UVlRVTg2Ty1aVTVJaE9GVThKSUhLUQ?oc=5",
-      "displayTime": "12/19 10:03",
-      "publishedAt": "2026-12-19T02:03:34+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5QVkVnNXlCX0x5VnlSd3lkUzJQVEkwbWJpWjFLb2I0RXh0c3owa0pqUWxOME5QVGZjVmYtWnFFalJaVGI0Z0dGdHpsRk4?oc=5",
+      "displayTime": "01/01 10:49",
+      "publishedAt": "2027-01-01T02:49:11+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-621bba",
+      "id": "news-752a49",
       "channel": "Yahoo 聚合",
-      "title": "US Stock Indices End Week Higher Amid Rebound In AI Trade— ANT, BB, MSFT, NKE In Focus",
+      "title": "Meta and Alphabet top tech companies most poised to benefit from AI agents",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPOThLenQ2RWdkNzZfUm1KVWJoRjhwYVpETzN2NUJZYWtmanBwUkcyN09OREtyb1JuNVk4RDNVTVpYckRRU1FWeHlCWlhKaC11N2Z0RzJjdFlvZnFGUVJidkhFdHpPQ2ItdlNTVENJVXByRUlLZ2p0SmxOYkdGb29WV0t2RzhEaUJJVUhOUWh4b05HcXgz?oc=5",
-      "displayTime": "12/19 09:02",
-      "publishedAt": "2026-12-19T01:02:00+00:00",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZmtON3FlM2xoQ2FEVHB5N01xRjRELVIwR0U2bXQ1bkZIMXdkZDdCSkZFV3BndDJXNXZHSFQ1MjZrNmk3bkE5UXpCNkRlNzRrQWlla1RZU0tWQnYwODJCUm92Umk3US1pMXd3Y05IN0ZhVkpsdEY5S2Q0LS13Z0dGUTVQS19Jdw?oc=5",
+      "displayTime": "01/01 07:37",
+      "publishedAt": "2026-12-31T23:37:56+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-82014f",
+      "id": "news-240f74",
       "channel": "Yahoo 聚合",
-      "title": "If You Had Invested $10,000 in Nvidia Stock 20 Years Ago, Here's How Much You'd Have Today",
+      "title": "Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026 - Yahoo! Finance Canada",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQM0oySFpKWUh4aGUtXy04bllrQjM4Z1U5UThfamE0UUtWT2o0YnhfQTI4Q2p1blhyVk9uRG5odVV5MTlBU19xdS1EMHd5TDc2U1VaVDB2cUszSlA3TnVHazZGOWpWRWxEY0ktMkNOQVZuSzcwbndoRVU1V21kS2ZNNVNuZldSOFZzZGVlWmEzajVvdDhreXc?oc=5",
-      "displayTime": "12/19 08:53",
-      "publishedAt": "2026-12-19T00:53:00+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNbXJjUHVfd2NjckN2YjVFbjc1a2hWQ0NXWmVxemRncUFuaW9lRG43T3dkSGw1RXNJRWhxaTRKQmNQMlNPdWpGVE9uMHlRcnJ0UnJqSVdOczNtcEgzTE5wa2hvME9HeXpjNk9taUdqRVFKVnlVTlpCamRZTlVfb205YTkyaHVLXzVN?oc=5",
+      "displayTime": "01/01 06:07",
+      "publishedAt": "2026-12-31T22:07:09+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-484675",
+      "id": "news-434a7f",
       "channel": "Yahoo 聚合",
-      "title": "Does AI Server Demand Change The Bull Case For Dell (DELL)?",
+      "title": "Stocks slide to end a bumpy 2026 — as S&P 500 marks worst return in three years",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNd1dZVHdTa0RIV3YtUXZIOTV2NzhGTjl1UlYwUFcyOFcxelByOWFCbThwUGJtLU41TlRtNmR3cTRJWXR2Q0tLRWRnQkVYeERlZXc3MHkyaXk0SEoyVWF6LXZzOGkyRllVRnB3dEtsZ3J2dUN1cUkyOEFKeDdOdW55SDNUUTFOSE5IQ08tM3NobjdFVDZPWFY4?oc=5",
-      "displayTime": "12/19 08:25",
-      "publishedAt": "2026-12-19T00:25:00+00:00",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdUJBU3FWUE9yc3FkX3pxYUxCdkYyUWtkc2lBRzMwSTVUOVczeUNDZDA4WWMxWTRLdzJ1NFp4QmUyeHZxSG1rSUtERjdjeDRreTdKd2llNXNxcFIzWDZ5bkxPQzl3TUYwQXF4TmE4dTRobFVVRGRoWGtiTkkwTGVtMC1jM2FlcXdqbFFLdk9Nd2QtRXZobHNB?oc=5",
+      "displayTime": "01/01 05:54",
+      "publishedAt": "2026-12-31T21:54:06+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-200bf8",
+      "id": "news-6dc027",
       "channel": "Yahoo 聚合",
-      "title": "Meta's AI ambitions circle back to advertising",
+      "title": "Tesla’s new Gen 3 Optimus robot can play soccer. Can it work a full shift?",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeENQZzI2WU85WWhoVl9Ja3ZJaEVLRmMtalNqckQzNWRLa05XRHlQdDNrMTY5cmtqaVpVb3hwQngyZzlaRUxZX0FJbTV6YURqbDZpRTRNbzRSZC1lcXpxOTJsVXVmeWNVSmxaZFhJVXpmcUU4NFFFdHFaa0cwUGtLcTFTZ2k5OXQ1N3hRa3pQYk90Zjd2azZiUDJuaGo4Z2M?oc=5",
-      "displayTime": "12/19 08:00",
-      "publishedAt": "2026-12-19T00:00:00+00:00",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOb0Vzb3ZsN1J3UWJ1N2FxM3ctNHo5LVZzVy1vczVBbWtzSEU5UmV0WVNpc2lUWXBEQnRhOGxVNFhVRE9EVFIzQmlDNW03ZnF1NDY1Vi1UaDdHMzdmT3Nob0syQzNNMlR2a2NWQmUwOGdsQzlvOW5qanRRQWt4cVdiN1phVG9jcHNpSFpvdXpZdTZKc1U?oc=5",
+      "displayTime": "01/01 05:46",
+      "publishedAt": "2026-12-31T21:46:08+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-d4f374",
+      "channel": "Yahoo 聚合",
+      "title": "Nvidia closes 2026 down 28%, erases $1.3 trillion in value",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUmxCdVdCSlBtTV9zZFlnN2JSSElLU0ctREREcnlGcUZXNEhOZHJrQ0dYSFYyTGFPbVM1OWl4dENiWV9ySjFvRGZXNTY5Z1hTTllZWXJkaWFtYUc1dUZON1pMZzlOVE1Qbm13dnFQOTNYeUtUcVl2NE12WW14NWdfazRiU0tiZFI1WTZlTGRtUzVISk5TNEE?oc=5",
+      "displayTime": "01/01 05:38",
+      "publishedAt": "2026-12-31T21:38:14+00:00",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-742a7d",
-      "source": "Benzinga",
-      "title": "Trump Administration Blacklists Megaspeed’s Indonesian Unit and 46 Firms Amid Nvidia Chip-Diversion Probe",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPa0dOQ3B5Sk83M1RFMFI2M3ZQQjF0Z0lkYlJQWDJQZmdqRHltMnBGRVJUN2FDcnFVYWtKLWFUOGJiNkNrV3lfZDRzc1pqSnB0UC1aOGN4enFsTlpaT3g5bHNZVlo3TzNGX2xjWWYxc216V0pDMkMyWlZncFR6NWpaTUV5QjJ5UkpsSE14dQ?oc=5",
-      "displayTime": "12/19 12:37",
-      "publishedAt": "2026-12-19T04:37:43+00:00"
+      "id": "wire-3b500b",
+      "source": "FourWeekMBA",
+      "title": "Nvidia-Backed Starcloud May Fly 88,000 Satellites; It Has 1",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBGVUZYYlk0WVVURVljU3VrUy1DNVA0Y1ZaRFl6U2I4ZUJuM0c0cl8yRjJZOHVWTDlUQk1TWnREcDZlNmUtbTBPUkFSb2lLbGprOElYZ3FIaGxrcm5QY19PWnIyQXdld1JCWjFna1dRSjBsZ3BrbGk0RFdyenV1UQ?oc=5",
+      "displayTime": "01/01 14:34",
+      "publishedAt": "2027-01-01T06:34:45+00:00"
     },
     {
-      "id": "wire-089075",
-      "source": "BigGo Finance",
-      "title": "SEC Scraps 20-Year-Old Stock Trading Rule, Clears Bullish-Equiniti Tokenization Plan",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE00emFRanNnVmpuU1RqVkFUdXRDYmU3dTdab2p6cGRBMFgweTZkSmR4bkZnZWlZVVI1Ym5GRlJDbWFoUkNjVnJYaW5lWjhJYXBuazlFZ1V6RVN4OUI2clJTdS11SF85Wm8yazNsRzYybXFrd2NEZEE?oc=5",
-      "displayTime": "12/19 12:35",
-      "publishedAt": "2026-12-19T04:35:00+00:00"
+      "id": "wire-346862",
+      "source": "Southeastern Conference",
+      "title": "Mikayla Blakes explains Vandy's mindset in SEC opener vs. Arkansas",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcmlZbGtCM3BkQmhwblZkSTFmc29uSVlnczNiUVhEeFQ0RWotMllKQWp4Q1E3ME9vcHJ4YjlmdVd6NzR5bjBVTF8zQ3c3X285X05zN01YbEM3d2d0Vk1GblVWOHV0X0diX2FWZUdOT3JpN3JBeXljN2J6c3d1X3NrYWdDQVJzVTRYdmxLUDVsZFhRNkJZajE0R05Rbi1fRWNZX2ZXckVxRTU?oc=5",
+      "displayTime": "01/01 14:33",
+      "publishedAt": "2027-01-01T06:33:25+00:00"
     },
     {
-      "id": "wire-3985b1",
-      "source": "Yahoo Finance",
-      "title": "ICE 8-K & SEC Filings",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5Pem5RMklTcVQ0Tk5hM0lLbVBJRjA3ZC1NM2pjWTNKMVE5eGNhMHFBYjdldjBzcWlXMERWcTM2dUd2OVdIaENCcWk3WHRCWFZ0U0xiOWdoNU5Ha1EtZkN2WlZNTjVNRU81dDBieV9wZm9Uem0yems1Qg?oc=5",
-      "displayTime": "12/19 12:34",
-      "publishedAt": "2026-12-19T04:34:44+00:00"
+      "id": "wire-d71819",
+      "source": "247Sports",
+      "title": "Bulldogs will open SEC season Saturday against Alabama in a matchup of near-NET equals",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTlFWX3JvSnVOZGxPVFRnaWtvc1h2TEd3ZnpwLUpJZjdobFQ3VDJWcjNCcGY2Ulp2dU1zSzllZkItV016blNTTXNhU3FLX2Rqek1IX29aNW51a2NfRVNEenlOR3cwTW9IdHZtVDFRWFZkX094Yk5GNk1RcVE4T0ctSllTd0MzaWxGRWgtVFgxSmpSMUJ5VXdkbjVmbDR3cmN5M2dLdkFfY2lxYUVPbWdXWW5n?oc=5",
+      "displayTime": "01/01 14:18",
+      "publishedAt": "2027-01-01T06:18:18+00:00"
     },
     {
-      "id": "wire-8dce82",
-      "source": "Cryptonews.net",
-      "title": "SEC Repeals 21-Year-Old Rule to Ease Tokenized Stock Trading",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBTdTI5S0lMTWZQR18wNDJSZkJxVUFweUs4LVVxZjQwa3VpTS1YaC1BQ05IU1o4QzI4enI0RVM4TnZXckZMNFpBd3FxWU9IMjdqS1pLV1d3?oc=5",
-      "displayTime": "12/19 12:33",
-      "publishedAt": "2026-12-19T04:33:18+00:00"
+      "id": "wire-3810df",
+      "source": "Crypto Briefing",
+      "title": "Nvidia stock drops 42% from all-time high, leads US selloff",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdmppRDJQYTB0ZkZiMVVRaUtiUFU1bEtjbEdkSmFVRHJ1NWRBYkxjZm5iU2VralJ1QkxQcnRCVHRsaUxMV0JZMXlmWnJhTmU4VmRwMi1CMnp0NXh4UlNpSjFPM2VheUpTV1JjbXltZ2FZclkxcTJVTjR4Um5oclFRbkxPWF92c1dvSmVhSmZR?oc=5",
+      "displayTime": "01/01 13:59",
+      "publishedAt": "2027-01-01T05:59:15+00:00"
     },
     {
-      "id": "wire-8db7ea",
-      "source": "Bloomberg",
-      "title": "Lutnick Points Fingers, Intensifies Pressure on Nvidia Over Chip Smuggling",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQcEpxTWVfMTFfUFpmY2tKeDZxcjFNeHRtU08wT0FXSkZaQ3VJVWppdF9oWmJSZEdaSEo0bzBBZjEwUU9raW9wN3Q5blQ5RVZ2a3QxUHZfYnNGbENQRzJET3VtMjRTNmVZRHJIME0xMU5VY1FGMFE3aXhmbmp3SVNqVkZCaVpncFFYdjlxMTJrNy1waWtVX3ltOVpBcG5fX2tl?oc=5",
-      "displayTime": "12/19 12:33",
-      "publishedAt": "2026-12-19T04:33:09+00:00"
+      "id": "wire-568293",
+      "source": "BVM Sports",
+      "title": "Ole Miss Women Rally Past No. 22 Oklahoma in SEC Opener",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOajVBLW9keXhkWG9udFBWVnRFSVRkU2pwQmUwcHZzOUtpV3gtRkJVRkxqN1hFTHdWYzNwbGp1cGdGTE00RnRrVnhNOFpFcURfSkxPYm5oN0Fpa1BnQjVNRk9OYjVySGtDMFpQT3g4VjZRbXMtU0xkQUhOb2pqcExsVDkzdFM4XzE4dnBPblJtN0lldw?oc=5",
+      "displayTime": "01/01 13:55",
+      "publishedAt": "2027-01-01T05:55:13+00:00"
     },
     {
-      "id": "wire-0811c3",
-      "source": "ESPN",
-      "title": "Steve Sarkisian says the SEC Championship game prepared Texas for CFP",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9icUZYTW5yMVZnbjNncW9XRzVNVmd4dHVYU1pyUk9pcFZ3MHpFVENHcF8xTG1wVTZUQ3lyMTN6aHFBQ2lISkF4eFlEU2xWQl9XYTk3YkFxdV91QQ?oc=5",
-      "displayTime": "12/19 12:26",
-      "publishedAt": "2026-12-19T04:26:47+00:00"
+      "id": "wire-9a1259",
+      "source": "WIRE",
+      "title": "NVIDIA shares fall 28% in one year; Wall Street bets on a rebound - 재경일보",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1fLTBKeU82bENpNWdsTUZHaUN5WmZ1R1VDckpzQ3lQYVByV01FUFNjZklLLWVRWFh5MkNiNkNaLU1UYnU5X3E3cVlGbEhCOXFvWFdMTWk5d1VaY25JREduUFl3?oc=5",
+      "displayTime": "01/01 13:50",
+      "publishedAt": "2027-01-01T05:50:03+00:00"
     }
   ],
-  "dataTime": "2026-12-19T04:37:43+00:00",
+  "dataTime": "2027-01-01T06:34:45+00:00",
   "rss": {
     "status": "ok",
-    "fetchedAt": "2026-12-19T04:51:17.459733+00:00",
+    "fetchedAt": "2027-01-01T06:43:34.878240+00:00",
     "feedsOk": 4,
     "feedsTotal": 4,
     "freshNews": 6,
