@@ -1,23 +1,25 @@
 {
-  "updatedAt": "2027-01-01T02:51:44.504309+00:00",
+  "updatedAt": "2027-01-01T12:08:46.330002+00:00",
+  "fullUpdatedAt": "2027-01-01T12:08:46.330002+00:00",
+  "breadthUpdatedAt": "2027-01-01T12:08:46.330002+00:00",
   "metrics": {
     "score": {
       "value": 72,
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-31",
       "source": "六因子模型",
       "valid": false
     },
     "vix": {
-      "value": 20.38,
-      "asOf": "2026-12-17",
+      "value": 16.82,
+      "asOf": "2026-12-30",
       "source": "FRED VIXCLS",
-      "valid": false
+      "valid": true
     },
     "credit": {
-      "value": 3.71,
-      "asOf": "2026-12-17",
+      "value": 3.56,
+      "asOf": "2026-12-30",
       "source": "FRED BAMLH0A0HYM2",
-      "valid": false
+      "valid": true
     },
     "breadth": {
       "value": -0.7837,
@@ -84,15 +86,15 @@
       "active": false,
       "status": "unknown",
       "value": 72,
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-31",
       "lastValid": "2026-12-18"
     },
     "vix": {
       "active": false,
-      "status": "unknown",
-      "value": 20.38,
-      "asOf": "2026-12-17",
-      "lastValid": "2026-12-17"
+      "status": "normal",
+      "value": 16.82,
+      "asOf": "2026-12-30",
+      "lastValid": "2026-12-30"
     },
     "real": {
       "active": false,
@@ -103,10 +105,10 @@
     },
     "credit": {
       "active": false,
-      "status": "unknown",
-      "value": 3.71,
-      "asOf": "2026-12-17",
-      "lastValid": "2026-12-17"
+      "status": "normal",
+      "value": 3.56,
+      "asOf": "2026-12-30",
+      "lastValid": "2026-12-30"
     },
     "breadth": {
       "active": false,
@@ -160,9 +162,9 @@
       "kind": "quote"
     },
     "BTC": {
-      "price": 49236.1,
-      "changePct": -3.43,
-      "quoteTs": 1798771925,
+      "price": 49467.58,
+      "changePct": -2.97,
+      "quoteTs": 1798805346,
       "kind": "24h",
       "source": "Bitstamp"
     }
@@ -174,8 +176,50 @@
   },
   "calendars": {
     "XNYS": {
-      "through": "2027-01-14",
+      "through": "2027-04-01",
       "sessions": [
+        {
+          "date": "2026-12-17",
+          "open": 1797517800,
+          "close": 1797541200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-18",
+          "open": 1797604200,
+          "close": 1797627600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-21",
+          "open": 1797863400,
+          "close": 1797886800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-22",
+          "open": 1797949800,
+          "close": 1797973200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-23",
+          "open": 1798036200,
+          "close": 1798059600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2026-12-24",
+          "open": 1798122600,
+          "close": 1798135200,
+          "breakStart": null,
+          "breakEnd": null
+        },
         {
           "date": "2026-12-28",
           "open": 1798468200,
@@ -266,12 +310,418 @@
           "close": 1799960400,
           "breakStart": null,
           "breakEnd": null
+        },
+        {
+          "date": "2027-01-15",
+          "open": 1800023400,
+          "close": 1800046800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-19",
+          "open": 1800369000,
+          "close": 1800392400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-20",
+          "open": 1800455400,
+          "close": 1800478800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-21",
+          "open": 1800541800,
+          "close": 1800565200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-22",
+          "open": 1800628200,
+          "close": 1800651600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-25",
+          "open": 1800887400,
+          "close": 1800910800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-26",
+          "open": 1800973800,
+          "close": 1800997200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-27",
+          "open": 1801060200,
+          "close": 1801083600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-28",
+          "open": 1801146600,
+          "close": 1801170000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-01-29",
+          "open": 1801233000,
+          "close": 1801256400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-01",
+          "open": 1801492200,
+          "close": 1801515600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-02",
+          "open": 1801578600,
+          "close": 1801602000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-03",
+          "open": 1801665000,
+          "close": 1801688400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-04",
+          "open": 1801751400,
+          "close": 1801774800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-05",
+          "open": 1801837800,
+          "close": 1801861200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-08",
+          "open": 1802097000,
+          "close": 1802120400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-09",
+          "open": 1802183400,
+          "close": 1802206800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-10",
+          "open": 1802269800,
+          "close": 1802293200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-11",
+          "open": 1802356200,
+          "close": 1802379600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-12",
+          "open": 1802442600,
+          "close": 1802466000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-16",
+          "open": 1802788200,
+          "close": 1802811600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-17",
+          "open": 1802874600,
+          "close": 1802898000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-18",
+          "open": 1802961000,
+          "close": 1802984400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-19",
+          "open": 1803047400,
+          "close": 1803070800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-22",
+          "open": 1803306600,
+          "close": 1803330000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-23",
+          "open": 1803393000,
+          "close": 1803416400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-24",
+          "open": 1803479400,
+          "close": 1803502800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-25",
+          "open": 1803565800,
+          "close": 1803589200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-26",
+          "open": 1803652200,
+          "close": 1803675600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-01",
+          "open": 1803911400,
+          "close": 1803934800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-02",
+          "open": 1803997800,
+          "close": 1804021200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-03",
+          "open": 1804084200,
+          "close": 1804107600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-04",
+          "open": 1804170600,
+          "close": 1804194000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-05",
+          "open": 1804257000,
+          "close": 1804280400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-08",
+          "open": 1804516200,
+          "close": 1804539600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-09",
+          "open": 1804602600,
+          "close": 1804626000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-10",
+          "open": 1804689000,
+          "close": 1804712400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-11",
+          "open": 1804775400,
+          "close": 1804798800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-12",
+          "open": 1804861800,
+          "close": 1804885200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-15",
+          "open": 1805117400,
+          "close": 1805140800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-16",
+          "open": 1805203800,
+          "close": 1805227200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-17",
+          "open": 1805290200,
+          "close": 1805313600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-18",
+          "open": 1805376600,
+          "close": 1805400000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-19",
+          "open": 1805463000,
+          "close": 1805486400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-22",
+          "open": 1805722200,
+          "close": 1805745600,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-23",
+          "open": 1805808600,
+          "close": 1805832000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-24",
+          "open": 1805895000,
+          "close": 1805918400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-25",
+          "open": 1805981400,
+          "close": 1806004800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-29",
+          "open": 1806327000,
+          "close": 1806350400,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-30",
+          "open": 1806413400,
+          "close": 1806436800,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-03-31",
+          "open": 1806499800,
+          "close": 1806523200,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-04-01",
+          "open": 1806586200,
+          "close": 1806609600,
+          "breakStart": null,
+          "breakEnd": null
         }
       ]
     },
     "XHKG": {
-      "through": "2027-01-14",
+      "through": "2027-04-01",
       "sessions": [
+        {
+          "date": "2026-12-17",
+          "open": 1797471000,
+          "close": 1797494400,
+          "breakStart": 1797480000,
+          "breakEnd": 1797483600
+        },
+        {
+          "date": "2026-12-18",
+          "open": 1797557400,
+          "close": 1797580800,
+          "breakStart": 1797566400,
+          "breakEnd": 1797570000
+        },
+        {
+          "date": "2026-12-21",
+          "open": 1797816600,
+          "close": 1797840000,
+          "breakStart": 1797825600,
+          "breakEnd": 1797829200
+        },
+        {
+          "date": "2026-12-22",
+          "open": 1797903000,
+          "close": 1797926400,
+          "breakStart": 1797912000,
+          "breakEnd": 1797915600
+        },
+        {
+          "date": "2026-12-23",
+          "open": 1797989400,
+          "close": 1798012800,
+          "breakStart": 1797998400,
+          "breakEnd": 1798002000
+        },
+        {
+          "date": "2026-12-24",
+          "open": 1798075800,
+          "close": 1798084800,
+          "breakStart": null,
+          "breakEnd": null
+        },
         {
           "date": "2026-12-28",
           "open": 1798421400,
@@ -362,12 +812,418 @@
           "close": 1799913600,
           "breakStart": 1799899200,
           "breakEnd": 1799902800
+        },
+        {
+          "date": "2027-01-15",
+          "open": 1799976600,
+          "close": 1800000000,
+          "breakStart": 1799985600,
+          "breakEnd": 1799989200
+        },
+        {
+          "date": "2027-01-18",
+          "open": 1800235800,
+          "close": 1800259200,
+          "breakStart": 1800244800,
+          "breakEnd": 1800248400
+        },
+        {
+          "date": "2027-01-19",
+          "open": 1800322200,
+          "close": 1800345600,
+          "breakStart": 1800331200,
+          "breakEnd": 1800334800
+        },
+        {
+          "date": "2027-01-20",
+          "open": 1800408600,
+          "close": 1800432000,
+          "breakStart": 1800417600,
+          "breakEnd": 1800421200
+        },
+        {
+          "date": "2027-01-21",
+          "open": 1800495000,
+          "close": 1800518400,
+          "breakStart": 1800504000,
+          "breakEnd": 1800507600
+        },
+        {
+          "date": "2027-01-22",
+          "open": 1800581400,
+          "close": 1800604800,
+          "breakStart": 1800590400,
+          "breakEnd": 1800594000
+        },
+        {
+          "date": "2027-01-25",
+          "open": 1800840600,
+          "close": 1800864000,
+          "breakStart": 1800849600,
+          "breakEnd": 1800853200
+        },
+        {
+          "date": "2027-01-26",
+          "open": 1800927000,
+          "close": 1800950400,
+          "breakStart": 1800936000,
+          "breakEnd": 1800939600
+        },
+        {
+          "date": "2027-01-27",
+          "open": 1801013400,
+          "close": 1801036800,
+          "breakStart": 1801022400,
+          "breakEnd": 1801026000
+        },
+        {
+          "date": "2027-01-28",
+          "open": 1801099800,
+          "close": 1801123200,
+          "breakStart": 1801108800,
+          "breakEnd": 1801112400
+        },
+        {
+          "date": "2027-01-29",
+          "open": 1801186200,
+          "close": 1801209600,
+          "breakStart": 1801195200,
+          "breakEnd": 1801198800
+        },
+        {
+          "date": "2027-02-01",
+          "open": 1801445400,
+          "close": 1801468800,
+          "breakStart": 1801454400,
+          "breakEnd": 1801458000
+        },
+        {
+          "date": "2027-02-02",
+          "open": 1801531800,
+          "close": 1801555200,
+          "breakStart": 1801540800,
+          "breakEnd": 1801544400
+        },
+        {
+          "date": "2027-02-03",
+          "open": 1801618200,
+          "close": 1801641600,
+          "breakStart": 1801627200,
+          "breakEnd": 1801630800
+        },
+        {
+          "date": "2027-02-04",
+          "open": 1801704600,
+          "close": 1801728000,
+          "breakStart": 1801713600,
+          "breakEnd": 1801717200
+        },
+        {
+          "date": "2027-02-05",
+          "open": 1801791000,
+          "close": 1801800000,
+          "breakStart": null,
+          "breakEnd": null
+        },
+        {
+          "date": "2027-02-10",
+          "open": 1802223000,
+          "close": 1802246400,
+          "breakStart": 1802232000,
+          "breakEnd": 1802235600
+        },
+        {
+          "date": "2027-02-11",
+          "open": 1802309400,
+          "close": 1802332800,
+          "breakStart": 1802318400,
+          "breakEnd": 1802322000
+        },
+        {
+          "date": "2027-02-12",
+          "open": 1802395800,
+          "close": 1802419200,
+          "breakStart": 1802404800,
+          "breakEnd": 1802408400
+        },
+        {
+          "date": "2027-02-15",
+          "open": 1802655000,
+          "close": 1802678400,
+          "breakStart": 1802664000,
+          "breakEnd": 1802667600
+        },
+        {
+          "date": "2027-02-16",
+          "open": 1802741400,
+          "close": 1802764800,
+          "breakStart": 1802750400,
+          "breakEnd": 1802754000
+        },
+        {
+          "date": "2027-02-17",
+          "open": 1802827800,
+          "close": 1802851200,
+          "breakStart": 1802836800,
+          "breakEnd": 1802840400
+        },
+        {
+          "date": "2027-02-18",
+          "open": 1802914200,
+          "close": 1802937600,
+          "breakStart": 1802923200,
+          "breakEnd": 1802926800
+        },
+        {
+          "date": "2027-02-19",
+          "open": 1803000600,
+          "close": 1803024000,
+          "breakStart": 1803009600,
+          "breakEnd": 1803013200
+        },
+        {
+          "date": "2027-02-22",
+          "open": 1803259800,
+          "close": 1803283200,
+          "breakStart": 1803268800,
+          "breakEnd": 1803272400
+        },
+        {
+          "date": "2027-02-23",
+          "open": 1803346200,
+          "close": 1803369600,
+          "breakStart": 1803355200,
+          "breakEnd": 1803358800
+        },
+        {
+          "date": "2027-02-24",
+          "open": 1803432600,
+          "close": 1803456000,
+          "breakStart": 1803441600,
+          "breakEnd": 1803445200
+        },
+        {
+          "date": "2027-02-25",
+          "open": 1803519000,
+          "close": 1803542400,
+          "breakStart": 1803528000,
+          "breakEnd": 1803531600
+        },
+        {
+          "date": "2027-02-26",
+          "open": 1803605400,
+          "close": 1803628800,
+          "breakStart": 1803614400,
+          "breakEnd": 1803618000
+        },
+        {
+          "date": "2027-03-01",
+          "open": 1803864600,
+          "close": 1803888000,
+          "breakStart": 1803873600,
+          "breakEnd": 1803877200
+        },
+        {
+          "date": "2027-03-02",
+          "open": 1803951000,
+          "close": 1803974400,
+          "breakStart": 1803960000,
+          "breakEnd": 1803963600
+        },
+        {
+          "date": "2027-03-03",
+          "open": 1804037400,
+          "close": 1804060800,
+          "breakStart": 1804046400,
+          "breakEnd": 1804050000
+        },
+        {
+          "date": "2027-03-04",
+          "open": 1804123800,
+          "close": 1804147200,
+          "breakStart": 1804132800,
+          "breakEnd": 1804136400
+        },
+        {
+          "date": "2027-03-05",
+          "open": 1804210200,
+          "close": 1804233600,
+          "breakStart": 1804219200,
+          "breakEnd": 1804222800
+        },
+        {
+          "date": "2027-03-08",
+          "open": 1804469400,
+          "close": 1804492800,
+          "breakStart": 1804478400,
+          "breakEnd": 1804482000
+        },
+        {
+          "date": "2027-03-09",
+          "open": 1804555800,
+          "close": 1804579200,
+          "breakStart": 1804564800,
+          "breakEnd": 1804568400
+        },
+        {
+          "date": "2027-03-10",
+          "open": 1804642200,
+          "close": 1804665600,
+          "breakStart": 1804651200,
+          "breakEnd": 1804654800
+        },
+        {
+          "date": "2027-03-11",
+          "open": 1804728600,
+          "close": 1804752000,
+          "breakStart": 1804737600,
+          "breakEnd": 1804741200
+        },
+        {
+          "date": "2027-03-12",
+          "open": 1804815000,
+          "close": 1804838400,
+          "breakStart": 1804824000,
+          "breakEnd": 1804827600
+        },
+        {
+          "date": "2027-03-15",
+          "open": 1805074200,
+          "close": 1805097600,
+          "breakStart": 1805083200,
+          "breakEnd": 1805086800
+        },
+        {
+          "date": "2027-03-16",
+          "open": 1805160600,
+          "close": 1805184000,
+          "breakStart": 1805169600,
+          "breakEnd": 1805173200
+        },
+        {
+          "date": "2027-03-17",
+          "open": 1805247000,
+          "close": 1805270400,
+          "breakStart": 1805256000,
+          "breakEnd": 1805259600
+        },
+        {
+          "date": "2027-03-18",
+          "open": 1805333400,
+          "close": 1805356800,
+          "breakStart": 1805342400,
+          "breakEnd": 1805346000
+        },
+        {
+          "date": "2027-03-19",
+          "open": 1805419800,
+          "close": 1805443200,
+          "breakStart": 1805428800,
+          "breakEnd": 1805432400
+        },
+        {
+          "date": "2027-03-22",
+          "open": 1805679000,
+          "close": 1805702400,
+          "breakStart": 1805688000,
+          "breakEnd": 1805691600
+        },
+        {
+          "date": "2027-03-23",
+          "open": 1805765400,
+          "close": 1805788800,
+          "breakStart": 1805774400,
+          "breakEnd": 1805778000
+        },
+        {
+          "date": "2027-03-24",
+          "open": 1805851800,
+          "close": 1805875200,
+          "breakStart": 1805860800,
+          "breakEnd": 1805864400
+        },
+        {
+          "date": "2027-03-25",
+          "open": 1805938200,
+          "close": 1805961600,
+          "breakStart": 1805947200,
+          "breakEnd": 1805950800
+        },
+        {
+          "date": "2027-03-30",
+          "open": 1806370200,
+          "close": 1806393600,
+          "breakStart": 1806379200,
+          "breakEnd": 1806382800
+        },
+        {
+          "date": "2027-03-31",
+          "open": 1806456600,
+          "close": 1806480000,
+          "breakStart": 1806465600,
+          "breakEnd": 1806469200
+        },
+        {
+          "date": "2027-04-01",
+          "open": 1806543000,
+          "close": 1806566400,
+          "breakStart": 1806552000,
+          "breakEnd": 1806555600
         }
       ]
     },
     "XSHG": {
-      "through": "2027-01-14",
+      "through": "2027-04-01",
       "sessions": [
+        {
+          "date": "2026-12-17",
+          "open": 1797471000,
+          "close": 1797490800,
+          "breakStart": 1797478200,
+          "breakEnd": 1797483600
+        },
+        {
+          "date": "2026-12-18",
+          "open": 1797557400,
+          "close": 1797577200,
+          "breakStart": 1797564600,
+          "breakEnd": 1797570000
+        },
+        {
+          "date": "2026-12-21",
+          "open": 1797816600,
+          "close": 1797836400,
+          "breakStart": 1797823800,
+          "breakEnd": 1797829200
+        },
+        {
+          "date": "2026-12-22",
+          "open": 1797903000,
+          "close": 1797922800,
+          "breakStart": 1797910200,
+          "breakEnd": 1797915600
+        },
+        {
+          "date": "2026-12-23",
+          "open": 1797989400,
+          "close": 1798009200,
+          "breakStart": 1797996600,
+          "breakEnd": 1798002000
+        },
+        {
+          "date": "2026-12-24",
+          "open": 1798075800,
+          "close": 1798095600,
+          "breakStart": 1798083000,
+          "breakEnd": 1798088400
+        },
+        {
+          "date": "2026-12-25",
+          "open": 1798162200,
+          "close": 1798182000,
+          "breakStart": 1798169400,
+          "breakEnd": 1798174800
+        },
         {
           "date": "2026-12-28",
           "open": 1798421400,
@@ -458,6 +1314,349 @@
           "close": 1799910000,
           "breakStart": 1799897400,
           "breakEnd": 1799902800
+        },
+        {
+          "date": "2027-01-15",
+          "open": 1799976600,
+          "close": 1799996400,
+          "breakStart": 1799983800,
+          "breakEnd": 1799989200
+        },
+        {
+          "date": "2027-01-18",
+          "open": 1800235800,
+          "close": 1800255600,
+          "breakStart": 1800243000,
+          "breakEnd": 1800248400
+        },
+        {
+          "date": "2027-01-19",
+          "open": 1800322200,
+          "close": 1800342000,
+          "breakStart": 1800329400,
+          "breakEnd": 1800334800
+        },
+        {
+          "date": "2027-01-20",
+          "open": 1800408600,
+          "close": 1800428400,
+          "breakStart": 1800415800,
+          "breakEnd": 1800421200
+        },
+        {
+          "date": "2027-01-21",
+          "open": 1800495000,
+          "close": 1800514800,
+          "breakStart": 1800502200,
+          "breakEnd": 1800507600
+        },
+        {
+          "date": "2027-01-22",
+          "open": 1800581400,
+          "close": 1800601200,
+          "breakStart": 1800588600,
+          "breakEnd": 1800594000
+        },
+        {
+          "date": "2027-01-25",
+          "open": 1800840600,
+          "close": 1800860400,
+          "breakStart": 1800847800,
+          "breakEnd": 1800853200
+        },
+        {
+          "date": "2027-01-26",
+          "open": 1800927000,
+          "close": 1800946800,
+          "breakStart": 1800934200,
+          "breakEnd": 1800939600
+        },
+        {
+          "date": "2027-01-27",
+          "open": 1801013400,
+          "close": 1801033200,
+          "breakStart": 1801020600,
+          "breakEnd": 1801026000
+        },
+        {
+          "date": "2027-01-28",
+          "open": 1801099800,
+          "close": 1801119600,
+          "breakStart": 1801107000,
+          "breakEnd": 1801112400
+        },
+        {
+          "date": "2027-01-29",
+          "open": 1801186200,
+          "close": 1801206000,
+          "breakStart": 1801193400,
+          "breakEnd": 1801198800
+        },
+        {
+          "date": "2027-02-01",
+          "open": 1801445400,
+          "close": 1801465200,
+          "breakStart": 1801452600,
+          "breakEnd": 1801458000
+        },
+        {
+          "date": "2027-02-02",
+          "open": 1801531800,
+          "close": 1801551600,
+          "breakStart": 1801539000,
+          "breakEnd": 1801544400
+        },
+        {
+          "date": "2027-02-03",
+          "open": 1801618200,
+          "close": 1801638000,
+          "breakStart": 1801625400,
+          "breakEnd": 1801630800
+        },
+        {
+          "date": "2027-02-04",
+          "open": 1801704600,
+          "close": 1801724400,
+          "breakStart": 1801711800,
+          "breakEnd": 1801717200
+        },
+        {
+          "date": "2027-02-15",
+          "open": 1802655000,
+          "close": 1802674800,
+          "breakStart": 1802662200,
+          "breakEnd": 1802667600
+        },
+        {
+          "date": "2027-02-16",
+          "open": 1802741400,
+          "close": 1802761200,
+          "breakStart": 1802748600,
+          "breakEnd": 1802754000
+        },
+        {
+          "date": "2027-02-17",
+          "open": 1802827800,
+          "close": 1802847600,
+          "breakStart": 1802835000,
+          "breakEnd": 1802840400
+        },
+        {
+          "date": "2027-02-18",
+          "open": 1802914200,
+          "close": 1802934000,
+          "breakStart": 1802921400,
+          "breakEnd": 1802926800
+        },
+        {
+          "date": "2027-02-19",
+          "open": 1803000600,
+          "close": 1803020400,
+          "breakStart": 1803007800,
+          "breakEnd": 1803013200
+        },
+        {
+          "date": "2027-02-22",
+          "open": 1803259800,
+          "close": 1803279600,
+          "breakStart": 1803267000,
+          "breakEnd": 1803272400
+        },
+        {
+          "date": "2027-02-23",
+          "open": 1803346200,
+          "close": 1803366000,
+          "breakStart": 1803353400,
+          "breakEnd": 1803358800
+        },
+        {
+          "date": "2027-02-24",
+          "open": 1803432600,
+          "close": 1803452400,
+          "breakStart": 1803439800,
+          "breakEnd": 1803445200
+        },
+        {
+          "date": "2027-02-25",
+          "open": 1803519000,
+          "close": 1803538800,
+          "breakStart": 1803526200,
+          "breakEnd": 1803531600
+        },
+        {
+          "date": "2027-02-26",
+          "open": 1803605400,
+          "close": 1803625200,
+          "breakStart": 1803612600,
+          "breakEnd": 1803618000
+        },
+        {
+          "date": "2027-03-01",
+          "open": 1803864600,
+          "close": 1803884400,
+          "breakStart": 1803871800,
+          "breakEnd": 1803877200
+        },
+        {
+          "date": "2027-03-02",
+          "open": 1803951000,
+          "close": 1803970800,
+          "breakStart": 1803958200,
+          "breakEnd": 1803963600
+        },
+        {
+          "date": "2027-03-03",
+          "open": 1804037400,
+          "close": 1804057200,
+          "breakStart": 1804044600,
+          "breakEnd": 1804050000
+        },
+        {
+          "date": "2027-03-04",
+          "open": 1804123800,
+          "close": 1804143600,
+          "breakStart": 1804131000,
+          "breakEnd": 1804136400
+        },
+        {
+          "date": "2027-03-05",
+          "open": 1804210200,
+          "close": 1804230000,
+          "breakStart": 1804217400,
+          "breakEnd": 1804222800
+        },
+        {
+          "date": "2027-03-08",
+          "open": 1804469400,
+          "close": 1804489200,
+          "breakStart": 1804476600,
+          "breakEnd": 1804482000
+        },
+        {
+          "date": "2027-03-09",
+          "open": 1804555800,
+          "close": 1804575600,
+          "breakStart": 1804563000,
+          "breakEnd": 1804568400
+        },
+        {
+          "date": "2027-03-10",
+          "open": 1804642200,
+          "close": 1804662000,
+          "breakStart": 1804649400,
+          "breakEnd": 1804654800
+        },
+        {
+          "date": "2027-03-11",
+          "open": 1804728600,
+          "close": 1804748400,
+          "breakStart": 1804735800,
+          "breakEnd": 1804741200
+        },
+        {
+          "date": "2027-03-12",
+          "open": 1804815000,
+          "close": 1804834800,
+          "breakStart": 1804822200,
+          "breakEnd": 1804827600
+        },
+        {
+          "date": "2027-03-15",
+          "open": 1805074200,
+          "close": 1805094000,
+          "breakStart": 1805081400,
+          "breakEnd": 1805086800
+        },
+        {
+          "date": "2027-03-16",
+          "open": 1805160600,
+          "close": 1805180400,
+          "breakStart": 1805167800,
+          "breakEnd": 1805173200
+        },
+        {
+          "date": "2027-03-17",
+          "open": 1805247000,
+          "close": 1805266800,
+          "breakStart": 1805254200,
+          "breakEnd": 1805259600
+        },
+        {
+          "date": "2027-03-18",
+          "open": 1805333400,
+          "close": 1805353200,
+          "breakStart": 1805340600,
+          "breakEnd": 1805346000
+        },
+        {
+          "date": "2027-03-19",
+          "open": 1805419800,
+          "close": 1805439600,
+          "breakStart": 1805427000,
+          "breakEnd": 1805432400
+        },
+        {
+          "date": "2027-03-22",
+          "open": 1805679000,
+          "close": 1805698800,
+          "breakStart": 1805686200,
+          "breakEnd": 1805691600
+        },
+        {
+          "date": "2027-03-23",
+          "open": 1805765400,
+          "close": 1805785200,
+          "breakStart": 1805772600,
+          "breakEnd": 1805778000
+        },
+        {
+          "date": "2027-03-24",
+          "open": 1805851800,
+          "close": 1805871600,
+          "breakStart": 1805859000,
+          "breakEnd": 1805864400
+        },
+        {
+          "date": "2027-03-25",
+          "open": 1805938200,
+          "close": 1805958000,
+          "breakStart": 1805945400,
+          "breakEnd": 1805950800
+        },
+        {
+          "date": "2027-03-26",
+          "open": 1806024600,
+          "close": 1806044400,
+          "breakStart": 1806031800,
+          "breakEnd": 1806037200
+        },
+        {
+          "date": "2027-03-29",
+          "open": 1806283800,
+          "close": 1806303600,
+          "breakStart": 1806291000,
+          "breakEnd": 1806296400
+        },
+        {
+          "date": "2027-03-30",
+          "open": 1806370200,
+          "close": 1806390000,
+          "breakStart": 1806377400,
+          "breakEnd": 1806382800
+        },
+        {
+          "date": "2027-03-31",
+          "open": 1806456600,
+          "close": 1806476400,
+          "breakStart": 1806463800,
+          "breakEnd": 1806469200
+        },
+        {
+          "date": "2027-04-01",
+          "open": 1806543000,
+          "close": 1806562800,
+          "breakStart": 1806550200,
+          "breakEnd": 1806555600
         }
       ]
     }

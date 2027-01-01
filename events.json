@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01 14:43 北京时间",
-  "fetchedAt": "2027-01-01T06:43:34.878240+00:00",
+  "updatedAt": "2027-01-01 20:08 北京时间",
+  "fetchedAt": "2027-01-01T12:08:36.199985+00:00",
   "baseDate": "2027-01-01",
   "macros": [
     {
@@ -33,120 +33,120 @@
   ],
   "news": [
     {
-      "id": "news-bcd434",
+      "id": "news-fd3225",
+      "channel": "CNBC 科技",
+      "title": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
+      "summary": "The RAISE Act, an AI safety law passed in 2025, went into effect on Friday. Six major AI labs will have stricter...",
+      "link": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+      "displayTime": "01/01 19:00",
+      "publishedAt": "2027-01-01T11:00:01+00:00",
+      "tagClass": "text-sky-300"
+    },
+    {
+      "id": "news-c1a489",
       "channel": "Yahoo 聚合",
-      "title": "META_TITLE_QUOTE",
+      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5QVkVnNXlCX0x5VnlSd3lkUzJQVEkwbWJpWjFLb2I0RXh0c3owa0pqUWxOME5QVGZjVmYtWnFFalJaVGI0Z0dGdHpsRk4?oc=5",
-      "displayTime": "01/01 10:49",
-      "publishedAt": "2027-01-01T02:49:11+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
+      "displayTime": "01/01 18:28",
+      "publishedAt": "2027-01-01T10:28:02+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-752a49",
+      "id": "news-46d4ae",
       "channel": "Yahoo 聚合",
-      "title": "Meta and Alphabet top tech companies most poised to benefit from AI agents",
+      "title": "I'm Picking the Best Stock in Every Sector for 2027. Here's My Top Technology Stock.",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZmtON3FlM2xoQ2FEVHB5N01xRjRELVIwR0U2bXQ1bkZIMXdkZDdCSkZFV3BndDJXNXZHSFQ1MjZrNmk3bkE5UXpCNkRlNzRrQWlla1RZU0tWQnYwODJCUm92Umk3US1pMXd3Y05IN0ZhVkpsdEY5S2Q0LS13Z0dGUTVQS19Jdw?oc=5",
-      "displayTime": "01/01 07:37",
-      "publishedAt": "2026-12-31T23:37:56+00:00",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQc2FmVkVnaXQ3YldjeE9MNDVVektCNG8wQVpYX3VFazVCeUZXdFJKODJJWHlDdnZZalU2Vl9IR3NaenZZSkVpaWNqRUFLNWJYNmRMMkJMemtYSUxaVktZRnhEZV9kWEoxYkJrcFQ2Ml9Cank0Q1laN1lxU200eUM1cGxLMHp5VWZ0X3pBRWxvcFB2WHB5S0hr?oc=5",
+      "displayTime": "01/01 16:35",
+      "publishedAt": "2027-01-01T08:35:01+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-240f74",
+      "id": "news-228e28",
       "channel": "Yahoo 聚合",
-      "title": "Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026 - Yahoo! Finance Canada",
+      "title": "AI Capex Is Now “More Dependent on External Financing.” Micron’s Biggest Buyers Are Leaning on Credit Markets",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNbXJjUHVfd2NjckN2YjVFbjc1a2hWQ0NXWmVxemRncUFuaW9lRG43T3dkSGw1RXNJRWhxaTRKQmNQMlNPdWpGVE9uMHlRcnJ0UnJqSVdOczNtcEgzTE5wa2hvME9HeXpjNk9taUdqRVFKVnlVTlpCamRZTlVfb205YTkyaHVLXzVN?oc=5",
-      "displayTime": "01/01 06:07",
-      "publishedAt": "2026-12-31T22:07:09+00:00",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQXl1NExaczZuMTBJWkpLYTU1MDRkRkVvUjdRZjlpdE53Q015WnNsaHctOEVzZGVubWZQRXJrWDFZbEdDTXJOT1BDWXdvNnRrYTlzX3BJQlBIbFhyYWEzRElPWlozbzRKNDZISkVEVVNJWUlPSEpqWjBTYWFmVktLM2J5Nnp2LUlUQlpXb2V5T2VuaTVJQ3c?oc=5",
+      "displayTime": "01/01 14:00",
+      "publishedAt": "2027-01-01T06:00:04+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-434a7f",
+      "id": "news-39c841",
       "channel": "Yahoo 聚合",
-      "title": "Stocks slide to end a bumpy 2026 — as S&P 500 marks worst return in three years",
+      "title": "Broadcom, Marvell or Google? Michael Burry Picks a Winner on Nvidia’s Fall",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdUJBU3FWUE9yc3FkX3pxYUxCdkYyUWtkc2lBRzMwSTVUOVczeUNDZDA4WWMxWTRLdzJ1NFp4QmUyeHZxSG1rSUtERjdjeDRreTdKd2llNXNxcFIzWDZ5bkxPQzl3TUYwQXF4TmE4dTRobFVVRGRoWGtiTkkwTGVtMC1jM2FlcXdqbFFLdk9Nd2QtRXZobHNB?oc=5",
-      "displayTime": "01/01 05:54",
-      "publishedAt": "2026-12-31T21:54:06+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQS1dId3JPT2xlMFVWNFF2TkRwbEU1WEhaMlRJSTNPbndxRzB0azIycjFSa2VBYVZaRWpXaE9jYUthWGFlbllGUmZjVU9reTE4TXZEQlo5c3c4M1BHSFZrUnQ0YTdNWXphTmNuQ2Z2dHZRYzR1NTJDNFhRbGtuTGd5R0pMcVpTQWs5T29lTDJzYzM2d1lpUWpwWk03bm43VFNJX3Zz?oc=5",
+      "displayTime": "01/01 10:30",
+      "publishedAt": "2027-01-01T02:30:00+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-6dc027",
+      "id": "news-f4f6bb",
       "channel": "Yahoo 聚合",
-      "title": "Tesla’s new Gen 3 Optimus robot can play soccer. Can it work a full shift?",
+      "title": "Leverage Shares -5x Short Nasdaq 100 ETP Securities (SQQQ.AS) Seasonal Returns Chart - Yahoo Finance - Yahoo! Finance Canada",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOb0Vzb3ZsN1J3UWJ1N2FxM3ctNHo5LVZzVy1vczVBbWtzSEU5UmV0WVNpc2lUWXBEQnRhOGxVNFhVRE9EVFIzQmlDNW03ZnF1NDY1Vi1UaDdHMzdmT3Nob0syQzNNMlR2a2NWQmUwOGdsQzlvOW5qanRRQWt4cVdiN1phVG9jcHNpSFpvdXpZdTZKc1U?oc=5",
-      "displayTime": "01/01 05:46",
-      "publishedAt": "2026-12-31T21:46:08+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-d4f374",
-      "channel": "Yahoo 聚合",
-      "title": "Nvidia closes 2026 down 28%, erases $1.3 trillion in value",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUmxCdVdCSlBtTV9zZFlnN2JSSElLU0ctREREcnlGcUZXNEhOZHJrQ0dYSFYyTGFPbVM1OWl4dENiWV9ySjFvRGZXNTY5Z1hTTllZWXJkaWFtYUc1dUZON1pMZzlOVE1Qbm13dnFQOTNYeUtUcVl2NE12WW14NWdfazRiU0tiZFI1WTZlTGRtUzVISk5TNEE?oc=5",
-      "displayTime": "01/01 05:38",
-      "publishedAt": "2026-12-31T21:38:14+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5tYWM0ZWZVOWNVZkJVMjJUMU51T2xIazIyc0dGelp0RnlKemxlNHRBamRqX3VxM3pudEdLMzhKWlZEQ1JzSEwxWTRfTnlZamYzeldDLTNTOUkwdHNMZHFiemRNYW9Pdw?oc=5",
+      "displayTime": "01/01 09:05",
+      "publishedAt": "2027-01-01T01:05:56+00:00",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-3b500b",
-      "source": "FourWeekMBA",
-      "title": "Nvidia-Backed Starcloud May Fly 88,000 Satellites; It Has 1",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBGVUZYYlk0WVVURVljU3VrUy1DNVA0Y1ZaRFl6U2I4ZUJuM0c0cl8yRjJZOHVWTDlUQk1TWnREcDZlNmUtbTBPUkFSb2lLbGprOElYZ3FIaGxrcm5QY19PWnIyQXdld1JCWjFna1dRSjBsZ3BrbGk0RFdyenV1UQ?oc=5",
-      "displayTime": "01/01 14:34",
-      "publishedAt": "2027-01-01T06:34:45+00:00"
+      "id": "wire-6c3b5d",
+      "source": "Houston Chronicle",
+      "title": "What the numbers tell us about Texas A&M basketball as SEC play begins",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOZGFJWDZDNGJxSjlDTkQxdjZDclJXWlRIVldISmN6SzBnT3RVUTJpeXVsNV91VG9SZG1xN3lYVnNmNng0bDFjN2c2ekZiVVNZSHRuZ3ZOaXlLaGx4S25YOG8xeFRDUTh4blBKZVRqcUNpTWtIcnNVckNvOURwSXJuU1daS3hmWE5GeXREOElhTXBGOXh4cjVNcWhUUF9PLWVDTjdrWkVWSmdvdC1hWklFLVlkLTVzc2xseVVueWR3?oc=5",
+      "displayTime": "01/01 20:06",
+      "publishedAt": "2027-01-01T12:06:00+00:00"
     },
     {
-      "id": "wire-346862",
-      "source": "Southeastern Conference",
-      "title": "Mikayla Blakes explains Vandy's mindset in SEC opener vs. Arkansas",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcmlZbGtCM3BkQmhwblZkSTFmc29uSVlnczNiUVhEeFQ0RWotMllKQWp4Q1E3ME9vcHJ4YjlmdVd6NzR5bjBVTF8zQ3c3X285X05zN01YbEM3d2d0Vk1GblVWOHV0X0diX2FWZUdOT3JpN3JBeXljN2J6c3d1X3NrYWdDQVJzVTRYdmxLUDVsZFhRNkJZajE0R05Rbi1fRWNZX2ZXckVxRTU?oc=5",
-      "displayTime": "01/01 14:33",
-      "publishedAt": "2027-01-01T06:33:25+00:00"
+      "id": "wire-236f2d",
+      "source": "Sports Illustrated",
+      "title": "How to Watch Alabama Basketball at Mississippi State in SEC Opener",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaDFEM0E1bVhOS1pIZ1F4dU1OU2E2ektmemdaWGRSdHFrUHNlQWowTnFKY3ZwOE43dDlBOGdtaVlkbWNuN3p6eUtEVVBrSV9nd0c1cU5nc1VQa2JOOEM4bWxoNlpRekg2akhVOFJoOWQ5TzdxZ2hBandoaG1QdjBxa3pHbDZPUjFlUUNVdWg2RFl0ckpiQng1c2k4RjZabGhBTUxUcklzNkN2dkVBM0E?oc=5",
+      "displayTime": "01/01 20:00",
+      "publishedAt": "2027-01-01T12:00:02+00:00"
     },
     {
-      "id": "wire-d71819",
-      "source": "247Sports",
-      "title": "Bulldogs will open SEC season Saturday against Alabama in a matchup of near-NET equals",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTlFWX3JvSnVOZGxPVFRnaWtvc1h2TEd3ZnpwLUpJZjdobFQ3VDJWcjNCcGY2Ulp2dU1zSzllZkItV016blNTTXNhU3FLX2Rqek1IX29aNW51a2NfRVNEenlOR3cwTW9IdHZtVDFRWFZkX094Yk5GNk1RcVE4T0ctSllTd0MzaWxGRWgtVFgxSmpSMUJ5VXdkbjVmbDR3cmN5M2dLdkFfY2lxYUVPbWdXWW5n?oc=5",
-      "displayTime": "01/01 14:18",
-      "publishedAt": "2027-01-01T06:18:18+00:00"
+      "id": "wire-91757e",
+      "source": "GuruFocus",
+      "title": "ETFs Are Net Sellers of NVIDIA (NVDA) on Dec. 30",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbmlRRC0wVENtVGYyQWUwV2pCUkV1dkp0enk5TktMN2FlLUJVWUdiUF9WcGE1dThzU25ab1BkY1Z2bVcyRmpIWGxqRnlYRVZjdE1nR0djT3V6RURVM2N0eXlyX3dMVXJCQUE0bG54aGIxb1NReHpwZU1wU2tzeEdjaTN3dmFYN2xQOXA0SQ?oc=5",
+      "displayTime": "01/01 20:00",
+      "publishedAt": "2027-01-01T12:00:00+00:00"
     },
     {
-      "id": "wire-3810df",
-      "source": "Crypto Briefing",
-      "title": "Nvidia stock drops 42% from all-time high, leads US selloff",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdmppRDJQYTB0ZkZiMVVRaUtiUFU1bEtjbEdkSmFVRHJ1NWRBYkxjZm5iU2VralJ1QkxQcnRCVHRsaUxMV0JZMXlmWnJhTmU4VmRwMi1CMnp0NXh4UlNpSjFPM2VheUpTV1JjbXltZ2FZclkxcTJVTjR4Um5oclFRbkxPWF92c1dvSmVhSmZR?oc=5",
-      "displayTime": "01/01 13:59",
-      "publishedAt": "2027-01-01T05:59:15+00:00"
+      "id": "wire-a37b53",
+      "source": "Athlon Sports",
+      "title": "Eagles Projected to Land 13.5-Sack SEC Edge to Pair With Jalen Carter in 2027 NFL Draft",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRVRPV0hUdFpRbUtHc25uWC02dW9uUnhYVmNkRHNweWd3TVQ5UXp0Zms4eVlPMlVUZTd2M1NMNndjbm9EbEYtaHdxTnJSMk1rM3JJRVlVUUMwVzNndm1VVmQzSzlQc0VPaXEyX210SU1XNld0dS1uWUw4N0lMTzZXYkk4QVN6QTJER1ZzUg?oc=5",
+      "displayTime": "01/01 20:00",
+      "publishedAt": "2027-01-01T12:00:00+00:00"
     },
     {
-      "id": "wire-568293",
-      "source": "BVM Sports",
-      "title": "Ole Miss Women Rally Past No. 22 Oklahoma in SEC Opener",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOajVBLW9keXhkWG9udFBWVnRFSVRkU2pwQmUwcHZzOUtpV3gtRkJVRkxqN1hFTHdWYzNwbGp1cGdGTE00RnRrVnhNOFpFcURfSkxPYm5oN0Fpa1BnQjVNRk9OYjVySGtDMFpQT3g4VjZRbXMtU0xkQUhOb2pqcExsVDkzdFM4XzE4dnBPblJtN0lldw?oc=5",
-      "displayTime": "01/01 13:55",
-      "publishedAt": "2027-01-01T05:55:13+00:00"
+      "id": "wire-46033a",
+      "source": "Investing.com",
+      "title": "Binance Wallet suspends crypto relay services after security incident By Reuters",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNMldURHRCaEU5VTBqWDZ4UlVsVE9BMTlWQVd4RVVJbEdoaldVTVNhVDVwZVNJVERPUzgzeThqZkR2R2E0WTUyTXZPSG84STZld0I3QXN0Y2ZvM2RZZVU5QTRqb3Z3YmtSN054ZE1xdWVfb1JoZmt2Tzk1NEdvWTFDVkhnNlZvblp5UDV2dDRubnpWZ2hQWFB0MVlCekVQb215bzA1ei1sMVlsR0Z0QUlOUDVhdlRuZjZLSGxJQ1NR?oc=5",
+      "displayTime": "01/01 19:57",
+      "publishedAt": "2027-01-01T11:57:35+00:00"
     },
     {
-      "id": "wire-9a1259",
-      "source": "WIRE",
-      "title": "NVIDIA shares fall 28% in one year; Wall Street bets on a rebound - 재경일보",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1fLTBKeU82bENpNWdsTUZHaUN5WmZ1R1VDckpzQ3lQYVByV01FUFNjZklLLWVRWFh5MkNiNkNaLU1UYnU5X3E3cVlGbEhCOXFvWFdMTWk5d1VaY25JREduUFl3?oc=5",
-      "displayTime": "01/01 13:50",
-      "publishedAt": "2027-01-01T05:50:03+00:00"
+      "id": "wire-626f69",
+      "source": "The Motley Fool",
+      "title": "Alphabet Could Make as Many AI Chips as Nvidia Next Year. Here's What That Could Mean for Nvidia Stock in 2027.",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNLWRfcGMzdnN2UzRGX0ltQ3VlVlFaMUw3LWdWeDVteUVHcy1OUVFQU1BaU2xaVEtxSkZfcjFOR2s2QUJ4Y1E0b3RuOExQLXYtZW5wcVFnMXRjeUU0YWwwUS1yeGtRODNqN3dYYmlRWE5IM2JWZ1BBZUNsRUdwZHZxQW1Ka0U4Wl9zcW1jU21Kb3ZvUnJxM183STNtRVlIMFlIRFI3WnhnOVV2Vmx2MmZiNnRaMm8yOFRWRHVLbTVGQkI2U0Q1TTZGYmRwOTVGQnVlS0plUmZ3ZUx1THpzSWx4NHo2LXR3UQ?oc=5",
+      "displayTime": "01/01 19:48",
+      "publishedAt": "2027-01-01T11:48:01+00:00"
     }
   ],
-  "dataTime": "2027-01-01T06:34:45+00:00",
+  "dataTime": "2027-01-01T12:06:00+00:00",
   "rss": {
     "status": "ok",
-    "fetchedAt": "2027-01-01T06:43:34.878240+00:00",
+    "fetchedAt": "2027-01-01T12:08:36.199985+00:00",
     "feedsOk": 4,
     "feedsTotal": 4,
     "freshNews": 6,

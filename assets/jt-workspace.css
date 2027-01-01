@@ -314,3 +314,18 @@ body.jt-dense #jtWorkspace>section:has(>.jt-fold-head){padding-left:0!important;
  .jt-brand-name{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis}
  #jtTopFoldSwitch{font-size:10px!important;padding:5px 7px!important}
 }
+
+/* Unified low-glow disclosure treatment; avoid competing visual emphasis. */
+#jtWorkspace .jt-fold-pill,#jtWorkspace #jt-lifecycle .jtll-toggle,#jtWorkspace .jt-inst-fold-toggle,#jtWorkspace #jtRecap .jt-rd-fold-chevron{
+ background:#162b37!important;color:#add7dc!important;border:1px solid #3d6570!important;border-radius:6px!important;box-shadow:none!important;
+}
+#jtWorkspace details>summary:after{box-shadow:none!important;border-radius:6px!important}
+#jtWorkspace details>summary.jt-fold-summary .jt-fold-pill{margin-left:auto}
+#jtWorkspace #jt-lifecycle .jtll-stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#jtWorkspace #jt-lifecycle .jtll-stages button{border-radius:6px;min-width:0;box-shadow:none}
+#jtWorkspace #jt-lifecycle .jtll-stages button.on{background:#1c424b;color:#d5f3f1;border-color:#67aeb3}
+#jtWorkspace #sec-breadth .jtb-detail-grid{margin:8px 0}
+#jtWorkspace #sec-breadth .jtb-resonance{margin-top:10px;padding-top:10px}
+#jtWorkspace #sec-breadth .jtb-detail>summary{flex-wrap:wrap}
+#jtWorkspace #sec-breadth .jtb-detail>summary:after{margin-left:auto;flex:none}
+@media(max-width:759px){#jtWorkspace #jt-lifecycle .jtll-stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
