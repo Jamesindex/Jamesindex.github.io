@@ -1,27 +1,31 @@
 {
-  "updatedAt": "2027-01-01T01:51:50.277893+00:00",
+  "updatedAt": "2027-01-01T20:48:44.985725+00:00",
   "quotes": {
     "VOO": {
-      "price": 670.7,
-      "previousClose": 660.95,
-      "changePct": 1.4751,
-      "quoteTs": 1797627600,
+      "price": 665.01,
+      "previousClose": 670.86,
+      "changePct": -0.872,
+      "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "VOO",
       "unit": "USD"
     },
     "TLT": {
-      "price": 80.34,
-      "previousClose": 80.58,
-      "changePct": -0.2978,
-      "quoteTs": 1797627600,
+      "price": 77.79,
+      "previousClose": 79.17,
+      "changePct": -1.7431,
+      "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "TLT",
       "unit": "USD"
     },
     "GLD": {
+      "week52High": 495.8999938964844,
+      "week52Low": 322.2300109863281,
+      "week52Position": 2.68,
+      "week52AsOf": "2026-12-31",
       "price": 326.88,
       "previousClose": 322.23,
       "changePct": 1.4431,
@@ -29,13 +33,13 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "GLD",
-      "unit": "USD",
-      "week52High": 495.8999938964844,
-      "week52Low": 322.2300109863281,
-      "week52Position": 2.68,
-      "week52AsOf": "2026-12-31"
+      "unit": "USD"
     },
     "USO": {
+      "week52High": 169.52999877929688,
+      "week52Low": 67.79000091552734,
+      "week52Position": 67.29,
+      "week52AsOf": "2026-12-31",
       "price": 136.25,
       "previousClose": 130.31,
       "changePct": 4.5584,
@@ -43,13 +47,13 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "USO",
-      "unit": "USD",
-      "week52High": 169.52999877929688,
-      "week52Low": 67.79000091552734,
-      "week52Position": 67.29,
-      "week52AsOf": "2026-12-31"
+      "unit": "USD"
     },
     "UUP": {
+      "week52High": 30.5,
+      "week52Low": 26.469999313354492,
+      "week52Position": 90.57,
+      "week52AsOf": "2026-12-31",
       "price": 30.12,
       "previousClose": 29.96,
       "changePct": 0.534,
@@ -57,16 +61,12 @@
       "source": "Finnhub",
       "kind": "quote",
       "symbol": "UUP",
-      "unit": "USD",
-      "week52High": 30.5,
-      "week52Low": 26.469999313354492,
-      "week52Position": 90.57,
-      "week52AsOf": "2026-12-31"
+      "unit": "USD"
     },
     "BTC": {
-      "price": 46292.51,
-      "changePct": 2.25,
-      "quoteTs": 1797643439,
+      "price": 49217.6,
+      "changePct": -0.04,
+      "quoteTs": 1798824462,
       "kind": "24h",
       "source": "Bitstamp",
       "symbol": "BTC",
@@ -81,8 +81,8 @@
       "kind": "quote",
       "week52High": 239.24,
       "week52Low": 119.22,
-      "week52Position": 14.54,
-      "week52AsOf": "2026-12-30",
+      "week52Position": 13.02,
+      "week52AsOf": "2026-12-31",
       "symbol": "NVDA",
       "unit": "USD"
     },
@@ -95,8 +95,8 @@
       "kind": "quote",
       "week52High": 555.8,
       "week52Low": 352.83,
-      "week52Position": 53.87,
-      "week52AsOf": "2026-12-30",
+      "week52Position": 51.48,
+      "week52AsOf": "2026-12-31",
       "symbol": "MSFT",
       "unit": "USD"
     },
@@ -109,8 +109,8 @@
       "kind": "quote",
       "week52High": 402.62,
       "week52Low": 262.57,
-      "week52Position": 13.91,
-      "week52AsOf": "2026-12-30",
+      "week52Position": 13.34,
+      "week52AsOf": "2026-12-31",
       "symbol": "GOOGL",
       "unit": "USD"
     },
@@ -123,8 +123,8 @@
       "kind": "quote",
       "week52High": 284.02,
       "week52Low": 198.79,
-      "week52Position": 85.71,
-      "week52AsOf": "2026-12-30",
+      "week52Position": 83.57,
+      "week52AsOf": "2026-12-31",
       "symbol": "AMZN",
       "unit": "USD"
     },
@@ -137,8 +137,8 @@
       "kind": "quote",
       "week52High": 777.59,
       "week52Low": 525.72,
-      "week52Position": 71.26,
-      "week52AsOf": "2026-12-30",
+      "week52Position": 70.44,
+      "week52AsOf": "2026-12-31",
       "symbol": "META",
       "unit": "USD"
     },
@@ -151,8 +151,8 @@
       "kind": "quote",
       "week52High": 358.54,
       "week52Low": 246.63,
-      "week52Position": 83.42,
-      "week52AsOf": "2026-12-30",
+      "week52Position": 81.05,
+      "week52AsOf": "2026-12-31",
       "symbol": "AAPL",
       "unit": "USD"
     },
@@ -165,8 +165,8 @@
       "kind": "quote",
       "week52High": 451.67,
       "week52Low": 298.32,
-      "week52Position": 58.18,
-      "week52AsOf": "2026-12-30",
+      "week52Position": 59.78,
+      "week52AsOf": "2026-12-31",
       "symbol": "TSLA",
       "unit": "USD"
     },
@@ -291,9 +291,9 @@
       "week52AsOf": "2026-12-31"
     },
     "SPY": {
-      "price": 723.41,
+      "price": 723.45,
       "previousClose": 729.61,
-      "changePct": -0.8498,
+      "changePct": -0.8443,
       "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote",
@@ -305,9 +305,9 @@
       "week52AsOf": "2026-12-31"
     },
     "QQQ": {
-      "price": 662.52,
+      "price": 662.56,
       "previousClose": 669.63,
-      "changePct": -1.0618,
+      "changePct": -1.0558,
       "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote",
@@ -319,9 +319,9 @@
       "week52AsOf": "2026-12-31"
     },
     "BNO": {
-      "price": 60.59,
+      "price": 60.61,
       "previousClose": 57.07,
-      "changePct": 6.1679,
+      "changePct": 6.2029,
       "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote",
@@ -375,9 +375,9 @@
       "week52AsOf": "2026-12-30"
     },
     "HYG": {
-      "price": 75.58,
+      "price": 75.6,
       "previousClose": 76.08,
-      "changePct": -0.6572,
+      "changePct": -0.6309,
       "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote",
@@ -389,9 +389,9 @@
       "week52AsOf": "2026-12-31"
     },
     "LQD": {
-      "price": 101.57,
+      "price": 101.6,
       "previousClose": 102.67,
-      "changePct": -1.0714,
+      "changePct": -1.0422,
       "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote",
@@ -448,18 +448,18 @@
     },
     "NIFTY": {
       "symbol": "NIFTY",
-      "price": 25309.9,
-      "quoteTs": 1798711874,
-      "asOfDate": "2026-12-31",
-      "changePct": 0.9221,
+      "price": 25275.5,
+      "quoteTs": 1798798271,
+      "asOfDate": "2027-01-01",
+      "changePct": -0.1359,
       "changeBps": null,
       "source": "Yahoo Finance",
       "kind": "quote",
       "unit": "points",
       "week52High": 26328.55078125,
       "week52Low": 22231.80078125,
-      "week52Position": 75.14,
-      "week52AsOf": "2026-12-31"
+      "week52Position": 74.3,
+      "week52AsOf": "2027-01-01"
     },
     "NIKKEI225": {
       "symbol": "NIKKEI225",
