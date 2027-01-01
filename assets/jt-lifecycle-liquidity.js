@@ -1,3 +1,4 @@
+window.JTAuth.ready.then(()=>{
 (()=>{'use strict';
 // 主线生命周期 + 流动性层（Jen 2026-12-18 批准预览后上线）
 // 数据：data/market_radar.json（groups[].lifecycle 相对强度 5/10/20 日均值、score、breadth）
@@ -216,14 +217,14 @@ function stocksPanel(g,st,radar){
       +'" data-jtll-group="'+esc(g.name)+'" data-jtll-ticker="'+esc(m.t)+'" aria-expanded="'+(lifeState.ticker===m.t)+'"><b>'+esc(m.t)+'</b><em>'+m.role+'</em>'
       +'<small>'+(m.pending&&!ok(m.d.price)?(extended?'待独立采集':'待管线采集'):(ok(m.d.price)?m.d.price.toFixed(2):'--')+' '+pct(m.d.change)+' · 5日 '+pct(m.d.ret5))+' · '+esc(priceTime(m))+(extended&&m.d.date&&!m.d.structureFresh?' · 日线滞后':'')+'</small>'+(extended?'<small>'+esc(m.reason)+'</small>':'')+'</button>').join('')+'</div>';
   if(all.length>8)h+='<button type="button" class="jtll-more" data-jtll-more>'+(lifeState.showAll?'收起至 8 只 ▴':'展开全部 '+all.length+' 只 ▾')+'</button>';
-  if(sel){const d=sel.d,priv=location.hostname.endsWith('workers.dev')||location.hostname==='127.0.0.1'||location.hostname==='localhost'||!!document.querySelector('meta[name="jt-private-origin"]');
+  if(sel){const d=sel.d,priv=window.JTAuth.active()||location.hostname==='127.0.0.1'||location.hostname==='localhost'||!!document.querySelector('meta[name="jt-private-origin"]');
     h+='<div class="jtll-detail"><h4>'+esc(sel.t)+' <small>'+esc(g.name)+' · '+sel.role+' · 所属主线阶段 '+esc(st||'待采集')+' · 组日线 '+esc(radar.expectedDate||radar.date||'--')+' · 现价 '+esc(priceTime(sel))+'</small></h4>'
       +(extended?'<div class="jtll-cap">扩展观察 · '+esc(sel.reason)+' · 不自动继承主线阶段、不参与核心评分。<a href="'+esc(sel.reference)+'" target="_blank" rel="noopener noreferrer">业务依据</a>'+(sel.pending?' · 待独立日线采集':!d.structureFresh?' · 历史日线已滞后':' · 已完成日线')+'</div>':sel.pending?'<div class="jtll-cap">核心成员待原管线采集。</div>':'')
       +'<div class="jtll-kpis"><span>现价（'+esc(priceTime(sel))+'） <b>'+(ok(d.price)?d.price.toFixed(2):'--')+'</b></span><span>当日 '+pct(d.change)+'</span>'
       +'<span>5日 '+pct(d.ret5)+'</span><span>RSI <b>'+(ok(d.rsi)?d.rsi.toFixed(0):'--')+'</b></span>'
       +'<span>量比 <b>'+(ok(d.rvol)?d.rvol.toFixed(2)+'x':'--')+'</b></span><span title="52周区间位置：0=52周低点，100=52周高点；按确认日线收盘计算，盘中不乱跳">52周分 <b>'+(ok(d.week52Position)?Math.round(d.week52Position):'--')+'</b></span><span>期权 IV30 <b>'+(priv?'工作台查看':'私人云查看')+'</b></span></div>'
       +'<div class="jtll-dbtns"><button type="button" class="jtll-structure" data-jtll-structure="'+esc(sel.t)+'" title="先看 '+esc(sel.t)+' 多周期结构（专业K线/周期共振）">多周期结构 ↓</button>'
-      +(priv?'<button type="button" class="jtll-workbench" data-jtll-workbench="'+esc(sel.t)+'" title="打开 '+esc(sel.t)+' 期权工作台">期权工作台 ↓</button>':'<a class="jtll-workbench" href="https://james-terminal-private.ifidanakifi59.workers.dev/?symbol='+encodeURIComponent(sel.t)+'&workbench=1#sec-structure-intelligence" target="_blank" rel="noopener" title="在私人云打开 '+esc(sel.t)+' 期权工作台">私人云工作台 ↗</a>')
+      +(priv?'<button type="button" class="jtll-workbench" data-jtll-workbench="'+esc(sel.t)+'" title="打开 '+esc(sel.t)+' 期权工作台">期权工作台 ↓</button>':'<a class="jtll-workbench" href="#jt-login?symbol='+encodeURIComponent(sel.t)+'&workbench=1#sec-structure-intelligence" target="_self" rel="noopener" title="登录工作台打开 '+esc(sel.t)+' 期权工作台">登录工作台 ↗</a>')
       +'<button type="button" data-jtll-close>收起个股</button></div></div>';}
   return h+'</div>';
 }
@@ -358,3 +359,5 @@ async function refresh(){
 refresh();
 setInterval(refresh,5*60*1000);
 })();
+
+});

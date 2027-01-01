@@ -287,5 +287,5 @@
   updateHighlight();
   window.jtWorkspace={saveSections,renderMag};
   if(typeof mag7Companies!=='undefined'){renderMag(mag7Companies);refreshMag(true);setInterval(()=>refreshMag(false),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMag(false);});}
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('./jt-sw.js?v=2',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+  
 })();
