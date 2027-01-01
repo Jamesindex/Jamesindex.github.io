@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 20:09 北京时间",
+  "updatedAt": "2027-01-01 22:53 北京时间",
   "marketDate": "2026-12-31",
   "modelVersion": "v1.5-voo-session-validated",
   "profileKey": "e2a466809d",
@@ -57,7 +57,7 @@
       "2026-12-29",
       "2026-12-30"
     ],
-    "close": 665.01,
+    "close": 665.05,
     "changePct": null,
     "ma50": null,
     "ma200": null,
@@ -139,7 +139,7 @@
       },
       {
         "date": "12-31",
-        "close": 665.01,
+        "close": 665.05,
         "volume": null
       }
     ],
@@ -572,7 +572,7 @@
     },
     {
       "marketDate": "2026-12-31",
-      "recordedAt": "01/01 20:09",
+      "recordedAt": "01/01 22:53",
       "modelVersion": "v1.5-voo-session-validated",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",

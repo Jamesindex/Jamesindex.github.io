@@ -251,12 +251,12 @@ body.jt-side-small .jt-side .jt-nav-sub{display:none}
       <div class="jt-score-orbit"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51" fill="none" stroke="#203342" stroke-width="1" stroke-dasharray="2 5"/><circle cx="60" cy="60" r="44" fill="none" stroke="#233443" stroke-width="5"/><circle id="jtScoreArc" cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46" transform="rotate(-90 60 60)"/></svg><div class="jt-score-center"><b id="ovScore">--</b><small>RISK / 100</small></div></div>
       <div id="ovRisk">待验证</div>
     </div>
-    <div class="jt-command-brief"><div class="jt-eyebrow">市场状态 <span class="jt-title-en">MARKET REGIME</span></div><h2 id="ovHeadline">发布时快照 · 等待时效验证</h2><p id="ovDetail">历史快照 75 分 · 高脆弱度 · 快照权重覆盖 84.0% · 待验证</p><p id="ovMeta" class="jt-source">行情日 2026-12-31 · 更新 2027-01-01 20:09 北京时间</p><div id="ovStatus" class="jt-command-status"><span id="ovLight" aria-hidden="true"></span><div><b id="ovStatusTitle">待验证</b><p id="ovStatusText">待验证最新交易日，不生成当前仓位建议</p></div></div></div>
+    <div class="jt-command-brief"><div class="jt-eyebrow">市场状态 <span class="jt-title-en">MARKET REGIME</span></div><h2 id="ovHeadline">发布时快照 · 等待时效验证</h2><p id="ovDetail">历史快照 75 分 · 高脆弱度 · 快照权重覆盖 84.0% · 待验证</p><p id="ovMeta" class="jt-source">行情日 2026-12-31 · 更新 2027-01-01 22:53 北京时间</p><div id="ovStatus" class="jt-command-status"><span id="ovLight" aria-hidden="true"></span><div><b id="ovStatusTitle">待验证</b><p id="ovStatusText">待验证最新交易日，不生成当前仓位建议</p></div></div></div>
     <div class="jt-command-metrics">
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-0.9%</b><small id="ovSpxDate">指数 · 2026-12-30</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">16.8</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-30 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.56%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-30 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$49,468</b><small id="ovBtcMeta">报价 2027-01-01 20:09 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">--</b><small id="ovBtcMeta">种子报价已过期 · 等待实时更新</small></div>
     </div>
   </div>
   <div class="jt-decision-links" aria-label="市场研究入口">
@@ -292,7 +292,7 @@ body.jt-side-small .jt-side .jt-nav-sub{display:none}
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
-        <span id="crashUpdatedLabel" class="text-xs text-slate-500 font-mono-num">更新 2027-01-01 20:09 北京时间</span>
+        <span id="crashUpdatedLabel" class="text-xs text-slate-500 font-mono-num">更新 2027-01-01 22:53 北京时间</span>
       </div>
 
       <div class="section-body jt-risk-compact rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5">
@@ -344,7 +344,7 @@ body.jt-side-small .jt-side .jt-nav-sub{display:none}
                 <span class="text-xs font-bold text-slate-300">ETF量价辅助 · VOO</span>
                 <span id="vooSourceBadge" class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.05] text-slate-400">2026-12-31 · 暂定收盘 · 官方量待发布 · 450条记录 · 日线完整性待验证</span>
               </div>
-              <div id="vooHeadlinePrice" class="text-sm font-bold font-mono-num text-white">$665.01 --</div>
+              <div id="vooHeadlinePrice" class="text-sm font-bold font-mono-num text-white">$665.05 --</div>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
@@ -390,7 +390,7 @@ body.jt-side-small .jt-side .jt-nav-sub{display:none}
   finally{busy=false;button.disabled=false;button.textContent='↻ 更新警报';}
  }
  button.onclick=refresh;setInterval(()=>{if(!document.hidden)refresh();},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});return refresh();
-})({"marketDate":"2026-12-31","updatedAt":"2027-01-01 20:09 北京时间","compositeScore":75,"alerts":["多因子共振：3 个有效因子风险分 ≥ 70","估值双高共振：巴菲特指标与席勒 CAPE 同处高位"],"adjustmentsDetail":["极端估值红线托底（≥72）"],"nonlinearAdj":0,"allZeroWeightFallback":false},function markup(d){
+})({"marketDate":"2026-12-31","updatedAt":"2027-01-01 22:53 北京时间","compositeScore":75,"alerts":["多因子共振：3 个有效因子风险分 ≥ 70","估值双高共振：巴菲特指标与席勒 CAPE 同处高位"],"adjustmentsDetail":["极端估值红线托底（≥72）"],"nonlinearAdj":0,"allZeroWeightFallback":false},function markup(d){
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const ok=Number.isFinite(d?.compositeScore),a=Array.isArray(d?.alerts)?d.alerts.filter(x=>typeof x==='string'&&x.trim()):null,r=Array.isArray(d?.adjustmentsDetail)?d.adjustmentsDetail.filter(x=>typeof x==='string'&&x.trim()):null;
  const row=(color,label,value)=>`<div class="jt-crash-alert-row" style="--jt-alert-tone:${color}"><i aria-hidden="true"></i><div><b>${label}</b><p>${esc(value)}</p></div></div>`;
@@ -663,11 +663,11 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 <div class="section-body space-y-3">
 <div id="watchStrip" class="space-y-3"><div class="jt-idx-group jt-inner-head" role="button" tabindex="0" aria-expanded="true" aria-controls="jt-link-snapshot" onclick="toggleInnerGroup('jt-link-snapshot','快照',event)" onkeydown="toggleInnerGroup('jt-link-snapshot','快照',event)">跨资产市场快照 <span>CROSS-ASSET SNAPSHOT · 行情可能延迟</span><span class="jt-fold-pill" aria-hidden="true">收起快照 ▴</span></div><div id="jt-link-snapshot"><div class="flex flex-wrap gap-4 mt-2 text-sm" id="watchVals">加载中…</div></div></div>
     <div id="sec-correlation" class="space-y-3">
-      <div class="jt-idx-group jt-inner-head" role="button" tabindex="0" aria-expanded="true" aria-controls="jt-link-correlation" onclick="toggleInnerGroup('jt-link-correlation','相关性',event)" onkeydown="toggleInnerGroup('jt-link-correlation','相关性',event)">跨资产相关性 <span>CROSS-ASSET CORRELATION · 近40个交易日</span> <span id="jtCorrMeta" class="text-[11px] text-slate-500 font-mono-num">收益率口径 · 日线计算 · 数据日 2026-12-18 · ⚠ 数据滞后（应至 2026-12-31，与健康中心口径一致） · 39 组收益变化</span><span class="jt-fold-pill" aria-hidden="true">收起相关性 ▴</span></div><div id="jt-link-correlation"><div>
+      <div class="jt-idx-group jt-inner-head" role="button" tabindex="0" aria-expanded="true" aria-controls="jt-link-correlation" onclick="toggleInnerGroup('jt-link-correlation','相关性',event)" onkeydown="toggleInnerGroup('jt-link-correlation','相关性',event)">跨资产相关性 <span>CROSS-ASSET CORRELATION · 近40个交易日</span> <span id="jtCorrMeta" class="text-[11px] text-slate-500 font-mono-num">收益率口径 · 日线计算 · 数据日 2026-12-31 · 应至 2026-12-31 · 39 组收益变化</span><span class="jt-fold-pill" aria-hidden="true">收起相关性 ▴</span></div><div id="jt-link-correlation"><div>
       <div class="overflow-x-auto mt-3 font-mono-num text-xs text-center">
         <table class="border-collapse mx-auto" style="width:min(640px,100%)">
           <tr class="text-slate-500"><td></td><td class="px-2 py-1.5">VOO股价</td><td class="px-2 py-1.5">10Y收益率</td><td class="px-2 py-1.5">黄金GLD</td><td class="px-2 py-1.5">原油USO</td><td class="px-2 py-1.5">BTC</td></tr>
-          <tr><td class="px-2 py-1.5 text-slate-400 text-left">VOO股价</td><td class="px-2 py-1.5" style="background:#134e4a">1.00</td><td class="px-2 py-1.5" style="background:#713f12">+0.47</td><td class="px-2 py-1.5" style="background:#713f12">+0.46</td><td class="px-2 py-1.5" style="">-0.15</td><td class="px-2 py-1.5" style="background:#713f12">+0.52</td></tr><tr><td class="px-2 py-1.5 text-slate-400 text-left">10Y收益率</td><td class="px-2 py-1.5" style="background:#713f12">+0.47</td><td class="px-2 py-1.5" style="background:#134e4a">1.00</td><td class="px-2 py-1.5" style="">-0.08</td><td class="px-2 py-1.5" style="background:#713f12">+0.32</td><td class="px-2 py-1.5" style="">+0.11</td></tr><tr><td class="px-2 py-1.5 text-slate-400 text-left">黄金GLD</td><td class="px-2 py-1.5" style="background:#713f12">+0.46</td><td class="px-2 py-1.5" style="">-0.08</td><td class="px-2 py-1.5" style="background:#134e4a">1.00</td><td class="px-2 py-1.5" style="background:#713f12">-0.45</td><td class="px-2 py-1.5" style="">+0.27</td></tr><tr><td class="px-2 py-1.5 text-slate-400 text-left">原油USO</td><td class="px-2 py-1.5" style="">-0.15</td><td class="px-2 py-1.5" style="background:#713f12">+0.32</td><td class="px-2 py-1.5" style="background:#713f12">-0.45</td><td class="px-2 py-1.5" style="background:#134e4a">1.00</td><td class="px-2 py-1.5" style="">-0.03</td></tr><tr><td class="px-2 py-1.5 text-slate-400 text-left">BTC</td><td class="px-2 py-1.5" style="background:#713f12">+0.52</td><td class="px-2 py-1.5" style="">+0.11</td><td class="px-2 py-1.5" style="">+0.27</td><td class="px-2 py-1.5" style="">-0.03</td><td class="px-2 py-1.5" style="background:#134e4a">1.00</td></tr>
+          <tr><td class="px-2 py-1.5 text-slate-400 text-left">VOO股价</td><td class="px-2 py-1.5" style="background:#134e4a">1.00</td><td class="px-2 py-1.5" style="background:#713f12">+0.41</td><td class="px-2 py-1.5" style="background:#713f12">+0.43</td><td class="px-2 py-1.5" style="">-0.19</td><td class="px-2 py-1.5" style="background:#713f12">+0.47</td></tr><tr><td class="px-2 py-1.5 text-slate-400 text-left">10Y收益率</td><td class="px-2 py-1.5" style="background:#713f12">+0.41</td><td class="px-2 py-1.5" style="background:#134e4a">1.00</td><td class="px-2 py-1.5" style="">-0.06</td><td class="px-2 py-1.5" style="background:#713f12">+0.36</td><td class="px-2 py-1.5" style="">+0.05</td></tr><tr><td class="px-2 py-1.5 text-slate-400 text-left">黄金GLD</td><td class="px-2 py-1.5" style="background:#713f12">+0.43</td><td class="px-2 py-1.5" style="">-0.06</td><td class="px-2 py-1.5" style="background:#134e4a">1.00</td><td class="px-2 py-1.5" style="background:#713f12">-0.35</td><td class="px-2 py-1.5" style="">+0.23</td></tr><tr><td class="px-2 py-1.5 text-slate-400 text-left">原油USO</td><td class="px-2 py-1.5" style="">-0.19</td><td class="px-2 py-1.5" style="background:#713f12">+0.36</td><td class="px-2 py-1.5" style="background:#713f12">-0.35</td><td class="px-2 py-1.5" style="background:#134e4a">1.00</td><td class="px-2 py-1.5" style="">+0.02</td></tr><tr><td class="px-2 py-1.5 text-slate-400 text-left">BTC</td><td class="px-2 py-1.5" style="background:#713f12">+0.47</td><td class="px-2 py-1.5" style="">+0.05</td><td class="px-2 py-1.5" style="">+0.23</td><td class="px-2 py-1.5" style="">+0.02</td><td class="px-2 py-1.5" style="background:#134e4a">1.00</td></tr>
         </table>
       </div>
       <div id="jtCorrRead" class="mt-3 text-xs leading-relaxed text-slate-400">相关性解读随最新矩阵自动生成；正数同涨同跌，负数反着走，绝对值越大联动越强。</div>
