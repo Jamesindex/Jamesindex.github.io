@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-18",
  "breadth": [
   {
    "name": "科技",
-   "dev": -1.1785
+   "dev": -1.7955
   },
   {
    "name": "金融",
-   "dev": -0.5102
+   "dev": -2.2602
   },
   {
    "name": "医疗",
-   "dev": -0.2741
+   "dev": -1.8511
   },
   {
    "name": "能源",
-   "dev": -0.1888
+   "dev": -5.912
   },
   {
    "name": "可选消费",
-   "dev": 0.8398
+   "dev": 0.8037
   },
   {
    "name": "必需消费",
-   "dev": -0.8045
+   "dev": -0.5012
   },
   {
    "name": "工业",
-   "dev": 1.6136
+   "dev": -0.2735
   },
   {
    "name": "材料",
-   "dev": -2.0691
+   "dev": -4.1845
   },
   {
    "name": "公用",
-   "dev": 0.8337
+   "dev": -0.1524
   },
   {
    "name": "地产",
-   "dev": 2.6642
+   "dev": 2.1566
   },
   {
    "name": "通讯",
-   "dev": 7.3903
+   "dev": 6.129
   }
  ],
- "above": 5,
- "rspDiff1": 0.1898,
- "rspDiff20": -0.7459,
+ "above": 3,
+ "rspDiff1": -0.3132,
+ "rspDiff20": -0.3172,
  "corrLabels": [
   "VOO股价",
   "10Y收益率",
@@ -59,63 +59,55 @@
  "corr": [
   [
    1.0,
-   0.48,
-   0.43,
+   0.47,
+   0.46,
    -0.15,
-   0.49
+   0.52
   ],
   [
-   0.48,
+   0.47,
    1.0,
-   -0.15,
-   0.3,
-   0.07
+   -0.08,
+   0.32,
+   0.11
   ],
   [
-   0.43,
-   -0.15,
+   0.46,
+   -0.08,
    1.0,
    -0.45,
-   0.25
+   0.27
   ],
   [
    -0.15,
-   0.3,
+   0.32,
    -0.45,
    1.0,
-   0.04
+   -0.03
   ],
   [
-   0.49,
-   0.07,
-   0.25,
-   0.04,
+   0.52,
+   0.11,
+   0.27,
+   -0.03,
    1.0
   ]
  ],
- "checkedAt": "2026-12-31T01:49:43.798764+00:00",
- "expectedDate": "2026-12-30",
+ "checkedAt": "2026-12-19T07:25:50.829825+00:00",
+ "expectedDate": "2026-12-18",
  "latestByAsset": {
-  "VOO": "2026-12-29",
-  "10Y": "2026-12-30",
-  "GLD": "2026-12-29",
-  "USO": "2026-12-29",
-  "BTC": "2026-12-30"
+  "VOO": "2026-12-18",
+  "10Y": "2026-12-18",
+  "GLD": "2026-12-18",
+  "USO": "2026-12-18",
+  "BTC": "2026-12-18"
  },
- "errors": {
-  "VOO": "TimeoutError",
-  "GLD": "TimeoutError",
-  "USO": "TimeoutError"
- },
+ "errors": {},
  "observations": 39,
- "windowStart": "2026-10-30",
+ "windowStart": "2026-10-22",
  "calculation": "US session date; BTC UTC completed daily close; 39 aligned changes; 10Y leg: Treasury Daily Par Yield",
- "status": "lagging",
- "breadthDate": "2026-12-29",
+ "status": "current",
+ "breadthDate": "2026-12-18",
  "tenYearSource": "Treasury Daily Par Yield",
- "laggingAssets": [
-  "VOO",
-  "GLD",
-  "USO"
- ]
+ "laggingAssets": []
 }

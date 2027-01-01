@@ -1,8 +1,17 @@
 {
-  "updatedAt": "2026-12-31 09:47 北京时间",
-  "fetchedAt": "2026-12-31T01:47:22.044633+00:00",
-  "baseDate": "2026-12-31",
+  "updatedAt": "2026-12-19 12:51 北京时间",
+  "fetchedAt": "2026-12-19T04:51:17.459733+00:00",
+  "baseDate": "2026-12-19",
   "macros": [
+    {
+      "id": "pce-2026-11",
+      "title": "美国 PCE 物价指数",
+      "startDate": "2026-12-23",
+      "endDate": "2026-12-23",
+      "displayTime": "12/23 08:30 ET",
+      "tagClass": "text-emerald-300",
+      "summary": "联储核心通胀锚点与年末流动性窗口交汇，观察实际消费与通胀降温节奏。"
+    },
     {
       "id": "cpi-2026-12",
       "title": "美国 12 月 CPI 发布",
@@ -33,120 +42,120 @@
   ],
   "news": [
     {
-      "id": "news-c2dfe8",
-      "channel": "CNBC 科技",
-      "title": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
-      "summary": "Bain Capital, Blackstone and Japanese financial behemoth MUFG invested in Indian shadow lenders earlier this yea...",
-      "link": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
-      "displayTime": "12/31 08:24",
-      "publishedAt": "2026-12-31T00:24:13+00:00",
+      "id": "news-21c05d",
+      "channel": "CNBC 财经",
+      "title": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
+      "summary": "Gannon Ken Van Dyke was acquitted of four other charges related to trades he was accused of placing.",
+      "link": "https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html",
+      "displayTime": "12/19 12:28",
+      "publishedAt": "2026-12-19T04:28:46+00:00",
       "tagClass": "text-sky-300"
     },
     {
-      "id": "news-99120c",
+      "id": "news-195b78",
       "channel": "Yahoo 聚合",
-      "title": "I'm Calling It: Nvidia Will Be a Very Different Stock After Jan. 3, 2027 for 1 Reason",
+      "title": "SK hynix Inc. (SKHY) Stock Price, News, Quote & History",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOLVFvYzh1OHdhMjA5OE5NSDd5emFFdE5jS0g2UzNxeTNkQk9aV0twZXlFWXE5Z1dKckpoa2VReDlXRVhIMzZGTkQ5UWpOVUZLNGJFWDZ4SU5wcTAzQ1YwNGhsS0psMFltT2NsQnZsaTM5aVZTdHFKYThQVzBxQUxZMk1vdmZKczVOSDZMWndld0VjaEh2LTZuYnBlLTBfdw?oc=5",
-      "displayTime": "12/31 06:57",
-      "publishedAt": "2026-12-30T22:57:02+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBqMlJFOVVWU19ReVN1Y1ZqcDlvaEx3dmhZZmt6Q1RFcUluTXdxWWNJVTJrT2MzNW41UVlRVTg2Ty1aVTVJaE9GVThKSUhLUQ?oc=5",
+      "displayTime": "12/19 10:03",
+      "publishedAt": "2026-12-19T02:03:34+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-58c71f",
+      "id": "news-621bba",
       "channel": "Yahoo 聚合",
-      "title": "Micron stock has a 2027 pricing problem - Yahoo Finance Singapore",
+      "title": "US Stock Indices End Week Higher Amid Rebound In AI Trade— ANT, BB, MSFT, NKE In Focus",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxON0JUSGtqZFFuaG1uZks1UlFqd09EWFFFR3JrQnpFeEd3V0E3dUg1ZVc0WkpfaGZ5NHNVUXFycGRSbkY5aWgtT0lIN2s4Nkcxc1diWFVnQlM0a0xYelRGS3BUd1dSVGJwSWgxRHhhanZqNTdpX29zODhlVWVqeGhsTXdnY3NIUi1kRVE?oc=5",
-      "displayTime": "12/31 06:33",
-      "publishedAt": "2026-12-30T22:33:00+00:00",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPOThLenQ2RWdkNzZfUm1KVWJoRjhwYVpETzN2NUJZYWtmanBwUkcyN09OREtyb1JuNVk4RDNVTVpYckRRU1FWeHlCWlhKaC11N2Z0RzJjdFlvZnFGUVJidkhFdHpPQ2ItdlNTVENJVXByRUlLZ2p0SmxOYkdGb29WV0t2RzhEaUJJVUhOUWh4b05HcXgz?oc=5",
+      "displayTime": "12/19 09:02",
+      "publishedAt": "2026-12-19T01:02:00+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-36c751",
-      "channel": "CNBC 科技",
-      "title": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
-      "summary": "Four months after Meta's landmark agreement with state attorneys general, Snap settled its case with a coalition...",
-      "link": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
-      "displayTime": "12/31 06:21",
-      "publishedAt": "2026-12-30T22:21:39+00:00",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-bbf932",
+      "id": "news-82014f",
       "channel": "Yahoo 聚合",
-      "title": "Hydra Host co-founder thinks OpenAI Jalapeno chip unlikely to dent Nvidia's lead",
+      "title": "If You Had Invested $10,000 in Nvidia Stock 20 Years Ago, Here's How Much You'd Have Today",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQWUFDT2doVlhySEdsZlpicmUzY2hiZTZRT3gtLVlIejU5ZlJNaW5TRUVyUWMtM01TNFN0TWJoajdjSU9pQ1hXc250aUI3NGZCcWM2OGI4M1N0ZGJvdnd2eXBjQjd2R0VWQTQzRUpTRHdEcUZpbzd5QjJQTGkxbUJVaw?oc=5",
-      "displayTime": "12/31 06:05",
-      "publishedAt": "2026-12-30T22:05:00+00:00",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQM0oySFpKWUh4aGUtXy04bllrQjM4Z1U5UThfamE0UUtWT2o0YnhfQTI4Q2p1blhyVk9uRG5odVV5MTlBU19xdS1EMHd5TDc2U1VaVDB2cUszSlA3TnVHazZGOWpWRWxEY0ktMkNOQVZuSzcwbndoRVU1V21kS2ZNNVNuZldSOFZzZGVlWmEzajVvdDhreXc?oc=5",
+      "displayTime": "12/19 08:53",
+      "publishedAt": "2026-12-19T00:53:00+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-a96236",
+      "id": "news-484675",
       "channel": "Yahoo 聚合",
-      "title": "OpenAI's chip bet could change its IPO story",
+      "title": "Does AI Server Demand Change The Bull Case For Dell (DELL)?",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYW9PeWpuWmtCcjhZU2dVWnlJVzI4NGtOam9GXzhfd1pnRHlfQ0VTTFd6bS1TNlg5alRiaWJTNWlhX184N1Bmd1VTdmJhOWI3TkFVRTlHVGVYMHJwZl85NFhsZ1VYREpTNmtVN3UyOVVMWWZXWllEdF9SU1l3THdWaEhZTEl0OHlyQ0RlX0t3M3Rja0RS?oc=5",
-      "displayTime": "12/31 06:03",
-      "publishedAt": "2026-12-30T22:03:55+00:00",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNd1dZVHdTa0RIV3YtUXZIOTV2NzhGTjl1UlYwUFcyOFcxelByOWFCbThwUGJtLU41TlRtNmR3cTRJWXR2Q0tLRWRnQkVYeERlZXc3MHkyaXk0SEoyVWF6LXZzOGkyRllVRnB3dEtsZ3J2dUN1cUkyOEFKeDdOdW55SDNUUTFOSE5IQ08tM3NobjdFVDZPWFY4?oc=5",
+      "displayTime": "12/19 08:25",
+      "publishedAt": "2026-12-19T00:25:00+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-200bf8",
+      "channel": "Yahoo 聚合",
+      "title": "Meta's AI ambitions circle back to advertising",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeENQZzI2WU85WWhoVl9Ja3ZJaEVLRmMtalNqckQzNWRLa05XRHlQdDNrMTY5cmtqaVpVb3hwQngyZzlaRUxZX0FJbTV6YURqbDZpRTRNbzRSZC1lcXpxOTJsVXVmeWNVSmxaZFhJVXpmcUU4NFFFdHFaa0cwUGtLcTFTZ2k5OXQ1N3hRa3pQYk90Zjd2azZiUDJuaGo4Z2M?oc=5",
+      "displayTime": "12/19 08:00",
+      "publishedAt": "2026-12-19T00:00:00+00:00",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-cd54b6",
+      "id": "wire-742a7d",
+      "source": "Benzinga",
+      "title": "Trump Administration Blacklists Megaspeed’s Indonesian Unit and 46 Firms Amid Nvidia Chip-Diversion Probe",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPa0dOQ3B5Sk83M1RFMFI2M3ZQQjF0Z0lkYlJQWDJQZmdqRHltMnBGRVJUN2FDcnFVYWtKLWFUOGJiNkNrV3lfZDRzc1pqSnB0UC1aOGN4enFsTlpaT3g5bHNZVlo3TzNGX2xjWWYxc216V0pDMkMyWlZncFR6NWpaTUV5QjJ5UkpsSE14dQ?oc=5",
+      "displayTime": "12/19 12:37",
+      "publishedAt": "2026-12-19T04:37:43+00:00"
+    },
+    {
+      "id": "wire-089075",
+      "source": "BigGo Finance",
+      "title": "SEC Scraps 20-Year-Old Stock Trading Rule, Clears Bullish-Equiniti Tokenization Plan",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE00emFRanNnVmpuU1RqVkFUdXRDYmU3dTdab2p6cGRBMFgweTZkSmR4bkZnZWlZVVI1Ym5GRlJDbWFoUkNjVnJYaW5lWjhJYXBuazlFZ1V6RVN4OUI2clJTdS11SF85Wm8yazNsRzYybXFrd2NEZEE?oc=5",
+      "displayTime": "12/19 12:35",
+      "publishedAt": "2026-12-19T04:35:00+00:00"
+    },
+    {
+      "id": "wire-3985b1",
       "source": "Yahoo Finance",
-      "title": "What Is Nvidia (NVDA) CEO Jensen Huang Set To Tell Congress On AI?",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSE4wNTJxRU4xMVB6QW52YldKYzJRTS1Wakt4WXlVcVhFVlhLRE40RVN2M2JoMnVlcWJKWkFQbHd3QndwVkdqNkYxbEVmY0phVFpWVG9NZXJNakV4dWRPcVV4Vmg5Snh1MktYMERnT0ktWTd4SFlNcEdJbVVUMVNtUE15Nmtid09xWFh6Q2t2OHUzZVAyVUhZ?oc=5",
-      "displayTime": "12/31 09:29",
-      "publishedAt": "2026-12-31T01:29:41+00:00"
+      "title": "ICE 8-K & SEC Filings",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5Pem5RMklTcVQ0Tk5hM0lLbVBJRjA3ZC1NM2pjWTNKMVE5eGNhMHFBYjdldjBzcWlXMERWcTM2dUd2OVdIaENCcWk3WHRCWFZ0U0xiOWdoNU5Ha1EtZkN2WlZNTjVNRU81dDBieV9wZm9Uem0yems1Qg?oc=5",
+      "displayTime": "12/19 12:34",
+      "publishedAt": "2026-12-19T04:34:44+00:00"
     },
     {
-      "id": "wire-d2cc91",
-      "source": "OrcaRouter",
-      "title": "Rapid7 NVIDIA garak integration: RPD hits 52-week high",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNbDRaQXZXcGtSMkZfQVJZYlJVMTNoZHQzSkkwckhDUHd3Ulk5YkVGclhwLXJyRHZtTkd2amg1M2RraHppcWprcm5nWnpndUZKalVBb1B2Z3hzRHAyc2EyOTZtV3NkbEw4eWgyVzU4Rl9Yc1U2bHZSS1FubjlSMW5PczhVYmR3TmwtNlFKWllxbDlNa0hpeHZMUDlPd3VkZDJMcjdwc1JSQQ?oc=5",
-      "displayTime": "12/31 09:19",
-      "publishedAt": "2026-12-31T01:19:27+00:00"
+      "id": "wire-8dce82",
+      "source": "Cryptonews.net",
+      "title": "SEC Repeals 21-Year-Old Rule to Ease Tokenized Stock Trading",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBTdTI5S0lMTWZQR18wNDJSZkJxVUFweUs4LVVxZjQwa3VpTS1YaC1BQ05IU1o4QzI4enI0RVM4TnZXckZMNFpBd3FxWU9IMjdqS1pLV1d3?oc=5",
+      "displayTime": "12/19 12:33",
+      "publishedAt": "2026-12-19T04:33:18+00:00"
     },
     {
-      "id": "wire-141202",
-      "source": "247Sports",
-      "title": "The initial SEC availability report for Mississippi State’s matchup with Missouri",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNcXlCWTBXV2M5Vlk0Z1EwSzVhOEVabTlXZ0k3ZmpfbnctTmN5UDhGNTJHVnN5cEFyOS1SSWItYXoxaUZMcmdIVHRISXB5ZUQ1Ujd4bXh6ejg1U1NHanNjRlNVYl9vX1NRdlBPTmhTT0NvVi1BbGRxLU9KOXFpQ0ZCdkFoLWQzeXByYVZ3MVdickd5ejU1aTB2LVhwMFZ6OUt4Ny05NFRPZGZ4Vnpkd0h4N1drbEtzUWZ2d2c?oc=5",
-      "displayTime": "12/31 09:19",
-      "publishedAt": "2026-12-31T01:19:04+00:00"
+      "id": "wire-8db7ea",
+      "source": "Bloomberg",
+      "title": "Lutnick Points Fingers, Intensifies Pressure on Nvidia Over Chip Smuggling",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQcEpxTWVfMTFfUFpmY2tKeDZxcjFNeHRtU08wT0FXSkZaQ3VJVWppdF9oWmJSZEdaSEo0bzBBZjEwUU9raW9wN3Q5blQ5RVZ2a3QxUHZfYnNGbENQRzJET3VtMjRTNmVZRHJIME0xMU5VY1FGMFE3aXhmbmp3SVNqVkZCaVpncFFYdjlxMTJrNy1waWtVX3ltOVpBcG5fX2tl?oc=5",
+      "displayTime": "12/19 12:33",
+      "publishedAt": "2026-12-19T04:33:09+00:00"
     },
     {
-      "id": "wire-a25fc7",
-      "source": "Politico",
-      "title": "Treasury says Virginia must participate in GOP-created school choice program",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPeFd3aWNOTkhRdllpX21tUGRRYVo1amtYR1pUVVV1Sm1XTnMwQXVwXzZNM2E2QjlGRjBnb2tUV0pQNWl1aGVQQUZiNFZxWkQzc0Qta2FxNzUzRncyWmdUcEw0MXc4WXlkYnpBNnc0cDRfNU1ieG9MNS1qU1VISmMtbHVRSHdDRUNhSnJxa0IyaUR1MFhx?oc=5",
-      "displayTime": "12/31 09:15",
-      "publishedAt": "2026-12-31T01:15:00+00:00"
-    },
-    {
-      "id": "wire-70d5b8",
-      "source": "Texas A&M Athletics",
-      "title": "Aggies Host Lady Vols to Open SEC Play - Texas A&M Aggies - Official Athletics Website",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBzdWIxS2Q3a3dSOXE4Wl9YT080RGdEM3E1SXRiOFZldXBqZ0NuRzJIdnBUTmtHLUl0S2lTUXgyZ1BGOVNON0ZFanBtdnROTWNRQzEwR2hxM09vNGJPVTRzZm52cl9WZHlFTUV5VVZwQ3lnUUhOWnBRdHR5VXc4bU0?oc=5",
-      "displayTime": "12/31 09:13",
-      "publishedAt": "2026-12-31T01:13:45+00:00"
-    },
-    {
-      "id": "wire-bc564c",
-      "source": "Florida Gators",
-      "title": "Gators Notebook: Sumrall Says Nebraska Compares Favorably To SEC, Graham's Moment, Singleton's Recovery, More Tidbits",
-      "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPN2ZTdGM0UG1GbTRib0ZRZzJyY3ZJd3lhOGRKWjVYNDNha0NmVTJlcUdfWHZJWFZwQ2lvdHQwTmNBZXA2S1R5Z25nckoyREY3TnZfb29udDdPY1FMaUhWdVoydlhVTngtR09ZNjYwS0UxMVhsTFlveXpNUWxzb01idVlzVDBwdzJFbGNOem5SVmJqM0I5YjRKcWpoMV9JRnFFSDVTbXJrUlUyRy04a1F1T2p3dlBkazRpbF9KVUFIRHo5cnNTenBGUy02dzNhRE1nQUs3V1JHb1BseGRJWmZqMkdob2hPZmxpWHB5TkFMQjdfUzM5QU94TUdxUUxuMWp1YVhxaF9OelViSkNoc3F4WkQ5Y3hYbkV6ZFJTNXQ0d3VTNWgx?oc=5",
-      "displayTime": "12/31 09:07",
-      "publishedAt": "2026-12-31T01:07:30+00:00"
+      "id": "wire-0811c3",
+      "source": "ESPN",
+      "title": "Steve Sarkisian says the SEC Championship game prepared Texas for CFP",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9icUZYTW5yMVZnbjNncW9XRzVNVmd4dHVYU1pyUk9pcFZ3MHpFVENHcF8xTG1wVTZUQ3lyMTN6aHFBQ2lISkF4eFlEU2xWQl9XYTk3YkFxdV91QQ?oc=5",
+      "displayTime": "12/19 12:26",
+      "publishedAt": "2026-12-19T04:26:47+00:00"
     }
   ],
-  "dataTime": "2026-12-31T01:29:41+00:00",
+  "dataTime": "2026-12-19T04:37:43+00:00",
   "rss": {
     "status": "ok",
-    "fetchedAt": "2026-12-31T01:47:22.044633+00:00",
+    "fetchedAt": "2026-12-19T04:51:17.459733+00:00",
     "feedsOk": 4,
     "feedsTotal": 4,
     "freshNews": 6,
