@@ -378,18 +378,18 @@ body.jt-side-small .jt-side .jt-nav-sub{display:none}
     </section>
 <script id="jt-crash-alert-independent-v3">(function independent(initial,markup){
  const $=id=>document.getElementById(id),el=$('crashAlertsContent'),label=$('jtCrashAlertStatus'),button=$('jtCrashAlertRefresh'),date=$('crashMarketDateTag');if(!el||!label||!button||!date)return;
- let last=initial,busy=false;
- const stamp=d=>{const t=d?.updatedAt;if(typeof t!=='string')return -Infinity;const m=t.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})(?::(\d{2}))? 北京时间$/);const v=Date.parse(m?`${m[1]}T${m[2]}:${m[3]||'00'}+08:00`:t);return Number.isFinite(v)?v:-Infinity;};
- const valid=d=>d&&typeof d.marketDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.marketDate)&&Array.isArray(d.alerts)&&Array.isArray(d.adjustmentsDetail)&&Number.isFinite(stamp(d));
+ let last=initial,busy=false,seen=false;
  const render=(d,source)=>{el.innerHTML=markup(d);date.textContent='行情日 '+d.marketDate;label.textContent=source+' · 数据更新 '+(d.updatedAt||'未知')+' · 网页检查 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});};
- async function load(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),6500);try{const r=await fetch(url+'?jt='+Math.floor(Date.now()/60000),{cache:'no-store',signal:c.signal});if(!r.ok)return null;const d=await r.json();return valid(d)?d:null;}catch(e){return null;}finally{clearTimeout(t);}}
+ window.addEventListener('jt:risk-snapshot',e=>{if(!e.detail?.data)return;seen=true;last=e.detail.data;render(last,e.detail.current?'当前期 · 同源快照':'历史快照 · 待验证');});
+ window.addEventListener('jt:risk-unavailable',()=>render(last,'读取失败 · 保留最近快照'));
  async function refresh(){
   if(busy)return;busy=true;button.disabled=true;button.textContent='检查中…';
-  try{const results=await Promise.all([load('./crash_monitor.json'),load('https://raw.githubusercontent.com/Jamesindex/Jamesindex.github.io/main/crash_monitor.json')]);const candidates=results.filter(Boolean).sort((a,b)=>stamp(b)-stamp(a));const newest=candidates[0];if(newest&&(stamp(newest)>=stamp(last))){last=newest;render(last,'后台快照已读取');}else render(last,newest?'返回旧数据，保留较新快照':'请求异常，保留最近有效快照');}
-  catch(e){render(last,'检查异常，保留最近有效快照');}
+  try{if(typeof window.loadCrashMonitorFromJSON!=='function')throw Error('loading');await window.loadCrashMonitorFromJSON();if(!seen)render(last,'尚无有效快照 · 待验证');}
+  catch(e){render(last,'检查异常 · 保留最近快照');}
   finally{busy=false;button.disabled=false;button.textContent='↻ 更新警报';}
  }
- button.onclick=refresh;setInterval(()=>{if(!document.hidden)refresh();},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});return refresh();
+ button.onclick=refresh;render(last,'发布时快照 · 待验证');
+
 })({"marketDate":"2026-12-31","updatedAt":"2027-01-01 22:53 北京时间","compositeScore":75,"alerts":["多因子共振：3 个有效因子风险分 ≥ 70","估值双高共振：巴菲特指标与席勒 CAPE 同处高位"],"adjustmentsDetail":["极端估值红线托底（≥72）"],"nonlinearAdj":0,"allZeroWeightFallback":false},function markup(d){
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const ok=Number.isFinite(d?.compositeScore),a=Array.isArray(d?.alerts)?d.alerts.filter(x=>typeof x==='string'&&x.trim()):null,r=Array.isArray(d?.adjustmentsDetail)?d.adjustmentsDetail.filter(x=>typeof x==='string'&&x.trim()):null;
@@ -1410,7 +1410,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
   const set=(id,value)=>{const e=document.getElementById(id);if(e)e.textContent=value;};
   const valid=v=>typeof v==='number'&&Number.isFinite(v);
   const score=valid(cm.compositeScore)&&cm.compositeScore>=0&&cm.compositeScore<=100?cm.compositeScore:null;
-  const risk=cm.riskLevel||'数据缺失';
+  const risk=score===null?'数据缺失':score>=75?'高脆弱度':score>=55?'警戒积聚':score>=35?'常态波动':'低脆弱度';
   const dev=cm.spx?.dev200Pct,vix=cm.raw?.vix,hy=cm.raw?.hyOas;
   set("ovSpxDate",cm.spx?.asOfDate?"指数 · "+cm.spx.asOfDate:"指数数据缺失");
   set('ovVoo',valid(dev)?`${dev>0?'+':''}${dev.toFixed(1)}%`:'--');set('ovVix',valid(vix)?vix.toFixed(1):'--');set('ovHy',valid(hy)?hy.toFixed(2)+'%':'--');
@@ -1424,7 +1424,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
   const modelColor=!jtRiskCurrent||score===null?'#8295aa':score>=75?'#fb7185':score>=55?'#fbbf24':score>=35?'#38bdf8':'#34d399';
   const circle=document.getElementById('jtScoreArc');if(circle)circle.setAttribute('stroke-dashoffset',String(276.46*(1-(jtRiskCurrent?score:0)/100)));
   const scorePanel=document.querySelector('.jt-command-score');if(scorePanel)scorePanel.style.color=modelColor;
-  const regime=!jtRiskCurrent?['历史快照 · 数据待更新','待验证','暂停当前仓位建议 · 历史评分仅供研究','#8295aa']:score===null?['数据缺失','等待有效评分','不触发纪律规则','#8295aa']:score>=80?['高风险区，防守优先','高风险状态','模型达到高风险阈值 · 检查风险因子及个人纪律','#fb7185']:score>=65?['高位脆弱，反弹中保持警惕','警戒状态','模型达到警戒阈值 · 检查压力来源','#fbbf24']:score>=50?['中性偏紧，控制节奏','中性状态','模型处于中性区间 · 关注变化','#38bdf8']:['风险缓和，可适度积极','积极状态','模型未达到警戒阈值 · 不代表无风险','#34d399'];
+  const regime=!jtRiskCurrent?['历史快照 · 数据待更新','待验证','暂停当前仓位建议 · 历史评分仅供研究','#8295aa']:score===null?['数据缺失','等待有效评分','不触发纪律规则','#8295aa']:score>=75?['高脆弱度','高风险状态','模型达到高风险阈值 · 检查压力来源','#fb7185']:score>=55?['警戒积聚','警戒状态','模型达到警戒阈值 · 检查压力来源','#fbbf24']:score>=35?['常态波动','常态状态','模型处于常态区间 · 关注变化','#38bdf8']:['低脆弱度','低风险状态','模型未达到警戒阈值 · 不代表无风险','#34d399'];
   set('ovHeadline',regime[0]);set('ovStatusTitle',regime[1]);set('ovStatusText',regime[2]);document.getElementById('ovStatus')?.style.setProperty('--jt-regime',regime[3]);
   const coverage=valid(cm.weightCoverage)?cm.weightCoverage.toFixed(1)+'%':'--';
   set('ovDetail',jtRiskCurrent?`模型评级：${risk} · 有效权重覆盖 ${coverage} · 当前期`:`历史快照 ${score??'--'} 分 · ${risk} · 快照权重覆盖 ${coverage} · 待验证`);
@@ -1432,17 +1432,25 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
   const adj=valid(cm.nonlinearAdj)?(cm.nonlinearAdj>=0?'+':'')+cm.nonlinearAdj:'缺失';
   set('crashLinearAdjSub',`${jtRiskCurrent?'':'历史'}线性分 ${valid(cm.linearScore)?cm.linearScore:'缺失'} · 非线性调整 ${adj}`);
   set('ovMeta',`行情日 ${cm.marketDate||'--'} · 应到 ${expected||'待确认'} · 更新 ${cm.updatedAt||'--'}`); if(typeof updateDisciplineAdvice==='function')updateDisciplineAdvice();
+  if(typeof CustomEvent==='function')window.dispatchEvent?.(new CustomEvent('jt:risk-snapshot',{detail:{data:cm,current:jtRiskCurrent}}));
 }
 
     async function loadCrashMonitorFromJSON() {
-      // Same dual-source, newest-wins read as the alert/quotes modules: a
-      // single relative fetch left the top score at '--' whenever it failed
-      // or a CDN copy lagged, despite fresh data being published.
+      // All risk views share one in-flight read and one monotonically advancing snapshot.
+      if(window.jtRiskReadPromise)return window.jtRiskReadPromise;
+      const job=loadCrashMonitorSnapshot();
+      window.jtRiskReadPromise=job;
+      try{return await job;}finally{if(window.jtRiskReadPromise===job)window.jtRiskReadPromise=null;}
+    }
+    async function loadCrashMonitorSnapshot() {
       const stamp = d => { const t = d?.updatedAt; if (typeof t !== 'string') return -Infinity; const m = t.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})(?::(\d{2}))? 北京时间$/); const v = Date.parse(m ? `${m[1]}T${m[2]}:${m[3] || '00'}+08:00` : t); return Number.isFinite(v) ? v : -Infinity; };
-      const load = async url => { try { const res = await fetch(url + '?jt=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }); if (!res.ok) return null; const d = await res.json(); return d && (d.compositeScore===null || (Number.isFinite(d.compositeScore)&&d.compositeScore>=0&&d.compositeScore<=100)) ? d : null; } catch (e) { return null; } };
-      const candidates = (await Promise.all([load('./crash_monitor.json'), load('https://raw.githubusercontent.com/Jamesindex/Jamesindex.github.io/main/crash_monitor.json')])).filter(Boolean).sort((a, b) => stamp(b) - stamp(a));
-      const data = candidates[0] || null;
-      if (!data) return;
+      const valid=d=>d&&/^\d{4}-\d{2}-\d{2}$/.test(d.marketDate)&&Number.isFinite(stamp(d))&&stamp(d)<=Date.now()+120000&&Array.isArray(d.factors)&&Array.isArray(d.alerts)&&Array.isArray(d.adjustmentsDetail)&&(d.compositeScore===null||(Number.isFinite(d.compositeScore)&&d.compositeScore>=0&&d.compositeScore<=100));
+      const load = async url => { const c=new AbortController(),t=setTimeout(()=>c.abort(),6500);try { const res = await fetch(url + '?jt=' + Math.floor(Date.now() / 60000), { cache: 'no-store',signal:c.signal }); if (!res.ok) return null; const d = await res.json(); return valid(d)?d:null; } catch (e) { return null; }finally{clearTimeout(t);} };
+      const urls=['./crash_monitor.json'];
+      if(!document.querySelector('meta[name="jt-private-cloud"]'))urls.push('https://raw.githubusercontent.com/Jamesindex/Jamesindex.github.io/main/crash_monitor.json');
+      const candidates=(await Promise.all(urls.map(load))).filter(Boolean).sort((a,b)=>stamp(b)-stamp(a));
+      const data=candidates[0];
+      if(!data||(jtRiskSnapshot&&(data.marketDate<jtRiskSnapshot.marketDate||stamp(data)<stamp(jtRiskSnapshot)))){window.dispatchEvent(new Event('jt:risk-unavailable'));return;}
       renderCommandOverview(data);
       const credit=data.factors?.find(f=>f.id==='credit');
       if(credit){
@@ -3157,13 +3165,13 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <script src="./assets/jt-workspace.js?v=47-audit-nav"></script>
 <script src="./assets/jt-intelligence.js?v=20-audit-backend"></script>
-<script src="./assets/jt-breadth.js?v=5"></script>
+<script src="./assets/jt-breadth.js?v=6-calendar-scope"></script>
 <script src="./assets/jt-technical-core.js?v=14"></script>
-<script src="./assets/jt-market-radar.js?v=63-universe"></script>
+<script src="./assets/jt-market-radar.js?v=65-universe-scanner"></script>
 <script>document.getElementById('jtRiskVooDetails')?.addEventListener('toggle',function(){if(this.open&&typeof vooChartInstance!=='undefined'&&vooChartInstance)requestAnimationFrame(()=>vooChartInstance.resize());});</script>
 <script src="./assets/jt-market-quotes.js?v=12-audit"></script>
 <script src="./assets/jt-podcast-summary.js?v=16"></script>
-<script src="./assets/jt-lifecycle-liquidity.js?v=24-obs1"></script>
+<script src="./assets/jt-lifecycle-liquidity.js?v=20270101-observation-cache"></script>
 <!-- jt-podcast-runtime-v2 -->
 <style>
 #sec-podcast,#sec-research{min-width:0;max-width:100%}

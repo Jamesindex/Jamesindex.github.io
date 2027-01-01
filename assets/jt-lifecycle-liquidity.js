@@ -124,7 +124,9 @@ function saveLife(){lifeStore.set({v:2,open:lifeState.open,filter:lifeState.filt
 let lastRadar=null;
 // jt-observation-pool-v1
 const OBS_CONFIG={"AI 云计算":[{"symbol":"DOCN","reason":"开发者云平台","reference":"https://www.digitalocean.com/"},{"symbol":"AKAM","reason":"分布式云与边缘计算","reference":"https://www.akamai.com/cloud"}],"AI 算力芯片":[{"symbol":"QCOM","reason":"端侧 AI 芯片","reference":"https://www.qualcomm.com/"},{"symbol":"NXPI","reason":"嵌入式与边缘 AI","reference":"https://www.nxp.com/"}],"存储与硬盘":[{"symbol":"NTAP","reason":"企业数据存储","reference":"https://www.netapp.com/"},{"symbol":"SIMO","reason":"NAND 闪存控制器","reference":"https://www.siliconmotion.com/company/overview"}],"光通信与网络":[{"symbol":"AAOI","reason":"光器件与光模块","reference":"https://ao-inc.com/"},{"symbol":"CIEN","reason":"光网络与互联","reference":"https://www.ciena.com/about"}],"半导体设备":[{"symbol":"TER","reason":"半导体测试设备","reference":"https://www.teradyne.com/semiconductor-testing/"},{"symbol":"ONTO","reason":"半导体检测与量测","reference":"https://ontoinnovation.com/"}],"AI 电力能源":[{"symbol":"TLN","reason":"独立发电商","reference":"https://www.talenenergy.com/about-us/"},{"symbol":"NRG","reason":"电力与能源服务","reference":"https://www.nrg.com/"}],"数据中心配套":[{"symbol":"NVT","reason":"电气连接与液冷配套","reference":"https://www.nvent.com/"},{"symbol":"TT","reason":"数据中心制冷","reference":"https://www.trane.com/commercial/north-america/us/en/markets/data-centers/products.html"}],"企业软件":[{"symbol":"MDB","reason":"数据库平台","reference":"https://www.mongodb.com/company"},{"symbol":"DDOG","reason":"云可观测性平台","reference":"https://www.datadoghq.com/monitoring/cloud-observability/"}],"网络安全":[{"symbol":"FTNT","reason":"网络安全平台","reference":"https://www.fortinet.com/"},{"symbol":"S","reason":"终端与云安全","reference":"https://www.sentinelone.com/platform/"}],"科技巨头":[{"symbol":"SAP","reason":"企业应用与云软件同行","reference":"https://www.sap.com/about/company.html"},{"symbol":"NFLX","reason":"大型流媒体科技同行","reference":"https://ir.netflix.net/"}],"量子计算":[{"symbol":"QUBT","reason":"光子与量子计算相关","reference":"https://www.qci-us.com/investor-relations"}],"医疗健康":[{"symbol":"TMO","reason":"生命科学工具与服务","reference":"https://www.thermofisher.com/"},{"symbol":"MRK","reason":"制药与医疗","reference":"https://www.merck.com/"}],"必需消费":[{"symbol":"CL","reason":"日化与口腔护理","reference":"https://www.colgatepalmolive.com/"},{"symbol":"MDLZ","reason":"食品与零食","reference":"https://www.mondelezinternational.com/"}],"金融资本":[{"symbol":"BAC","reason":"银行与金融服务","reference":"https://www.bankofamerica.com/"},{"symbol":"C","reason":"银行与金融服务","reference":"https://www.citigroup.com/"}],"贵金属":[{"symbol":"WPM","reason":"贵金属流协议业务","reference":"https://www.wheatonpm.com/"},{"symbol":"FNV","reason":"贵金属特许权与流协议","reference":"https://www.franco-nevada.com/"}]};
-let obsData=null,obsAttempted=false;
+let obsData=null,obsAttempted=false,obsRetryAt=0;
+const manualObs=new Map();
+window.addEventListener("jt:observation-manual",e=>{const {symbol,stock}=e.detail||{};if(!Object.values(OBS_CONFIG).some(items=>items.some(x=>x.symbol===symbol))||stock?.historyStatus!=="complete")return;if(manualObs.size>=16&&!manualObs.has(symbol))manualObs.delete(manualObs.keys().next().value);manualObs.set(symbol,stock);if(lastRadar)renderLifecycle(lastRadar);});
 const memberModes=Object.create(null);
 const obsItems=g=>{const core=new Set((lastRadar?.groups||[g]).flatMap(x=>x.members||[]));return(OBS_CONFIG[g.name]||[]).filter(x=>!core.has(x.symbol));};
 const isExtended=g=>memberModes[g.name]==='observation';
@@ -199,7 +201,7 @@ function pct(x){return ok(x)?'<span class="'+(x>=0?'jtll-up':'jtll-down')+'">'+s
 function stocksPanel(g,st,radar){
   const extended=isExtended(g),items=obsItems(g);
   const all=extended?items.map(item=>{
-    const v=obsData?.stocks?.[item.symbol],b=v?.bars||[],ind=v?.indicators||{},fresh=!!v?.date&&v.date===(radar.expectedDate||radar.date);
+    const v=manualObs.get(item.symbol)||obsData?.stocks?.[item.symbol],b=v?.bars||[],ind=v?.indicators||{},fresh=!!v?.date&&v.date===(radar.expectedDate||radar.date);
     return {t:item.symbol,pending:!v?.date,role:'扩展观察',reason:item.reason,reference:item.reference,
       d:{date:v?.date,price:b.at(-1)?.[4],change:b.length>1&&b.at(-2)[4]>0?(b.at(-1)[4]/b.at(-2)[4]-1)*100:null,ret5:ind.ret5,rsi:ind.rsi,rvol:ind.rvol,structureFresh:fresh,week52Position:ok(ind.high52)&&ok(ind.low52)&&ind.high52>ind.low52?cl(100*(b.at(-1)[4]-ind.low52)/(ind.high52-ind.low52),0,100):null}};
   }):memberRows(g,radar.stocks);
@@ -327,11 +329,12 @@ async function load(path){
   return r.json();
 }
 async function refreshObservations(){
+  if(Date.now()<obsRetryAt)return;
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
   try{
     const local=location.hostname==='127.0.0.1'||location.hostname==='localhost'||!!document.querySelector('meta[name="jt-private-origin"]');
     const r=await fetch(local?'/_observations':'./data/mainline_observations.json?v='+Math.floor(Date.now()/60000),{cache:'no-cache',signal:controller.signal});
-    if(!r.ok)throw Error('Observation data unavailable');
+    if(!r.ok){if(r.status===404)obsRetryAt=Date.now()+3600000;throw Error('Observation data unavailable');}
     const v=await r.json();
     if(v.schema!==1||v.scope!=='public_daily_observation'||!v.stocks||typeof v.stocks!=='object')throw Error('Observation schema');
     if(!obsData||Date.parse(v.updatedAt)>=Date.parse(obsData.updatedAt))obsData=v;
