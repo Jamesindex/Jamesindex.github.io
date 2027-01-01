@@ -108,6 +108,21 @@ section{box-shadow:none!important}
 </style>
 
 <style id="jt-command-style">
+.jt-nav-sub{padding:2px 0 4px 26px;display:grid;gap:3px}
+.jt-nav-sub[hidden]{display:none}
+.jt-nav-child{display:block;font-size:12px;line-height:1.5;color:#93aabc;padding:6px 8px;border-radius:5px;text-decoration:none}
+.jt-nav-child:hover,.jt-nav-child:focus-visible,.jt-nav-child.is-active{background:#152d38;color:#72e2d0}
+body.jt-side-small .jt-side .jt-nav-sub{display:none}
+.jt-nav-mobile-group>summary{display:flex;align-items:center;gap:8px;padding:10px 8px;font-size:13px;color:#b9cbd9;cursor:pointer}
+.jt-nav-mobile-group>summary svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6}
+.jt-nav-mobile-group .jt-nav-sub{padding-left:16px}
+
+.jt-decision-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.jt-decision-links a{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:8px;padding:12px;border:1px solid #294157;background:#0d1928;border-radius:9px;text-decoration:none}
+.jt-decision-links a:hover,.jt-decision-links a:focus-visible{border-color:#63cfbd;background:#142b36}
+.jt-decision-links b{display:block;font-size:13px;color:#e5edf6}.jt-decision-links small{display:block;font-size:11px;color:#93a9bc;margin-top:5px;line-height:1.4}.jt-decision-links i{font-style:normal;color:#72decd;font-size:15px}
+@media(max-width:600px){.jt-decision-links{grid-template-columns:1fr}.jt-decision-links a{padding:9px 12px}.jt-decision-links small{margin-top:2px}}
+
 .jt-command-nav{display:flex;gap:5px;overflow-x:auto;white-space:nowrap;padding:5px;border:1px solid #233342;border-radius:10px;background:#0b1420;scrollbar-width:thin}
 .jt-command-nav a{flex:1;text-align:center;font-size:12px;font-weight:600;color:#a2b4c5;padding:9px 12px;border-radius:6px;transition:background .2s,color .2s}
 .jt-command-nav a span{font:10px 'JetBrains Mono',monospace;color:#668399;margin-right:5px}.jt-command-nav a:hover,.jt-command-nav a:focus-visible{background:#16323c;color:#70f2db}.jt-command-nav a:first-child{color:#70f2db;background:#142b36}
@@ -136,7 +151,7 @@ section{box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){#jtScoreArc{transition:none}.jt-target-track i{animation:none}}
 </style>
 
-<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=38">
+<meta name="theme-color" content="#080f19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/jt-app-icon.svg"><link rel="stylesheet" href="./assets/jt-workspace.css?v=39">
 <link rel="stylesheet" href="./assets/jt-research-desk.css?v=11">
 <link rel="stylesheet" href="./assets/jt-intelligence.css?v=2">
 <link rel="stylesheet" href="./assets/jt-breadth.css?v=3">
@@ -219,32 +234,37 @@ section{box-shadow:none!important}
     <!-- 移动端查代码 -->
     
 <div class="flex md:hidden items-center gap-2 bg-white/[0.04] border border-white/[0.08] rounded-xl p-2">
-      <input id="quickSymbolInputMobile" type="text" placeholder="输入代码查询..."
+      <input id="quickSymbolInputMobile" type="text" placeholder="代码，如600519、KRX:005930"
         onkeydown="if(event.key==='Enter') handleQuickLookup(true)"
         class="bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none flex-1 px-2 font-mono-num uppercase" />
       <button onclick="handleQuickLookup(true)" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs">查询</button>
     </div>
 
     <nav class="jt-command-nav" aria-label="终端导航">
-<a href="#zone-risk"><span>01</span> 风险总览</a><a href="#inst"><span>02</span> 机构共识</a><a href="#zone-macro"><span>03</span> 利率与政策</a><a href="#zone-structure"><span>04</span> 市场结构</a><a href="#sec-market-radar"><span>04A</span> 主线雷达</a><a href="#sec-structure-intelligence"><span>04B</span> 结构扫描</a><a href="#zone-tools"><span>05</span> 纪律与工具</a><a href="#sec-podcast"><span>06</span> 收盘播客</a>
+<a href="#zone-risk">市场总览</a><a href="#sec-global">全球市场</a><a href="#zone-macro">宏观风控</a><a href="#sec-market-radar">量化研究</a><a href="#sec-podcast">投研中心</a>
 </nav>
 <div id="zone-risk" class="jt-command-label scroll-mt-20"><span>全球宏观与跨资产 · GLOBAL MACRO</span><span>全球宏观 · 跨资产</span></div>
 <section id="sec-overview" class="jt-command">
-  <div class="jt-command-top"><div><div class="jt-eyebrow"><i></i> MARKET OVERVIEW</div><h1>市场风险总览</h1><p>宏观风险 · 资金压力 · 机构预期</p></div><a class="jt-command-link" href="#sec-crash-monitor">六因子监测 <span>↗</span></a></div>
+  <div class="jt-command-top"><div><div class="jt-eyebrow"><i></i> MARKET OVERVIEW</div><h1>市场决策总览</h1><p>风险状态 · 核心行情 · 市场主线</p></div><a class="jt-command-link" href="#sec-crash-monitor">六因子监测 <span>↗</span></a></div>
   <div class="jt-command-grid">
     <div class="jt-command-score">
-      <div class="jt-score-orbit"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51" fill="none" stroke="#203342" stroke-width="1" stroke-dasharray="2 5"/><circle cx="60" cy="60" r="44" fill="none" stroke="#233443" stroke-width="5"/><circle id="jtScoreArc" cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46" transform="rotate(-90 60 60)"/></svg><div class="jt-score-center"><b id="ovScore">72</b><small>RISK / 100</small></div></div>
-      <div id="ovRisk">警戒积聚</div>
+      <div class="jt-score-orbit"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51" fill="none" stroke="#203342" stroke-width="1" stroke-dasharray="2 5"/><circle cx="60" cy="60" r="44" fill="none" stroke="#233443" stroke-width="5"/><circle id="jtScoreArc" cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46" transform="rotate(-90 60 60)"/></svg><div class="jt-score-center"><b id="ovScore">--</b><small>RISK / 100</small></div></div>
+      <div id="ovRisk">待验证</div>
     </div>
-    <div class="jt-command-brief"><div class="jt-eyebrow">市场状态 <span class="jt-title-en">MARKET REGIME</span></div><h2 id="ovHeadline">高位脆弱，反弹中保持警惕</h2><p id="ovDetail">模型评级：警戒积聚 · 有效权重覆盖 100.0%</p><p id="ovMeta" class="jt-source">行情日 2026-12-31 · 更新 2027-01-01 14:44 北京时间</p><div id="ovStatus" class="jt-command-status"><span id="ovLight" aria-hidden="true"></span><div><b id="ovStatusTitle">警戒状态</b><p id="ovStatusText">底仓持有 · 交易仓减半 · 不追高</p></div></div></div>
+    <div class="jt-command-brief"><div class="jt-eyebrow">市场状态 <span class="jt-title-en">MARKET REGIME</span></div><h2 id="ovHeadline">发布时快照 · 等待时效验证</h2><p id="ovDetail">历史快照 72 分 · 警戒积聚 · 快照权重覆盖 100.0% · 待验证</p><p id="ovMeta" class="jt-source">行情日 2026-12-31 · 更新 2027-01-01 14:44 北京时间</p><div id="ovStatus" class="jt-command-status"><span id="ovLight" aria-hidden="true"></span><div><b id="ovStatusTitle">待验证</b><p id="ovStatusText">待验证最新交易日，不生成当前仓位建议</p></div></div></div>
     <div class="jt-command-metrics">
       <div><span class="tip" tabindex="0" data-tip="标普500指数日收盘相对200日均线的偏离，非VOO风险因子">SPX / MA200（日线）</span><b id="ovVoo">-0.9%</b><small id="ovSpxDate">指数 · 2026-12-30</small></div>
       <div><span class="tip" tabindex="0" data-tip="标普500期权隐含波动率">VIX</span><b id="ovVix">16.8</b><small id="ovVixMeta">因子口径 · 数据日 2026-12-30 日频，非盘中值</small></div>
       <div><span class="tip" tabindex="0" data-tip="高收益债与国债的利差">HY OAS</span><b id="ovHy">3.56%</b><small id="ovHyMeta">因子口径 · 数据日 2026-12-30 日频，非盘中值</small></div>
-      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">$49,354</b><small id="ovBtcMeta">报价 2027-01-01 16:32 北京时间</small></div>
+      <div><span class="tip" tabindex="0" data-tip="比特币价格与24小时涨跌">BTC / USD</span><b id="ovBtc">--</b><small id="ovBtcMeta">种子报价已过期 · 等待实时更新</small></div>
     </div>
   </div>
-  <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span></div>
+  <div class="jt-decision-links" aria-label="市场研究入口">
+    <a href="#sec-live-quotes"><span><b>核心市场行情</b><small>全球股指 · 利率 · 美元 · 商品</small></span><i aria-hidden="true">↗</i></a>
+    <a href="#sec-market-radar"><span><b>市场主线与结构</b><small>行业轮动 · 广度 · 多周期结构</small></span><i aria-hidden="true">↗</i></a>
+    <a href="#sec-data-health"><span><b>数据可靠性</b><small>交易日 · 新鲜度 · 采集状态</small></span><i aria-hidden="true">↗</i></a>
+  </div>
+  <div class="jt-command-foot"><span>六因子加权 · 纪律阈值 50 / 65 / 80</span><span>历史与当前数据分别标注</span></div>
 </section>
 <section id="sec-live-quotes" class="jt-v4-panel"><div class="jt-v4-kicker">核心行情 · MARKET SNAPSHOT</div><div class="jr-quicklinks"><a href="#sec-market-radar">◈ 动态主线雷达</a><a href="#sec-structure-intelligence">▦ 结构力场与K线</a></div><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><span id="jtQuoteStatus" class="text-[11px] text-slate-400">已保存报价 · 采集 2027-01-01 09:51 北京时间 · 各标的报价时间见卡片</span><button type="button" id="jtQuoteRefresh" class="text-xs px-2 py-1 rounded border border-sky-400/30 text-sky-300">↻ 刷新行情</button></div><div id="jtPodcastQuotes" class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-5 gap-2 pt-2 text-center text-[11px] text-slate-400"><div class="bg-black/30 rounded-lg px-2 py-2">标普500 SPX<br><b id="podKeyVoo" data-jt-quote="SPX" class="text-slate-200 text-[13px]">7,265.61 -0.90%</b><div data-jt-meta class="text-[10px] text-slate-500">2027-01-01 05:30 北京时间 · 历史报价</div></div><div class="bg-black/30 rounded-lg px-2 py-2">纳指100 NDX<br><b id="podKeyNdx" data-jt-quote="NDX" class="text-slate-200 text-[13px]">27,264.36 -1.06%</b><div data-jt-meta class="text-[10px] text-slate-500">2027-01-01 06:15 北京时间 · 历史报价</div></div><div class="bg-black/30 rounded-lg px-2 py-2">道指 DJI<br><b id="podKeyDow" data-jt-quote="DJI" class="text-slate-200 text-[13px]">49,520.78 -0.88%</b><div data-jt-meta class="text-[10px] text-slate-500">2027-01-01 05:30 北京时间 · 历史报价</div></div><div class="bg-black/30 rounded-lg px-2 py-2">罗素2000 RUT<br><b id="podKeyRut" data-jt-quote="RUT" class="text-slate-200 text-[13px]">2,621.44 -0.90%</b><div data-jt-meta class="text-[10px] text-slate-500">2027-01-01 05:30 北京时间 · 历史报价</div></div><div class="bg-black/30 rounded-lg px-2 py-2">韩国 KOSPI<br><b id="podKeyKospi" data-jt-quote="KOSPI" class="text-slate-200 text-[13px]">5,177.80 -1.16%</b><div data-jt-meta class="text-[10px] text-slate-500">2026-12-30 19:05 北京时间 · 历史报价</div></div><div class="bg-black/30 rounded-lg px-2 py-2">VIX<br><b id="podKeyVix" data-jt-quote="VIX" class="text-slate-200 text-[13px]">17.69 +5.17%</b><div data-jt-meta class="text-[10px] text-slate-500">2027-01-01 05:15 北京时间 · 历史报价</div></div><div class="bg-black/30 rounded-lg px-2 py-2">美元 DXY<br><b id="podKeyDxy" data-jt-quote="DXY" class="text-slate-200 text-[13px]">107.45 +0.42%</b><div data-jt-meta class="text-[10px] text-slate-500">2027-01-01 07:00 北京时间 · 历史报价</div></div><div class="bg-black/30 rounded-lg px-2 py-2">美债10Y<br><b id="podKey10y" data-jt-quote="US10Y" class="text-slate-200 text-[13px]">5.200% +14.40 bp</b><div data-jt-meta class="text-[10px] text-slate-500">2027-01-01 03:59 北京时间 · 历史报价</div></div><div class="bg-black/30 rounded-lg px-2 py-2">黄金ETF GLD<br><b id="podKeyGold" data-jt-quote="GLD" class="text-slate-200 text-[13px]">$326.88 +1.44%</b><div data-jt-meta class="text-[10px] text-slate-500">2027-01-01 05:00 北京时间 · 历史报价</div></div><div class="bg-black/30 rounded-lg px-2 py-2">原油ETF USO<br><b id="podKeyOil" data-jt-quote="USO" class="text-slate-200 text-[13px]">$136.25 +4.56%</b><div data-jt-meta class="text-[10px] text-slate-500">2027-01-01 05:00 北京时间 · 历史报价</div></div></div></section>
 <section id="jt-intelligence" class="jt-intelligence"><div class="jti-head"><div><small>情报中心</small><h2>市场状态与风险预警 <span class="jt-title-en">MARKET STATE &amp; ALERTS</span></h2></div><button type="button" id="jti-refresh">↻ 更新状态</button></div><div id="jti-session" class="jti-sessions"></div><div class="jti-grid"><div class="jti-panel" id="jt-alert-center"><div class="jti-sub"><b>风险预警</b><span id="jti-count">--</span></div><div id="jti-alerts">等待采集…</div><details><summary>规则、恢复阈值与历史记录 <span class="jt-sub-en">RULES & HISTORY</span></summary><div id="jti-history"></div></details></div><div class="jti-panel jti-regime"><div class="jti-sub"><b>跨资产风险偏好</b><span>PRICE REGIME</span></div><div id="jti-regime">等待可比行情…</div></div></div><div class="jti-footer" id="jti-status">状态更新待确认 · 价格变化不代表资金净流入</div></section>
@@ -266,7 +286,7 @@ section{box-shadow:none!important}
       <div onclick="toggleSection('sec-crash-monitor')" class="flex items-center justify-between cursor-pointer select-none">
         <div class="flex items-center gap-2 flex-wrap">
           <h2 class="text-lg sm:text-xl font-bold text-white">美股宏观风险监测 <span class="jt-title-en">US MACRO RISK MONITOR</span></h2>
-          <span id="crashRiskBadge" class="text-[11px] font-mono-num px-2 py-0.5 rounded-full border text-slate-300 bg-white/[0.05] border-white/[0.1]">72 · 警戒积聚</span>
+          <span id="crashRiskBadge" class="text-[11px] font-mono-num px-2 py-0.5 rounded-full border text-slate-300 bg-white/[0.05] border-white/[0.1]">历史快照 · 待验证</span>
           <span id="crashModelVersionBadge" class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.04] text-slate-400 border border-white/[0.07]">--</span>
           <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -277,7 +297,7 @@ section{box-shadow:none!important}
 
       <div class="section-body jt-risk-compact rounded-2xl border border-white/[0.08] bg-[#0d1322] p-4 sm:p-5">
         <div class="jt-risk-summary">
-          <div class="jt-risk-summary-score"><div><small>综合风险评分</small><strong id="crashScoreNum">72</strong><span class="jt-risk-outof">/ 100</span></div><div><span id="crashCoverageTag" class="text-sky-300">有效权重覆盖 100.0%</span><small id="crashLinearAdjSub">线性分 69 · 非线性调整 +3</small></div></div>
+          <div class="jt-risk-summary-score"><div><small>综合风险评分</small><strong id="crashScoreNum">--</strong><span class="jt-risk-outof">/ 100</span></div><div><span id="crashCoverageTag" class="text-sky-300">快照权重覆盖 100.0% · 待验证</span><small id="crashLinearAdjSub">历史线性分 69 · 非线性调整 +3</small></div></div>
           <div class="jt-risk-summary-alert"><div class="jt-risk-chart-head"><span style="color:#fbbf24">共振警报与规则调整</span><small id="crashMarketDateTag">行情日 2026-12-31</small></div><div id="crashAlertsContent" class="text-slate-300 leading-relaxed" aria-live="polite"><div class="jt-crash-alert-row" style="--jt-alert-tone:#fb7185"><i aria-hidden="true"></i><div><b>共振警报</b><p>多因子共振：3 个有效因子风险分 ≥ 70</p></div></div><div class="jt-crash-alert-row" style="--jt-alert-tone:#fb7185"><i aria-hidden="true"></i><div><b>共振警报</b><p>估值双高共振：巴菲特指标与席勒 CAPE 同处高位</p></div></div><div class="jt-crash-alert-row" style="--jt-alert-tone:#fbbf24"><i aria-hidden="true"></i><div><b>规则调整</b><p>极端估值红线托底（≥72）</p></div></div><div class="jt-crash-alert-net">非线性净调整 <b>0 分</b></div></div><div class="jt-crash-alert-meta"><span id="jtCrashAlertStatus">发布时快照 · 2026-12-31 · 尚未检查最新数据</span><button id="jtCrashAlertRefresh" type="button">↻ 更新警报</button></div></div>
         </div>
         <div class="jt-risk-grid">
@@ -322,23 +342,23 @@ section{box-shadow:none!important}
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-bold text-slate-300">ETF量价辅助 · VOO</span>
-                <span id="vooSourceBadge" class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.05] text-slate-400">2026-12-31 · 暂定收盘 · 官方量待发布 · 450日线</span>
+                <span id="vooSourceBadge" class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.05] text-slate-400">2026-12-31 · 暂定收盘 · 官方量待发布 · 450条记录 · 日线完整性待验证</span>
               </div>
-              <div id="vooHeadlinePrice" class="text-sm font-bold font-mono-num text-white">$665.01 -0.85%</div>
+              <div id="vooHeadlinePrice" class="text-sm font-bold font-mono-num text-white">$665.01 --</div>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
               <div class="p-2.5 rounded-lg bg-black/35 border border-white/[0.05]">
                 <div class="text-[10px] text-slate-400">200日均线 (200-DMA)</div>
-                <div id="vooMa200Val" class="text-sm font-bold font-mono-num text-slate-100 mt-0.5">$676.86</div>
+                <div id="vooMa200Val" class="text-sm font-bold font-mono-num text-slate-100 mt-0.5">--</div>
               </div>
               <div class="p-2.5 rounded-lg bg-black/35 border border-white/[0.05]">
                 <div class="text-[10px] text-slate-400">200日均线乖离</div>
-                <div id="vooDev200Val" class="text-sm font-bold font-mono-num text-slate-100 mt-0.5">-1.75%</div>
+                <div id="vooDev200Val" class="text-sm font-bold font-mono-num text-slate-100 mt-0.5">--</div>
               </div>
               <div class="p-2.5 rounded-lg bg-black/35 border border-white/[0.05]">
                 <div class="text-[10px] text-slate-400">50日均线 (50-DMA)</div>
-                <div id="vooMa50Val" class="text-sm font-bold font-mono-num text-slate-100 mt-0.5">$681.12</div>
+                <div id="vooMa50Val" class="text-sm font-bold font-mono-num text-slate-100 mt-0.5">--</div>
               </div>
               <div class="p-2.5 rounded-lg bg-black/35 border border-white/[0.05]">
                 <div class="text-[10px] text-slate-400">当日成交量 / 20日均量（股）</div>
@@ -523,7 +543,7 @@ section{box-shadow:none!important}
             <div>流通市值<br><b id="podcastBtcMcap" class="text-slate-200 text-[13px]">--</b></div>
             <div>距历史高点<br><b id="podcastBtcAth" class="text-[13px]" style="color:#f59e0b">--</b></div>
           </div>
-          <div class="flex items-center gap-1.5 text-[10px] text-slate-500" style="margin-left:auto"><span id="podcastBtcLive" style="width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;transition:opacity .4s"></span>LIVE · 每5秒刷新</div>
+          <div class="flex items-center gap-1.5 text-[10px] text-slate-500" style="margin-left:auto"><span id="podcastBtcLive" style="width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;transition:opacity .4s"></span>LIVE · 每10秒检查</div>
         </div>
         <div id="podcastBtc5d" class="flex gap-2 flex-wrap mb-3 text-[11px] font-mono-num text-slate-400"></div>
 </div>
@@ -535,8 +555,8 @@ function mark(k,ok){window.__jtCommodity[k]={ok:ok,at:Date.now()};}
 async function g(){try{var r=await fetch('https://api.gold-api.com/price/XAU');var d=await r.json();london=Number(d.price);if(!(london>0))throw new Error('bad price');document.getElementById('goldLondon').textContent='$'+london.toLocaleString(undefined,{maximumFractionDigits:2});mark('goldLondon',true);premium();}catch(e){mark('goldLondon',false);}}
 function premium(){if(london&&sh){if(!(window.__usdcny>0)){document.getElementById('goldPremium').textContent='沪金溢价：美元/人民币汇率暂不可用，溢价暂不可算（不以估算汇率冒充实时）';return;}var fair=london*window.__usdcny/31.1035;var p=(sh/fair-1)*100;document.getElementById('goldPremium').textContent='沪金溢价 '+(p>=0?'+':'')+p.toFixed(2)+'%（按美元/人民币汇率 '+window.__usdcny.toFixed(4)+' 换算）'+(p>1?' · 国内买盘偏热':p<-1?' · 国内偏冷':' · 价差正常');}}
 var comexAt=0;function setComex(v,src){document.getElementById('goldComex').textContent='$'+v.toLocaleString(undefined,{maximumFractionDigits:2});var e=document.getElementById('goldComexSrc');if(e)e.textContent='来源 '+src;mark('goldComex',true);}
-function sina(){var sc=document.createElement('script');sc.src='https://qt.gtimg.cn/q=hf_GC&_='+Date.now();sc.onload=function(){try{var gc=window.v_hf_GC.split(',');var c=parseFloat(gc[0]);if(c>0){comexAt=Date.now();setComex(c,'腾讯行情 hf_GC');}premium();}catch(e){if(!comexAt)mark('goldComex',false);}};sc.onerror=function(){if(!comexAt)mark('goldComex',false);};document.body.appendChild(sc);}
-g();sina();xau();fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json()}).then(function(d){if(d&&d.rates&&Number(d.rates.CNY)>0){window.__usdcny=Number(d.rates.CNY);premium();}}).catch(function(){premium();});setInterval(g,30000);setInterval(sina,60000);setInterval(xau,1800000);
+function sina(){var sc=document.createElement('script');sc.src='https://qt.gtimg.cn/q=hf_GC&_='+Date.now();sc.onload=function(){try{var gc=window.v_hf_GC.split(',');var c=parseFloat(gc[0]);if(c>0){comexAt=Date.now();setComex(c,'腾讯行情 hf_GC');}premium();}catch(e){if(!comexAt)mark('goldComex',false);}};sc.onerror=function(){if(!comexAt)mark('goldComex',false);};sc.addEventListener('load',()=>sc.remove(),{once:true});sc.addEventListener('error',()=>sc.remove(),{once:true});document.body.appendChild(sc);}
+g();sina();xau();fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json()}).then(function(d){if(d&&d.rates&&Number(d.rates.CNY)>0){window.__usdcny=Number(d.rates.CNY);premium();}}).catch(function(){premium();});setInterval(()=>{if(!document.hidden)g()},30000);setInterval(()=>{if(!document.hidden)sina()},60000);setInterval(()=>{if(!document.hidden)xau()},1800000);
 async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src=jamesindex');var d=await r.json();var rd=d.readings||d;if(rd.gold&&rd.gold.live&&Number(rd.gold.live.last)>0&&Date.now()-comexAt>300000){setComex(Number(rd.gold.live.last),'xaudaily（腾讯行情暂不可用时兜底）');}if(rd.au&&Number(rd.au.last)>0){sh=Number(rd.au.last);document.getElementById('goldShanghai').textContent='¥'+sh.toFixed(2);mark('goldShanghai',true);premium();}else mark('goldShanghai',false);}catch(e){mark('goldShanghai',false);}}})();</script>
 
     <!-- ==================== 2. 美债收益率曲线 ==================== -->
@@ -652,9 +672,9 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       </div>
       <div id="jtCorrRead" class="mt-3 text-xs leading-relaxed text-slate-400">相关性解读随最新矩阵自动生成；正数同涨同跌，负数反着走，绝对值越大联动越强。</div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3 text-[11px]">
-        <div class="rounded-lg border border-rose-400/40 bg-rose-950/30 px-3 py-2"><b class="text-rose-400">强 |0.6| 以上</b><br><span class="text-slate-400">分散失效，要警惕</span></div>
+        <div class="rounded-lg border border-rose-400/40 bg-rose-950/30 px-3 py-2"><b class="text-rose-400">强 |0.6| 以上</b><br><span class="text-slate-400">强正相关：分散空间可能下降；强负相关：可能有对冲作用</span></div>
         <div class="rounded-lg border border-amber-400/40 bg-amber-950/30 px-3 py-2"><b class="text-amber-400">中 0.3–0.6</b><br><span class="text-slate-400">有联动，跟踪变化</span></div>
-        <div class="rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2"><b>弱 0.3 以下</b><br><span class="text-slate-400">各走各的，分散有效</span></div>
+        <div class="rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2"><b>弱 0.3 以下</b><br><span class="text-slate-400">线性联动较弱，不保证分散有效</span></div>
       </div>
       <div class="mt-2 text-[11px] text-slate-500">读法：正数同涨同跌 · 负数反着走 · 绝对值越大关系越强</div></div>
     </div>
@@ -804,7 +824,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 
   <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
   <script>
-    const DEFAULT_FINNHUB_KEY = "";
+    const DEFAULT_FINNHUB_KEY = ""; let jtSessionFinnhubKey=''; try{localStorage.removeItem('james_api_key');}catch{}
 
     let APP_CONFIG = {
       refreshIntervalSec: 300,
@@ -1114,6 +1134,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         .filter(ev => !ev.endDate || ev.endDate >= today)
         .slice(0, macroLimit);
 
+      const newsEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       const macrosGrid = document.getElementById('macrosGrid');
       const badge = document.getElementById('eventsSourceBadge');
       if (badge) badge.textContent = loadedFromFile ? `日程基准 ${today}` : `历史日程 · 基准 ${today}`;
@@ -1125,17 +1146,19 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           macrosGrid.innerHTML = activeMacros.map(ev => `
             <div class="p-3 rounded-xl bg-black/30 border border-white/[0.06] space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold ${ev.tagClass || 'text-sky-300'}">${ev.title}</span>
-                <span class="font-mono-num text-[11px] text-slate-400 shrink-0">${ev.displayTime || ev.startDate || ''}</span>
+                <span class="font-semibold ${newsEsc(ev.tagClass || 'text-sky-300')}">${newsEsc(ev.title)}</span>
+                <span class="font-mono-num text-[11px] text-slate-400 shrink-0">${newsEsc(ev.displayTime || ev.startDate || '')}</span>
               </div>
-              <p class="text-[11px] text-slate-400 leading-relaxed">${ev.summary || ''}</p>
+              <p class="text-[11px] text-slate-400 leading-relaxed">${newsEsc(ev.summary || '')}</p>
             </div>
           `).join('');
         }
       }
 
+      const newsUrl=(v,fallback)=>{try{const u=new URL(v);return u.protocol==='https:'?newsEsc(u.href):fallback}catch{return fallback}};
       const newsGrid = document.getElementById('yahooNewsGrid');
-      const rssStatusText = {ok:'RSS正常',partial:'RSS部分源失败',empty:'RSS源正常 · 本轮无符合条件新闻',failed:'RSS管线异常 · 所有新闻源抓取失败',stale_fallback:'RSS本轮无新结果 · 显示24小时内旧闻'}[rssInfo?.status] || (loadedFromFile ? 'RSS状态未标注（旧数据）' : 'events.json 读取失败');
+      const newsAge=Date.now()-Date.parse(fetchedAt||'');
+      const rssStatusText = (Number.isFinite(newsAge)&&newsAge>4*3600000?'历史资讯 · 当前采集待确认':null)||{ok:'RSS正常',partial:'RSS部分源失败',empty:'RSS源正常 · 本轮无符合条件新闻',failed:'RSS管线异常 · 所有新闻源抓取失败',stale_fallback:'RSS本轮无新结果 · 显示24小时内旧闻'}[rssInfo?.status] || (loadedFromFile ? 'RSS状态未标注（旧数据）' : 'events.json 读取失败');
       const rssWhen = fetchedAt ? new Date(fetchedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}) + ' 北京时间' : (updatedAt || '时间未知');
       const newsBadge = document.getElementById('newsUpdatedBadge');
       if (newsBadge) newsBadge.textContent = `最后更新 ${rssWhen} · ${rssStatusText}`;
@@ -1146,17 +1169,17 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
             : rssInfo?.status === 'failed' ? `RSS 管线异常：本轮所有新闻源抓取失败且无可用旧闻（最后尝试 ${rssWhen}），不是“没有新闻”。`
             : rssInfo?.status === 'empty' ? `RSS 源抓取正常，但本轮无符合筛选条件的新闻（最后更新 ${rssWhen}）。`
             : `暂无最新资讯（最后更新 ${rssWhen} · ${rssStatusText}）。`;
-          newsGrid.innerHTML = `<div class="col-span-3 p-3 rounded-xl bg-black/30 border border-white/[0.06] text-slate-400">${emptyWhy}</div>`;
+          newsGrid.innerHTML = `<div class="col-span-3 p-3 rounded-xl bg-black/30 border border-white/[0.06] text-slate-400">${newsEsc(emptyWhy)}</div>`;
         } else {
           newsGrid.innerHTML = newsList.slice(0, newsLimit).map(item => `
-            <a href="${item.link || 'https://finance.yahoo.com'}" target="_blank" rel="noopener"
+            <a href="${newsUrl(item.link,'https://finance.yahoo.com')}" target="_blank" rel="noopener"
               class="block p-3 rounded-xl bg-black/30 hover:bg-white/[0.04] border border-white/[0.06] hover:border-emerald-500/30 transition space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.05] ${item.tagClass || 'text-emerald-300'} shrink-0">${item.channel || 'RSS'}</span>
-                <span class="font-mono-num text-[10px] text-slate-500 truncate text-right">${formatDualTime(item.displayTime)} ↗</span>
+                <span class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-white/[0.05] ${newsEsc(item.tagClass || 'text-emerald-300')} shrink-0">${newsEsc(item.channel || 'RSS')}</span>
+                <span class="font-mono-num text-[10px] text-slate-500 truncate text-right">${newsEsc(formatDualTime(item.displayTime))} ↗</span>
               </div>
-              <div class="font-semibold text-slate-100 leading-snug line-clamp-2">${item.title || ''}</div>
-              <p class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">${item.summary || ''}</p>
+              <div class="font-semibold text-slate-100 leading-snug line-clamp-2">${newsEsc(item.title || '')}</div>
+              <p class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">${newsEsc(item.summary || '')}</p>
             </a>
           `).join('');
         }
@@ -1174,14 +1197,14 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           wiresGrid.innerHTML = `<div class="col-span-2 p-3 rounded-xl bg-black/25 border border-white/[0.06] text-slate-400">${rssInfo && rssInfo.wireOk === false ? `快讯源本轮抓取失败（最后尝试 ${rssWhen}），暂无快讯不代表无突发。` : `暂无命中核心信源/标的的新短讯（后台每4小时更新，最后更新 ${rssWhen}）。`}</div>`;
         } else {
           wiresGrid.innerHTML = sliceWires.map(w => `
-            <a href="${w.link || 'https://news.google.com'}" target="_blank" rel="noopener"
+            <a href="${newsUrl(w.link,'https://news.google.com')}" target="_blank" rel="noopener"
               class="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-black/35 hover:bg-white/[0.04] border border-amber-500/15 hover:border-amber-400/35 transition">
               <div class="min-w-0 space-y-1">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-[10px] font-mono-num font-semibold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 shrink-0">*${w.source || 'WIRE'}</span>
-                  <span class="font-mono-num text-[10px] text-slate-500 truncate">${formatDualTime(w.displayTime)}</span>
+                  <span class="text-[10px] font-mono-num font-semibold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 shrink-0">*${newsEsc(w.source || 'WIRE')}</span>
+                  <span class="font-mono-num text-[10px] text-slate-500 truncate">${newsEsc(formatDualTime(w.displayTime))}</span>
                 </div>
-                <div class="font-medium text-slate-100 leading-snug line-clamp-2">${w.title || ''}</div>
+                <div class="font-medium text-slate-100 leading-snug line-clamp-2">${newsEsc(w.title || '')}</div>
               </div>
               <span class="text-slate-500 text-xs font-mono-num shrink-0 pt-0.5">↗</span>
             </a>
@@ -1379,24 +1402,36 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
   draw();
 }
 
+    let jtRiskSnapshot=null, jtRiskCurrent=false;
+    window.addEventListener('jt:calendar-ready',()=>{if(jtRiskSnapshot)renderCommandOverview(jtRiskSnapshot);});
     function renderCommandOverview(cm){
+  jtRiskSnapshot=cm; const expected=window.jtDataCalendar?.expectedDay;
+  jtRiskCurrent=!!(expected&&cm.marketDate===expected&&Number.isFinite(cm.compositeScore)&&cm.compositeScore>=0&&cm.compositeScore<=100&&Number.isFinite(cm.weightCoverage)&&cm.weightCoverage>=80&&cm.weightCoverage<=100);
   const set=(id,value)=>{const e=document.getElementById(id);if(e)e.textContent=value;};
   const valid=v=>typeof v==='number'&&Number.isFinite(v);
   const score=valid(cm.compositeScore)&&cm.compositeScore>=0&&cm.compositeScore<=100?cm.compositeScore:null;
   const risk=cm.riskLevel||'数据缺失';
   const dev=cm.spx?.dev200Pct,vix=cm.raw?.vix,hy=cm.raw?.hyOas;
   set("ovSpxDate",cm.spx?.asOfDate?"指数 · "+cm.spx.asOfDate:"指数数据缺失");
-  set('ovScore',score??'--');set('ovRisk',risk);set('ovVoo',valid(dev)?`${dev>0?'+':''}${dev.toFixed(1)}%`:'--');set('ovVix',valid(vix)?vix.toFixed(1):'--');set('ovHy',valid(hy)?hy.toFixed(2)+'%':'--');
+  set('ovVoo',valid(dev)?`${dev>0?'+':''}${dev.toFixed(1)}%`:'--');set('ovVix',valid(vix)?vix.toFixed(1):'--');set('ovHy',valid(hy)?hy.toFixed(2)+'%':'--');
   const fDate=id=>{const f=(cm.factors||[]).find(x=>x.id===id);const m=String(f?.asOf||f?.asOfDate||f?.dataState||'').match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:null;};
+  const lag=window.jtDataCalendar?.fredDay; jtRiskCurrent=jtRiskCurrent&&!!lag&&['credit','curve','fg'].every(id=>{const date=fDate(id);return date&&date>=lag&&date<=expected;})&&fDate('ma_dev')===expected&&cm.voo?.historyStatus==='complete'&&cm.voo?.provisional===false&&cm.voo?.has200Dma===true;
+  set('ovScore',jtRiskCurrent?score:'--');set('ovRisk',jtRiskCurrent?risk:'待验证');
+  set('crashScoreNum',jtRiskCurrent?score:'--');
+  const detailScore=document.getElementById('crashScoreNum');if(detailScore)detailScore.style.color=jtRiskCurrent?(cm.color||'#94a3b8'):'#8295aa';
+  const riskBadge=document.getElementById('crashRiskBadge');if(riskBadge){riskBadge.textContent=jtRiskCurrent?`${score} · ${risk} · 当前期`:'历史快照 · 待验证';riskBadge.className=`text-[11px] font-mono-num px-2 py-0.5 rounded-full border ${jtRiskCurrent&&cm.badgeClass?cm.badgeClass:'text-slate-300 bg-white/[0.05] border-white/[0.1]'}`;}
   set('ovVixMeta','因子口径 · 数据日 '+(fDate('fg')||'缺失')+' 日频，非盘中值');set('ovHyMeta','因子口径 · 数据日 '+(fDate('credit')||'缺失')+' 日频，非盘中值');
-  const modelColor=score===null?'#8295aa':score>=75?'#fb7185':score>=55?'#fbbf24':score>=35?'#38bdf8':'#34d399';
-  const circle=document.getElementById('jtScoreArc');if(circle)circle.setAttribute('stroke-dashoffset',String(276.46*(1-(score??0)/100)));
+  const modelColor=!jtRiskCurrent||score===null?'#8295aa':score>=75?'#fb7185':score>=55?'#fbbf24':score>=35?'#38bdf8':'#34d399';
+  const circle=document.getElementById('jtScoreArc');if(circle)circle.setAttribute('stroke-dashoffset',String(276.46*(1-(jtRiskCurrent?score:0)/100)));
   const scorePanel=document.querySelector('.jt-command-score');if(scorePanel)scorePanel.style.color=modelColor;
-  const regime=score===null?['数据缺失','等待有效评分','不触发纪律规则','#8295aa']:score>=80?['高风险区，防守优先','高风险状态','底仓防守 · 交易仓清仓观望 · 不抄底','#fb7185']:score>=65?['高位脆弱，反弹中保持警惕','警戒状态','底仓持有 · 交易仓减半 · 不追高','#fbbf24']:score>=50?['中性偏紧，控制节奏','中性状态','底仓持有 · 交易仓正常 · 分批参与','#38bdf8']:['风险缓和，可适度积极','积极状态','底仓持有 · 交易仓可加 · 逢低分批','#34d399'];
+  const regime=!jtRiskCurrent?['历史快照 · 数据待更新','待验证','暂停当前仓位建议 · 历史评分仅供研究','#8295aa']:score===null?['数据缺失','等待有效评分','不触发纪律规则','#8295aa']:score>=80?['高风险区，防守优先','高风险状态','模型达到高风险阈值 · 检查风险因子及个人纪律','#fb7185']:score>=65?['高位脆弱，反弹中保持警惕','警戒状态','模型达到警戒阈值 · 检查压力来源','#fbbf24']:score>=50?['中性偏紧，控制节奏','中性状态','模型处于中性区间 · 关注变化','#38bdf8']:['风险缓和，可适度积极','积极状态','模型未达到警戒阈值 · 不代表无风险','#34d399'];
   set('ovHeadline',regime[0]);set('ovStatusTitle',regime[1]);set('ovStatusText',regime[2]);document.getElementById('ovStatus')?.style.setProperty('--jt-regime',regime[3]);
   const coverage=valid(cm.weightCoverage)?cm.weightCoverage.toFixed(1)+'%':'--';
-  set('ovDetail',`模型评级：${risk} · 有效权重覆盖 ${coverage}`);
-  set('ovMeta',`行情日 ${cm.marketDate||'--'} · 更新 ${cm.updatedAt||'--'}`);
+  set('ovDetail',jtRiskCurrent?`模型评级：${risk} · 有效权重覆盖 ${coverage} · 当前期`:`历史快照 ${score??'--'} 分 · ${risk} · 快照权重覆盖 ${coverage} · 待验证`);
+  set('crashCoverageTag',`${jtRiskCurrent?'有效权重覆盖':'快照权重覆盖'} ${coverage}${jtRiskCurrent?'':' · 待验证'}`);
+  const adj=valid(cm.nonlinearAdj)?(cm.nonlinearAdj>=0?'+':'')+cm.nonlinearAdj:'缺失';
+  set('crashLinearAdjSub',`${jtRiskCurrent?'':'历史'}线性分 ${valid(cm.linearScore)?cm.linearScore:'缺失'} · 非线性调整 ${adj}`);
+  set('ovMeta',`行情日 ${cm.marketDate||'--'} · 应到 ${expected||'待确认'} · 更新 ${cm.updatedAt||'--'}`); if(typeof updateDisciplineAdvice==='function')updateDisciplineAdvice();
 }
 
     async function loadCrashMonitorFromJSON() {
@@ -1404,7 +1439,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       // single relative fetch left the top score at '--' whenever it failed
       // or a CDN copy lagged, despite fresh data being published.
       const stamp = d => { const t = d?.updatedAt; if (typeof t !== 'string') return -Infinity; const m = t.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})(?::(\d{2}))? 北京时间$/); const v = Date.parse(m ? `${m[1]}T${m[2]}:${m[3] || '00'}+08:00` : t); return Number.isFinite(v) ? v : -Infinity; };
-      const load = async url => { try { const res = await fetch(url + '?jt=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }); if (!res.ok) return null; const d = await res.json(); return d && Number.isFinite(d.compositeScore) ? d : null; } catch (e) { return null; } };
+      const load = async url => { try { const res = await fetch(url + '?jt=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }); if (!res.ok) return null; const d = await res.json(); return d && (d.compositeScore===null || (Number.isFinite(d.compositeScore)&&d.compositeScore>=0&&d.compositeScore<=100)) ? d : null; } catch (e) { return null; } };
       const candidates = (await Promise.all([load('./crash_monitor.json'), load('https://raw.githubusercontent.com/Jamesindex/Jamesindex.github.io/main/crash_monitor.json')])).filter(Boolean).sort((a, b) => stamp(b) - stamp(a));
       const data = candidates[0] || null;
       if (!data) return;
@@ -1417,41 +1452,13 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         setCredit('jtCreditOasScore','风险 '+(Number.isFinite(credit.score)?credit.score:'--')+' 分 · 有效权重 '+(Number.isFinite(credit.effectiveWeight)?(credit.effectiveWeight*100).toFixed(0)+'%':'--'));
       }
 
-      const hasScore = typeof data.compositeScore === 'number' && !isNaN(data.compositeScore);
-      const score = hasScore ? Number(data.compositeScore) : null;
-      const color = data.color || '#94a3b8';
-
-      const badge = document.getElementById('crashRiskBadge');
-      if (badge) {
-        badge.textContent = hasScore ? `${score} · ${data.riskLevel || ''}` : (data.riskLevel || '数据缺失');
-        badge.className = `text-[11px] font-mono-num px-2 py-0.5 rounded-full border ${data.badgeClass || 'text-slate-300 bg-white/[0.05] border-white/[0.1]'}`;
-      }
+      const color = data.color || '#94a3b8'; // historical chart color
       const verBadge = document.getElementById('crashModelVersionBadge');
       if (verBadge && data.modelVersion) verBadge.textContent = data.modelVersion;
-
       const upd = document.getElementById('crashUpdatedLabel');
       if (upd) upd.textContent = `更新 ${data.updatedAt || '时间未知'}`;
-
-      const covTag = document.getElementById('crashCoverageTag');
-      if (covTag) {
-        const cov = typeof data.weightCoverage === 'number' ? `${data.weightCoverage.toFixed(1)}%` : '缺失';
-        covTag.textContent = `有效权重覆盖 ${cov}`;
-      }
-
-
-      const scoreEl = document.getElementById('crashScoreNum');
-      if (scoreEl) {
-        scoreEl.textContent = hasScore ? `${score}` : '缺失';
-        scoreEl.style.color = color;
-      }
-
-      const linAdjEl = document.getElementById('crashLinearAdjSub');
-      if (linAdjEl) {
-        const linTxt = typeof data.linearScore === 'number' ? `${data.linearScore}` : '缺失';
-        const adjNum = Number.isFinite(data.nonlinearAdj) ? data.nonlinearAdj : null;
-        const adjTxt = adjNum===null?'缺失':`${adjNum >= 0 ? '+' : ''}${adjNum}`;
-        linAdjEl.textContent = `线性分 ${linTxt} · 非线性调整 ${adjTxt}`;
-      }
+      // Score/coverage/badge are governed solely by renderCommandOverview,
+      // including a later calendar-ready event.
 
       // SPX index levels are separate from the unchanged VOO risk model.
       const spx=data.spx||{};
@@ -1463,7 +1470,9 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       spxSet('spxChange',spxPct(spx.changePct));
       spxSet('spxMa50',spxNum(spx.ma50));spxSet('spxMa200',spxNum(spx.ma200));spxSet('spxDev200',spxPct(spx.dev200Pct)+(spx.asOfDate?' · '+spx.asOfDate+'收盘':''));
       // VOO 行情、均线与成交量
-      const voo = data.voo || {};
+      const voo = {...(data.voo || {})};
+      const confirmedVoo=voo.historyStatus==='complete'&&voo.provisional===false&&voo.has200Dma===true;
+      if(!confirmedVoo){voo.has200Dma=false;voo.ma200=voo.dev200Pct=voo.ma50=voo.changePct=voo.volRatio=null;}
       const vooSrc = document.getElementById('vooSourceBadge');
       const vooHead = document.getElementById('vooHeadlinePrice');
       const vooMa200 = document.getElementById('vooMa200Val');
@@ -1472,7 +1481,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       const vooVol = document.getElementById('vooVolRatioVal');
 
       if (vooSrc) {
-        vooSrc.textContent = `${voo.asOfDate || '日期缺失'} · ${voo.provisional?'暂定收盘':'官方收盘'}${voo.hasFreshData===false?' · 缓存兜底':''}${Number.isFinite(voo.volume)?'':' · 官方量待发布'} · ${voo.barCount ?? 0}日线`;
+        vooSrc.textContent = `${voo.asOfDate || '日期缺失'} · ${voo.provisional?'暂定收盘':'官方收盘'}${voo.hasFreshData===false?' · 缓存兜底':''}${Number.isFinite(voo.volume)?'':' · 官方量待发布'} · ${voo.barCount ?? 0}条记录${confirmedVoo?'':' · 日线完整性待验证'}`;
       }
 
       if (typeof voo.close === 'number') {
@@ -1753,7 +1762,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     }
 
     function getActiveFinnhubKey() {
-      return (localStorage.getItem('james_api_key') || DEFAULT_FINNHUB_KEY || '').trim();
+      return jtSessionFinnhubKey.trim();
     }
 
     const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1789,7 +1798,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         await Promise.all(batch.map(async (sym) => {
           callsUsed++;
           try {
-            const res = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(sym)}&token=${encodeURIComponent(apiKey)}`, { cache: 'no-store' });
+            const res = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(sym)}`, { cache: 'no-store', headers: {'X-Finnhub-Token':apiKey} });
             if (!res.ok) return;
             const q = await res.json();
             if (!q || typeof q.c !== 'number' || q.c === 0) return;
@@ -1975,14 +1984,10 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       }
 
       let moodAdvice = '';
-      if (avgTechScore === null) {
-        moodAdvice = '标普/纳指情绪分位尚无真实分位数据（已移除硬编码分数），暂不据此生成情绪建议；请结合价格、涨跌与风险总览判断。';
-      } else if (avgTechScore <= 45) {
-        moodAdvice = `当前美股/纳指情绪分位偏低（均分 ${avgTechScore}，处于恐慌区间），且长端美债仍在 5% 附近：核心底仓宜保持克制不动摇，短线交易仓优先分批试探、控制单笔仓位，避免在波动放大时盲目加杠杆。`;
-      } else if (avgTechScore <= 65) {
-        moodAdvice = `当前美股/纳指情绪处于中性至温和偏强区间（均分 ${avgTechScore}）：适合维持“底仓拿趋势、交易仓做波段”的节奏，严格按既定止盈/回撤线执行。`;
+      if (!jtRiskCurrent) {
+       moodAdvice = '当前风险与市场数据尚未验证，暂停自动仓位提示；仅保留个人纪律。';
       } else {
-        moodAdvice = `当前市场情绪偏贪婪（均分 ${avgTechScore}）：注意防范情绪过热与利率扰动带来的回撤，交易仓可逐步兑现部分浮盈、收紧风控红线。`;
+        moodAdvice = avgTechScore===null?'52周价格位置缺失，不推断市场情绪。':`标普/纳指平均52周价格位置 ${avgTechScore}/100（非情绪指数或收益预测），仅供观察；请按个人纪律独立判断。`;
       }
 
       const ruleText = ruleRaw ? `｜风控红线：${ruleRaw}` : '';
@@ -2032,12 +2037,14 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       const s = raw.trim().toUpperCase();
       if (!s) return null;
       if (s.includes(':')) {
+        if(!/^[A-Z0-9_]+:[A-Z0-9_.!/-]+$/.test(s))return null;
         const [ex, code] = s.split(':');
         return { tvSymbol: s, ticker: code, finnhubSym: ['NASDAQ', 'NYSE', 'AMEX'].includes(ex) ? code : null };
       }
-      if (/^\d{6}$/.test(s)) return { tvSymbol: `KRX:${s}`, ticker: s, finnhubSym: null };
-      if (/^\d{4,5}\.HK$/.test(s)) return { tvSymbol: `HKEX:${s.replace('.HK', '')}`, ticker: s, finnhubSym: null };
-      return { tvSymbol: s, ticker: s, finnhubSym: s };
+      if (/^\d{6}\.(SH|SS|SZ|BJ)$/.test(s)) {const [code,market]=s.split('.');return {tvSymbol:`${market==='SH'||market==='SS'?'SSE':market==='SZ'?'SZSE':'BSE'}:${code}`,ticker:code,finnhubSym:null};}
+      if (/^\d{6}$/.test(s)) {const ex=/^[56]/.test(s)||s.startsWith('900')?'SSE':/^[013]/.test(s)?'SZSE':/^[489]/.test(s)?'BSE':null;return ex?{tvSymbol:`${ex}:${s}`,ticker:s,finnhubSym:null}:null;}
+      if (/^\d{1,5}\.HK$/.test(s)) return { tvSymbol: `HKEX:${s.replace('.HK', '')}`, ticker: s, finnhubSym: null };
+      return /^[A-Z0-9_.!/-]+$/.test(s)?{ tvSymbol: s, ticker: s, finnhubSym: s }:null;
     }
 
     function handleQuickLookup(isMobile = false) {
@@ -2101,7 +2108,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
     }
 
     function saveApiConfig() {
-      localStorage.setItem('james_api_key', document.getElementById('apiKeyInput').value.trim());
+      jtSessionFinnhubKey = document.getElementById('apiKeyInput').value.trim(); try{localStorage.removeItem('james_api_key');}catch{}
       closeApiModal();
       refreshAllData(true);
     }
@@ -2205,6 +2212,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       btn.setAttribute('aria-pressed', String(allOpen));
     }
     window.updateTopFoldSwitch = updateTopFoldSwitch;
+    window.addEventListener('resize', updateTopFoldSwitch, {passive:true});
     function toggleAllSections() {
       const secs = topFoldSections();
       const expand = !secs.every(topFoldExpanded);
@@ -2423,7 +2431,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       const wrap=btn.closest('.jt-rd-audio');
       const audio=podcastAudioFor(wrap);
       if(!audio||btn.dataset.state==='loading')return;
-      if(!audio.paused&&audio.parentElement===wrap){audio.pause();return;}
+      if(!audio.paused&&audio.parentElement===wrap){audio.pause();syncPodcastPlayer(audio);return;}
       setPodcastPlayButton(btn,'loading');
       try{await audio.play();}catch(e){syncPodcastPlayer(audio);}
     }
@@ -2605,44 +2613,43 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         const ly = 66 - (pts[pts.length - 1] - min) / rg * 58;
         ctx.beginPath(); ctx.arc(358, ly, 4, 0, 6.283); ctx.fillStyle = '#fff'; ctx.fill();
       };
-      const applyPrice = (price, chgPct, high, low) => {
+      const applyPrice = (price, chgPct, high, low, source, quoteTs) => {
         if (!Number.isFinite(price)) return;
         if (lastPrice !== null && price !== lastPrice) {
           priceEl.style.color = price > lastPrice ? '#34d399' : '#f87171';
           setTimeout(() => { priceEl.style.color = '#fff'; }, 450);
         }
         lastPrice = price;
-        priceEl.textContent = fmtUsd(price);
+       const meta=document.getElementById('ovBtcMeta'); if(meta){const ts=Number(quoteTs); const known=Number.isFinite(ts)&&ts>0&&ts<=Date.now()/1000+120; meta.textContent=(known?'报价 '+new Date(ts*1000).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})+' 北京时间'+(Date.now()/1000-ts>120?' · 滞后':''):'报价时间未提供 · 检查 '+new Date().toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})+' 北京时间')+' · '+source;}
+       priceEl.textContent = fmtUsd(price);
         const ovb = document.getElementById('ovBtc');
         if (ovb) {ovb.style.color=chgPct>=0?'#34d399':'#f87171';ovb.textContent = fmtUsd(price) + (Number.isFinite(chgPct) ? ' ' + (chgPct >= 0 ? '▲' : '▼') + Math.abs(chgPct).toFixed(1) + '%' : '');}
         const kb = document.getElementById('podKeyBtc');
         if (kb) {kb.style.color=chgPct>=0?'#34d399':'#f87171';kb.textContent = fmtUsd(price) + (Number.isFinite(chgPct) ? ' ' + (chgPct >= 0 ? '▲' : '▼') + Math.abs(chgPct).toFixed(1) + '%' : '');}
-        if (!Number.isFinite(chgPct) && pts.length > 1 && pts[0]) chgPct = (price - pts[0]) / pts[0] * 100;
+
         if (Number.isFinite(chgPct)) {
           chgEl.textContent = (chgPct >= 0 ? '▲ ' : '▼ ') + Math.abs(chgPct).toFixed(2) + '%';
           chgEl.style.background = chgPct >= 0 ? '#34d399' : '#f87171';
           chgEl.style.color = chgPct >= 0 ? '#06281c' : '#2b0606';
         }
+        else {chgEl.textContent='--';chgEl.style.background='transparent';chgEl.style.color='#94a3b8';}
         pts.push(price); if (pts.length > 90) pts.shift();
-        const mcapEl2 = document.getElementById('podcastBtcMcap');
-        const athEl2 = document.getElementById('podcastBtcAth');
-        if (mcapEl2) mcapEl2.textContent = '$' + Math.round(price * 20124297 / 1e8).toLocaleString('en-US') + '亿';
-        if (athEl2) athEl2.textContent = ((price - 126173) / 126173 * 100).toFixed(1) + '%';
-        const hi = Number.isFinite(high) ? high : Math.max(...pts);
-        const lo = Number.isFinite(low) ? low : Math.min(...pts);
-        if (Number.isFinite(hi)) highEl.textContent = fmtUsd(hi);
-        if (Number.isFinite(lo)) lowEl.textContent = fmtUsd(lo);
+        const hi = Number.isFinite(high) ? high : NaN;
+        const lo = Number.isFinite(low) ? low : NaN;
+        highEl.textContent=Number.isFinite(hi)?fmtUsd(hi):'--';
+       lowEl.textContent=Number.isFinite(lo)?fmtUsd(lo):'--';
         drawSpark();
         if (liveEl) liveEl.style.opacity = liveEl.style.opacity === '0.25' ? '1' : '0.25';
       };
+      let btcBusy=false,btcChecked=0;
       const fetchBtc = async () => {
-        if (!document.body.contains(priceEl)) return;
+       if (document.hidden||btcBusy||Date.now()-btcChecked<5000||!document.body.contains(priceEl)) return; btcBusy=true;try{
         try {
           const b = await fetch('https://www.bitstamp.net/api/v2/ticker/btcusd/').then(r => r.json());
           if (b && b.last) {
             const volEl = document.getElementById('podcastBtcVol');
             if (volEl && Number.isFinite(Number(b.volume))) volEl.textContent = Number(b.volume).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' BTC';
-            const open24 = Number(b.open_24); const pct = Number.isFinite(Number(b.percent_change_24)) ? Number(b.percent_change_24) : (open24 ? (Number(b.last) - open24) / open24 * 100 : NaN); applyPrice(Number(b.last), pct, Number(b.high), Number(b.low)); return; }
+            const open24 = Number(b.open_24); const pct = Number.isFinite(Number(b.percent_change_24)) ? Number(b.percent_change_24) : (open24 ? (Number(b.last) - open24) / open24 * 100 : NaN); applyPrice(Number(b.last), pct, Number(b.high), Number(b.low),'Bitstamp',Number(b.timestamp)); return; }
           throw new Error('bitstamp empty');
         } catch (e) {
           try {
@@ -2655,17 +2662,18 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
               if (volEl && st && Number.isFinite(Number(st.volume))) volEl.textContent = Number(st.volume).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' BTC';
               const open = st ? Number(st.open) : NaN;
               const pct = open ? (Number(c.price) - open) / open * 100 : NaN;
-              applyPrice(Number(c.price), pct, st ? Number(st.high) : NaN, st ? Number(st.low) : NaN);
+              applyPrice(Number(c.price), pct, st ? Number(st.high) : NaN, st ? Number(st.low) : NaN,'Coinbase',Date.parse(c.time)/1000);
               return;
             }
             throw new Error('coinbase empty');
           } catch (e2) {
             try {
-              const cg = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true&include_24hr_vol=true').then(r => r.json());
-              if (cg && cg.bitcoin) { const volEl=document.getElementById('podcastBtcVol'); if(volEl&&Number.isFinite(cg.bitcoin.usd_24h_vol)) volEl.textContent='$'+Math.round(cg.bitcoin.usd_24h_vol/1e8).toLocaleString('en-US')+'亿'; applyPrice(Number(cg.bitcoin.usd), Number(cg.bitcoin.usd_24h_change), NaN, NaN); }
-            } catch (e3) {}
-          }
-        }
+              const cg = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true&include_24hr_vol=true&include_last_updated_at=true').then(r => r.json());
+              if (cg && cg.bitcoin) { const volEl=document.getElementById('podcastBtcVol'); if(volEl&&Number.isFinite(cg.bitcoin.usd_24h_vol)) volEl.textContent='$'+Math.round(cg.bitcoin.usd_24h_vol/1e8).toLocaleString('en-US')+'亿'; applyPrice(Number(cg.bitcoin.usd), Number(cg.bitcoin.usd_24h_change), NaN, NaN,'CoinGecko',Number(cg.bitcoin.last_updated_at)); } else throw new Error('coingecko empty');
+            } catch (e3) {const meta=document.getElementById('ovBtcMeta');if(meta&&!meta.textContent.includes('请求失败'))meta.textContent+=' · 请求失败，保留旧报价';}
+         }
+       }
+       } finally{btcBusy=false;btcChecked=Date.now();}
       };
       const fetchExtras = async () => {
         try {
@@ -2673,7 +2681,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
           const rows = ohlc && ohlc.data && ohlc.data.ohlc;
           const box5 = document.getElementById('podcastBtc5d');
           if (box5 && Array.isArray(rows) && rows.length > 1) {
-            const last5 = rows.slice(-6);
+            const last5 = rows.filter(r=>Number(r.timestamp)+86400<=Date.now()/1000).slice(-6);
             box5.innerHTML = '<span class="text-slate-500 py-1">近5日收盘</span>' + last5.slice(1).map((d, i) => {
               const prev = Number(last5[i].close), close = Number(d.close);
               const pct = prev ? (close - prev) / prev * 100 : 0;
@@ -2697,8 +2705,8 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
         try {
           const g = await fetch('https://api.coingecko.com/api/v3/global').then(r => r.json());
           const dom = g && g.data && g.data.market_cap_percentage && g.data.market_cap_percentage.btc;
-          if (Number.isFinite(dom)) { domEl.textContent = dom.toFixed(1) + '%'; return; }
-          throw new Error('no dominance');
+          if (Number.isFinite(dom)) domEl.textContent = dom.toFixed(1) + '%';
+          else throw new Error('no dominance');
         } catch (e) {
           try {
             const cp = await fetch('https://api.coinpaprika.com/v1/global').then(r => r.json());
@@ -2758,8 +2766,8 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       drawSpark();
       await fetchBtc();
       fetchExtras();
-      setInterval(fetchBtc, 5000);
-      setInterval(fetchExtras, 60000);
+      setInterval(fetchBtc, 10000);
+      setInterval(()=>{if(!document.hidden)fetchExtras();},300000);
     }
     function podcastCaptionsHTML(ep) {
       if (!Array.isArray(ep.captions) || !ep.captions.length) return '';
@@ -2898,7 +2906,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
 
     setInterval(() => {
       secondsLeft--;
-      if (secondsLeft <= 0) refreshAllData(false);
+      if (secondsLeft <= 0&&!document.hidden) refreshAllData(false);
       const safeSec = Math.max(0, secondsLeft);
       const m = String(Math.floor(safeSec / 60)).padStart(2, '0');
       const s = String(safeSec % 60).padStart(2, '0');
@@ -2920,21 +2928,7 @@ async function xau(){try{var r=await fetch('https://xaudaily.com/latest.json?src
       await refreshAllData(false);
     });
   </script>
-<script>
-(async function(){
-  try{
-    const b=await fetch('https://www.bitstamp.net/api/v2/ticker/btcusd/').then(r=>r.json());
-    const pct=Number(b.percent_change_24);
-    document.getElementById('ovBtc').style.color=pct>=0?'#34d399':'#f87171';document.getElementById('ovBtc').textContent='$'+Math.round(Number(b.last)).toLocaleString('en-US')+' '+(pct>=0?'▲':'▼')+Math.abs(pct).toFixed(1)+'%';
-  }catch(e){
-    try{
-      const c=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true').then(r=>r.json());
-      const pct=c.bitcoin.usd_24h_change;
-      document.getElementById('ovBtc').style.color=pct>=0?'#34d399':'#f87171';document.getElementById('ovBtc').textContent='$'+Math.round(c.bitcoin.usd).toLocaleString('en-US')+' '+(pct>=0?'▲':'▼')+Math.abs(pct).toFixed(1)+'%';
-    }catch(e2){}
-  }
-})();
-</script>
+
 
 
 
@@ -3012,11 +3006,11 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <script>fetch('https://api.nasdaq.com/api/quote/USO/historical?assetclass=etf&fromdate=2026-12-01&limit=5').then(r=>r.json()).then(d=>{var rows=d.data.tradesTable.rows;var c=rows.map(x=>parseFloat(x.close));var chg=(c[0]-c[1])/c[1]*100;var e=document.getElementById('podKeyOil');if(e){e.textContent='$'+c[0].toFixed(2)+' '+(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';e.style.color=chg>=0?'#34d399':'#f87171';}}).catch(()=>{});</script>
 
-<script>fetch('https://standardbullion.com/api/v1/market/history?metal=XAU&range=3m').then(r=>r.json()).then(d=>{var pts=d.points.slice(-6);var prev=pts[pts.length-2].price;window._goldPrev=prev;var g=document.getElementById('gold5d');if(g)g.textContent='昨收 $'+prev.toFixed(0)+'（'+pts[pts.length-2].t.slice(5,10)+'）· 近5日XAU收盘: '+pts.slice(-5).map(x=>x.t.slice(5,10)+' $'+x.price.toFixed(0)).join(' · ');var upd=function(){var el=document.getElementById('goldLondon');var e=document.getElementById('goldChg');if(el&&e&&prev){var cur=parseFloat(el.textContent.replace(/[^0-9.]/g,''));if(cur){var chg=(cur-prev)/prev*100;e.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';e.style.color=chg>=0?'#34d399':'#f87171';}}};upd();setInterval(upd,30000);}).catch(()=>{});</script>
+<script>fetch('https://standardbullion.com/api/v1/market/history?metal=XAU&range=3m').then(r=>r.json()).then(d=>{var today=new Date().toISOString().slice(0,10);var pts=d.points.filter(p=>typeof p.t==='string'&&p.t.slice(0,10)<today&&Number.isFinite(p.price)).sort((a,b)=>a.t.localeCompare(b.t)).slice(-5);if(!pts.length)throw Error('无完整历史日');var prev=pts.at(-1).price;window._goldPrev=prev;var g=document.getElementById('gold5d');if(g)g.textContent='最近历史日价 $'+prev.toFixed(0)+'（'+pts.at(-1).t.slice(5,10)+'）· 近5日XAU收盘: '+pts.slice(-5).map(x=>x.t.slice(5,10)+' $'+x.price.toFixed(0)).join(' · ');var upd=function(){var el=document.getElementById('goldLondon');var e=document.getElementById('goldChg');if(el&&e&&prev){var cur=parseFloat(el.textContent.replace(/[^0-9.]/g,''));if(cur){var chg=(cur-prev)/prev*100;e.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';e.style.color=chg>=0?'#34d399':'#f87171';}}};upd();setInterval(upd,30000);}).catch(()=>{});</script>
 
-<script>function updOil(){window.__jtCommodity=window.__jtCommodity||{};fetch('https://biquote.io/api/CLUSDT/ohlc?interval=1d').then(r=>r.json()).then(d=>{var bars=d.bars;var cur=bars[0].close;var prev=bars[1].close;if(!(cur>0))throw new Error('bad price');window.__jtCommodity.oilWti={ok:true,at:Date.now()};var chg=(cur-prev)/prev*100;var e=document.getElementById('oilWti');if(e)e.textContent='$'+cur.toFixed(2);var c=document.getElementById('oilChg');if(c){c.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';c.style.color=chg>=0?'#34d399':'#f87171';}var g=document.getElementById('oil5d');if(g)g.textContent='近5日代理收盘（CLUSDT）: '+bars.slice(1,6).reverse().map(x=>x.openTime.slice(5,10)+' $'+x.close.toFixed(1)).join(' · ');}).catch(()=>{window.__jtCommodity.oilWti={ok:false,at:Date.now()};});}updOil();setInterval(updOil,30000);</script>
+<script>function updOil(){window.__jtCommodity=window.__jtCommodity||{};fetch('https://biquote.io/api/CLUSDT/ohlc?interval=1d').then(r=>r.json()).then(d=>{var bars=d.bars;var cur=bars[0].close;var prev=bars[1].close;if(!(cur>0))throw new Error('bad price');window.__jtCommodity.oilWti={ok:true,at:Date.now()};var chg=(cur-prev)/prev*100;var e=document.getElementById('oilWti');if(e)e.textContent='$'+cur.toFixed(2);var c=document.getElementById('oilChg');if(c){c.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';c.style.color=chg>=0?'#34d399':'#f87171';}var g=document.getElementById('oil5d');if(g)g.textContent='近5日代理收盘（CLUSDT）: '+bars.slice(1,6).reverse().map(x=>x.openTime.slice(5,10)+' $'+x.close.toFixed(1)).join(' · ');}).catch(()=>{window.__jtCommodity.oilWti={ok:false,at:Date.now()};});}updOil();setInterval(()=>{if(!document.hidden)updOil()},30000);</script>
 
-<script>function updBrent(){window.__jtCommodity=window.__jtCommodity||{};fetch('https://biquote.io/api/BZUSDT/ohlc?interval=1d').then(r=>r.json()).then(d=>{var bars=d.bars;var cur=bars[0].close;var prev=bars[1].close;if(!(cur>0))throw new Error('bad price');window.__jtCommodity.oilBrent={ok:true,at:Date.now()};var chg=(cur-prev)/prev*100;var e=document.getElementById('oilBrent');if(e)e.textContent='$'+cur.toFixed(2);var c=document.getElementById('brentChg');if(c){c.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';c.style.color=chg>=0?'#34d399':'#f87171';}var g=document.getElementById('brent5d');if(g)g.textContent='近5日代理收盘（BZUSDT）: '+bars.slice(1,6).reverse().map(x=>x.openTime.slice(5,10)+' $'+x.close.toFixed(1)).join(' · ');}).catch(()=>{window.__jtCommodity.oilBrent={ok:false,at:Date.now()};});}updBrent();setInterval(updBrent,30000);</script>
+<script>function updBrent(){window.__jtCommodity=window.__jtCommodity||{};fetch('https://biquote.io/api/BZUSDT/ohlc?interval=1d').then(r=>r.json()).then(d=>{var bars=d.bars;var cur=bars[0].close;var prev=bars[1].close;if(!(cur>0))throw new Error('bad price');window.__jtCommodity.oilBrent={ok:true,at:Date.now()};var chg=(cur-prev)/prev*100;var e=document.getElementById('oilBrent');if(e)e.textContent='$'+cur.toFixed(2);var c=document.getElementById('brentChg');if(c){c.textContent=(chg>=0?'▲':'▼')+Math.abs(chg).toFixed(2)+'%';c.style.color=chg>=0?'#34d399':'#f87171';}var g=document.getElementById('brent5d');if(g)g.textContent='近5日代理收盘（BZUSDT）: '+bars.slice(1,6).reverse().map(x=>x.openTime.slice(5,10)+' $'+x.close.toFixed(1)).join(' · ');}).catch(()=>{window.__jtCommodity.oilBrent={ok:false,at:Date.now()};});}updBrent();setInterval(()=>{if(!document.hidden)updBrent()},30000);</script>
 
 
 
@@ -3092,7 +3086,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
     ['goldBanner','oilBanner','podGold5d','podOil5d'].forEach(function(x){var e=document.getElementById(x);if(e)e.remove();});
     var gold=banner('goldBannerFull',
       '<div class="flex items-center justify-center font-extrabold" style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#b45309 75%);color:#451a03;font-size:14px;box-shadow:0 0 14px rgba(245,158,11,.45)">Au</div>',
-      'GOLD · 伦敦金',['近5日高','近5日低','昨收 XAU','5日涨跌','COMEX 延迟30分','沪金 延迟30分','沪金溢价']);
+      'GOLD · 伦敦金',['近5日高','近5日低','最近历史日价 XAU','5日涨跌','COMEX 延迟30分','沪金 延迟30分','沪金溢价']);
     var gold5=chips('goldBanner5d','黄金 近5日XAU收盘');
     var oil=banner('oilBannerFull',
       '<div class="flex items-center justify-center" style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#475569,#020617 75%);box-shadow:0 0 14px rgba(148,163,184,.35)"><svg width="16" height="20" viewBox="0 0 16 20"><path d="M8 1 C8 1 2 9 2 13 a6 6 0 0 0 12 0 C14 9 8 1 8 1Z" fill="#111827"/></svg></div>',
@@ -3134,7 +3128,7 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
     if(!document.getElementById('goldBannerFull')&&!build())return;
     var gp=document.getElementById('goldBannerFullPrice');if(gp)gp.textContent=txt('goldLondon');
     var gc=document.getElementById('goldBannerFullChg');if(gc)pill(gc,txt('goldChg'));
-    var grows=parse5d('gold5d');stats('goldBannerFull',grows,0,1);
+    var grows=parse5d('gold5d');stats('goldBannerFull',grows,0);
     spark(document.getElementById('goldBannerFullSpark'),grows.map(function(r){return r.p;}),'#f59e0b');
     var g5=document.getElementById('goldBanner5d');if(g5&&grows.length)fillChips(g5,grows);
     setM('goldBannerFull',4,txt('goldComex'));setM('goldBannerFull',5,txt('goldShanghai'));
@@ -3161,13 +3155,13 @@ fetch('./data/institutions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
 
 <style>canvas{max-height:320px}#sec-market-radar canvas{max-height:none}</style>
 
-<script src="./assets/jt-workspace.js?v=45"></script>
-<script src="./assets/jt-intelligence.js?v=18"></script>
+<script src="./assets/jt-workspace.js?v=47-audit-nav"></script>
+<script src="./assets/jt-intelligence.js?v=20-audit-backend"></script>
 <script src="./assets/jt-breadth.js?v=5"></script>
 <script src="./assets/jt-technical-core.js?v=14"></script>
-<script src="./assets/jt-market-radar.js?v=58-obs1"></script>
+<script src="./assets/jt-market-radar.js?v=62-audit"></script>
 <script>document.getElementById('jtRiskVooDetails')?.addEventListener('toggle',function(){if(this.open&&typeof vooChartInstance!=='undefined'&&vooChartInstance)requestAnimationFrame(()=>vooChartInstance.resize());});</script>
-<script src="./assets/jt-market-quotes.js?v=11"></script>
+<script src="./assets/jt-market-quotes.js?v=12-audit"></script>
 <script src="./assets/jt-podcast-summary.js?v=16"></script>
 <script src="./assets/jt-lifecycle-liquidity.js?v=24-obs1"></script>
 <!-- jt-podcast-runtime-v2 -->

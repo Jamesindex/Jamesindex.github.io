@@ -306,3 +306,11 @@ body.jt-dense #jtWorkspace>section:has(>.jt-fold-head){padding-left:0!important;
  #sec-aaii>.jt-fold-head>a{flex:none;font-size:11px;white-space:nowrap}
  #sec-aaii>.jt-fold-head .jt-fold-pill{flex:none;margin-left:0}
 }
+
+/* Mobile header shrink: reserve controls; brand never overlaps the status chip. */
+@media(max-width:640px){
+ body>header>div>div:first-child{min-width:0;flex:1}
+ body>header>div>div:last-child{flex:none;gap:4px}
+ .jt-brand-name{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis}
+ #jtTopFoldSwitch{font-size:10px!important;padding:5px 7px!important}
+}

@@ -5,6 +5,7 @@
  let state={},busy=false,checkedAt=null,failedSources=[],cloudOptions=null;
  const fmt=(t,tz='Asia/Shanghai')=>{if(!Number.isFinite(t))return '--';const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(t*1000)).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;};
  const parse=t=>{if(typeof t!=='string')return NaN;const bj=t.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})(?::(\d{2}))? 北京时间$/);return bj?Date.parse(`${bj[1]}T${bj[2]}:${bj[3]||'00'}+08:00`):Date.parse(t);};
+ const fullStamp=d=>d&&Object.prototype.hasOwnProperty.call(d,'fullUpdatedAt')?d.fullUpdatedAt:d?.updatedAt;
  const age=t=>Number.isFinite(t)?Math.max(0,(Date.now()-t)/60000):Infinity;
  const elapsed=m=>!Number.isFinite(m)?'未知':m<60?`${Math.floor(m)} 分钟`:m<1440?`${Math.floor(m/60)} 小时`:`${Math.floor(m/1440)} 天`;
  const day=(tz,ms=Date.now())=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;};
@@ -24,10 +25,11 @@
  function intelState(){
    const d=state.intel,open=session('XNYS','America/New_York').open;
    const sessions=state.intel?.calendars?.XNYS?.sessions||[];
-   const completed=sessions.filter(x=>x.close<=Date.now()/1000).sort((a,b)=>b.close-a.close)[0];
+   const validCalendar=d?.calendars?.XNYS?.through>=day('America/New_York');
+   const completed=validCalendar?sessions.filter(x=>x.close+2700<=Date.now()/1000).sort((a,b)=>b.close-a.close)[0]:null;
    const expected=open?day('America/New_York'):completed?.date;
    const current=!!(d?.regime?.asOf&&expected&&d.regime.asOf>=expected);
-   const stale=!d||!current||(open&&age(parse(d.updatedAt))>180);
+   const stale=!d||!current||(open&&age(parse(fullStamp(d)))>180);
    return {open,expected,current,stale};
  }
  function health(){
@@ -36,9 +38,9 @@
    const quotes=Object.values(x.mag?.quotes||{}).filter(q=>Number.isFinite(q.price)&&q.price>0&&Number.isFinite(q.quoteTs)&&q.quoteTs>0);
    const fresh=quotes.filter(q=>age(q.quoteTs*1000)<=90).length;
    const w52=Object.values(x.mag?.quotes||{}).filter(q=>Number.isFinite(q.week52Position)).length;
-   rows.push({name:'MAG7 行情',detail:`${quotes.length}/7 有效 · ${fresh}/7 近90分钟 · 52周仪表 ${w52}/7${w52<7?'（缺失显示 --）':''} · 快照 ${elapsed(age(parse(x.mag?.updatedAt)))} 前`,tone:!quotes.length?'bad':open&&fresh<7?'warn':quotes.length<7||w52<7?'warn':open?'ok':'unknown',status:!quotes.length?'缺失':open&&fresh<7?'报价滞后':quotes.length<7?'部分可用':w52<7?'52周仪表缺失':open?'可用':'休市 / 非盘中'});
+   rows.push({name:'MAG7 行情',detail:`${quotes.length}/7 有效 · ${fresh}/7 近90分钟 · 52周仪表 ${w52}/7${w52<7?'（缺失显示 --）':''} · 快照 ${elapsed(age(parse(x.mag?.updatedAt)))} 前`,tone:!quotes.length?'bad':open&&fresh<7?'warn':quotes.length<7||w52<7||!window.jtDataCalendar?.expectedDay||quotes.some(q=>day('America/New_York',q.quoteTs*1000)<window.jtDataCalendar.expectedDay)?'warn':open?'ok':'unknown',status:!quotes.length?'缺失':open&&fresh<7?'报价滞后':quotes.length<7?'部分可用':w52<7?'52周仪表缺失':!window.jtDataCalendar?.expectedDay||quotes.some(q=>day('America/New_York',q.quoteTs*1000)<window.jtDataCalendar.expectedDay)?'数据滞后/待确认':open?'可用':'休市 / 非盘中'});
    const completed=(x.intel?.calendars?.XNYS?.sessions||[]).filter(s=>s.close+2700<=Date.now()/1000).sort((a,b)=>b.close-a.close)[0]?.date;
-   const cmDate=x.cm?.marketDate,cmLag=!!(cmDate&&completed&&cmDate<completed);
+   const cmDate=x.cm?.marketDate,cmLag=!window.jtDataCalendar?.expectedDay||!cmDate||cmDate!==window.jtDataCalendar.expectedDay;
    const factorDate=id=>{const f=(x.cm?.factors||[]).find(f=>f.id===id);const m=String(f?.dataState||'').match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:'--';};
    const dueSessions=(x.intel?.calendars?.XNYS?.sessions||[]).filter(s=>s.close+2700<=Date.now()/1000).sort((a,b)=>b.close-a.close);
    const prevSession=dueSessions[1]?.date;
@@ -47,8 +49,8 @@
    const stDate=x.structure?.updated,stLag=!!(stDate&&completed&&stDate<completed)||x.structure?.status==='lagging',stAge=age(parse(x.structure?.checkedAt||x.structure?.updated));
    rows.push({name:'市场结构',detail:`数据日 ${stDate||'--'}${completed?' · 应到 '+completed:''} · 检查 ${elapsed(stAge)} 前`,tone:!x.structure?'bad':stLag?'warn':stAge>5*1440?'warn':'ok',status:!x.structure?'不可用':stLag?'数据滞后':stAge>5*1440?'检查滞后':'可用'});
    add('事件与新闻',x.events,parse(x.events?.updatedAt),300,'后台快照');
-   const is=intelState(),ia=age(parse(x.intel?.updatedAt));rows.push({name:'情报采集任务',detail:x.intel?`行情更新状态 · 更新 ${elapsed(ia)} 前`:'请求失败或无数据',tone:!x.intel?'bad':is.stale?'warn':is.open?'ok':'unknown',status:!x.intel?'不可用':is.stale?'滞后':is.open?'可用':'休市保留'});
-   const real=x.intel?.metrics?.real;rows.push({name:'实际利率（TIPS）',detail:`10年期TIPS实际收益率 DFII10 · ${real?.asOf||'--'} · ${Number.isFinite(real?.value)?real.value+'%':'--'} · 与宏观卡隐含口径（名义10Y−核心PCE同比）不同`,tone:real?.valid?'ok':real?'warn':'unknown',status:real?.valid?'有效':real?'过期/缺失':'待检查'});
+   const is=intelState(),ia=age(parse(fullStamp(x.intel)));rows.push({name:'情报采集任务',detail:x.intel?`行情更新状态 · 更新 ${elapsed(ia)} 前`:'请求失败或无数据',tone:!x.intel?'bad':is.stale?'warn':is.open?'ok':'unknown',status:!x.intel?'不可用':is.stale?'滞后':is.open?'可用':'休市保留'});
+   const real=x.intel?.metrics?.real;rows.push({name:'实际利率（TIPS）',detail:`10年期TIPS实际收益率 DFII10 · ${real?.asOf||'--'} · ${Number.isFinite(real?.value)?real.value+'%':'--'} · 与宏观卡隐含口径（名义10Y−核心PCE同比）不同`,tone:real?.valid&&prevSession&&real.asOf>=prevSession?'ok':real?'warn':'unknown',status:real?.valid&&prevSession&&real.asOf>=prevSession?'有效':real?'过期/缺失':'待检查'});
    rows.push({name:'交易日历',detail:'NYSE / HKEX / SSE · 节假日与午休',tone:['XNYS','XHKG','XSHG'].every(k=>x.intel?.calendars?.[k]?.through>=day(k==='XNYS'?'America/New_York':'Asia/Shanghai'))?'ok':'warn',status:['XNYS','XHKG','XSHG'].every(k=>x.intel?.calendars?.[k]?.through>=day(k==='XNYS'?'America/New_York':'Asia/Shanghai'))?'可用':'待更新'});
    const okCount=rows.filter(r=>r.tone==='ok').length,closedCount=rows.filter(r=>r.tone==='unknown'&&/休市/.test(r.status)).length;
    $('jti-health').innerHTML=rows.map(r=>row(r.name,r.detail,r.status,r.tone)).join('');$('jti-health-count').textContent=`${okCount+closedCount}/${rows.length} 可用${closedCount?'（含休市保留 '+closedCount+'）':''}`;
@@ -86,7 +88,7 @@
    const modeLabel={realtime:'实时',delayed:'延迟快照',daily:'日线',unavailable:'不可用'};
    const statusLabel={ok:'数据可用',not_yet_due:'本期未到',stale:'数据滞后',missing:'缺数据',partial:'部分覆盖',failed:'任务失败',unknown:'待确认'};
    const statusTone={ok:'ok',not_yet_due:'unknown',stale:'warn',missing:'bad',partial:'warn',failed:'bad',unknown:'unknown'};
-   const reasonLabel={current:'数据时间为当前期',not_yet_due:'应到期数据已到，下一期未到更新时点',market_closed:'休市，保留最近交易时段数据',monthly_period:'月度周期内（核心PCE本期已到、下一期未发布；DGS10按FRED次一工作日发布判定）',pce_stale:'核心PCE月频数据早于应发布月份',dgs10_stale:'名义10Y日频数据早于应到日（FRED次一工作日发布）',component_missing:'宏观分项缺数据日期',rss_failed:'RSS所有新闻源抓取失败且无可用旧闻，管线异常',rss_empty:'RSS源正常，本轮无符合条件新闻',rss_stale_fallback:'RSS本轮无新结果，显示时效窗内旧闻',rss_partial:'RSS部分新闻源抓取失败',monthly_due_window:'月度数据接近应更新窗口',weekly_period:'每周周期内',lagging_leg:'部分腿滞后于应到交易日（见滞后腿）',week52_missing:'52周仪表缺失（显示 --）',component_stale:'输入级数据滞后于应到日',manual_cadence:'手工/事件更新，无承诺周期',stale_data_date:'数据日早于应到日',stale_data_time:'数据时间超过周期上限',stale_fetch:'采集时间超过周期上限',data_time_missing:'无数据时间，仅有采集时间，不能确认新鲜',data_date_missing:'无数据日期',expected_date_unknown:'应到日未知（日历待更新）',partial_coverage:'覆盖不完整',workflow_failed:'最近后台任务失败（与数据新鲜度分开判断）',workflow_running:'后台任务排队/运行中',workflow_cancelled:'最近后台任务已取消',missing:'文件缺失或无可用数据',source_unavailable:'来源标记不可用',future_timestamp:'时间戳在未来，待核验'};
+   const reasonLabel={current:'数据时间为当前期',not_yet_due:'应到期数据已到，下一期未到更新时点',market_closed:'休市，保留最近交易时段数据',monthly_period:'月度周期内，下一期尚未到更新时点',pce_stale:'核心PCE月频数据早于应发布月份',dgs10_stale:'名义10Y日频数据早于应到日（FRED次一工作日发布）',component_missing:'宏观分项缺数据日期',rss_failed:'RSS所有新闻源抓取失败且无可用旧闻，管线异常',rss_empty:'RSS源正常，本轮无符合条件新闻',rss_stale_fallback:'RSS本轮无新结果，显示时效窗内旧闻',rss_partial:'RSS部分新闻源抓取失败',monthly_due_window:'月度数据接近应更新窗口',weekly_period:'每周周期内',lagging_leg:'部分腿滞后于应到交易日（见滞后腿）',week52_missing:'52周仪表缺失（显示 --）',component_stale:'输入级数据滞后于应到日',manual_cadence:'手工/事件更新，无承诺周期',stale_data_date:'数据日早于应到日',stale_data_time:'数据时间超过周期上限',stale_fetch:'采集时间超过周期上限',data_time_missing:'无数据时间，仅有采集时间，不能确认新鲜',data_date_missing:'无数据日期',expected_date_unknown:'应到日未知（日历待更新）',partial_coverage:'覆盖不完整',workflow_failed:'最近后台任务失败（与数据新鲜度分开判断）',workflow_running:'后台任务排队/运行中',workflow_cancelled:'最近后台任务已取消',missing:'文件缺失或无可用数据',source_unavailable:'来源标记不可用',future_timestamp:'时间戳在未来，待核验'};
    const taskLabel={success:'成功',failure:'失败',timed_out:'超时',cancelled:'已取消',skipped:'已跳过',neutral:'中性',action_required:'需处理',stale:'已过期',running:'排队/运行',unknown:'未取得',not_applicable:'无自动任务'};
    // Freshness is re-judged in the browser from dataDate/dataTime vs the
    // expected period. A green workflow or a fresh fetch never upgrades old
@@ -161,6 +163,11 @@
    }catch{if(!cloudOptions)cloudOptions={state:'error',lastError:'status_unavailable'}}
  }
  function render(){
+   const cal=state.intel?.calendars?.XNYS, sessions=cal?.sessions||[];
+   const completed=sessions.filter(s=>s.close+2700<=Date.now()/1000).sort((a,b)=>b.close-a.close);
+   const expectedDay=cal?.through>=day('America/New_York')?completed[0]?.date:null;
+   window.jtDataCalendar={expectedDay:expectedDay||null,fredDay:expectedDay?completed[1]?.date||null:null};
+   if(typeof window.dispatchEvent==='function'&&typeof CustomEvent==='function') window.dispatchEvent(new CustomEvent('jt:calendar-ready'));
    const d=state.intel,is=intelState(),stale=is.stale;
    const rules=Array.isArray(d?.rules)?d.rules:[];
    const rulesText=rules.map(r=>{const m=d.metrics?.[r.id],s=d.states?.[r.id],unknown=stale||!m?.valid||!s||s.status==='unknown';const value=Number.isFinite(m?.value)?`${m.value}${r.unit}`:'--';return row(`P${r.priority} · ${r.label}`,`${value} · ${m?.asOf||'--'} · ${r.direction==='above'?'≥':'≤'}${r.trigger}${r.unit}`,unknown?'待确认':s.active?'已触发':'正常',unknown?'unknown':s.active?(r.priority===1?'bad':'warn'):'ok');});
@@ -169,19 +176,19 @@
    $('jti-history').innerHTML=rules.map(r=>`<p>${esc(r.label)}：触发 ${r.direction==='above'?'≥':'≤'}${r.trigger}${esc(r.unit)}，恢复 ${r.direction==='above'?'≤':'≥'}${r.recover}${esc(r.unit)}</p>`).join('')+'<p>初次有效状态静默；P1/P2 变化通知飞书，P3 仅面板。缺失数据不触发、不恢复。</p>'+((d?.history||[]).slice(-8).reverse().map(r=>`<p>${esc(fmt(Date.parse(r.at)/1000))} · ${esc(r.label)} · ${r.state==='trigger'?'触发':'恢复'} · ${esc(r.value)}${esc(r.unit)}</p>`).join(''));
    const a=d?.assets||{},names={VOO:'美股 VOO',TLT:'长债 TLT',GLD:'黄金 GLD',USO:'原油 USO',UUP:'美元 UUP',BTC:'BTC 24h'};
    $('jti-regime').innerHTML=`<div class="jti-regime-title">${esc(stale?'状态待更新':d?.regime?.label||'数据不足')}</div><div class="jti-footer">${esc(stale?'情报快照超过180分钟或缺失，不展示有效判定':(d?.regime?.reason||'等待同日 ETF 行情')+(is.open?'':' · 休市保留最近交易时段判定'))} · ${esc(d?.regime?.asOf||'--')}</div><div class="jti-assets">${Object.entries(names).map(([k,n])=>{const q=a[k],v=q?.changePct,valid=Number.isFinite(v);return `<div class="jti-asset" style="--jti-tone:${!valid?colors.unknown:v>=0?colors.ok:colors.bad}"><b>${n}</b><strong>${valid?(v>=0?'+':'')+v.toFixed(2)+'%':'--'}</strong><small>${esc(fmt(q?.quoteTs))}</small></div>`}).join('')}</div>`;
-   $('jti-status').innerHTML=`后台快照 ${esc(d?.updatedAt?fmt(parse(d.updatedAt)/1000):'未生成')} 北京时间 · 浏览器检查 ${esc(checkedAt?fmt(checkedAt/1000):'待检查')} · ${stale?'后台快照滞后，手动刷新不能代替采集':is.open?'后台快照可用':'休市保留最近交易时段快照'}${failedSources.length?' · 请求异常（保留旧快照）：'+esc(failedSources.join(' / ')):''}<br>ETF 涨跌非资金净流入 · 盘前/盘后为常规时段提示`;
+   $('jti-status').innerHTML=`完整采集 ${esc(fullStamp(d)?fmt(parse(fullStamp(d))/1000):'未生成')} 北京时间 · 浏览器检查 ${esc(checkedAt?fmt(checkedAt/1000):'待检查')} · ${stale?'后台快照滞后，手动刷新不能代替采集':is.open?'后台快照可用':'休市保留最近交易时段快照'}${failedSources.length?' · 请求异常（保留旧快照）：'+esc(failedSources.join(' / ')):''}<br>ETF 涨跌非资金净流入 · 盘前/盘后为常规时段提示`;
    clock();health();pipeline();
  }
  const paths={intel:'data/intelligence.json',mag:'data/mag7.json',cm:'crash_monitor.json',structure:'data/structure.json',events:'events.json',site:'data/site_health.json'};
  const snapshotTime=d=>{if(d?.schema===1&&Array.isArray(d.rows))return Math.max(-Infinity,...[parse(d.generatedAt),...d.rows.map(r=>parse(r.sourceTime))].filter(Number.isFinite));const t=parse(d?.updatedAt||d?.updated||d?.marketDate);return Number.isFinite(t)?t:-Infinity;};
  async function get(path){
    const token=Math.floor(Date.now()/60000);
-   const urls=['./'+path,'https://raw.githubusercontent.com/Jamesindex/Jamesindex.github.io/main/'+path];
-   const candidates=await Promise.all(urls.map(async url=>{
+   const read=async url=>{
      const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);
      try{const r=await fetch(url+'?jt='+token,{cache:'no-store',signal:c.signal});if(!r.ok)return null;const d=await r.json();return d&&typeof d==='object'&&!Array.isArray(d)?d:null;}catch(e){return null;}finally{clearTimeout(t);}
-   }));
-   return candidates.filter(Boolean).sort((a,b)=>snapshotTime(b)-snapshotTime(a))[0]||null;
+   };
+   const local=await read('./'+path);
+   return local||await read('https://raw.githubusercontent.com/Jamesindex/Jamesindex.github.io/main/'+path);
  }
  async function refresh(){
    if(busy)return;
@@ -198,5 +205,5 @@
  $('jti-refresh').onclick=refresh;const hb=$('jt-health-refresh');if(hb)hb.onclick=refresh;
  // The clock is independent of the network, quote retrieval and alert rendering.
  setInterval(()=>{if(!document.hidden)clock();},1000);clock();
- refresh();setInterval(()=>{if(!document.hidden)refresh();},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock();refresh();}});
+ refresh();setInterval(()=>{if(!document.hidden)refresh();},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock();refresh();}});
 })();

@@ -5,13 +5,32 @@
   const storage={get(k,d){try{return JSON.parse(localStorage.getItem('jt_workspace_'+k))??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem('jt_workspace_'+k,JSON.stringify(v));}catch(e){}}};
   const icons={overview:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7"/><circle cx="12" cy="12" r="1"/>',street:'<path d="M3 10l9-6 9 6M5 10h14M6 10v8m6-8v8m6-8v8M3 20h18"/>',macro:'<path d="M3 16l5-6 5 3 8-8M17 5h4v4"/>',globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',structure:'<path d="M4 19V9m5 10V5m6 14v-7m5 7V3"/>',stock:'<path d="M6 3v5m0 7v6m-3-13h6v7H3zm15-5v6m0 7v5m-3-12h6v7h-6z"/>',shield:'<path d="M12 3l8 4v6c0 4-8 8-8 8s-8-4-8-8V7zM8 12l3 3 5-5"/>',pod:'<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13h4v7H5a1 1 0 0 1-1-1zm12 0h4v6a1 1 0 0 1-1 1h-3z"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',focus:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',density:'<path d="M4 5h16M4 9h16M4 13h16M4 17h16"/>',collapse:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-11l-3 3 3 3"/>'};
   const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]||icons.menu}</svg>`;
-  const entries=[['overview','市场总览','zone-risk'],['radar','主线雷达','sec-market-radar'],['structure','结构扫描','sec-structure-intelligence'],['macro','宏观风险','zone-macro'],['globe','全球市场','zone-cross'],['pod','投研中心','sec-research'],['shield','数据状态','sec-data-health']];
+  // One primary category per research task. Secondary links are revealed only
+  // for the active desktop category, or explicitly expanded in mobile More.
+  const groups=[
+    {entry:['overview','市场总览','zone-risk'],children:[['核心行情','sec-live-quotes'],['市场情报','jt-intelligence']]},
+    {entry:['globe','全球市场','zone-cross'],children:[['全球股指与 MAG7','sec-global-indices'],['大宗商品与数字资产','sec-gold'],['跨资产联动','sec-linkage-risk']]},
+    {entry:['macro','宏观风控','zone-macro'],children:[['六因子风险','sec-crash-monitor'],['利率与收益率曲线','sec-treasury'],['宏观政策','sec-macro-anchor'],['散户配置','sec-aaii']]},
+    {entry:['structure','量化研究','zone-radar'],children:[['主线雷达','sec-market-radar'],['市场广度','sec-breadth'],['多周期结构与期权','sec-structure-intelligence'],['图表工具','sec-chart']]},
+    {entry:['pod','投研中心','sec-research'],children:[['机构共识','inst'],['收盘研判与播客','sec-podcast']]},
+  ];
+  const healthEntry=['shield','数据与设置','sec-data-health'];
+  const entries=[...groups.map(g=>g.entry),healthEntry];
+  const groupFor=id=>groups.find(g=>g.entry[2]===id||g.children.some(c=>c[1]===id))?.entry[2]||({'zone-structure':'zone-radar','zone-podcast':'sec-research','zone-health':'sec-data-health'}[id]||id);
+  // Keep the sidebar's reading order identical to the five primary categories.
+  const order=['zone-risk','sec-overview','sec-live-quotes','jt-intelligence',
+    'zone-cross','sec-global','sec-global-indices','sec-mag7','sec-gold','sec-linkage-risk',
+    'zone-macro','sec-crash-monitor','sec-treasury','sec-macro-anchor','sec-aaii',
+    'zone-radar','sec-market-radar','jt-lifecycle','sec-breadth','zone-structure','sec-structure-intelligence','sec-chart',
+    'zone-podcast','inst','sec-podcast','zone-health','sec-data-health'];
+  const readTargets=[...groups.flatMap(g=>[g.entry[2],...g.children.map(c=>c[1])]),healthEntry[2]];
   const link=([k,t,id])=>`<a class="jt-nav-link" href="#${id}" data-jt-target="${id}" title="${t}">${icon(k)}<span>${t}</span></a>`;
+  const sublinks=g=>g.children.map(([t,id])=>`<a class="jt-nav-child" href="#${id}" data-jt-target="${id}">${t}</a>`).join('');
   const side=document.createElement('aside');side.className='jt-side';side.setAttribute('aria-label','桌面工作台导航');
-  side.innerHTML=`<div class="jt-side-brand"><div class="jt-side-logo">JT</div><div><b>JAMES TERMINAL</b><small>RESEARCH WORKSTATION V5</small></div></div><div class="jt-nav-label">INTELLIGENCE</div>${entries.slice(0,5).map(link).join('')}<div class="jt-nav-label">WORKSTATION</div>${entries.slice(5).map(link).join('')}<div class="jt-side-tools"><button class="jt-control" data-jt-action="collapse" title="折叠侧栏">${icon('collapse')}<span>折叠侧栏</span></button><button class="jt-control" data-jt-action="focus" title="沉浸式监控">${icon('focus')}<span>全屏监控</span></button><button class="jt-control" data-jt-action="density" title="切换紧凑布局">${icon('density')}<span>紧凑布局</span></button></div>`;
+  side.innerHTML=`<div class="jt-side-brand"><div class="jt-side-logo">JT</div><div><b>JAMES TERMINAL</b><small>RESEARCH WORKSTATION V5</small></div></div>${groups.map(g=>`<div class="jt-nav-group" data-jt-group="${g.entry[2]}">${link(g.entry)}<div class="jt-nav-sub" hidden>${sublinks(g)}</div></div>`).join('')}<div class="jt-side-tools">${link(healthEntry)}<button class="jt-control" data-jt-action="collapse" title="折叠侧栏">${icon('collapse')}<span>折叠侧栏</span></button><button class="jt-control" data-jt-action="focus" title="沉浸式监控">${icon('focus')}<span>全屏监控</span></button><button class="jt-control" data-jt-action="density" title="切换紧凑布局">${icon('density')}<span>紧凑布局</span></button></div>`;
   const mobile=document.createElement('nav');mobile.className='jt-mobile-nav';mobile.setAttribute('aria-label','移动终端导航');
-  mobile.innerHTML=(['zone-risk','sec-market-radar','sec-structure-intelligence','sec-research'].map(id=>entries.find(x=>x[2]===id)).map(([k,t,id],i)=>`<a href="#${id}" data-jt-target="${id}">${icon(k)}<span>${['总览','雷达','结构','研究'][i]}</span></a>`).join(''))+`<button type="button" data-jt-action="more" aria-expanded="false">${icon('menu')}<span>更多</span></button>`;
-  const menu=document.createElement('div');menu.className='jt-mobile-menu';menu.hidden=true;menu.innerHTML=entries.map(link).join('')+`<button class="jt-control" data-jt-action="focus">${icon('focus')}<span>沉浸监控</span></button><button class="jt-control" data-jt-action="density">${icon('density')}<span>切换布局密度</span></button>`;
+  mobile.innerHTML=groups.slice(0,4).map(({entry:[k,t,id]},i)=>`<a href="#${id}" data-jt-target="${id}" title="${t}">${icon(k)}<span>${['总览','市场','风控','量化'][i]}</span></a>`).join('')+`<button type="button" data-jt-action="more" aria-controls="jtMobileMenu" aria-expanded="false">${icon('menu')}<span>更多</span></button>`;
+  const menu=document.createElement('div');menu.className='jt-mobile-menu';menu.id='jtMobileMenu';menu.hidden=true;menu.innerHTML=groups.map(g=>`<details class="jt-nav-mobile-group" data-jt-mobile-group="${g.entry[2]}"><summary>${icon(g.entry[0])}${g.entry[1]}</summary><div class="jt-nav-sub">${link(g.entry)}${sublinks(g)}</div></details>`).join('')+link(healthEntry)+`<button class="jt-control" data-jt-action="focus">${icon('focus')}<span>沉浸监控</span></button><button class="jt-control" data-jt-action="density">${icon('density')}<span>切换布局密度</span></button>`;
   const exit=document.createElement('button');exit.className='jt-control jt-focus-exit';exit.dataset.jtAction='focus';exit.innerHTML=icon('focus')+'<span>退出监控</span>';
   document.body.append(side,mobile,menu,exit);
   const body=document.body;
@@ -25,7 +44,7 @@
   const collapsible=()=>Array.from(main.querySelectorAll(':scope > section')).filter(e=>e.querySelector(':scope > .section-body'));
   for(const sec of collapsible())if(sec.id!=='sec-global'&&typeof saved[sec.id]==='boolean')sec.classList.toggle('section-collapsed',saved[sec.id]);
   function saveSections(){const out=Object.fromEntries(collapsible().map(e=>[e.id,e.classList.contains('section-collapsed')]));const grid=$('jt-liquidity');if(grid)out['sec-global']=grid.classList.contains('jt-global-folded');const research=$('sec-research');if(research)out['sec-research']=research.classList.contains('section-collapsed');const mag7=$('sec-mag7');if(mag7)out['sec-mag7']=mag7.classList.contains('section-collapsed');storage.set('sections_v3',out);window.updateTopFoldSwitch?.();}
-  function setMenu(open){menu.hidden=!open;mobile.querySelector('button').setAttribute('aria-expanded',String(open));}
+  function setMenu(open){menu.hidden=!open;mobile.querySelector('button').setAttribute('aria-expanded',String(open));if(open){const group=groupFor(lastHighlight);menu.querySelectorAll('[data-jt-mobile-group]').forEach(d=>{d.open=d.dataset.jtMobileGroup===group;});}}
   function setFocus(on){body.classList.toggle('jt-focus',on);setMenu(false);if(on&&document.documentElement.requestFullscreen){try{const p=document.documentElement.requestFullscreen();if(p?.catch)p.catch(()=>{});}catch(e){}}else if(!on&&document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen().catch(()=>{});}}
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)body.classList.remove('jt-focus');});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);if(body.classList.contains('jt-focus'))setFocus(false);}});
@@ -36,7 +55,7 @@
     const nav=e.target.closest('[data-jt-target]');if(nav){openTarget(nav.dataset.jtTarget);highlight(nav.dataset.jtTarget);}
     else if(!menu.hidden&&!menu.contains(e.target))setMenu(false);
   });
-  let lastHighlight='';function highlight(id){if(id===lastHighlight)return;lastHighlight=id;document.querySelectorAll('[data-jt-target]').forEach(e=>{const active=e.dataset.jtTarget===id;e.classList.toggle('is-active',active);if(active){e.setAttribute('aria-current','location');if(e.closest('.jt-side'))e.scrollIntoView({block:'nearest'});}else e.removeAttribute('aria-current');});}
+  let lastHighlight='';function highlight(id){if(id===lastHighlight)return;lastHighlight=id;const group=groupFor(id);document.querySelectorAll('[data-jt-group]').forEach(e=>{e.querySelector('.jt-nav-sub').hidden=e.dataset.jtGroup!==group;});document.querySelectorAll('[data-jt-target]').forEach(e=>{const exact=e.dataset.jtTarget===id;const category=!e.classList.contains('jt-nav-child')&&e.dataset.jtTarget===group;e.classList.toggle('is-active',exact||category);if(exact||(category&&e.closest('.jt-mobile-nav,.jt-command-nav'))){e.setAttribute('aria-current','location');}else e.removeAttribute('aria-current');});mobile.querySelector('button').classList.toggle('is-active',[healthEntry[2],groups[4].entry[2]].includes(group));}
   function hash(){const id=location.hash.slice(1);if(id){openTarget(id);highlight(id);}}
   window.addEventListener('hashchange',hash);hash();
   // Scroll-spy reading line: a section counts as current once its top
@@ -45,7 +64,7 @@
   // 数据状态监测 section already filled most of the screen). At page
   // bottom the last entry always wins, since the final section may never
   // scroll up to the line.
-  function updateHighlight(){const line=Math.max(160,Math.min(window.innerHeight*0.42,420));let active='zone-risk';for(const [,,id] of entries){const el=$(id);if(el&&el.getBoundingClientRect().top<=line)active=id;}if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)active=entries[entries.length-1][2];highlight(active);}
+  function updateHighlight(){const line=Math.max(160,Math.min(window.innerHeight*0.42,420));let active='zone-risk',top=-Infinity;for(const id of readTargets){const el=$(id);if(!el||!el.getClientRects().length)continue;const y=el.getBoundingClientRect().top;if(y<=line&&y>=top){active=id;top=y;}}if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)active='sec-data-health';highlight(active);}
   let scrollPending=false;window.addEventListener('scroll',()=>{if(scrollPending)return;scrollPending=true;requestAnimationFrame(()=>{scrollPending=false;updateHighlight();});},{passive:true});
   window.addEventListener('resize',updateHighlight,{passive:true});
   // One deterministic DOM move; retain original nodes, IDs, listeners and source fallbacks.
@@ -58,7 +77,6 @@
   const oldLinkage=$('zone-linkage');if(oldLinkage)oldLinkage.remove();
   zone('zone-podcast','RESEARCH CENTER','投研中心');
   const healthZone=zone('zone-health','','');healthZone.className='jt-zone-anchor';healthZone.replaceChildren();
-  const order=['zone-risk','sec-overview','sec-live-quotes','jt-intelligence','zone-radar','sec-market-radar','jt-lifecycle','sec-breadth','zone-structure','sec-structure-intelligence','zone-macro','sec-crash-monitor','sec-treasury','sec-macro-anchor','sec-aaii','zone-cross','sec-global','sec-global-indices','sec-mag7','sec-gold','sec-linkage-risk','sec-chart','zone-podcast','inst','sec-podcast','zone-health','sec-data-health'];
   // 全球市场监测层级：旧大类标题移除；比特币已静态并入大宗商品与数字资产
   // 一个小类（仪表/实时/价差/近5日同区直展，无内层折叠，采集/刷新不变）
   const oldTools=$('zone-tools');if(oldTools)oldTools.remove();
