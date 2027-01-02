@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 22:53 北京时间",
+  "updatedAt": "2027-01-02 10:00 北京时间",
   "marketDate": "2026-12-31",
   "modelVersion": "v1.5-voo-session-validated",
   "profileKey": "e2a466809d",
@@ -42,6 +42,12 @@
   "voo": {
     "symbol": "VOO",
     "source": "Finnhub VOO quote",
+    "confirmedHistory": {
+      "asOfDate": "2026-12-16",
+      "ma200": 676.25,
+      "dev200Pct": -5.39,
+      "ma50": 684.01
+    },
     "hasFreshData": true,
     "asOfDate": "2026-12-31",
     "barCount": 450,
@@ -57,7 +63,7 @@
       "2026-12-29",
       "2026-12-30"
     ],
-    "close": 665.05,
+    "close": 665.01,
     "changePct": null,
     "ma50": null,
     "ma200": null,
@@ -139,12 +145,12 @@
       },
       {
         "date": "12-31",
-        "close": 665.05,
+        "close": 665.01,
         "volume": null
       }
     ],
     "provisional": true,
-    "staleDays": 1
+    "staleDays": 2
   },
   "spx": {
     "symbol": "SPX",
@@ -594,7 +600,8 @@
       },
       "score": 75,
       "linearScore": 75,
-      "nonlinearAdj": 0
+      "nonlinearAdj": 0,
+      "frozen": true
     }
   ],
   "scenarios": [

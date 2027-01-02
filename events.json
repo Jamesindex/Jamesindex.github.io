@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-01 22:51 北京时间",
-  "fetchedAt": "2027-01-01T14:51:58.700706+00:00",
-  "baseDate": "2027-01-01",
+  "updatedAt": "2027-01-02 09:59 北京时间",
+  "fetchedAt": "2027-01-02T01:59:10.669254+00:00",
+  "baseDate": "2027-01-02",
   "macros": [
     {
       "id": "cpi-2026-12",
@@ -33,120 +33,120 @@
   ],
   "news": [
     {
-      "id": "news-fe1d69",
+      "id": "news-ec9a33",
       "channel": "Yahoo 聚合",
-      "title": "Amazon Was the Only Hyperscaler Stock to Beat the Nasdaq-100 in 2026",
+      "title": "Will AI Server Demand Change Dell Stock Narrative",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZWF0R2FXYlB3Vno3dFhSQl9hcXNHVF9vR1pOMlFGNjlIc0lwZl9GR2V1bUNCVUtZdWUzQm9LRVJ6dHFZZjRjYUh0Y203bXplYTZrSkMxckRENnkzQ1kybjZDc0dMeVFVdDEyRl9wR0lwWXgtcXlBYjJUX2lONmk3YzhNZkUwcVpnYm9iSlNBUUVLeHY2SkduUHNtTloycHVN?oc=5",
-      "displayTime": "01/01 22:12",
-      "publishedAt": "2027-01-01T14:12:37+00:00",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbzJwa3JXSE1wNXdCbTBKNXZKby1JdUF5WWpEcWNfWVhHNGE2R1YzVEFFTVRxYmQ0S3hYYWlwcTJpY0JldVk3NDd5UXp3cjdJTmpKRVRKdDJLLXJOV1l1RDVTS19ZTFRrN0I5XzdiLUxtN2o1NUVnWkdJem5qTnowR2txU0t3dmVINjQ1MTRFMHlhLUR6SVdr?oc=5",
+      "displayTime": "01/02 09:28",
+      "publishedAt": "2027-01-02T01:28:55+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-534242",
+      "id": "news-1e237b",
       "channel": "Yahoo 聚合",
-      "title": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year - Yahoo! Finance Canada",
+      "title": "NVIDIA Stock And California Tech Shares After The Tax Fight ముగ",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbzVmMlpLVExHRVBBWkphWDFRQmdNWk9TMUJpVlhad3NueFVZdjljT3NQXzB1R09pa1VIcFJLR0NkV2t6Y1cxZTNfekI0dDE2VzRsNWNFYzNUTXJqdzh1cDZrMEVQSGxidmY0UjdtbEpsaVNTV0ZaSkRUUC1NZy14cW9ZR1VlNzhEeGJQY2hRazE5VXl1NVpYSDlTUDNVODNHSm1wWjFQY0dKN1VTb20tZG5GZXd3ODg3SFlKaEw0a1R1c1ZRRlJ4RQ?oc=5",
-      "displayTime": "01/01 21:00",
-      "publishedAt": "2027-01-01T13:00:00+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRTl6QmZvRWQzMDVaeWJCUy1KckhPbXdfRnlId1NDTGNzLXM1Mi14TFNJZ0FSUVIyUVNPeGVDTHFheWhVSVQzNWd4bG0zeUwzdjhvTkw1YXJGZnFQZlgtRHN6dHZ2OGh6dnFiWDZpeVdYYW1VSjJCcWd5MFpiMnpwNGxscEpCcHJWN2ZHaWFZcUlnWGV2Q2tpQjM0U0kzd1lOZmRacG5DaGZUdw?oc=5",
+      "displayTime": "01/02 08:35",
+      "publishedAt": "2027-01-02T00:35:27+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-575cf7",
+      "id": "news-f905d5",
       "channel": "Yahoo 聚合",
-      "title": "Opinion: “Three to Four Trillion” Is Going to Be Spent on AI Infrastructure, per Dan Ives. Time to Buy Nvidia?",
+      "title": "US and Israel launch major new round of strikes on Iran, raising prospect of renewed market disruption",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV25ySEhBeUtKUkZzOVJNQ1Z6T001TTZ3TFAxUTcwYVF3dUp3WHg2cFk5UDdXX25ZY2tzcmZDWVVzeGo5bnlmX25RRm9MSlFPTDhtdWUzNHktQndobElFOVRGb0dJbFpyWktJLWtua2JJekFITUhLODFDZlZJbE9TZXhiWTNoLWdMNENqQi1tQ2JQLUhickkzMUVsUEl5QQ?oc=5",
-      "displayTime": "01/01 20:37",
-      "publishedAt": "2027-01-01T12:37:40+00:00",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNb3MyUkF3M1ptbmx5WVpDXzZlcVU0LWNFZEJXd0hKUlpaQWtPbHRzcTVDRnlZSnNqUGZtbGZJLV83SDFZQURJV09BQkl4MVFIWkZnWmF1Z3BVajRNajNkc1llM0VNX0pZNURvbjhSUVNfenI2RjEzTmFtdWk4LVRSTk9Wb21IOExSa2xob1otaUVkSU5Nc1pIMUdnV0p4S19oVHUtaVRha2tLLUhOS2ZfX0tMMmxHUGZ4bEUwY2hkUUVnRXJPNGp6d2lsdktFY0hXWHowRU01a3NzZ2VxZ05RZ0lNLWpJMFY5NWw0RlJESQ?oc=5",
+      "displayTime": "01/02 08:04",
+      "publishedAt": "2027-01-02T00:04:00+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-50fb58",
+      "id": "news-7f58bd",
       "channel": "Yahoo 聚合",
-      "title": "NVIDIA Has Lost Nearly 26% This Year. Anyone Investing in the Stock Should Circle Jan. 15",
+      "title": "Warning for Nvidia Investors: “Not a Single Analyst” Has Cut Its 2028 Revenue Forecast, per Cameron Dawson",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeEJUMlQ1RlQ1d0E5eWNpRnhjTTN5RTBJdjdnd3psMkwzUGdncTBzR1h5ZW1ablhJa2dORDVoYjMwRGtVZ0R2aUtIbWF5ZlVvNTJjcTM2WUxHVU13bVMzS2FXOVpDMGc0S3BXM243ME12MERwNEdlYnNzbDBQTDhXbG9aQmdwUVBvRlBvdnBwNmlaRXZEWXJDMA?oc=5",
-      "displayTime": "01/01 20:33",
-      "publishedAt": "2027-01-01T12:33:21+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOd19RbGJkN0lGcEFNMlctSm45Z2VJZkp4cm5UdzZTMkRXTlFSbTNPOTFPNElLUDIzWGlCTXhTQUZ1OE1QQUl5TFdsbmlfd2pMWVNhRVBNbUZoamdLMDVaNWZaYXpUQ0tBMm5YTURNTFRxVXhUZHJkYUlHLWM2cjVxTGVNZGYxYktaalBlcFl3cjUwa3I2UGY3NVJud2NpSFIzN1E?oc=5",
+      "displayTime": "01/02 06:50",
+      "publishedAt": "2027-01-01T22:50:16+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-bcd434",
+      "id": "news-8368e7",
       "channel": "Yahoo 聚合",
-      "title": "META_TITLE_QUOTE",
+      "title": "Nasdaq US Mid Cap Industrials T (^NQUSM50T) Seasonal Returns Chart",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
-      "displayTime": "01/01 19:32",
-      "publishedAt": "2027-01-01T11:32:36+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAxSXVYNGhBLUF5aGpKZDRLajlINlh6Q2pLemRVQVF3NVlmYkt2ZlpJcVZTbm5YUUVRLUk0X1ZMYmNMWEhVaUVHM0h4bVgwQ2VEUjl4dG1fUUNqNTJEbk0wY210dVhVbk0?oc=5",
+      "displayTime": "01/02 05:43",
+      "publishedAt": "2027-01-01T21:43:31+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-b056ec",
+      "id": "news-1a7abe",
       "channel": "Yahoo 聚合",
-      "title": "Micron vs. Sandisk: Which Stock Could Win Big as the AI Memory Boom Faces a Major Test in 2027?",
+      "title": "NASDAQ Switzerland Mid Cap NTR (^NQCHMCN) Charts, Data & News",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORzlVVEI0UmxPTm0zdm9fR1RKQTVPYmhwNldEV0hkU29Rc1dtRTdZVFltUG9fdDZ5eUFMNmIwbTFNaW1oUXpRY3BWTHZMSVN4NlhQYWZ3eUNnWEhZckFsX0o2ZXF4ZDc4ZHR1d3lneDRPYTNZYXZrSkNLb016NFFTMFJINU1DNHFVU2d5eGUxUUEwWUcxNHhlTnFR?oc=5",
-      "displayTime": "01/01 19:11",
-      "publishedAt": "2027-01-01T11:11:02+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9MLXhCRktfM09sSjJZMEROOWVWZFB1dlJCeHB6UjN5X3MtQ0RneXFDZlRxUGJhQXByMnNBVmRRS01MbHVESW9DVFZidzlRWjN4bDVHVjVCazQ?oc=5",
+      "displayTime": "01/02 05:08",
+      "publishedAt": "2027-01-01T21:08:30+00:00",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-c32813",
-      "source": "TIKR.com",
-      "title": "AI Compute Demand Outpaces Supply “by About 50% Annually.” That’s Great News for Nvidia",
-      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNQW1rQXcxVk5BNm5DdlRjT0FIVTNkemUtVk9DX0YzZjVsMGFYYkVDcldBaDlaTEMxN1FmaGFvcjYyMTMyOWs3V1gyMThjQ2ZYdml0TDNwREdRS2h5SEhUM0xsYjB4TU5BYi1ZSy1SbnREN3I0bDBfUWxXOGc0ZVk3Q1U0VGJ2OE1GZFE4RGZ1Z3RqWXZQYTkzamFCQTllRzZyVVpMcFVSTkNoMTcwdlNabUFPNkhET1QyOWluRHlLTk81R0tSamJ6bmJ1M25OVEM0dVdUUC1zN0k2VFprM2xtcWNmcw?oc=5",
-      "displayTime": "01/01 22:40",
-      "publishedAt": "2027-01-01T14:40:34+00:00"
+      "id": "wire-c6109f",
+      "source": "TigerBait.com",
+      "title": "LSU's Donovan Dent questionable for SEC opener against South Carolina",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRVVpRWlnMnhsdUtrYU1QNWY2dnFta0ZkbTdLVmJXYUJRTDlyZWE4dmxuREQ1NUQyTW1HTUVTd3VCeWRZYnh3UWFmZmFsMDRjQVFEZjlTNTV6d1AtODNQR1M3NUo3ajlUU0c3NGpYeFRPbGhmWGxZUlgxYkMwYmVaMUtjRUQ0Y1V3cGt4OU1oTjR4R1JuanBub3QzbElmUQ?oc=5",
+      "displayTime": "01/02 09:41",
+      "publishedAt": "2027-01-02T01:41:00+00:00"
     },
     {
-      "id": "wire-eb9d7b",
-      "source": "Tom's Hardware",
-      "title": "Open-source driver supports using Nvidia and AMD GPUs with Apple M4 — Windfall Metal driver demoed pairing MacBook Air M4 with RTX PRO 6000 eGPU, rivaling M5 Ultra Mac Studio performance in some workloads",
-      "link": "https://news.google.com/rss/articles/CBMi8gJBVV95cUxOMnZoVjNlNzRMR0NxTktoaVM4Q1VLRHRYeTY5TW4yRmRMUEctS0JhUEpZWmJxOVBRaG1INTVJY3ZMWGdUUFNRRWNRZ0JLaF9uOHkyZXBxM0pnaVBDS2J1MDZ4alhSRzZ0dlBVNjExbmYtakZrSGNzanJjSXRER3RCVUF0MmM1MnpOaTZsMGhlS2hXWkhWWEppcEVaMmFEOUdORHFrcXFFSEZnN3dBUE4yc19ibERBNGZNSllmTFVXVXh5aHE2VS1ubUxzSzA4NEV4UGVBR01ZeGhrOC00UWdVQ041WEJtRmdKUnVGa3pDMWtlUTdLM1hScGx4czBHbjh0SC1vTmVPSG5wSDhPX0Jnb3doNmZUdWJSZWJ3VmZRcUd3eDFLcGtIZXBNRFBZWGxqeVlTRzEtQVU1UzNJYzgtU1lvWWE0Y0prNDd1V0dEdFljSFNldFd3NDQ5VldwYXdvS2RWUmZCSVV0aVBHQVViazJR?oc=5",
-      "displayTime": "01/01 22:40",
-      "publishedAt": "2027-01-01T14:40:00+00:00"
+      "id": "wire-10fd55",
+      "source": "On3",
+      "title": "SEC Availability Report: Kentucky likely at full strength at Oklahoma",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNY1RYT21MTUVIb3dSLURqLTF0aWJGOWN0RUxCVi15S0NneVFxcl9zMnRtbXRycFZvSGdhSm1pM3R2OWtKWGhzVGc1LUZuM0Q3MkZvcUVtWWRPYUo1RkEzOHR1RnpVdkFnVDREcGdvMC1aTVRUbzRaRm9uaE02UTQ0aUZlMFg1aUlzSDVCUXdGR3h0aEZzbkpCN1plTEZ2cDFQaC14ZWctWlppYmM2ak9GWkttQTVXWjNTbkE?oc=5",
+      "displayTime": "01/02 09:20",
+      "publishedAt": "2027-01-02T01:20:42+00:00"
     },
     {
-      "id": "wire-755949",
-      "source": "WIRE",
-      "title": "Nvidia Is at 9.3 Times Forward Earnings, and Wall Street Is Losing Interest - 24/7 Wall St.",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNcS04X0UwX1dSVTRQb1R4UzBHeDg3QWg1RUpNd0RxWXB2UjZoRGlCRWJ2WFZHQlhaUndId2xkTjBlNzRHZ09xNUZ4cVo4MFRhWV9kem90RVJBWUdLZEJzbWIzUHBCUy1yVnVDaldrSGZaejB5djN1ZGlRT0pSTEtjXzJYUG9ZLVFiaUs1YThONmJBeEp5ZU5rYWY1SHNuZC1kelRQTkVSMVA1UUc2bFB1SVI0TEFmWHdpX0E?oc=5",
-      "displayTime": "01/01 22:37",
-      "publishedAt": "2027-01-01T14:37:00+00:00"
+      "id": "wire-fedb4e",
+      "source": "247Sports",
+      "title": "SEC's first availability report shows a pair of Bulldogs in question ahead of league opener against Alabama",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPV1RxaHZoc2V4Y3BwekxzbVlnSkozaG9HQ1FsUVdwZkdBU3Z2UUhMaTlPalR2dThrOWdaY1dvdmlITWVPSnNQWlZFOGZobHpXN3FJWnJhZ1Vyd3pLZXUwT1YyS3J5YW90XzNPWjZNdW5DUktieFJVTXdtMEw4dV9LejhxS0oxVGZxdWZaOGRJZ3FacHNkZmxFOVpTSi1NQmUxYWVNVWtfZk5xNlN6d0FzMWlKcm5xLVktR0JMQTVZWUxQTXNHVkxyaXhkSXZ4bXlyWEpSRXRrVWZqNzJzUnRfTHBB?oc=5",
+      "displayTime": "01/02 09:18",
+      "publishedAt": "2027-01-02T01:18:45+00:00"
     },
     {
-      "id": "wire-adab66",
-      "source": "AOL.com",
-      "title": "A Congressman on the Panel Investigating Nvidia Just Sold Nvidia Stock",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRVRDd0c0NkNCdURzWlo4VGYzX1JOd1Bjd0E4NHUzRXNEakFoYkJPSWl2bW9QOTZyakMwWVJtSGcySkNoYWp6dlNmY3l1TkkzeGZHM2FYRWxQbjNuUjZGeVhCbXdJMFg4VDg5Tk4xeDI0cFZtalZSWVh3SHlMaWdGVDVsTk44X0JVcjdRQ2dkMEk?oc=5",
-      "displayTime": "01/01 22:22",
-      "publishedAt": "2027-01-01T14:22:47+00:00"
+      "id": "wire-5a5da6",
+      "source": "Rebellion Research",
+      "title": "SEC guidelines on AI investment advisors and key obligations",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOdU1VRXM5X3hWeUJWWElQVHktY3JVQ2J2SEFWcDNESEp5VEdXYldFbEhWdTlPUHRVcFV3cktFT1pvRVdyM1JvZkpYZ3VDbnQxMW9NbWY5enhDazVuSFBwbWF3RFRyZ0paSVM3OGg5ZzNqYk1NRGh6SGhSZVdzc3dLY1JIbjNJT05aZVBtOXBqTjkwYldkU3Jac0Z3?oc=5",
+      "displayTime": "01/02 09:09",
+      "publishedAt": "2027-01-02T01:09:34+00:00"
     },
     {
-      "id": "wire-180f93",
-      "source": "Heavy.com",
-      "title": "3 Alabama Basketball Players Who Could Determine the Tide’s SEC Fate",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPcVVXQ0hzRVdWSTR6c1pmVThPZzJWWW5XTzRQNnJZRmRQM1A0VWxzemJUSGRueXMzcFAzbWg0ZnZZLWhXS3hwblRZbXVxSWtaT2FrWG8zb2NCYmNjMmUyNkFELXg2eXBZSUs2LVZxUFRzZ3dGMWVCcUwzV0hvM1BZMG5lMGJRTHRqZUpjU3o4cFoyVDZVbl9scXgwcEJiTFNfbWNKM0pZWFk3c1RFOHllMjRMLVUtOHAwNmkydG56TUZ4Wi0xLXhPbzBNMEJOWkUwaWczXw?oc=5",
-      "displayTime": "01/01 22:22",
-      "publishedAt": "2027-01-01T14:22:14+00:00"
+      "id": "wire-cd644d",
+      "source": "BVM Sports",
+      "title": "Punt Block provides Peach Bowl opening score | Georgia vs. BYU | 2027 SEC Football",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdkFBT1ZWYnRmNWdKN1llSWdnQnNQVFVOX3ZaTHdPQS1mb25nR1laQUJ4cEVUNGQyTVRBV2VSTDFGR3FhY2ppamkxa0hHVHZlQzRYR0JaMTBzUHBic3k0SE8wYjd3ZFRnTk1temVFazU5QVI0eHpLRHEtWmo1VFVmRzBUUWJiVkRPLVhvTE5heGRqdi1pTXJXS0ZCMklCY1pKQlp3clJONTFOenpVZWRDNQ?oc=5",
+      "displayTime": "01/02 09:09",
+      "publishedAt": "2027-01-02T01:09:03+00:00"
     },
     {
-      "id": "wire-b243c5",
-      "source": "WIRE",
-      "title": "A Congressman on the Panel Investigating Nvidia Just Sold Nvidia Stock - 24/7 Wall St.",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPa09DLVBPbDByM3VsRjVIZ0hjM3g1QlVrNXVYcFpyVzJwRERFb2FmY3llalo0V1JmQTBWR21lenFDcUJ3MFRqVWlZeFAxeGx6ckRxUTJlVV9VT01xZXFaZUo5RzlQT1ZyOUYybGV1YlBJVnlzVUhPS2JYejgyLXd0VXA2THN1VXkwTTEtdEpnZElqS1UxbnFRRHJFNEFGcEswVWMtVU1QcGFzTXRDUFJQSWl0WkE?oc=5",
-      "displayTime": "01/01 22:22",
-      "publishedAt": "2027-01-01T14:22:00+00:00"
+      "id": "wire-2c945f",
+      "source": "On3",
+      "title": "Kentucky's best opportunity for an SEC road win comes Saturday",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQVGlDU1FVejB1ZTAwTndUTzluZkg0OV9TYWpuQ2lITnh0aXVta1g1SnI3REVWTlRkenpWZEdLTGJPQW1qVHg3aW4tR3Mzbkdmd1FJb2RsODZGLXNSOFlDa2toMjFLUGxNS0JMMUFvM1VWZHliZGZFbzhvejFpbExMek9lN0JmZEw3a1VyeUFvVUxYZldJSEJzbW5wTjRpWnExX2tyVDdCMXRxMGtIM3NBZQ?oc=5",
+      "displayTime": "01/02 09:05",
+      "publishedAt": "2027-01-02T01:05:14+00:00"
     }
   ],
-  "dataTime": "2027-01-01T14:40:34+00:00",
+  "dataTime": "2027-01-02T01:41:00+00:00",
   "rss": {
     "status": "ok",
-    "fetchedAt": "2027-01-01T14:51:58.700706+00:00",
+    "fetchedAt": "2027-01-02T01:59:10.669254+00:00",
     "feedsOk": 4,
     "feedsTotal": 4,
     "freshNews": 6,
