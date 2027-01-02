@@ -390,3 +390,8 @@
 .jr-chain-dated span{min-width:0;overflow-wrap:anywhere}.jr-chain-dated small{font-size:10px}
 @media(max-width:760px){#js-options .jr-option-conclusion{grid-template-columns:1fr}#js-options .jr-option-core-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.jr-option-controls-row #js-option-filters{flex-basis:100%}.jr-option-controls-row #js-option-import{margin-left:auto}.jr-chain-dated{font-size:10px}}
 @media(max-width:450px){#js-options .jr-option-core td{padding:4px 2px}.jr-chain-dated{grid-template-columns:1fr}.jr-chain-dated span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}.jr-chain-dated small{font-size:9px}.jr-option-metric button,.jr-option-help{min-height:30px}}
+
+/* residual-fix 2027-01-02: fold titles wrap instead of truncating on mobile */
+.jr-fold>summary{overflow-wrap:anywhere;line-height:1.45;white-space:normal}
+.jr-sub{overflow-wrap:anywhere}
+@media(max-width:650px){.jr-head h2{letter-spacing:.02em}.jr-fold>summary{font-size:13px}}

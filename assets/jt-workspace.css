@@ -329,3 +329,17 @@ body.jt-dense #jtWorkspace>section:has(>.jt-fold-head){padding-left:0!important;
 #jtWorkspace #sec-breadth .jtb-detail>summary{flex-wrap:wrap}
 #jtWorkspace #sec-breadth .jtb-detail>summary:after{margin-left:auto;flex:none}
 @media(max-width:759px){#jtWorkspace #jt-lifecycle .jtll-stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* residual-fix 2027-01-02: quick search dark theme, anchor clearance, mobile truncation */
+.jt-quick-search{background:#0d1623!important;border:1px solid #243548!important;border-radius:9px}
+.jt-quick-search input{background:transparent!important;color:#e8f2fb!important;min-width:0}
+.jt-quick-search input::placeholder{color:#8ba7ba!important;opacity:1}
+.jt-quick-search button{background:#12313a!important;color:#9fe8da!important;border:1px solid #2b5a63!important;white-space:nowrap}
+@media(max-width:759px){
+ html{scroll-padding-top:96px}
+ #jtWorkspace [id]{scroll-margin-top:92px}
+ #jtWorkspace{padding-bottom:110px}
+ #sec-chart input#terminalSymbolInput{width:100%!important;max-width:100%}
+ #sec-chart .section-body>div:first-child>div:first-child{flex:1 1 100%;min-width:0}
+ .jt-fold-head h3,.jt-sub-title{overflow-wrap:anywhere;line-height:1.35}
+}
