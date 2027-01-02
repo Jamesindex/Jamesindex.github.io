@@ -1,3 +1,4 @@
+window.JTAuth.ready.then(()=>{
 (function ui(){
  const $=x=>document.getElementById(x),root=$('jt-intelligence');if(!root)return;
  const esc=x=>String(x??'--').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -61,17 +62,17 @@
    const opt=$('jt-options-health');
    if(opt){
      const p=state.site?.options;
-     const cloud=document.querySelector('meta[name="jt-private-cloud"]')?.content==='1';
+     const cloud=window.JTAuth.active();
      const o=cloudOptions;
      const stateLabel=!cloud?'':!o?'等待状态':({ok:'接口可用',empty:'本次无合约',error:'接口异常',never:'本实例尚无记录',not_configured:'未配置'}[o.state]||'状态待确认');
-     const status=cloud?'私人云 · Alpaca indicative · '+stateLabel:p?.delivery==='local_only'?'本地导入 · 未开放自动行情':'状态待确认';
+     const status=cloud?'授权工作台 · Alpaca indicative · '+stateLabel:p?.delivery==='local_only'?'未登录 · 授权后查看':'状态待确认';
      const quoteAge=o?.quoteAt?age(parse(o.quoteAt)):null;
      const cloudCells=[['结论',o?.lastSymbol?o.lastSymbol+' · '+(o.lastCount??'--')+' 合约':'--'],
        ['采集时间',o?.lastAsOf?fmt(parse(o.lastAsOf)/1000)+' 北京':'--'],
        ['报价年龄',Number.isFinite(quoteAge)?elapsed(quoteAge):'--'],
        ['抽样',o?(o.truncated?'部分抽样（已截断）':'部分抽样'):'--'],
        ['行情口径','indicative · 非 OPRA'],['量 / OI',o?('延迟口径'+(o.oiDate?' · OI '+o.oiDate:'')+(o.anomalyCount!=null?' · 异动 '+o.anomalyCount:'')+' · 成交延迟约15分钟'):'延迟口径']];
-     opt.innerHTML='<div class="jti-sub"><b>期权研究数据</b><span>'+esc(status)+'</span></div><div class="jt-v5-option-health">'+(cloud?cloudCells:[['数据模式',p?.delivery==='local_only'?'本地导入':'待确认'],['自动更新',p?.delivery==='local_only'?'未启用':'待确认'],['IV / OI / 累计量','以实际导入字段为准']]).map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="jti-footer">'+(cloud?'私有云端期权仅供本人研究观察；成交延迟约15分钟，OI 为日终口径，采集时间不等于报价时间；量/OI 只观察参与度，不推断方向。状态为 Worker 实例内存记录，重启后重新累计；最近错误 '+(o?.lastError||'无')+'。':'公开页面不提供自动期权行情；导入仅在当前浏览器使用。')+'</p>';
+     opt.innerHTML='<div class="jti-sub"><b>期权研究数据</b><span>'+esc(status)+'</span></div><div class="jt-v5-option-health">'+(cloud?cloudCells:[['数据模式',p?.delivery==='local_only'?'需授权登录':'待确认'],['自动更新',p?.delivery==='local_only'?'登录后按需':'待确认'],['IV / OI / 累计量','以实际导入字段为准']]).map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="jti-footer">'+(cloud?'授权期权仅供获授权用户研究观察；成交延迟约15分钟，OI 为日终口径，采集时间不等于报价时间；量/OI 只观察参与度，不推断方向。状态为 Worker 实例内存记录，重启后重新累计；最近错误 '+(o?.lastError||'无')+'。':'登录授权后可在本网站按需查看期权行情；未登录不读取私有接口。本地导入仅在当前浏览器使用。')+'</p>';
    }
    const local=window.jtPrivateHealth||null;
    if(opt&&local){
@@ -156,8 +157,8 @@
    cloudOptions={state:d.state,lastSymbol:d.symbol,lastCount:d.count,lastAsOf:d.asOf,lastQuoteAt:d.quoteAt,quoteAt:d.quoteAt,truncated:d.truncated,lastError:d.error};
    pipeline();});
  async function refreshCloudOptions(){
-   if(document.querySelector('meta[name="jt-private-cloud"]')?.content!=='1')return;
-   try{const r=await fetch('/_private/status',{credentials:'same-origin',cache:'no-store'});
+   if(!window.JTAuth.active())return;
+   try{const r=await window.JTAuth.fetch('/_private/status',{credentials:'same-origin',cache:'no-store'});
      if(!r.ok)throw Error('status');const v=await r.json(),o=v?.options;
      if(o)cloudOptions={...o,quoteAt:o.lastQuoteAt};
    }catch{if(!cloudOptions)cloudOptions={state:'error',lastError:'status_unavailable'}}
@@ -207,3 +208,5 @@
  setInterval(()=>{if(!document.hidden)clock();},1000);clock();
  refresh();setInterval(()=>{if(!document.hidden)refresh();},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock();refresh();}});
 })();
+
+});
