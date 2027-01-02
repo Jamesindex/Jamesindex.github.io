@@ -299,28 +299,64 @@
   "history": [
     {
       "date": "12/06",
-      "score": 74
+      "score": 74,
+      "versionBreak": {
+        "from": null,
+        "to": "v1.5-voo-session-validated",
+        "reason": "legacy_unversioned",
+        "comparable": false
+      }
     },
     {
       "date": "12/07",
-      "score": 75
+      "score": 75,
+      "versionBreak": {
+        "from": null,
+        "to": "v1.5-voo-session-validated",
+        "reason": "legacy_unversioned",
+        "comparable": false
+      }
     },
     {
       "date": "12/08",
-      "score": 75
+      "score": 75,
+      "versionBreak": {
+        "from": null,
+        "to": "v1.5-voo-session-validated",
+        "reason": "legacy_unversioned",
+        "comparable": false
+      }
     },
     {
       "date": "12/09",
-      "score": 76
+      "score": 76,
+      "versionBreak": {
+        "from": null,
+        "to": "v1.5-voo-session-validated",
+        "reason": "legacy_unversioned",
+        "comparable": false
+      }
     },
     {
       "date": "12/10",
-      "score": 69
+      "score": 69,
+      "versionBreak": {
+        "from": null,
+        "to": "v1.5-voo-session-validated",
+        "reason": "legacy_unversioned",
+        "comparable": false
+      }
     },
     {
       "day": "12/10",
       "date": "12/10 15:12",
-      "score": 69
+      "score": 69,
+      "versionBreak": {
+        "from": null,
+        "to": "v1.5-voo-session-validated",
+        "reason": "legacy_unversioned",
+        "comparable": false
+      }
     },
     {
       "marketDate": "2025-05-02",
@@ -340,7 +376,13 @@
       "linearScore": 78,
       "nonlinearAdj": 0,
       "isolated": true,
-      "note": "孤立历史点，与近期序列间隔逾一年；历史图已断开，不与近期同口径连线"
+      "note": "孤立历史点，与近期序列间隔逾一年；历史图已断开，不与近期同口径连线",
+      "versionBreak": {
+        "from": "v1.4-voo-aligned",
+        "to": "v1.5-voo-session-validated",
+        "reason": "missing_factor_scores",
+        "comparable": false
+      }
     },
     {
       "marketDate": "2026-12-09",
@@ -358,7 +400,13 @@
       },
       "score": 72,
       "linearScore": 72,
-      "nonlinearAdj": 0
+      "nonlinearAdj": 0,
+      "versionBreak": {
+        "from": "v1.4-voo-aligned",
+        "to": "v1.5-voo-session-validated",
+        "reason": "missing_factor_scores",
+        "comparable": false
+      }
     },
     {
       "marketDate": "2026-12-10",
@@ -376,12 +424,18 @@
       },
       "score": 75,
       "linearScore": 75,
-      "nonlinearAdj": 0
+      "nonlinearAdj": 0,
+      "versionBreak": {
+        "from": "v1.4-voo-aligned",
+        "to": "v1.5-voo-session-validated",
+        "reason": "missing_factor_scores",
+        "comparable": false
+      }
     },
     {
       "marketDate": "2026-12-11",
       "recordedAt": "12/14 22:29",
-      "modelVersion": "v1.4-voo-aligned",
+      "modelVersion": "v1.5-voo-session-validated",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
       "weights": {
@@ -402,12 +456,19 @@
         "curve": 66,
         "ma_dev": 47,
         "fg": 67
+      },
+      "migratedFrom": "v1.4-voo-aligned",
+      "migration": {
+        "method": "revalidated_exact",
+        "vooDev200Pct": -4.1,
+        "migratedAt": "2027-01-02 12:35 北京时间",
+        "note": "权重/profile未变；factorScores复算与原分一致；VOO 200交易日窗口完整且ma_dev复算一致，分数未改"
       }
     },
     {
       "marketDate": "2026-12-14",
       "recordedAt": "12/15 21:42",
-      "modelVersion": "v1.4-voo-aligned",
+      "modelVersion": "v1.5-voo-session-validated",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
       "weights": {
@@ -428,12 +489,19 @@
       },
       "score": 74,
       "linearScore": 74,
-      "nonlinearAdj": 0
+      "nonlinearAdj": 0,
+      "migratedFrom": "v1.4-voo-aligned",
+      "migration": {
+        "method": "revalidated_exact",
+        "vooDev200Pct": -5.2,
+        "migratedAt": "2027-01-02 12:35 北京时间",
+        "note": "权重/profile未变；factorScores复算与原分一致；VOO 200交易日窗口完整且ma_dev复算一致，分数未改"
+      }
     },
     {
       "marketDate": "2026-12-15",
       "recordedAt": "12/16 20:55",
-      "modelVersion": "v1.4-voo-aligned",
+      "modelVersion": "v1.5-voo-session-validated",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
       "weights": {
@@ -454,12 +522,19 @@
       },
       "score": 75,
       "linearScore": 75,
-      "nonlinearAdj": 0
+      "nonlinearAdj": 0,
+      "migratedFrom": "v1.4-voo-aligned",
+      "migration": {
+        "method": "revalidated_exact",
+        "vooDev200Pct": -6.38,
+        "migratedAt": "2027-01-02 12:35 北京时间",
+        "note": "权重/profile未变；factorScores复算与原分一致；VOO 200交易日窗口完整且ma_dev复算一致，分数未改"
+      }
     },
     {
       "marketDate": "2026-12-16",
       "recordedAt": "12/17 20:53",
-      "modelVersion": "v1.4-voo-aligned",
+      "modelVersion": "v1.5-voo-session-validated",
       "profileKey": "e2a466809d",
       "口径": "0-100崩盘脆弱度·VOO单标的·零权重剔除·Midrank分位·同口径历史隔离",
       "weights": {
@@ -488,7 +563,14 @@
           "revisedScore": 75,
           "note": "播客已发布76分，后续重算为75分；差异在此标注，已发布分数不回改"
         }
-      ]
+      ],
+      "migratedFrom": "v1.4-voo-aligned",
+      "migration": {
+        "method": "revalidated_exact",
+        "vooDev200Pct": -5.39,
+        "migratedAt": "2027-01-02 12:35 北京时间",
+        "note": "权重/profile未变；factorScores复算与原分一致；VOO 200交易日窗口完整且ma_dev复算一致，分数未改"
+      }
     },
     {
       "marketDate": "2026-12-17",
@@ -522,7 +604,13 @@
           "revisedScore": 72,
           "note": "播客已发布73分，后续重算（12/19）为72分；差异在此标注，已发布分数不回改"
         }
-      ]
+      ],
+      "versionBreak": {
+        "from": "v1.4-voo-aligned",
+        "to": "v1.5-voo-session-validated",
+        "reason": "voo_window_not_validated_yet",
+        "comparable": false
+      }
     },
     {
       "marketDate": "2026-12-18",
@@ -548,7 +636,13 @@
       },
       "score": 72,
       "linearScore": 71,
-      "nonlinearAdj": 1
+      "nonlinearAdj": 1,
+      "versionBreak": {
+        "from": "v1.4-voo-aligned",
+        "to": "v1.5-voo-session-validated",
+        "reason": "voo_window_not_validated_yet",
+        "comparable": false
+      }
     },
     {
       "marketDate": "2026-12-31",
@@ -574,7 +668,13 @@
       },
       "score": 72,
       "linearScore": 69,
-      "nonlinearAdj": 3
+      "nonlinearAdj": 3,
+      "versionBreak": {
+        "from": "v1.4-voo-aligned",
+        "to": "v1.5-voo-session-validated",
+        "reason": "superseded_by_current_model_same_date",
+        "comparable": false
+      }
     },
     {
       "marketDate": "2026-12-31",
