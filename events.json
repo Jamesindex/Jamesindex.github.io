@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02 10:55 北京时间",
-  "fetchedAt": "2027-01-02T02:55:19.592834+00:00",
+  "updatedAt": "2027-01-02 13:59 北京时间",
+  "fetchedAt": "2027-01-02T05:59:10.250803+00:00",
   "baseDate": "2027-01-02",
   "macros": [
     {
@@ -33,6 +33,16 @@
   ],
   "news": [
     {
+      "id": "news-e14c47",
+      "channel": "CNBC 科技",
+      "title": "Domain experts: How industry experience can help you land your dream AI job",
+      "summary": "AI startups are hiring for industry know-how, not just engineering skills.",
+      "link": "https://www.cnbc.com/2027/01/02/ai-jobs-industry-experience-domain-experts.html",
+      "displayTime": "01/02 13:01",
+      "publishedAt": "2027-01-02T05:01:01+00:00",
+      "tagClass": "text-sky-300"
+    },
+    {
       "id": "news-37c44e",
       "channel": "Yahoo 聚合",
       "title": "TIM's Billing AI Cuts Call Handling Time by 86%",
@@ -50,6 +60,16 @@
       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWFF5SUhQdDVUYTVFSHJwemFqa3NSTkptMVhkSmlsMWF0elJ2aURHZnNBZE5LWUR6ajV0LWZ3M3Vzb1BmZ2dqX2NNODBxekJ6ZVBnRGlibXotczJZUmlKU1RkQktPMXB3a3FCX2NjMTlSdDJfTVdQUjQtUGVUOWd2bDFocUQxUjF3T01abmpUbnZzU3BDNWNOOURXZENuanpVdmFR?oc=5",
       "displayTime": "01/02 09:53",
       "publishedAt": "2027-01-02T01:53:38+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-0270ef",
+      "channel": "Yahoo 聚合",
+      "title": "3 U.S. Utility Stocks With AI Data Center Power Demand Exposure",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQR1MydW1EUFF1eUVCUEJxdm5GSFNKUXhjX0x5WmVRUUJsajdXVmdNQXF3aHVELWViMU1QYVgwekJzcTBDbU5wd3lQeFpLVzBQd3c1cDM2ZF9GNEVNeWNndkZQZ2xoNG5vSlhldTk1NHY4VWJrTGpwUFhZWEE4Q2RHVXlzU2M?oc=5",
+      "displayTime": "01/02 09:28",
+      "publishedAt": "2027-01-02T01:28:56+00:00",
       "tagClass": "text-emerald-300"
     },
     {
@@ -71,82 +91,62 @@
       "displayTime": "01/02 08:35",
       "publishedAt": "2027-01-02T00:35:27+00:00",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-f905d5",
-      "channel": "Yahoo 聚合",
-      "title": "US and Israel launch major new round of strikes on Iran, raising prospect of renewed market disruption",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNb3MyUkF3M1ptbmx5WVpDXzZlcVU0LWNFZEJXd0hKUlpaQWtPbHRzcTVDRnlZSnNqUGZtbGZJLV83SDFZQURJV09BQkl4MVFIWkZnWmF1Z3BVajRNajNkc1llM0VNX0pZNURvbjhSUVNfenI2RjEzTmFtdWk4LVRSTk9Wb21IOExSa2xob1otaUVkSU5Nc1pIMUdnV0p4S19oVHUtaVRha2tLLUhOS2ZfX0tMMmxHUGZ4bEUwY2hkUUVnRXJPNGp6d2lsdktFY0hXWHowRU01a3NzZ2VxZ05RZ0lNLWpJMFY5NWw0RlJESQ?oc=5",
-      "displayTime": "01/02 07:41",
-      "publishedAt": "2027-01-01T23:41:28+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-f556fb",
-      "channel": "Yahoo 聚合",
-      "title": "Prediction: Nvidia Will Cut Forward Guidance Within the First Few Months of 2027",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcFNwWko0RVJTYmZ4X2loQWdaWHdNVmRVdlRVUkc5N3NOV0JfcllWSExqcHJxdEhpVW0zQkFGLU1nUDJVV1RXaC1zYTZxcHQ3MFNKYWlRNE5VTUgzeGJFeEJxZHJrS2NuR3pTRzBBbHdPTkU2ODJKT25MUFdLb2tvYnlJTEQxSmxieTVaYkF2SDhZSnpmckpmWmtvSnFrbGEtbmhhcHhn?oc=5",
-      "displayTime": "01/02 06:53",
-      "publishedAt": "2027-01-01T22:53:02+00:00",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-5da14d",
-      "source": "KNBR",
-      "title": "No. 2 Texas, No. 8 Florida square off to open SEC play",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOb0JjTm01MFVqSnY3SnpYOE1qWkRFMllaUngwWXdhX0F5VmNLT19pTEpOY2dYRDFwcjZTTV81ajJZdU05YmwtRWhvY2NjaWdsQ0Y3UzVwZ1BSdDJZUll0SDY0TWlPMU5WUzVqekFYS0txVFZCTmxpYkJqajRkdVZ6OVpvcnVfZE83a1JZbWJnMTQ2ZWs2V0k1clVCYw?oc=5",
-      "displayTime": "01/02 10:47",
-      "publishedAt": "2027-01-02T02:47:31+00:00"
+      "id": "wire-214f4c",
+      "source": "Field Level Media",
+      "title": "PJ Haggerty, No. 23 Texas A&M ride win streak into SEC opener vs. Auburn",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMW9fY3NVYnYwLWptQmdyNTJMSjdHVDlROGRGb04wZGhMTzBKcmdORW1RbGltTWNUclNnY0NmZ2V2a0VlZ1dHR3dNV3lodFlkSVFmR3NzUmw2R19YRVJOdjhSM1FGWnZuSjdYaU1xdzFtQ3IwV1dZdk5XWGJDZmNXMURZcGRPX2x6UEdfN3czNzlRLW00OENJTHltbS1aMS1QQmlhYnBR?oc=5",
+      "displayTime": "01/02 13:42",
+      "publishedAt": "2027-01-02T05:42:52+00:00"
     },
     {
-      "id": "wire-f3c194",
-      "source": "GameGPU",
-      "title": "PC users can grab Payday 3 with NVIDIA DLSS 4.5 support for $0.",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPNXpfS2pqcDlMV3dSbER0eksyRHZSNUUtRkZlX0FTRlhpVTV2Z25aeW1PamtXR3RXRW15LWVRNktFYjZUcGlLekIzTGx5b21fUjUwOXBvQjVDVUpmMERqMFd2eHpDeTh4RGp1TEw4cFFIMVY3Ymt2NUFkZ1ZOV1I2Z0ZfOWpldEpIV0ZpMFd6dWRMZVp1ajh4RERBQVkxWHZSLWtxR2xlbTVqd2VPbVFYeGJlbi1VWXM?oc=5",
-      "displayTime": "01/02 10:30",
-      "publishedAt": "2027-01-02T02:30:37+00:00"
+      "id": "wire-88e74c",
+      "source": "The Lufkin Daily News",
+      "title": "US restricts China's access to AI chips following Nvidia scandal",
+      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNdnlCRWxJZnNOaGhMQzl2T1hhaGhyV0MtR0FNanltRDVaTzFvUFRjR3NjRjVfTUZCWG13TmJVRUZCeHEySnZoZUFzSC1CWVlua0l4TjI5M3MzelkyVzhEOS1zSk96aHVkbUZZZ0EzUHlWUkJ1Z2JxR0ZpekV6LXM4UVExSWsxcFp0T1FrLTRyaU9hOExUQzZjRU9IZUpDdjVSWmZNeXJac2JUTmZLX0ZZa3JsTUM2LUdDaGRhbHROUFI4c3RCYTFrVmUyalFIQTFzZHh3N0lQa0dlN011WFdpX1FFQmtDSUtYWjRZMUo3cWVOOXR4LWc?oc=5",
+      "displayTime": "01/02 13:32",
+      "publishedAt": "2027-01-02T05:32:34+00:00"
     },
     {
-      "id": "wire-712e59",
-      "source": "Sports Illustrated",
-      "title": "Calipari, Razorbacks Set to Host Pair of Elite Recruits for Arkansas' SEC Opener",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSk4yMWluaUZQeTI4SEltcDB5ak01bWRZU09YVElXdVdSazZaVU04NTNpT1paclNLaS1NTFdfdXkzS3RZdWNPWlhqdWI1LTFLN3ZpUU5vQTJEMF9abGh0UDRYVld5b1l0RzhkcXhVd1hfdVZlaHUwZzI1TXR6dlkzYi1LaW9Ia29zWDAwRFlHbnMwVnpFbFNPbFBWeFlFcXNnSXNPZ2RyV3J5YzNpdXVNYWxtbHVONGM3LTVOOVcyb0FHTXZzSFZzbUVNbw?oc=5",
-      "displayTime": "01/02 10:30",
-      "publishedAt": "2027-01-02T02:30:00+00:00"
+      "id": "wire-b1e882",
+      "source": "Magzter",
+      "title": "NVIDIA CHIEF JENSEN HUANG SAYS WE'VE ACHIEVED AGI. BUT WHAT ON EARTH IS IT?",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxORm9tRElsSHZMODRLc0NpclJER2hYMmNaNVoyRjYzdGZaQ1dWV2RIeFc1UVl1RGxMRXQxcWF2NWY5dmVjZnhSYzBON2dqTS1tbjZ0bkJzeFN0a3JyTERSbHFvWHF5aW05YTB4RUtSRTE2WWVRZ1VWUU4xYTRFcTFCLU9nUTljV1hKYktIOXlPMEc3Vm9aMy1Hc3RPY1lqZER0alc3RVpkaXdyN1c2S1NMaGNjR283YXdpZDBLSzl0YU50ZUlfZk5KeWRaLXk3M3A0Y0E?oc=5",
+      "displayTime": "01/02 13:31",
+      "publishedAt": "2027-01-02T05:31:06+00:00"
     },
     {
-      "id": "wire-ac0c6b",
-      "source": "Saturday Down South",
-      "title": "Auburn hires former NFL, SEC defensive coordinator as co-DC",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeGNHVFJEYkoySTlFQjdKZGVPX2ZMemFCMWk5MU5YNk1Pbzd4cGpPSUJoM2hGelhXWmk2RGJmdGdXaldrX1czVGRLbUM1bEg0Z1o3UkxNYkd5azhFTmRjLU04YXVCSFRUTFU4UXdtU0plZkk1X2tfcUQ4ek9yMTI5b0pPUWNJOXJ6ajlDeExZek5LN1VEMEhOd0ZXcGx3VjdLbW9RdEt2cmphOS1ENFROV01paWlGQQ?oc=5",
-      "displayTime": "01/02 10:25",
-      "publishedAt": "2027-01-02T02:25:00+00:00"
+      "id": "wire-e317d9",
+      "source": "Traders Union",
+      "title": "Blue Whale expects to cut its Nvidia holding",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZkNPVWpaTmZMdGNLX0tEanZFcVYxYWtMN1hIQ3dNVUtjOHJNaUdJSGZSTk00RlZpa05ncDE1ZFp0bXV6OE5FSENUdW9UVUtOS0F0T01EYlhkcXBBV3dPNDN3Rjd4c2d5dWU1NmpURC04dUdNUkphNHJyckI0cEpGUV9URk9EdndNb3dZ?oc=5",
+      "displayTime": "01/02 13:25",
+      "publishedAt": "2027-01-02T05:25:35+00:00"
     },
     {
-      "id": "wire-971b6a",
-      "source": "Miami Herald",
-      "title": "Larry Vickers calls for defensive improvement after Auburn drops SEC opener",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1jNVU3MmlQd1B5U1RKN09scU5OOE9xV1dzQjJCeXpoY1lQVFFxaDdRZWs2bEQ5TWdXLVpWbXlLTDUtaGRNTmZ4dFpUYWI4WWJVeW9SZXd5WDdQeE52b0RERDhSb3JtNk0?oc=5",
-      "displayTime": "01/02 10:09",
-      "publishedAt": "2027-01-02T02:09:00+00:00"
+      "id": "wire-539803",
+      "source": "Yardbarker",
+      "title": "SEC Commissioner Greg Sankey Gets Last Laugh Over Conference Critics as Kirby Smart’s Georgia Ends CFP Win Drought: 'Number One'",
+      "link": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQU2p2eGxDTEt5N1BkNEp4Z1FLaGpzTl92eUtvQ1lPQXY5RDlpSGIyb01hVUpOeFFYMXVvTkptNkJZY3BxTS15TXFnT3hsdzlOU1pNemFrUktaRkwxYl96VzFVQ0FkUksyWUVhZ1B5ck1IaE9XOERvRUxxOVMyREdhdWhyblVvTFJjVFU3elZ5MmduaFNuV09QR2wyekJPai1HcDRHMXlDdEk2TGVwMEt3M3cxbGFYZHVwYXJWYkRNX2dReVJacUp2X1JDdG43RFAwUF9YR3VvdUk0ZnJNbjN2eFkyMTJINkp6dHhuSG9hb2NnWmxkXzdvNjhEM0w2ZDh5NkFHSElvVExoalRJSjhOSDg4bWUtNDIxaHZoY25MbUo?oc=5",
+      "displayTime": "01/02 13:20",
+      "publishedAt": "2027-01-02T05:20:58+00:00"
     },
     {
-      "id": "wire-d3ee5f",
-      "source": "NOLA.com",
-      "title": "LSU basketball may be without Donovan Dent for the SEC opener vs. South Carolina",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOeDBodzZXZmxmUEZRT1QtQXd2dFA3MEU2Uk1oN05FQklJbk9OZ0lUTjVienFIaG9Wc1U4SlFCWk1QY1hueERXX2JiSUNRRkhYYXAwYkRGQ0haOGN4RTU0Rk5DWU9Ka2V5THRrSldUWUJSSEJvdmdNLTlsdTlVR0dTNHZ2aDRUeEdxZi0wa2RORWZsOWtXZnBudnlCN2VwNFRzLW9ETnU3SEtaV2RpVzU5Wm9GWFBSUmJRQ1VmeGxEWS1ueVhnYmF2ZHhRVlgzVXJlck5fa2pmU1HSAd4BQVVfeXFMUDZYVW9nV0Z5d09ZTXZkX3FMcG5jei1tYzZIQ0xwaUpmS28tbDRKOG5hbDhtLWtPSW9EVkctU0xqXzJVUllLUW1CcWFoSWREWnhPNjM5SW9mWW1uQjJRa2h1UldmV092emxxbUFlWjY3X1lBSDFvMXVqbzhkMktTYmp2SURZWjJ0aW01bUF3VmFVVlo0ZElWU29zZzBhMmFtR3djVzhldVM5cGxZNUNtTWpMcE9lcmhzVjdNRkJlZlFMd3pvNjVrVW9wOXktMzdlb3BaVlR0M1lmaHVZNE5B?oc=5",
-      "displayTime": "01/02 10:05",
-      "publishedAt": "2027-01-02T02:05:20+00:00"
+      "id": "wire-272924",
+      "source": "WIRE",
+      "title": "Amid escalation in Iran, US Democrats prepare to impeach Trump - Bloomberg - Українські Національні Новини (УНН)",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNekVvZEZEZ2o5YXM1cWE0ZkdHMC1XZXd5RGpUenh0V01keUhkbDd6azFwUEZhVExMVm5oR3Q2RmpkUE9HSzBmaDRsdG1SdGtzYWZTeGEyd1dMb2hxQ0tRdjZCMVVySDdZVUxGV3llaC1SVGQ2QjY3aWxOQjVJazZZU3U1R2p6RlJPUlVTRGVWbEpmSDRVUHN6VFNB0gGYAUFVX3lxTE9DR1F2MGFRb0REVlJWSk5qRmFUTUFEX3FSaEdBTE1BX1NHUkdIdGpSQUY5TDAzLVFQNy1lUVdONGU1QUFiQ1lkWEFQVmxsWUFJWWJwMHRpYmJGNDRjdC1iZTUzYkdPWFhvNnpnUVM5WmJSdVVyMFhqbWMtdXIzSXI4dlplNzduektQdWlxWEdrbU5feUF5dU1R?oc=5",
+      "displayTime": "01/02 13:12",
+      "publishedAt": "2027-01-02T05:12:09+00:00"
     }
   ],
-  "dataTime": "2027-01-02T02:47:31+00:00",
+  "dataTime": "2027-01-02T05:42:52+00:00",
   "rss": {
     "status": "ok",
-    "fetchedAt": "2027-01-02T02:55:19.592834+00:00",
+    "fetchedAt": "2027-01-02T05:59:10.250803+00:00",
     "feedsOk": 4,
     "feedsTotal": 4,
     "freshNews": 6,
