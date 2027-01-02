@@ -120,7 +120,7 @@ function stage(g){
 const lifeStore={get(){try{return JSON.parse(localStorage.getItem('jt_workspace_lifecycle'))||{};}catch(e){return{};}},
   set(v){try{localStorage.setItem('jt_workspace_lifecycle',JSON.stringify(v));}catch(e){}}};
 const lifeSavedRaw=lifeStore.get();const lifeSaved=lifeSavedRaw&&lifeSavedRaw.v===2?lifeSavedRaw:{};
-const lifeState={open:lifeSaved.open===true,filter:lifeSaved.filter||null,group:null,ticker:null,showAll:false,pendingJump:null};
+const lifeState={open:lifeSaved.open===true,filter:lifeSaved.filter||null,filterExplicit:false,group:null,ticker:null,showAll:false,pendingJump:null};
 function saveLife(){lifeStore.set({v:2,open:lifeState.open,filter:lifeState.filter});}
 let lastRadar=null;
 // jt-observation-pool-v1
@@ -141,7 +141,7 @@ if(lifeEl)lifeEl.addEventListener('click',e=>{
   const st=e.target.closest('[data-jtll-stage]'),tg=e.target.closest('[data-jtll-toggle]'),
     mb=e.target.closest('[data-jtll-members]'),chip=e.target.closest('[data-jtll-ticker]'),lead=e.target.closest('[data-jtll-leader]'),
     more=e.target.closest('[data-jtll-more]'),close=e.target.closest('[data-jtll-close]');
-  if(st){const v=st.getAttribute('data-jtll-stage');
+  if(st){const v=st.getAttribute('data-jtll-stage');lifeState.filterExplicit=true;
     // 点谁看谁（Jen 2026-12-19 定稿）：点已展开阶段收起列表，再点展开；切换其他阶段不变
     if(lifeState.filter!==v){lifeState.filter=v;lifeState.group=null;lifeState.ticker=null;lifeState.showAll=false;lifeState.open=true;}
     else lifeState.open=!lifeState.open;}
@@ -238,12 +238,20 @@ function renderLifecycle(radar){
   const rows=groups.map(g=>({g,st:stage(g),p:persistence(g.lifecycle)}));
   const counts={};rows.forEach(r=>{if(r.st)counts[r.st]=(counts[r.st]||0)+1;});
   const order=['萌芽','扩散','过热','分化','转弱','退潮'];
-  const dominant=order.slice().sort((a,b)=>(counts[b]||0)-(counts[a]||0)||order.indexOf(b)-order.indexOf(a))[0];
+  // Conclusion must match the counts: a tie is named as a tie, and only a
+  // strict majority is '以X为主'; a mere plurality is '相对最多'.
+  const maxCount=Math.max(0,...order.map(s=>counts[s]||0));
+  const leaders=order.filter(s=>(counts[s]||0)===maxCount&&maxCount>0);
+  const dominant=leaders[0]||order[0];
+  const stagedTotal=rows.length-rows.filter(r=>!r.st).length;
   const hot=rows.filter(r=>r.st==='过热').map(r=>r.g.name);
   const ebb=rows.filter(r=>r.st==='退潮').map(r=>r.g.name);
   const weak=rows.filter(r=>r.st==='转弱').map(r=>r.g.name);
   const split=rows.filter(r=>r.st==='分化').map(r=>r.g.name);
-  let concl='结论：全部 '+rows.length+' 条主线以<b>'+esc(dominant)+'</b>为主';
+  let concl='结论：全部 '+rows.length+' 条主线（'+order.map(s=>s+' '+(counts[s]||0)).join(' · ')+'）；'
+    +(leaders.length>1?'<b>'+esc(leaders.join('与'))+'</b>并列最多（各 '+maxCount+' 条），并非单一阶段为主'
+      :maxCount>stagedTotal/2?'以<b>'+esc(dominant)+'</b>为主（'+maxCount+'/'+stagedTotal+' 条已定阶段）'
+      :'相对最多为<b>'+esc(dominant)+'</b>（'+maxCount+' 条，未过半）');
   if(hot.length)concl+='；'+esc(hot.join('/'))+' 已进入过热区（强度≥89、5日相对强度陡峭），后续看持续性分数是否回落——回落先于价格转弱，是退潮预警';
   if(split.length)concl+='；'+esc(split.join('/'))+' 进入分化（此前强势、5日动量冷却但未转负）';
   if(weak.length)concl+='；'+esc(weak.join('/'))+' 处于转弱（跑输基准、未确认退潮，不等于下跌）';
@@ -259,6 +267,10 @@ function renderLifecycle(radar){
     requestAnimationFrame(()=>scrollToMainlineRow(jumpName));
   }
   if(!lifeState.filter||!order.includes(lifeState.filter))lifeState.filter=dominant;
+  // Default/persisted selection of an empty stage (e.g. 过热 0) opens a
+  // populated stage instead; an explicit in-session click on an empty
+  // stage still shows its labelled empty state.
+  if(!lifeState.filterExplicit&&!(counts[lifeState.filter]>0)&&maxCount>0)lifeState.filter=dominant;
   const shown=rows.filter(r=>r.st===lifeState.filter);
   const status=!lifeState.open?'已折叠 · 当前选中「'+lifeState.filter+'」· 点阶段展开该阶段'
     :'已展开「'+lifeState.filter+'」'+shown.length+' 条'+(pendingRows.length?' · 另有 '+pendingRows.length+' 条待采集主线在下方':'')+' · 再点该阶段收起 · 点其他阶段切换';
@@ -267,7 +279,7 @@ function renderLifecycle(radar){
     +'<button type="button" class="jtll-toggle'+(lifeState.open?' on':'')+'" data-jtll-toggle aria-expanded="'+lifeState.open+'">'+(lifeState.open?'收起生命周期 ▴':'展开生命周期 ▾')+'</button></div>'
     +'<div class="jtll-concl">'+concl+'</div>'
     +'<div class="jtll-stages">'+order.map(s=>{const sel=lifeState.filter===s;
-      return '<button type="button" data-jtll-stage="'+s+'" aria-pressed="'+sel+'" aria-expanded="'+(sel&&lifeState.open)+'" class="'+(sel?'on':'')+'" title="'+(sel?(lifeState.open?'再点收起「'+s+'」':'点此展开「'+s+'」'):'点此展开「'+s+'」')+'">'+s+' '+(counts[s]||0)+'<small>'+(sel?(lifeState.open?'已展开 · 再点收起 ▴':'已选中 · 已折叠'):'展开 ▾')+'</small></button>';}).join('')+'</div>'
+      return '<button type="button" data-jtll-stage="'+s+'" aria-pressed="'+sel+'" aria-expanded="'+(sel&&lifeState.open)+'" class="'+(sel?'on':'')+'" title="'+(sel?(lifeState.open?'再点收起「'+s+'」':'点此展开「'+s+'」'):'点此展开「'+s+'」')+'">'+s+' '+(counts[s]||0)+'<small>'+(sel?(lifeState.open?'已展开 · 再点收起 ▴':'已选中 · 已折叠'):(counts[s]||0)?'展开 ▾':'暂无 · 点此确认')+'</small></button>';}).join('')+'</div>'
     +'<div class="jtll-status" aria-live="polite">'+status+'</div>'
     +(lifeState.open?(shown.length?shown.map(({g,st,p})=>{
       const lc=g.lifecycle||{};
@@ -316,7 +328,7 @@ function renderLiquidity(radar,quotes){
       hy&&ok(hy.price)?hy.price.toFixed(2)+'% '+(ok(hy.changeBps)?'<span class="'+(hy.changeBps<=0?'jtll-up':'jtll-down')+'">'+sgn(hy.changeBps)+'bp '+(hy.changeBps<0?'放松':hy.changeBps>0?'走阔':'持平')+'</span>':''):'--')
     +ind('美元指数','DXY · 52周区间位置 '+(dxy&&ok(dxy.week52Position)?Math.round(dxy.week52Position):'--')+'（高位=偏紧）· '+esc(dxy?.asOfDate||'--'),
       dxy&&ok(dxy.price)?dxy.price.toFixed(2)+' '+(ok(dxy.changePct)?'<span class="'+(dxy.changePct>=0?'jtll-up':'jtll-down')+'">'+sgn(dxy.changePct)+'%</span>':''):'--')
-    +ind('波动率','VIX · '+esc(vix?.asOfDate||'--'),
+    +ind('波动率','VIX · Yahoo报价 · '+esc(vix?.asOfDate||'--')+'（与六因子 FRED VIXCLS 日频口径/日期不同）',
       vix&&ok(vix.price)?vix.price.toFixed(2)+(vix.price>=20?' <span class="jtll-warn">仍偏高</span>':''):'--')
     +ind('股票池参与度','雷达股票池上涨 '+(ok(radar.up)?radar.up:'--')+'/'+(ok(radar.coverage)?radar.coverage:'--')+' · '+esc(radar.date||'--'),
       ok(breadth)?'<span class="'+(breadth>=55?'jtll-up':breadth<45?'jtll-down':'')+'">广度 '+breadth.toFixed(1)+'%</span>':'--')

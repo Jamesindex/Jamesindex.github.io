@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02 13:59 北京时间",
-  "fetchedAt": "2027-01-02T05:59:10.250803+00:00",
+  "updatedAt": "2027-01-02 16:40 北京时间",
+  "fetchedAt": "2027-01-02T08:40:19.590947+00:00",
   "baseDate": "2027-01-02",
   "macros": [
     {
@@ -32,6 +32,26 @@
     }
   ],
   "news": [
+    {
+      "id": "news-c1f75e",
+      "channel": "Yahoo 聚合",
+      "title": "Renewed attacks on Iran put fresh upward pressure on oil prices",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU0lYTzlyTnRrWUJCZzhvelAzNnhCQWg5MnN6RmU5Q1lUTzR6c3dURFp2VF94X2w5dkFTS21JNTVMS0c2SXljTzdLc0ZsM3N6VGVONC1MQlh0NTByMVRaSUpodmY1czFBbVBWRVM5M3A2dEI5eWJLSVV2V24wUHI1aXl0YXp1QkVPOUo0VTNGMGs?oc=5",
+      "displayTime": "01/02 14:56",
+      "publishedAt": "2027-01-02T06:56:04+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-88e74c",
+      "channel": "Yahoo 聚合",
+      "title": "US restricts China's access to AI chips following Nvidia scandal",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0xMFJlYnZKX05nVnNTUTZZT1AyeVVDZ2xQcW1YLXNaQkpGMGF5bFk5cjdEb19kOEdrcXhSejZ5dFRjc0oxdTdyUVBxUXg4V01pY3VwQ25CNVpvS3l6MEYzU3l6a0VkcTVaX3JoNzA3OVd5UGlOTzZCOQ?oc=5",
+      "displayTime": "01/02 13:36",
+      "publishedAt": "2027-01-02T05:36:35+00:00",
+      "tagClass": "text-emerald-300"
+    },
     {
       "id": "news-e14c47",
       "channel": "CNBC 科技",
@@ -71,87 +91,52 @@
       "displayTime": "01/02 09:28",
       "publishedAt": "2027-01-02T01:28:56+00:00",
       "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-ec9a33",
-      "channel": "Yahoo 聚合",
-      "title": "Will AI Server Demand Change Dell Stock Narrative",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbzJwa3JXSE1wNXdCbTBKNXZKby1JdUF5WWpEcWNfWVhHNGE2R1YzVEFFTVRxYmQ0S3hYYWlwcTJpY0JldVk3NDd5UXp3cjdJTmpKRVRKdDJLLXJOV1l1RDVTS19ZTFRrN0I5XzdiLUxtN2o1NUVnWkdJem5qTnowR2txU0t3dmVINjQ1MTRFMHlhLUR6SVdr?oc=5",
-      "displayTime": "01/02 09:28",
-      "publishedAt": "2027-01-02T01:28:55+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-1e237b",
-      "channel": "Yahoo 聚合",
-      "title": "NVIDIA Stock And California Tech Shares After The Tax Fight ముగ",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRTl6QmZvRWQzMDVaeWJCUy1KckhPbXdfRnlId1NDTGNzLXM1Mi14TFNJZ0FSUVIyUVNPeGVDTHFheWhVSVQzNWd4bG0zeUwzdjhvTkw1YXJGZnFQZlgtRHN6dHZ2OGh6dnFiWDZpeVdYYW1VSjJCcWd5MFpiMnpwNGxscEpCcHJWN2ZHaWFZcUlnWGV2Q2tpQjM0U0kzd1lOZmRacG5DaGZUdw?oc=5",
-      "displayTime": "01/02 08:35",
-      "publishedAt": "2027-01-02T00:35:27+00:00",
-      "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-214f4c",
-      "source": "Field Level Media",
-      "title": "PJ Haggerty, No. 23 Texas A&M ride win streak into SEC opener vs. Auburn",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMW9fY3NVYnYwLWptQmdyNTJMSjdHVDlROGRGb04wZGhMTzBKcmdORW1RbGltTWNUclNnY0NmZ2V2a0VlZ1dHR3dNV3lodFlkSVFmR3NzUmw2R19YRVJOdjhSM1FGWnZuSjdYaU1xdzFtQ3IwV1dZdk5XWGJDZmNXMURZcGRPX2x6UEdfN3czNzlRLW00OENJTHltbS1aMS1QQmlhYnBR?oc=5",
-      "displayTime": "01/02 13:42",
-      "publishedAt": "2027-01-02T05:42:52+00:00"
+      "id": "wire-b7fc3a",
+      "source": "The Motley Fool",
+      "title": "Will Nvidia Stock Get Back to $240 in 2027? This Wall Street Analyst Says: Think Bigger.",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSHNvZzB4TUFIMl9uM3RYLTloNFZSOVpVXzJuNEVkSTBRNThXVmJTRGtFcUpBT2FaSUdSQTJqSnVKY0gybm1yZmxpNWI5UDRCRXY0X093Q1hfRWVwUWxPenhqdW9OMXdYc2Y4M05ENHhEeGVjQmF2blFfdVpqbFBPd1loRW1oX1pjdU5JZks0MV9jclNFUmlfSjF4Sm01UVlBenRsbkI4U3RjZXMtSzhPWE1VRC1LVEIzOGJhWDJfTGtFYXhMT2c?oc=5",
+      "displayTime": "01/02 16:30",
+      "publishedAt": "2027-01-02T08:30:01+00:00"
+    },
+    {
+      "id": "wire-c1f75e",
+      "source": "Reuters",
+      "title": "Renewed attacks on Iran put fresh upward pressure on oil prices",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaGpXZmlheEV0VWFmZjBKR25fSTAxYTlmRmVpZFZnX3VxN1pQUTRMWjMzcV90ckRnZnY2djNjM1AzVG5uTVNOdVpoUVpUekpWT0dZdXd5UC05VHN6SFVWN2s4OG9TRjcxaU11UzFXNzduaVVQT1ZaTlNCdUlybVZCZHctbmcwWjc2LUJXX0dsR2ZLaWxnbHNDcnBwUHYzeGc2YmFtRERtcmRJUERUMlE?oc=5",
+      "displayTime": "01/02 15:51",
+      "publishedAt": "2027-01-02T07:51:58+00:00"
+    },
+    {
+      "id": "wire-60db7f",
+      "source": "The Crypto Times",
+      "title": "No FOMC Committee: O’Beirne on Bitcoin’s Waystone Quantum Power Shift",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQck4waVF6M1MySE5aMzZWNUxSUzFUOFR2X1RqbGJhd1I1Z1VEVXNsM1ROUm5hNFIwQmVubXpiMzdxNC1DakFuWmZRdFJtdkNRZGhaZU00X1JhLV9Wb0w0c0xmM1NYTE9hdXBjQ3N2RDV2R0lXaHQ1TzJqbUhZbTVzTkYxNEJHUGwxbUJla1k1ZHZET2E4dVUwajBDd3Z3dWVROUx1YmoybDI?oc=5",
+      "displayTime": "01/02 15:35",
+      "publishedAt": "2027-01-02T07:35:17+00:00"
     },
     {
       "id": "wire-88e74c",
-      "source": "The Lufkin Daily News",
+      "source": "Reuters",
       "title": "US restricts China's access to AI chips following Nvidia scandal",
-      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNdnlCRWxJZnNOaGhMQzl2T1hhaGhyV0MtR0FNanltRDVaTzFvUFRjR3NjRjVfTUZCWG13TmJVRUZCeHEySnZoZUFzSC1CWVlua0l4TjI5M3MzelkyVzhEOS1zSk96aHVkbUZZZ0EzUHlWUkJ1Z2JxR0ZpekV6LXM4UVExSWsxcFp0T1FrLTRyaU9hOExUQzZjRU9IZUpDdjVSWmZNeXJac2JUTmZLX0ZZa3JsTUM2LUdDaGRhbHROUFI4c3RCYTFrVmUyalFIQTFzZHh3N0lQa0dlN011WFdpX1FFQmtDSUtYWjRZMUo3cWVOOXR4LWc?oc=5",
-      "displayTime": "01/02 13:32",
-      "publishedAt": "2027-01-02T05:32:34+00:00"
-    },
-    {
-      "id": "wire-b1e882",
-      "source": "Magzter",
-      "title": "NVIDIA CHIEF JENSEN HUANG SAYS WE'VE ACHIEVED AGI. BUT WHAT ON EARTH IS IT?",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxORm9tRElsSHZMODRLc0NpclJER2hYMmNaNVoyRjYzdGZaQ1dWV2RIeFc1UVl1RGxMRXQxcWF2NWY5dmVjZnhSYzBON2dqTS1tbjZ0bkJzeFN0a3JyTERSbHFvWHF5aW05YTB4RUtSRTE2WWVRZ1VWUU4xYTRFcTFCLU9nUTljV1hKYktIOXlPMEc3Vm9aMy1Hc3RPY1lqZER0alc3RVpkaXdyN1c2S1NMaGNjR283YXdpZDBLSzl0YU50ZUlfZk5KeWRaLXk3M3A0Y0E?oc=5",
-      "displayTime": "01/02 13:31",
-      "publishedAt": "2027-01-02T05:31:06+00:00"
-    },
-    {
-      "id": "wire-e317d9",
-      "source": "Traders Union",
-      "title": "Blue Whale expects to cut its Nvidia holding",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZkNPVWpaTmZMdGNLX0tEanZFcVYxYWtMN1hIQ3dNVUtjOHJNaUdJSGZSTk00RlZpa05ncDE1ZFp0bXV6OE5FSENUdW9UVUtOS0F0T01EYlhkcXBBV3dPNDN3Rjd4c2d5dWU1NmpURC04dUdNUkphNHJyckI0cEpGUV9URk9EdndNb3dZ?oc=5",
-      "displayTime": "01/02 13:25",
-      "publishedAt": "2027-01-02T05:25:35+00:00"
-    },
-    {
-      "id": "wire-539803",
-      "source": "Yardbarker",
-      "title": "SEC Commissioner Greg Sankey Gets Last Laugh Over Conference Critics as Kirby Smart’s Georgia Ends CFP Win Drought: 'Number One'",
-      "link": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQU2p2eGxDTEt5N1BkNEp4Z1FLaGpzTl92eUtvQ1lPQXY5RDlpSGIyb01hVUpOeFFYMXVvTkptNkJZY3BxTS15TXFnT3hsdzlOU1pNemFrUktaRkwxYl96VzFVQ0FkUksyWUVhZ1B5ck1IaE9XOERvRUxxOVMyREdhdWhyblVvTFJjVFU3elZ5MmduaFNuV09QR2wyekJPai1HcDRHMXlDdEk2TGVwMEt3M3cxbGFYZHVwYXJWYkRNX2dReVJacUp2X1JDdG43RFAwUF9YR3VvdUk0ZnJNbjN2eFkyMTJINkp6dHhuSG9hb2NnWmxkXzdvNjhEM0w2ZDh5NkFHSElvVExoalRJSjhOSDg4bWUtNDIxaHZoY25MbUo?oc=5",
-      "displayTime": "01/02 13:20",
-      "publishedAt": "2027-01-02T05:20:58+00:00"
-    },
-    {
-      "id": "wire-272924",
-      "source": "WIRE",
-      "title": "Amid escalation in Iran, US Democrats prepare to impeach Trump - Bloomberg - Українські Національні Новини (УНН)",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNekVvZEZEZ2o5YXM1cWE0ZkdHMC1XZXd5RGpUenh0V01keUhkbDd6azFwUEZhVExMVm5oR3Q2RmpkUE9HSzBmaDRsdG1SdGtzYWZTeGEyd1dMb2hxQ0tRdjZCMVVySDdZVUxGV3llaC1SVGQ2QjY3aWxOQjVJazZZU3U1R2p6RlJPUlVTRGVWbEpmSDRVUHN6VFNB0gGYAUFVX3lxTE9DR1F2MGFRb0REVlJWSk5qRmFUTUFEX3FSaEdBTE1BX1NHUkdIdGpSQUY5TDAzLVFQNy1lUVdONGU1QUFiQ1lkWEFQVmxsWUFJWWJwMHRpYmJGNDRjdC1iZTUzYkdPWFhvNnpnUVM5WmJSdVVyMFhqbWMtdXIzSXI4dlplNzduektQdWlxWEdrbU5feUF5dU1R?oc=5",
-      "displayTime": "01/02 13:12",
-      "publishedAt": "2027-01-02T05:12:09+00:00"
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGkxZzlfdE9kQkx0d01taGduM05ZVU9vS1M3QkloeldPVGVUNmNPMjd5VTR1LVd4ZVFUS2NtajFENnV6YXFUcXdYT1FFV000bmFiRGx1MlJJRFZFc3FJejg4SHRpdjhiVmxkVGtqcUpGUkNERlExSlNfcDFaVmlJZU92Y3JyUWpiTTZtODlVRW9Ed1RFQy1VUjFzanEtZnpPYXBIWWE3dEpZSmJ5VGtKN3NjczJPVFhQMEE?oc=5",
+      "displayTime": "01/02 13:49",
+      "publishedAt": "2027-01-02T05:49:06+00:00"
     }
   ],
-  "dataTime": "2027-01-02T05:42:52+00:00",
+  "dataTime": "2027-01-02T08:30:01+00:00",
   "rss": {
     "status": "ok",
-    "fetchedAt": "2027-01-02T05:59:10.250803+00:00",
+    "fetchedAt": "2027-01-02T08:40:19.590947+00:00",
     "feedsOk": 4,
     "feedsTotal": 4,
     "freshNews": 6,
-    "freshWires": 6,
+    "freshWires": 4,
     "wireOk": true,
+    "wireStatus": "ok",
     "fallbackUsed": false
   }
 }
