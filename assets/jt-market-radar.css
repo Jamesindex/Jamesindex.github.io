@@ -308,3 +308,34 @@
 #js-universe-result button span{overflow-wrap:anywhere}
 #js-universe-query{min-width:0;flex:1;max-width:440px}
 @media(max-width:759px){#sec-structure-intelligence #js-field{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#js-field .jr-field-lane{padding:9px}#js-field .jr-field-chips button{min-height:38px}#js-universe button{min-height:40px}}
+
+/* Focused workbench: identity stays visible and calls/puts stay paired on narrow screens. */
+#js-options-body{position:sticky;top:var(--jr-sticky-top,0px);z-index:8;background:#142332;border:1px solid #355066;border-radius:8px;padding:5px 10px;margin:8px 0;scroll-margin-top:calc(var(--jr-sticky-top,0px) + 8px)}
+#js-options-body .jr-option-selected{gap:5px 10px;padding:4px 0;align-items:center}
+#js-options-body .jr-option-selected strong{font-size:13px;color:#c2d8e5}
+#js-options-body [data-option-identity-expiry]{font-weight:650;color:#e8c183}
+#js-options-body .jr-option-age{flex-basis:100%;font-size:10px}
+#js-options .jr-option-core{width:100%;min-width:0;table-layout:fixed}
+#js-options .jr-option-core th,#js-options .jr-option-core td{text-align:center;white-space:normal;overflow-wrap:anywhere;padding:7px 5px}
+#js-options .jr-option-core th:nth-child(2){width:24%}
+#js-options .jr-chain-side b,#js-options .jr-chain-side small{display:block;line-height:1.45;font-variant-numeric:tabular-nums}
+#js-options .jr-chain-side small{font-size:10px;color:#a9bed1}
+#js-options .jr-chain-call b{color:#55c9a5}
+#js-options .jr-chain-put b{color:#d19ba8}
+#js-options .jr-option-core td:nth-child(2) button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#js-options .jr-option-core th{font-weight:700}
+#sec-structure-intelligence #js-field{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#js-field .jr-field-primary .jr-field-chips{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
+#js-field .jr-field-secondary{min-height:0}
+#js-field .jr-field-empty-lane{min-height:0}
+#js-field .jr-field-empty-lane .jr-field-title{margin-bottom:0}
+@media(max-width:450px){
+ #js-options-body{padding:4px 7px}
+ #js-options-body .jr-option-selected{gap:4px 7px}
+ #js-options-body .jr-option-selected b{font-size:16px}
+ #js-options-body .jr-option-selected a{font-size:10px;margin:0}
+ #js-options .jr-option-core th,#js-options .jr-option-core td{padding:6px 3px;font-size:11px}
+ #js-options .jr-chain-side small{font-size:9px}
+ #js-options .jr-option-core th:nth-child(2){width:25%}
+ #js-field .jr-field-primary .jr-field-chips{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+}

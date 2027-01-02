@@ -56,7 +56,10 @@
   const a=e.target.closest?.('a[href^="#jt-login"],#jt-access-entry');
   if(!a)return;e.preventDefault();e.stopImmediatePropagation();
   if(a.id==='jt-access-entry'&&session){await logout();return}
-  const p=new URLSearchParams((a.getAttribute('href')||'').split('?')[1]||'');await login({symbol:p.get('symbol'),horizon:p.get('horizon'),section:p.get('section')})
+  const p=new URLSearchParams(((a.getAttribute('href')||'').split('?')[1]||'').split('#')[0]);
+  const opts={symbol:p.get('symbol'),horizon:p.get('horizon'),section:p.get('section')};
+  if(session&&Date.now()<expires){if(/^[A-Z][A-Z0-9.-]{0,9}$/.test(opts.symbol||'')){window.dispatchEvent(new CustomEvent('jt:open-workbench',{detail:opts}));return}if(/^sec-[a-z-]+$/.test(opts.section||'')){const el=document.getElementById(opts.section);el?.classList.remove('section-collapsed');el?.scrollIntoView({block:'start'});return}}
+  await login(opts)
  },true);
  document.addEventListener('DOMContentLoaded',async()=>{const ok=await ready,entry=document.getElementById('jt-access-entry');if(entry){entry.href='#jt-login';entry.textContent=ok?'退出登录':'登录';entry.title=ok?'退出当前工作台会话（不退出 Cloudflare 单点登录）':'登录授权工作台';entry.setAttribute('aria-label',entry.title)}if((code||state)&&!ok)showError()});
  // BFCache must not restore private DOM after logout/navigation.

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T20:48:44.985725+00:00",
+  "updatedAt": "2027-01-02T01:56:05.729786+00:00",
   "quotes": {
     "VOO": {
       "price": 665.01,
@@ -64,9 +64,9 @@
       "unit": "USD"
     },
     "BTC": {
-      "price": 49217.6,
-      "changePct": -0.04,
-      "quoteTs": 1798824462,
+      "price": 47890.0,
+      "changePct": -3.06,
+      "quoteTs": 1798838636,
       "kind": "24h",
       "source": "Bitstamp",
       "symbol": "BTC",
@@ -291,9 +291,9 @@
       "week52AsOf": "2026-12-31"
     },
     "SPY": {
-      "price": 723.45,
+      "price": 723.41,
       "previousClose": 729.61,
-      "changePct": -0.8443,
+      "changePct": -0.8498,
       "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote",
@@ -305,9 +305,9 @@
       "week52AsOf": "2026-12-31"
     },
     "QQQ": {
-      "price": 662.56,
+      "price": 662.52,
       "previousClose": 669.63,
-      "changePct": -1.0558,
+      "changePct": -1.0618,
       "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote",
@@ -319,9 +319,9 @@
       "week52AsOf": "2026-12-31"
     },
     "BNO": {
-      "price": 60.61,
+      "price": 60.59,
       "previousClose": 57.07,
-      "changePct": 6.2029,
+      "changePct": 6.1679,
       "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote",
@@ -375,9 +375,9 @@
       "week52AsOf": "2026-12-30"
     },
     "HYG": {
-      "price": 75.6,
+      "price": 75.58,
       "previousClose": 76.08,
-      "changePct": -0.6309,
+      "changePct": -0.6572,
       "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote",
@@ -389,9 +389,9 @@
       "week52AsOf": "2026-12-31"
     },
     "LQD": {
-      "price": 101.6,
+      "price": 101.57,
       "previousClose": 102.67,
-      "changePct": -1.0422,
+      "changePct": -1.0714,
       "quoteTs": 1798750800,
       "source": "Finnhub",
       "kind": "quote",
