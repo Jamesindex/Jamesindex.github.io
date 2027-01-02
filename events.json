@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02 16:40 北京时间",
-  "fetchedAt": "2027-01-02T08:40:19.590947+00:00",
+  "updatedAt": "2027-01-02 21:32 北京时间",
+  "fetchedAt": "2027-01-02T13:32:03.689259+00:00",
   "baseDate": "2027-01-02",
   "macros": [
     {
@@ -33,108 +33,116 @@
   ],
   "news": [
     {
-      "id": "news-c1f75e",
+      "id": "news-6a9fa9",
       "channel": "Yahoo 聚合",
-      "title": "Renewed attacks on Iran put fresh upward pressure on oil prices",
+      "title": "The stock market's biggest blind spot could be geopolitics, not AI - Yahoo! Finance Canada",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU0lYTzlyTnRrWUJCZzhvelAzNnhCQWg5MnN6RmU5Q1lUTzR6c3dURFp2VF94X2w5dkFTS21JNTVMS0c2SXljTzdLc0ZsM3N6VGVONC1MQlh0NTByMVRaSUpodmY1czFBbVBWRVM5M3A2dEI5eWJLSVV2V24wUHI1aXl0YXp1QkVPOUo0VTNGMGs?oc=5",
-      "displayTime": "01/02 14:56",
-      "publishedAt": "2027-01-02T06:56:04+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNEVJamRlWmUwWlR2dnZOT3duQkpvX3RUSkFXVUFSdVFfNm94dXBNQTM5ckY1SWhINlNSZ2c3UU5tV3ZtZTZsLTNENFk5OGVvbzlJTzl6WlM5cl9vbE90aDRUdXFCRXAtZWotNUhHLWJxb3RtYTUxbnlyQk83ZktUaEFVWVduV0k1a3pxN202TjVST2otSUdZSmJkSm9tYmdhRTNPclM3dFhKaWxIMGFUYmUtdw?oc=5",
+      "displayTime": "01/02 21:00",
+      "publishedAt": "2027-01-02T13:00:00+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-88e74c",
+      "id": "news-6484c4",
       "channel": "Yahoo 聚合",
-      "title": "US restricts China's access to AI chips following Nvidia scandal",
+      "title": "Open-Source AI Won't Win on Economics but Sets the 'Pace' for Anthropic and OpenAI, Says Daniel Newman, Calls Frontier Labs 'Arsonists' and 'Fire Department'",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0xMFJlYnZKX05nVnNTUTZZT1AyeVVDZ2xQcW1YLXNaQkpGMGF5bFk5cjdEb19kOEdrcXhSejZ5dFRjc0oxdTdyUVBxUXg4V01pY3VwQ25CNVpvS3l6MEYzU3l6a0VkcTVaX3JoNzA3OVd5UGlOTzZCOQ?oc=5",
-      "displayTime": "01/02 13:36",
-      "publishedAt": "2027-01-02T05:36:35+00:00",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaUFlZnd3ZkNkYkNtbGszUTBOWWIzMDdVWmc1anp2Q3QydFRiWG5XanBrN1FpSHdYTUpBLVI1bVpMLWx0Mjl5Sjk1VkY2N1l5eVJvcXp0NGxORUtlRkt3UER0X3ZWMWpEb1d2X1VtX1o3ZkxqZHhGZXdqYWR3b09UeHcwbE1GaDcxd0lROG9UV0c?oc=5",
+      "displayTime": "01/02 19:45",
+      "publishedAt": "2027-01-02T11:45:05+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-e14c47",
-      "channel": "CNBC 科技",
-      "title": "Domain experts: How industry experience can help you land your dream AI job",
-      "summary": "AI startups are hiring for industry know-how, not just engineering skills.",
-      "link": "https://www.cnbc.com/2027/01/02/ai-jobs-industry-experience-domain-experts.html",
-      "displayTime": "01/02 13:01",
-      "publishedAt": "2027-01-02T05:01:01+00:00",
-      "tagClass": "text-sky-300"
-    },
-    {
-      "id": "news-37c44e",
+      "id": "news-0dc304",
       "channel": "Yahoo 聚合",
-      "title": "TIM's Billing AI Cuts Call Handling Time by 86%",
+      "title": "Suze Orman says AI makes 'serious mistakes' with financial advice — should you trust a chatbot with your money?",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZWtfTzB1YVhzY2sxd05FdzRjS3JzOUNFZlowLXlNMmFPRFNyMW5fSE16dFpIaEpNVXFjdTJwOFlYM3ctQnAtU3hjd3cwbFl4MWFGaEU0YjFWZE90Y0RSamdNYUMtb2J2Y1NJRlhNeFR0WkFFcFd4QUd0QXVTN1FaTHRmMnBTSnpxSlBhRU9kM1RpeUU?oc=5",
-      "displayTime": "01/02 10:37",
-      "publishedAt": "2027-01-02T02:37:20+00:00",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdFhVbkU5MDlzRWloaXROc1llVUNrN28ycExwRjhhd1pvVG5GUExzaEE0UXU2YkJmLXZRUm1FRlVzU2dJQVY2Q3VDSnhjeUo0N1dnMDZEVVV5Y0tQY2RLZndra0hLczZ3WldCMk5Dc2Y3a1V3cjBxRzNaZk5TaU5FZHYyYnd4bnNvUzdaZnY3QkdQSWs?oc=5",
+      "displayTime": "01/02 19:30",
+      "publishedAt": "2027-01-02T11:30:00+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-629436",
+      "id": "news-80c76a",
       "channel": "Yahoo 聚合",
-      "title": "Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First.",
+      "title": "The Hottest Sector in the Market Isn’t AI. It’s Up 40% vs. 13%",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWFF5SUhQdDVUYTVFSHJwemFqa3NSTkptMVhkSmlsMWF0elJ2aURHZnNBZE5LWUR6ajV0LWZ3M3Vzb1BmZ2dqX2NNODBxekJ6ZVBnRGlibXotczJZUmlKU1RkQktPMXB3a3FCX2NjMTlSdDJfTVdQUjQtUGVUOWd2bDFocUQxUjF3T01abmpUbnZzU3BDNWNOOURXZENuanpVdmFR?oc=5",
-      "displayTime": "01/02 09:53",
-      "publishedAt": "2027-01-02T01:53:38+00:00",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNc2pnQzFRNUhXbENwWGlRR0o4ako1bDh4YnlueXI2LVJYZ0xSNUJRdzJvWWxuWnBzam1NRVlLS296QmVCQjNuMXc3NGNYRlp2NlVLR2JRQmtDeklEb2F2U01vZWM5YW9ZYW5zcUdGSkVreFl2SmxfVE4ySzlrdFo0b3hSa2V1endJUFotQXZWSVhvcmlDMTZn?oc=5",
+      "displayTime": "01/02 18:31",
+      "publishedAt": "2027-01-02T10:31:02+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-0270ef",
+      "id": "news-e1847c",
       "channel": "Yahoo 聚合",
-      "title": "3 U.S. Utility Stocks With AI Data Center Power Demand Exposure",
+      "title": "Prediction: Jensen Huang Will Be Out as Nvidia's CEO Again By the End of 2027",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQR1MydW1EUFF1eUVCUEJxdm5GSFNKUXhjX0x5WmVRUUJsajdXVmdNQXF3aHVELWViMU1QYVgwekJzcTBDbU5wd3lQeFpLVzBQd3c1cDM2ZF9GNEVNeWNndkZQZ2xoNG5vSlhldTk1NHY4VWJrTGpwUFhZWEE4Q2RHVXlzU2M?oc=5",
-      "displayTime": "01/02 09:28",
-      "publishedAt": "2027-01-02T01:28:56+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUUxXNENUc0IxdVRzSG9NaDYzSFNKSnZCMHpvM1EzLU1NdWpPb1RUdGh6eFJvYXotUkhjajJJSVJUYzYzWkpqRFNnRDdRX0I0aHZIYWkxWnJiSWhHVTZfQUEwb090dGdwS05iaC1kUWtjZnByVzgtbGUzb2JyUmlHQ1VzaW83ejREMkxpd25RLUdTOFVuYVM0Y0k5dlZQTkEwRFE?oc=5",
+      "displayTime": "01/02 17:58",
+      "publishedAt": "2027-01-02T09:58:57+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-8b2119",
+      "channel": "Yahoo 聚合",
+      "title": "3 US AI Infrastructure Stocks as Marvell, Cadence and AMD Face a Strong Dollar",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSzAyVUtEVzR5dHNrSEVkd0hicy1fVTU4amNtd2ZmQmpBQkRIbDhhendPajYwdVhnN212NkI0UFpDNTdrRU9DTjN2TnNILWRwak5HOHFaWTlMSS15dXNGeVM1ckExSHp3bnJILVVMNm96bE9WRmt0T3gzLVBiTVYtbjV4dDR2Z2tzdlFWSkRlbjN3ZGJOMnA3bw?oc=5",
+      "displayTime": "01/02 17:07",
+      "publishedAt": "2027-01-02T09:07:22+00:00",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
+      "id": "wire-0f9f54",
+      "source": "FinanceFeeds",
+      "title": "Nvidia Stock $134.85: Chip Export Law in Force Before CES",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSkFSTkNzUlRSSjFncW03Nmd5eGU3SENnbmZIWUdmeFZOcURPOWlZYTFfVUdsZU53U1ZMSXNKR0pkNmRncWM3c2doSWdQenFqcWctMGJJVG96YVB6R3ZxZlNRYTVVLXdQR1V0SU84cWNVSWVDeG9FYmp5aDNDdFFBUnZNS2RleXljSzJGLUZGVDIzMVZ2TkdmZUdiV2tLVUdHalhvenQ3ZnM?oc=5",
+      "displayTime": "01/02 21:27",
+      "publishedAt": "2027-01-02T13:27:38+00:00"
+    },
+    {
+      "id": "wire-65ae23",
+      "source": "Forbes",
+      "title": "Where To Invest When Treasury Yields Hover Around 5%",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNQWdKd1FLdy1WR0JpTVRONEZRME9DUXVRT2FnYTdqOGJELU1JZi1VcVg4RFotMDducmxFOHI5S1N0VEJ3dnBOei1CUnRrd2ROT0Fic3dyeFNrOFMxMUgybUs1ZnZWWkwzbTZodF94QW5ZV2VsV0ZQaDFLb1Q2cjdvYlNqYjFFRmhoTHNQWHVIRmdXZ1dRWjlVNUluTHFsWDg?oc=5",
+      "displayTime": "01/02 20:30",
+      "publishedAt": "2027-01-02T12:30:00+00:00"
+    },
+    {
+      "id": "wire-9abb74",
+      "source": "WHBL News",
+      "title": "US restricts China’s access to AI chips following Nvidia scandal",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOY291VUI2VkYzMGJIRkhpR0RiMURBTWtBbGNwNVhhRkcwYUM0OHdFazBkTjlVcGg1b2V0VExvS2VHNUpkeDFHV3VHTUs2dXF6QzR4NFBsMktKVkhNTDRzcmlYM3JfX2xCd3Bzb1FWNm9sSHN4VnpSS2w3eWczTTkwU2F6OWZ6bEc5aXVIa0kxNk1XVEV5U0g2NVZ1cW92Um5FdVE?oc=5",
+      "displayTime": "01/02 19:36",
+      "publishedAt": "2027-01-02T11:36:26+00:00"
+    },
+    {
       "id": "wire-b7fc3a",
-      "source": "The Motley Fool",
+      "source": "The Globe and Mail",
       "title": "Will Nvidia Stock Get Back to $240 in 2027? This Wall Street Analyst Says: Think Bigger.",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSHNvZzB4TUFIMl9uM3RYLTloNFZSOVpVXzJuNEVkSTBRNThXVmJTRGtFcUpBT2FaSUdSQTJqSnVKY0gybm1yZmxpNWI5UDRCRXY0X093Q1hfRWVwUWxPenhqdW9OMXdYc2Y4M05ENHhEeGVjQmF2blFfdVpqbFBPd1loRW1oX1pjdU5JZks0MV9jclNFUmlfSjF4Sm01UVlBenRsbkI4U3RjZXMtSzhPWE1VRC1LVEIzOGJhWDJfTGtFYXhMT2c?oc=5",
-      "displayTime": "01/02 16:30",
-      "publishedAt": "2027-01-02T08:30:01+00:00"
+      "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNWlB3OVUyYVdUVkZIOGxWYVRibW53WGFGYzdtWW1objM4QkdNQUlkQkE4bUYyNEZUY2doTm9Ib2x0cnNIZXBucG9DY2p1RThpay1YUnJxRndBT1dSQTdEXzhCdlJLd2dGczNSd2g1eFFpTlp1emhKN2dJOXRJY0ZfVG5CQVlGYk5pVkdMMG5jc2xybFI3dm9INTVnWUpFS3J6Y2lHbnlfNEdBcGxyRHRFYm9rZjdxOVRQS29VVmwxQWpNNjhOS0ZBVV93am81QmRNbkxFcVhQWDZRSGNIN19YMzNsei1LYnhDTmNxRmFPMTdpUGFuN3J0UlpsUklRdw?oc=5",
+      "displayTime": "01/02 19:21",
+      "publishedAt": "2027-01-02T11:21:12+00:00"
     },
     {
-      "id": "wire-c1f75e",
-      "source": "Reuters",
-      "title": "Renewed attacks on Iran put fresh upward pressure on oil prices",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaGpXZmlheEV0VWFmZjBKR25fSTAxYTlmRmVpZFZnX3VxN1pQUTRMWjMzcV90ckRnZnY2djNjM1AzVG5uTVNOdVpoUVpUekpWT0dZdXd5UC05VHN6SFVWN2s4OG9TRjcxaU11UzFXNzduaVVQT1ZaTlNCdUlybVZCZHctbmcwWjc2LUJXX0dsR2ZLaWxnbHNDcnBwUHYzeGc2YmFtRERtcmRJUERUMlE?oc=5",
-      "displayTime": "01/02 15:51",
-      "publishedAt": "2027-01-02T07:51:58+00:00"
-    },
-    {
-      "id": "wire-60db7f",
-      "source": "The Crypto Times",
-      "title": "No FOMC Committee: O’Beirne on Bitcoin’s Waystone Quantum Power Shift",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQck4waVF6M1MySE5aMzZWNUxSUzFUOFR2X1RqbGJhd1I1Z1VEVXNsM1ROUm5hNFIwQmVubXpiMzdxNC1DakFuWmZRdFJtdkNRZGhaZU00X1JhLV9Wb0w0c0xmM1NYTE9hdXBjQ3N2RDV2R0lXaHQ1TzJqbUhZbTVzTkYxNEJHUGwxbUJla1k1ZHZET2E4dVUwajBDd3Z3dWVROUx1YmoybDI?oc=5",
-      "displayTime": "01/02 15:35",
-      "publishedAt": "2027-01-02T07:35:17+00:00"
-    },
-    {
-      "id": "wire-88e74c",
-      "source": "Reuters",
-      "title": "US restricts China's access to AI chips following Nvidia scandal",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGkxZzlfdE9kQkx0d01taGduM05ZVU9vS1M3QkloeldPVGVUNmNPMjd5VTR1LVd4ZVFUS2NtajFENnV6YXFUcXdYT1FFV000bmFiRGx1MlJJRFZFc3FJejg4SHRpdjhiVmxkVGtqcUpGUkNERlExSlNfcDFaVmlJZU92Y3JyUWpiTTZtODlVRW9Ed1RFQy1VUjFzanEtZnpPYXBIWWE3dEpZSmJ5VGtKN3NjczJPVFhQMEE?oc=5",
-      "displayTime": "01/02 13:49",
-      "publishedAt": "2027-01-02T05:49:06+00:00"
+      "id": "wire-e850b6",
+      "source": "The Globe and Mail",
+      "title": "2 Reasons to Buy Nvidia Stock in the New Year and 1 Reason to Sell",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNSWpueWlSQzFXQ0pidjhFdG1NMU5aMnlGUkNfNDlVckNFUTZtZGpLbWxJNGtIc05jZUtfbVFEUnNibjNmMENJUjc2QWwwazdFc0d1dGZwdDg1aDIwVHczdE9KN1dRdkpIZ0FRN05yZXVCa2ZCT2gzZVFmdkh3MEtZUU5kZDZYdThiLWZoY2JLVFliM09FYktiTzdFVWFDaml1OXotMWFTWWphcWZzMHNDQndlbGlnZ1REUVFJR2JOekZTQ1BiNHAyR2lIYTRlYmVvR01RM2N2VFh4NllnaF9IdFdEZ1Jkdw?oc=5",
+      "displayTime": "01/02 18:47",
+      "publishedAt": "2027-01-02T10:47:18+00:00"
     }
   ],
-  "dataTime": "2027-01-02T08:30:01+00:00",
+  "dataTime": "2027-01-02T13:27:38+00:00",
   "rss": {
     "status": "ok",
-    "fetchedAt": "2027-01-02T08:40:19.590947+00:00",
+    "fetchedAt": "2027-01-02T13:32:03.689259+00:00",
     "feedsOk": 4,
     "feedsTotal": 4,
     "freshNews": 6,
-    "freshWires": 4,
+    "freshWires": 5,
     "wireOk": true,
     "wireStatus": "ok",
     "fallbackUsed": false

@@ -93,7 +93,7 @@
    1.0
   ]
  ],
- "checkedAt": "2027-01-01T13:53:45.953269+00:00",
+ "checkedAt": "2027-01-02T12:33:27.189855+00:00",
  "expectedDate": "2026-12-31",
  "latestByAsset": {
   "VOO": "2026-12-31",
@@ -106,7 +106,7 @@
  "observations": 39,
  "windowStart": "2026-11-03",
  "calculation": "US session date; BTC UTC completed daily close; 39 aligned changes; 10Y leg: Treasury Daily Par Yield",
- "status": "current",
+ "status": "lagging",
  "breadthDate": "2026-12-31",
  "tenYearSource": "Treasury Daily Par Yield",
  "laggingAssets": []
