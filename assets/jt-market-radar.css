@@ -348,3 +348,16 @@
 #js-options .jr-option-core-metrics{gap:8px 16px;align-items:flex-start}
 #js-options .jr-option-detail>summary{padding-block:10px;cursor:pointer}
 @media(max-width:450px){#js-options .jr-option-chain-toolbar button{min-height:44px}#js-options .jr-option-core-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}
+
+/* V2: shared metric baseline, low-glare controls and compact identity. */
+.jr-strategy-v6 .jr-workbench-btn{box-shadow:none!important;border-radius:6px!important}
+.jr-strategy-v6 .jr-leaps-btn{border-radius:6px!important}
+.jr-strategy-v6 .jr-event{background:#102131;border:1px solid #304759}
+.jr-option-target{padding:9px 12px;margin:8px 0;background:#142d3c;border:1px solid #486879;border-radius:6px;color:#c8e5ef;overflow-wrap:anywhere;font-size:12px}
+#js-options .jr-option-core tr:has(button[aria-pressed=true]){outline:1px solid #64c1ca;outline-offset:-1px;background:#183440}
+#js-options .jr-option-core small{overflow-wrap:anywhere}
+#jtPodcastQuotes>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;gap:4px;padding:10px 6px;line-height:1.35}
+#jtPodcastQuotes>div>br{display:none}
+#jtPodcastQuotes [data-jt-quote]{font-variant-numeric:tabular-nums;line-height:1.4;overflow-wrap:anywhere}
+#jtPodcastQuotes [data-jt-meta]{margin-top:auto;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:450px){#jtPodcastQuotes>div{padding:8px 4px}#jtPodcastQuotes [data-jt-quote]{font-size:12px}#js-options .jr-option-core th:nth-child(2){width:24%}}

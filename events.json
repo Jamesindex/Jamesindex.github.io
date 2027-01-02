@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02 09:59 北京时间",
-  "fetchedAt": "2027-01-02T01:59:10.669254+00:00",
+  "updatedAt": "2027-01-02 10:55 北京时间",
+  "fetchedAt": "2027-01-02T02:55:19.592834+00:00",
   "baseDate": "2027-01-02",
   "macros": [
     {
@@ -33,6 +33,26 @@
   ],
   "news": [
     {
+      "id": "news-37c44e",
+      "channel": "Yahoo 聚合",
+      "title": "TIM's Billing AI Cuts Call Handling Time by 86%",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZWtfTzB1YVhzY2sxd05FdzRjS3JzOUNFZlowLXlNMmFPRFNyMW5fSE16dFpIaEpNVXFjdTJwOFlYM3ctQnAtU3hjd3cwbFl4MWFGaEU0YjFWZE90Y0RSamdNYUMtb2J2Y1NJRlhNeFR0WkFFcFd4QUd0QXVTN1FaTHRmMnBTSnpxSlBhRU9kM1RpeUU?oc=5",
+      "displayTime": "01/02 10:37",
+      "publishedAt": "2027-01-02T02:37:20+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
+      "id": "news-629436",
+      "channel": "Yahoo 聚合",
+      "title": "Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First.",
+      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWFF5SUhQdDVUYTVFSHJwemFqa3NSTkptMVhkSmlsMWF0elJ2aURHZnNBZE5LWUR6ajV0LWZ3M3Vzb1BmZ2dqX2NNODBxekJ6ZVBnRGlibXotczJZUmlKU1RkQktPMXB3a3FCX2NjMTlSdDJfTVdQUjQtUGVUOWd2bDFocUQxUjF3T01abmpUbnZzU3BDNWNOOURXZENuanpVdmFR?oc=5",
+      "displayTime": "01/02 09:53",
+      "publishedAt": "2027-01-02T01:53:38+00:00",
+      "tagClass": "text-emerald-300"
+    },
+    {
       "id": "news-ec9a33",
       "channel": "Yahoo 聚合",
       "title": "Will AI Server Demand Change Dell Stock Narrative",
@@ -58,95 +78,75 @@
       "title": "US and Israel launch major new round of strikes on Iran, raising prospect of renewed market disruption",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
       "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNb3MyUkF3M1ptbmx5WVpDXzZlcVU0LWNFZEJXd0hKUlpaQWtPbHRzcTVDRnlZSnNqUGZtbGZJLV83SDFZQURJV09BQkl4MVFIWkZnWmF1Z3BVajRNajNkc1llM0VNX0pZNURvbjhSUVNfenI2RjEzTmFtdWk4LVRSTk9Wb21IOExSa2xob1otaUVkSU5Nc1pIMUdnV0p4S19oVHUtaVRha2tLLUhOS2ZfX0tMMmxHUGZ4bEUwY2hkUUVnRXJPNGp6d2lsdktFY0hXWHowRU01a3NzZ2VxZ05RZ0lNLWpJMFY5NWw0RlJESQ?oc=5",
-      "displayTime": "01/02 08:04",
-      "publishedAt": "2027-01-02T00:04:00+00:00",
+      "displayTime": "01/02 07:41",
+      "publishedAt": "2027-01-01T23:41:28+00:00",
       "tagClass": "text-emerald-300"
     },
     {
-      "id": "news-7f58bd",
+      "id": "news-f556fb",
       "channel": "Yahoo 聚合",
-      "title": "Warning for Nvidia Investors: “Not a Single Analyst” Has Cut Its 2028 Revenue Forecast, per Cameron Dawson",
+      "title": "Prediction: Nvidia Will Cut Forward Guidance Within the First Few Months of 2027",
       "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOd19RbGJkN0lGcEFNMlctSm45Z2VJZkp4cm5UdzZTMkRXTlFSbTNPOTFPNElLUDIzWGlCTXhTQUZ1OE1QQUl5TFdsbmlfd2pMWVNhRVBNbUZoamdLMDVaNWZaYXpUQ0tBMm5YTURNTFRxVXhUZHJkYUlHLWM2cjVxTGVNZGYxYktaalBlcFl3cjUwa3I2UGY3NVJud2NpSFIzN1E?oc=5",
-      "displayTime": "01/02 06:50",
-      "publishedAt": "2027-01-01T22:50:16+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-8368e7",
-      "channel": "Yahoo 聚合",
-      "title": "Nasdaq US Mid Cap Industrials T (^NQUSM50T) Seasonal Returns Chart",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAxSXVYNGhBLUF5aGpKZDRLajlINlh6Q2pLemRVQVF3NVlmYkt2ZlpJcVZTbm5YUUVRLUk0X1ZMYmNMWEhVaUVHM0h4bVgwQ2VEUjl4dG1fUUNqNTJEbk0wY210dVhVbk0?oc=5",
-      "displayTime": "01/02 05:43",
-      "publishedAt": "2027-01-01T21:43:31+00:00",
-      "tagClass": "text-emerald-300"
-    },
-    {
-      "id": "news-1a7abe",
-      "channel": "Yahoo 聚合",
-      "title": "NASDAQ Switzerland Mid Cap NTR (^NQCHMCN) Charts, Data & News",
-      "summary": "Source: Yahoo 聚合 · Click card to open full article.",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9MLXhCRktfM09sSjJZMEROOWVWZFB1dlJCeHB6UjN5X3MtQ0RneXFDZlRxUGJhQXByMnNBVmRRS01MbHVESW9DVFZidzlRWjN4bDVHVjVCazQ?oc=5",
-      "displayTime": "01/02 05:08",
-      "publishedAt": "2027-01-01T21:08:30+00:00",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcFNwWko0RVJTYmZ4X2loQWdaWHdNVmRVdlRVUkc5N3NOV0JfcllWSExqcHJxdEhpVW0zQkFGLU1nUDJVV1RXaC1zYTZxcHQ3MFNKYWlRNE5VTUgzeGJFeEJxZHJrS2NuR3pTRzBBbHdPTkU2ODJKT25MUFdLb2tvYnlJTEQxSmxieTVaYkF2SDhZSnpmckpmWmtvSnFrbGEtbmhhcHhn?oc=5",
+      "displayTime": "01/02 06:53",
+      "publishedAt": "2027-01-01T22:53:02+00:00",
       "tagClass": "text-emerald-300"
     }
   ],
   "wires": [
     {
-      "id": "wire-c6109f",
-      "source": "TigerBait.com",
-      "title": "LSU's Donovan Dent questionable for SEC opener against South Carolina",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRVVpRWlnMnhsdUtrYU1QNWY2dnFta0ZkbTdLVmJXYUJRTDlyZWE4dmxuREQ1NUQyTW1HTUVTd3VCeWRZYnh3UWFmZmFsMDRjQVFEZjlTNTV6d1AtODNQR1M3NUo3ajlUU0c3NGpYeFRPbGhmWGxZUlgxYkMwYmVaMUtjRUQ0Y1V3cGt4OU1oTjR4R1JuanBub3QzbElmUQ?oc=5",
-      "displayTime": "01/02 09:41",
-      "publishedAt": "2027-01-02T01:41:00+00:00"
+      "id": "wire-5da14d",
+      "source": "KNBR",
+      "title": "No. 2 Texas, No. 8 Florida square off to open SEC play",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOb0JjTm01MFVqSnY3SnpYOE1qWkRFMllaUngwWXdhX0F5VmNLT19pTEpOY2dYRDFwcjZTTV81ajJZdU05YmwtRWhvY2NjaWdsQ0Y3UzVwZ1BSdDJZUll0SDY0TWlPMU5WUzVqekFYS0txVFZCTmxpYkJqajRkdVZ6OVpvcnVfZE83a1JZbWJnMTQ2ZWs2V0k1clVCYw?oc=5",
+      "displayTime": "01/02 10:47",
+      "publishedAt": "2027-01-02T02:47:31+00:00"
     },
     {
-      "id": "wire-10fd55",
-      "source": "On3",
-      "title": "SEC Availability Report: Kentucky likely at full strength at Oklahoma",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNY1RYT21MTUVIb3dSLURqLTF0aWJGOWN0RUxCVi15S0NneVFxcl9zMnRtbXRycFZvSGdhSm1pM3R2OWtKWGhzVGc1LUZuM0Q3MkZvcUVtWWRPYUo1RkEzOHR1RnpVdkFnVDREcGdvMC1aTVRUbzRaRm9uaE02UTQ0aUZlMFg1aUlzSDVCUXdGR3h0aEZzbkpCN1plTEZ2cDFQaC14ZWctWlppYmM2ak9GWkttQTVXWjNTbkE?oc=5",
-      "displayTime": "01/02 09:20",
-      "publishedAt": "2027-01-02T01:20:42+00:00"
+      "id": "wire-f3c194",
+      "source": "GameGPU",
+      "title": "PC users can grab Payday 3 with NVIDIA DLSS 4.5 support for $0.",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPNXpfS2pqcDlMV3dSbER0eksyRHZSNUUtRkZlX0FTRlhpVTV2Z25aeW1PamtXR3RXRW15LWVRNktFYjZUcGlLekIzTGx5b21fUjUwOXBvQjVDVUpmMERqMFd2eHpDeTh4RGp1TEw4cFFIMVY3Ymt2NUFkZ1ZOV1I2Z0ZfOWpldEpIV0ZpMFd6dWRMZVp1ajh4RERBQVkxWHZSLWtxR2xlbTVqd2VPbVFYeGJlbi1VWXM?oc=5",
+      "displayTime": "01/02 10:30",
+      "publishedAt": "2027-01-02T02:30:37+00:00"
     },
     {
-      "id": "wire-fedb4e",
-      "source": "247Sports",
-      "title": "SEC's first availability report shows a pair of Bulldogs in question ahead of league opener against Alabama",
-      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPV1RxaHZoc2V4Y3BwekxzbVlnSkozaG9HQ1FsUVdwZkdBU3Z2UUhMaTlPalR2dThrOWdaY1dvdmlITWVPSnNQWlZFOGZobHpXN3FJWnJhZ1Vyd3pLZXUwT1YyS3J5YW90XzNPWjZNdW5DUktieFJVTXdtMEw4dV9LejhxS0oxVGZxdWZaOGRJZ3FacHNkZmxFOVpTSi1NQmUxYWVNVWtfZk5xNlN6d0FzMWlKcm5xLVktR0JMQTVZWUxQTXNHVkxyaXhkSXZ4bXlyWEpSRXRrVWZqNzJzUnRfTHBB?oc=5",
-      "displayTime": "01/02 09:18",
-      "publishedAt": "2027-01-02T01:18:45+00:00"
+      "id": "wire-712e59",
+      "source": "Sports Illustrated",
+      "title": "Calipari, Razorbacks Set to Host Pair of Elite Recruits for Arkansas' SEC Opener",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSk4yMWluaUZQeTI4SEltcDB5ak01bWRZU09YVElXdVdSazZaVU04NTNpT1paclNLaS1NTFdfdXkzS3RZdWNPWlhqdWI1LTFLN3ZpUU5vQTJEMF9abGh0UDRYVld5b1l0RzhkcXhVd1hfdVZlaHUwZzI1TXR6dlkzYi1LaW9Ia29zWDAwRFlHbnMwVnpFbFNPbFBWeFlFcXNnSXNPZ2RyV3J5YzNpdXVNYWxtbHVONGM3LTVOOVcyb0FHTXZzSFZzbUVNbw?oc=5",
+      "displayTime": "01/02 10:30",
+      "publishedAt": "2027-01-02T02:30:00+00:00"
     },
     {
-      "id": "wire-5a5da6",
-      "source": "Rebellion Research",
-      "title": "SEC guidelines on AI investment advisors and key obligations",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOdU1VRXM5X3hWeUJWWElQVHktY3JVQ2J2SEFWcDNESEp5VEdXYldFbEhWdTlPUHRVcFV3cktFT1pvRVdyM1JvZkpYZ3VDbnQxMW9NbWY5enhDazVuSFBwbWF3RFRyZ0paSVM3OGg5ZzNqYk1NRGh6SGhSZVdzc3dLY1JIbjNJT05aZVBtOXBqTjkwYldkU3Jac0Z3?oc=5",
-      "displayTime": "01/02 09:09",
-      "publishedAt": "2027-01-02T01:09:34+00:00"
+      "id": "wire-ac0c6b",
+      "source": "Saturday Down South",
+      "title": "Auburn hires former NFL, SEC defensive coordinator as co-DC",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeGNHVFJEYkoySTlFQjdKZGVPX2ZMemFCMWk5MU5YNk1Pbzd4cGpPSUJoM2hGelhXWmk2RGJmdGdXaldrX1czVGRLbUM1bEg0Z1o3UkxNYkd5azhFTmRjLU04YXVCSFRUTFU4UXdtU0plZkk1X2tfcUQ4ek9yMTI5b0pPUWNJOXJ6ajlDeExZek5LN1VEMEhOd0ZXcGx3VjdLbW9RdEt2cmphOS1ENFROV01paWlGQQ?oc=5",
+      "displayTime": "01/02 10:25",
+      "publishedAt": "2027-01-02T02:25:00+00:00"
     },
     {
-      "id": "wire-cd644d",
-      "source": "BVM Sports",
-      "title": "Punt Block provides Peach Bowl opening score | Georgia vs. BYU | 2027 SEC Football",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdkFBT1ZWYnRmNWdKN1llSWdnQnNQVFVOX3ZaTHdPQS1mb25nR1laQUJ4cEVUNGQyTVRBV2VSTDFGR3FhY2ppamkxa0hHVHZlQzRYR0JaMTBzUHBic3k0SE8wYjd3ZFRnTk1temVFazU5QVI0eHpLRHEtWmo1VFVmRzBUUWJiVkRPLVhvTE5heGRqdi1pTXJXS0ZCMklCY1pKQlp3clJONTFOenpVZWRDNQ?oc=5",
-      "displayTime": "01/02 09:09",
-      "publishedAt": "2027-01-02T01:09:03+00:00"
+      "id": "wire-971b6a",
+      "source": "Miami Herald",
+      "title": "Larry Vickers calls for defensive improvement after Auburn drops SEC opener",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1jNVU3MmlQd1B5U1RKN09scU5OOE9xV1dzQjJCeXpoY1lQVFFxaDdRZWs2bEQ5TWdXLVpWbXlLTDUtaGRNTmZ4dFpUYWI4WWJVeW9SZXd5WDdQeE52b0RERDhSb3JtNk0?oc=5",
+      "displayTime": "01/02 10:09",
+      "publishedAt": "2027-01-02T02:09:00+00:00"
     },
     {
-      "id": "wire-2c945f",
-      "source": "On3",
-      "title": "Kentucky's best opportunity for an SEC road win comes Saturday",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQVGlDU1FVejB1ZTAwTndUTzluZkg0OV9TYWpuQ2lITnh0aXVta1g1SnI3REVWTlRkenpWZEdLTGJPQW1qVHg3aW4tR3Mzbkdmd1FJb2RsODZGLXNSOFlDa2toMjFLUGxNS0JMMUFvM1VWZHliZGZFbzhvejFpbExMek9lN0JmZEw3a1VyeUFvVUxYZldJSEJzbW5wTjRpWnExX2tyVDdCMXRxMGtIM3NBZQ?oc=5",
-      "displayTime": "01/02 09:05",
-      "publishedAt": "2027-01-02T01:05:14+00:00"
+      "id": "wire-d3ee5f",
+      "source": "NOLA.com",
+      "title": "LSU basketball may be without Donovan Dent for the SEC opener vs. South Carolina",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOeDBodzZXZmxmUEZRT1QtQXd2dFA3MEU2Uk1oN05FQklJbk9OZ0lUTjVienFIaG9Wc1U4SlFCWk1QY1hueERXX2JiSUNRRkhYYXAwYkRGQ0haOGN4RTU0Rk5DWU9Ka2V5THRrSldUWUJSSEJvdmdNLTlsdTlVR0dTNHZ2aDRUeEdxZi0wa2RORWZsOWtXZnBudnlCN2VwNFRzLW9ETnU3SEtaV2RpVzU5Wm9GWFBSUmJRQ1VmeGxEWS1ueVhnYmF2ZHhRVlgzVXJlck5fa2pmU1HSAd4BQVVfeXFMUDZYVW9nV0Z5d09ZTXZkX3FMcG5jei1tYzZIQ0xwaUpmS28tbDRKOG5hbDhtLWtPSW9EVkctU0xqXzJVUllLUW1CcWFoSWREWnhPNjM5SW9mWW1uQjJRa2h1UldmV092emxxbUFlWjY3X1lBSDFvMXVqbzhkMktTYmp2SURZWjJ0aW01bUF3VmFVVlo0ZElWU29zZzBhMmFtR3djVzhldVM5cGxZNUNtTWpMcE9lcmhzVjdNRkJlZlFMd3pvNjVrVW9wOXktMzdlb3BaVlR0M1lmaHVZNE5B?oc=5",
+      "displayTime": "01/02 10:05",
+      "publishedAt": "2027-01-02T02:05:20+00:00"
     }
   ],
-  "dataTime": "2027-01-02T01:41:00+00:00",
+  "dataTime": "2027-01-02T02:47:31+00:00",
   "rss": {
     "status": "ok",
-    "fetchedAt": "2027-01-02T01:59:10.669254+00:00",
+    "fetchedAt": "2027-01-02T02:55:19.592834+00:00",
     "feedsOk": 4,
     "feedsTotal": 4,
     "freshNews": 6,
