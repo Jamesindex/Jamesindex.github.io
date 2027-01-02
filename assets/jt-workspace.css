@@ -13,7 +13,7 @@ html{scroll-padding-top:88px}#jtWorkspace>section{scroll-margin-top:85px}#jtWork
 .jt-side{display:none}
 .jt-side-brand{display:flex;align-items:center;gap:9px;padding:8px 10px 14px;border-bottom:1px solid #263746;margin-bottom:10px;white-space:nowrap;overflow:hidden}
 .jt-side-logo{display:grid;place-items:center;flex:0 0 30px;height:30px;border:1px solid #3c897f;border-radius:8px;background:#13353a;color:#76f1df;font:700 13px 'JetBrains Mono',monospace}
-.jt-side-brand b{font:650 11px 'JetBrains Mono',monospace;color:#dce8f1}.jt-side-brand small{display:block;font-size:9px;color:#8298ac;margin-top:3px}
+.jt-side-brand b{font:650 11px 'JetBrains Mono',monospace;color:#dce8f1}.jt-side-brand small{display:block;font-size:8px;letter-spacing:.02em;white-space:normal;line-height:1.35;color:#8298ac;margin-top:3px}
 .jt-nav-link{display:flex;align-items:center;gap:9px;padding:10px 9px;color:#a6b9ca;border-radius:7px;text-decoration:none;font-size:12px;white-space:nowrap;overflow:hidden}
 .jt-nav-link svg,.jt-mobile-nav svg,.jt-control svg{width:17px;height:17px;flex:none;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .jt-nav-link:hover,.jt-nav-link:focus-visible,.jt-nav-link.is-active{color:#70e8d5;background:#16313a}
@@ -343,3 +343,11 @@ body.jt-dense #jtWorkspace>section:has(>.jt-fold-head){padding-left:0!important;
  #sec-chart .section-body>div:first-child>div:first-child{flex:1 1 100%;min-width:0}
  .jt-fold-head h3,.jt-sub-title{overflow-wrap:anywhere;line-height:1.35}
 }
+
+/* truncation-fix 2027-01-02: brand subtitle, title-en wrap, placeholder fit */
+.jt-brand-sub{white-space:nowrap}
+@media(max-width:1023px){.jt-brand-sub{display:none!important}}
+@media(max-width:759px){h2 .jt-title-en,h3 .jt-title-en{white-space:normal}}
+#quickSymbolInput{width:11rem}
+#terminalSymbolInput{max-width:100%}
+@media(max-width:759px){#terminalSymbolInput{width:100%}}
