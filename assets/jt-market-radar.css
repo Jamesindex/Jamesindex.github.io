@@ -361,3 +361,32 @@
 #jtPodcastQuotes [data-jt-quote]{font-variant-numeric:tabular-nums;line-height:1.4;overflow-wrap:anywhere}
 #jtPodcastQuotes [data-jt-meta]{margin-top:auto;line-height:1.4;overflow-wrap:anywhere}
 @media(max-width:450px){#jtPodcastQuotes>div{padding:8px 4px}#jtPodcastQuotes [data-jt-quote]{font-size:12px}#js-options .jr-option-core th:nth-child(2){width:24%}}
+
+/* Focused compact workbench. Keep the existing sticky identity and native folds. */
+#js-options-body{padding:3px 9px;margin:5px 0}
+#js-options-body .jr-option-selected{padding:2px 0;gap:3px 9px}
+#js-options-body .jr-option-age{flex-basis:auto;min-width:0;overflow-wrap:anywhere}
+.jr-option-controls-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
+.jr-option-controls-row #js-option-filters{order:0;flex:1 1 240px;min-width:0;margin:4px 0}
+.jr-option-controls-row #js-option-import{order:1;margin:4px 0;padding:5px 9px}
+.jr-option-controls-row #js-option-import[open]{flex:1 1 100%;order:2}
+#js-options .jr-option-banner{display:block;background:#142332;border-color:#355066;color:#b8cedd;padding:0;margin:5px 0}
+#js-options .jr-option-banner>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:6px 9px;font-size:11px;list-style:none}
+#js-options .jr-option-banner>summary::-webkit-details-marker{display:none}
+.jr-option-status-hint{margin-left:auto;color:#87cfda}.jr-option-status-hint:after{content:' ▾'}
+.jr-option-banner[open] .jr-option-status-hint:after{content:' ▴'}
+.jr-option-status-detail{border-top:1px solid #355066;padding:7px 9px;display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11px}
+#js-options .jr-option-conclusion{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,3fr);gap:8px;padding:8px;margin:5px 0}
+#js-options .jr-option-reference{display:flex;flex-direction:column;gap:2px;min-width:0}
+#js-options .jr-option-core-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+.jr-option-metric{min-width:0;padding-left:7px;border-left:1px solid #30495b}
+.jr-option-metric b{display:block;margin:2px 0;font-variant-numeric:tabular-nums}
+.jr-option-metric small{line-height:1.25;overflow-wrap:anywhere}
+.jr-option-metric button,.jr-option-help{font:inherit;font-size:11px;color:#a8c7d8;text-align:left;background:none;border:0;padding:2px 0;cursor:pointer}
+.jr-option-metric button span{color:#83c8ce}.jr-option-help:hover,.jr-option-metric button:hover{color:#e1f6fa}
+#js-options .jr-option-core td{padding:5px 4px}
+#js-options .jr-chain-side b,#js-options .jr-chain-side small{line-height:1.3}
+.jr-chain-dated{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:3px;font-size:11px;color:#bfcedb}
+.jr-chain-dated span{min-width:0;overflow-wrap:anywhere}.jr-chain-dated small{font-size:10px}
+@media(max-width:760px){#js-options .jr-option-conclusion{grid-template-columns:1fr}#js-options .jr-option-core-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.jr-option-controls-row #js-option-filters{flex-basis:100%}.jr-option-controls-row #js-option-import{margin-left:auto}.jr-chain-dated{font-size:10px}}
+@media(max-width:450px){#js-options .jr-option-core td{padding:4px 2px}.jr-chain-dated{grid-template-columns:1fr}.jr-chain-dated span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}.jr-chain-dated small{font-size:9px}.jr-option-metric button,.jr-option-help{min-height:30px}}
