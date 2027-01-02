@@ -45,8 +45,9 @@ window.JTAuth.ready.then(()=>{
    const factorDate=id=>{const f=(x.cm?.factors||[]).find(f=>f.id===id);const m=String(f?.dataState||'').match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:'--';};
    const dueSessions=(x.intel?.calendars?.XNYS?.sessions||[]).filter(s=>s.close+2700<=Date.now()/1000).sort((a,b)=>b.close-a.close);
    const prevSession=dueSessions[1]?.date;
+   const riskIncomplete=x.cm&&(x.cm.voo?.has200Dma!==true||!Number.isFinite(x.cm.weightCoverage)||x.cm.weightCoverage<100||(x.cm.factors||[]).some(f=>!Number.isFinite(f.score)));
    const dailyLag=['credit','fg'].some(id=>prevSession&&factorDate(id)!=='--'&&factorDate(id)<prevSession);
-   rows.push({name:'六因子风险模型',detail:`行情日 ${cmDate||'--'}${completed?' · 应到 '+completed:''} · 输入 巴菲特 ${factorDate('buffett')}（季频GDP）· CAPE ${factorDate('cape')}（月频）· HY利差 ${factorDate('credit')} · VIX ${factorDate('fg')}${prevSession?'（FRED日频应到 '+prevSession+'）':''} · 采集 ${elapsed(age(parse(x.cm?.updatedAt)))} 前`,tone:!x.cm?'bad':cmLag||dailyLag?'warn':age(parse(x.cm?.updatedAt))>300?'warn':'ok',status:!x.cm?'不可用':cmLag?'数据滞后':dailyLag?'输入滞后':age(parse(x.cm?.updatedAt))>300?'采集滞后':'可用'});
+   rows.push({name:'六因子风险模型',detail:`行情日 ${cmDate||'--'}${completed?' · 应到 '+completed:''} · 输入 巴菲特 ${factorDate('buffett')}（季频GDP）· CAPE ${factorDate('cape')}（月频）· HY利差 ${factorDate('credit')} · VIX ${factorDate('fg')}${prevSession?'（FRED日频应到 '+prevSession+'）':''} · 采集 ${elapsed(age(parse(x.cm?.updatedAt)))} 前`,tone:!x.cm?'bad':riskIncomplete||cmLag||dailyLag?'warn':age(parse(x.cm?.updatedAt))>300?'warn':'ok',status:!x.cm?'不可用':riskIncomplete?'因子缺失 / 待验证':cmLag?'数据滞后':dailyLag?'输入滞后':age(parse(x.cm?.updatedAt))>300?'采集滞后':'可用'});
    const stDate=x.structure?.updated,stLag=!!(stDate&&completed&&stDate<completed)||x.structure?.status==='lagging',stAge=age(parse(x.structure?.checkedAt||x.structure?.updated));
    rows.push({name:'市场结构',detail:`数据日 ${stDate||'--'}${completed?' · 应到 '+completed:''} · 检查 ${elapsed(stAge)} 前`,tone:!x.structure?'bad':stLag?'warn':stAge>5*1440?'warn':'ok',status:!x.structure?'不可用':stLag?'数据滞后':stAge>5*1440?'检查滞后':'可用'});
    add('事件与新闻',x.events,parse(x.events?.updatedAt),300,'后台快照');
@@ -54,7 +55,7 @@ window.JTAuth.ready.then(()=>{
    const real=x.intel?.metrics?.real;rows.push({name:'实际利率（TIPS）',detail:`10年期TIPS实际收益率 DFII10 · ${real?.asOf||'--'} · ${Number.isFinite(real?.value)?real.value+'%':'--'} · 与宏观卡隐含口径（名义10Y−核心PCE同比）不同`,tone:real?.valid&&prevSession&&real.asOf>=prevSession?'ok':real?'warn':'unknown',status:real?.valid&&prevSession&&real.asOf>=prevSession?'有效':real?'过期/缺失':'待检查'});
    rows.push({name:'交易日历',detail:'NYSE / HKEX / SSE · 节假日与午休',tone:['XNYS','XHKG','XSHG'].every(k=>x.intel?.calendars?.[k]?.through>=day(k==='XNYS'?'America/New_York':'Asia/Shanghai'))?'ok':'warn',status:['XNYS','XHKG','XSHG'].every(k=>x.intel?.calendars?.[k]?.through>=day(k==='XNYS'?'America/New_York':'Asia/Shanghai'))?'可用':'待更新'});
    const okCount=rows.filter(r=>r.tone==='ok').length,closedCount=rows.filter(r=>r.tone==='unknown'&&/休市/.test(r.status)).length;
-   $('jti-health').innerHTML=rows.map(r=>row(r.name,r.detail,r.status,r.tone)).join('');$('jti-health-count').textContent=`${okCount+closedCount}/${rows.length} 可用${closedCount?'（含休市保留 '+closedCount+'）':''}`;
+   $('jti-health').innerHTML=rows.map(r=>row(r.name,r.detail,r.status,r.tone)).join('');$('jti-health-count').textContent= `关键检查 ${okCount+closedCount}/${rows.length} 可用${closedCount?'（含休市保留 '+closedCount+'）':''}`;
    const chip=$('jti-header-chip');if(chip)chip.textContent=`数据 ${okCount+closedCount}/${rows.length}`;
  }
  function pipeline(){
@@ -80,8 +81,8 @@ window.JTAuth.ready.then(()=>{
      const syncLabel=({checked:'已检查 · 不代表所有源已更新',partial_or_failed:'部分失败 · 保留旧数据',not_checked:'等待检查',disabled:'未启用'})[local.publicSync]||'待确认';
      opt.innerHTML+='<div class="jti-sub"><b>私人工作台 · 本机运行</b><span>'+esc(local.service||'待检查')+'</span></div><div class="jt-v5-option-health">'+[['私人服务',local.connected?'连接成功':'连接中断'],['已加载标的',n+'/'+rows.length],['公开行情同步',syncLabel],['最近同步检查',local.publicChecked?fmt(parse(local.publicChecked)/1000)+' 北京时间':'--']].map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><table><thead><tr><th>标的</th><th>快照时间（北京）</th><th>距当前</th></tr></thead><tbody>'+rows.map(x=>{const a=age(parse(x.asOf));return '<tr><td>'+esc(x.symbol)+'</td><td>'+esc(x.asOf?fmt(parse(x.asOf)/1000):'--')+'</td><td>'+esc(Number.isFinite(a)?Math.max(0,Math.floor(a))+' 分钟':'无快照')+'</td></tr>'}).join('')+'</tbody></table><p class="jti-footer">仅本机显示，采集时间不等于交易时间；休市保留旧快照，不标记为实时。</p>';
    }
-   const list=state.site?.rows||[];
-   if(!list.length){host.textContent='等待首次公开数据健康清单。';return}
+   const list=state.site?.rows||[],chip=$('jti-header-chip');
+   if(!list.length){if(chip)chip.textContent='数据 待核验';host.textContent='等待首次公开数据健康清单。';return}
    const completedSession=(state.intel?.calendars?.XNYS?.sessions||[]).filter(s=>s.close+2700<=Date.now()/1000).sort((a,b)=>b.close-a.close)[0];
    const completed=completedSession?.date;
    const open=session('XNYS','America/New_York').open;
@@ -137,6 +138,8 @@ window.JTAuth.ready.then(()=>{
    const assessed=list.map(r=>[r,assessment(r)]);
    const counts={};assessed.forEach(([,a])=>counts[a.status]=(counts[a.status]||0)+1);
    const summary=Object.keys(statusLabel).filter(k=>counts[k]).map(k=>statusLabel[k]+' '+counts[k]).join(' · ');
+   const healthy=(counts.ok||0)+(counts.not_yet_due||0);
+   if(chip){chip.textContent='数据 '+healthy+'/'+list.length;chip.title=summary+'；含未到期数据';chip.setAttribute?.('aria-label','公开数据：'+summary);chip.href='#jt-pipeline-health';}
    const manifestAt=state.site.generatedAt,manifestAge=age(parse(manifestAt));
    const stamp=v=>v?(v.length>10?fmt(parse(v)/1000)+' 北京时间':v):'--';
    host.innerHTML='<div class="jti-sub"><b>公开快照 / 后台任务</b><span>'+list.length+' 个模块 · '+esc(summary)+'</span></div>'

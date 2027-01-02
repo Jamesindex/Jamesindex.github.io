@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-01T21:23:37.110763+00:00",
-  "fullUpdatedAt": "2027-01-01T21:23:37.110763+00:00",
-  "breadthUpdatedAt": "2027-01-01T21:23:37.110763+00:00",
+  "updatedAt": "2027-01-02T02:44:10.775037+00:00",
+  "fullUpdatedAt": "2027-01-02T02:44:10.775037+00:00",
+  "breadthUpdatedAt": "2027-01-02T02:44:10.775037+00:00",
   "metrics": {
     "score": {
       "value": 75,
@@ -162,9 +162,9 @@
       "kind": "quote"
     },
     "BTC": {
-      "price": 47890.0,
-      "changePct": -3.06,
-      "quoteTs": 1798838636,
+      "price": 47241.76,
+      "changePct": -4.02,
+      "quoteTs": 1798857871,
       "kind": "24h",
       "source": "Bitstamp"
     }

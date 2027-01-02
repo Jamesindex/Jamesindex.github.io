@@ -339,3 +339,12 @@
  #js-options .jr-option-core th:nth-child(2){width:25%}
  #js-field .jr-field-primary .jr-field-chips{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
 }
+
+/* Compact, stable controls above the chain; keep native scrolling and focus. */
+#js-options .jr-option-chain-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:7px 0;color:#a9bed1;font-size:11px}
+#js-options .jr-option-chain-toolbar button{min-height:36px}
+#js-options .jr-option-core thead th{position:sticky;top:0;background:#142332;z-index:2}
+#js-options .jr-option-conclusion{gap:12px;align-items:flex-start}
+#js-options .jr-option-core-metrics{gap:8px 16px;align-items:flex-start}
+#js-options .jr-option-detail>summary{padding-block:10px;cursor:pointer}
+@media(max-width:450px){#js-options .jr-option-chain-toolbar button{min-height:44px}#js-options .jr-option-core-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}
